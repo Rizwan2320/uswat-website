@@ -21,7 +21,7 @@ export function PageNavView({
         ? 'Your programme pages'
         : 'Your programme page'
   return (
-    <nav className="page-nav" aria-label={label}>
+    <nav className="page-nav" aria-label={label} data-head={desk === 'head' ? 'department' : undefined}>
       <p className="page-nav__label">{label}</p>
       <ul className="page-nav__list">
         {links.map((l) => (
