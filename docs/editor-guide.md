@@ -50,7 +50,9 @@ Your own page is one click away: the top of the left menu says "Your department 
 
 **Alumni.** The "Alumni" part of your page (department or programme) is where you show graduates and their work: name, year, kind of work, a one-line headline, a short summary, and optionally a photograph (only with the person's consent) and a link to the work. Add up to 6. While the part is empty the page shows example entries marked "Sample"; once you add one, only yours show.
 
-News, notices and events stay in the left menu for heads and coordinators.
+**News, notices and events.** They stay in the left menu. Each has a Department and a Programme box in the side column. When you are a head of department, a new item gets your department filled in; when you coordinate one programme, it gets your programme and its department. Change or clear them if the item is for something else. The department page shows the items for the department and for its programmes; a programme page shows its own items and the ones for the whole department. An item with neither box set is university-wide and does not appear on these pages (unless it carries the department's tag).
+
+A head of department's menu leaves out the lists that belong to the central offices (site pages, jobs, tenders, merit lists, colleges, contact directory, faculties, offices, campuses). They are only hidden from the menu.
 
 Each page you look after shows, on your dashboard, a link to the live page (once it is live) and a list of its **parts**, each marked filled or empty with how many rows it has. An empty part is not an error: the page then shows the standard text the university template provides for it. Fill a part and your text replaces the standard text for that part only, so one edit never changes anything else on the page.
 
