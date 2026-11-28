@@ -21,7 +21,7 @@ import * as migration_20261127_130022_home_leadership from './20261127_130022_ho
 import * as migration_20261128_053758_home_leadership_photo from './20261128_053758_home_leadership_photo';
 import * as migration_20261128_061635_home_hero_text from './20261128_061635_home_hero_text';
 import * as migration_20261128_100553_home_footer_topbar from './20261128_100553_home_footer_topbar';
-import * as migration_20261128_103128_alumni_on_academic_pages from './20261128_103128_alumni_on_academic_pages';
+import * as migration_20261128_101050_people_profile_fields from './20261128_101050_people_profile_fields';
 
 export const migrations = [
   {
@@ -137,11 +137,11 @@ export const migrations = [
   {
     up: migration_20261128_100553_home_footer_topbar.up,
     down: migration_20261128_100553_home_footer_topbar.down,
-    name: '20261128_100553_home_footer_topbar',
+    name: '20261128_100553_home_footer_topbar'
   },
   {
-    up: migration_20261128_103128_alumni_on_academic_pages.up,
-    down: migration_20261128_103128_alumni_on_academic_pages.down,
-    name: '20261128_103128_alumni_on_academic_pages'
+    up: migration_20261128_101050_people_profile_fields.up,
+    down: migration_20261128_101050_people_profile_fields.down,
+    name: '20261128_101050_people_profile_fields'
   },
 ];
