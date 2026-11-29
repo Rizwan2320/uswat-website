@@ -140,6 +140,7 @@ const BANNERS = [
   { key: 'bs-pashto', icon: 'book', pre: 'Department of Pashto', one: 'BS', two: 'Pashto', tag: 'University of Swat' },
   { key: 'bs-urdu', icon: 'book', pre: 'Department of Urdu', one: 'BS', two: 'Urdu', tag: 'University of Swat' },
   { key: 'affiliated-colleges', icon: 'cap', pre: 'University of Swat', one: 'Affiliated', two: 'Colleges', tag: 'Academics' },
+  { key: 'postgraduate-programmes', icon: 'cap', pre: 'University of Swat', one: 'Postgraduate', two: 'Programmes', tag: 'Academics' },
   { key: 'climate-change-and-disaster-management', icon: 'globe', pre: 'Department of Climate Change', one: 'and Disaster', two: 'Management', tag: 'University of Swat' },
   { key: 'bs-disaster-preparedness-and-climate-change', icon: 'shield', pre: 'Climate Change and Disaster Management', one: 'BS', two: 'Disaster Preparedness', tag: 'University of Swat' },
   { key: 'bs-forensic-sciences', icon: 'search', pre: 'Biotechnology, Genetics, Forensic and Microbiology', one: 'BS', two: 'Forensic Sciences', tag: 'University of Swat' },

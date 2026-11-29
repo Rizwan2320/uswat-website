@@ -28,7 +28,7 @@ export default function RichOfficePage({ doc, profile, feed }: { doc: Doc; profi
     ...(profile.links?.length ? [{ id: 'links', label: 'Where to go' }] : []),
     ...(profile.statements?.length ? [{ id: 'statements', label: profile.statements.map((x) => x.title).join(' and ') }] : []),
     ...(profile.services?.length ? [{ id: 'services', label: profile.servicesTitle ?? 'Services' }] : []),
-    ...(profile.itemLists?.length ? [{ id: 'lists', label: profile.itemLists[0].title }] : []),
+    ...(profile.itemLists?.length ? [{ id: 'lists', label: profile.itemLists.length === 1 ? profile.itemLists[0].title : 'What the page lists' }] : []),
     ...(hasPeople ? [{ id: 'people', label: 'People' }] : []),
     ...(profile.milestones?.length ? [{ id: 'milestones', label: profile.milestonesTitle ?? 'Dates' }] : []),
     ...(hasContact ? [{ id: 'contact', label: 'Contact' }] : []),

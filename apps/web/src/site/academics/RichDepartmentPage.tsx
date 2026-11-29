@@ -34,6 +34,7 @@ import AlumniShowcase from './Alumni'
 import { alumniBySlugs } from './alumni'
 import { art } from './profiles/art'
 import { disciplinesOf } from './profiles'
+import { PG_STATUS_LABEL, postgraduateOf } from './profiles/postgraduate'
 import type { DepartmentFeed } from './feed'
 import type { DepartmentProfile } from './types'
 
@@ -70,6 +71,7 @@ export default function RichDepartmentPage({
   })
 
   const alumni = alumniBySlugs(profile.alumni ?? [])
+  const postgraduate = postgraduateOf(profile.slug)
   const ref = profile.reference
 
   const stats = [
@@ -94,6 +96,7 @@ export default function RichDepartmentPage({
     newsItem,
     { id: 'overview', label: 'Overview' },
     { id: 'programmes', label: 'Programmes' },
+    ...(postgraduate.length ? [{ id: 'postgraduate', label: 'Postgraduate' }] : []),
     { id: 'labs', label: 'Laboratories' },
     { id: 'research', label: 'Research' },
     { id: 'careers', label: 'Careers' },
@@ -190,6 +193,24 @@ export default function RichDepartmentPage({
           <p>No programmes are listed for this department yet.</p>
         )}
       </Band>
+
+      {postgraduate.length ? (
+        <Band
+          id="postgraduate"
+          tint
+          kicker="Beyond the BS"
+          title="Postgraduate study"
+          lede="Postgraduate degrees that the department’s page names. The page gives no course list, fee or intake date for them, so none is shown here; the admissions notices announce each intake."
+        >
+          <IconCards
+            items={postgraduate.map((i) => ({
+              icon: 'cap' as const,
+              title: i.name,
+              text: `${PG_STATUS_LABEL[i.status]}.${i.note ? ` ${i.note}` : ''}`,
+            }))}
+          />
+        </Band>
+      ) : null}
 
       <Band
         id="labs"

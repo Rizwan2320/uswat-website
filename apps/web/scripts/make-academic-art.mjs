@@ -291,6 +291,7 @@ const OFFICES = {
   'climate-change-and-disaster-management': 'Climate',
   'bs-disaster-preparedness-and-climate-change': 'Disaster Prep',
   'affiliated-colleges': 'Colleges',
+  'postgraduate-programmes': 'Postgraduate',
   'bs-forensic-sciences': 'Forensic',
   'bs-fisheries': 'Fisheries',
   'pg-diploma-geomatics': 'Geomatics',

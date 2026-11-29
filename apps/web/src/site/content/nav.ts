@@ -13,6 +13,7 @@ export const nav: NavItem[] = [
     href: '/academics',
     children: [
       { label: 'All faculties and programmes', href: '/academics', icon: 'cap' },
+      { label: 'Postgraduate Programmes', href: '/academics/postgraduate', icon: 'cap' },
       { label: 'Faculty of Allied Health Sciences', href: '/faculties/allied-health-sciences', icon: 'heart' },
       { label: 'Computer and Software Technologies', href: '/academics/departments/dcst', icon: 'laptop' },
       { label: 'Management & Commerce', href: '/academics/departments/management-commerce', icon: 'trending' },
