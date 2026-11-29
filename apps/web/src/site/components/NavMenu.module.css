@@ -9,9 +9,8 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .link:hover, .link[aria-expanded='true'] { background: var(--nav-hover, #e8efe1); }
-/* Current page: bold text on a light tint of the text colour, with the accent bar under it. The tint keeps the mark visible
-   even when the owner picks a pale accent colour for the bar. */
-.active, .active:hover { font-weight: 700; background: color-mix(in srgb, var(--nav-text, var(--forest)) 9%, transparent); }
+/* Current page: bold text with the accent bar under it, and nothing else (no pill or border). */
+.active, .active:hover { font-weight: 600; background: transparent; }
 .active::after {
   content: ''; position: absolute; inset-inline: 9px; bottom: 0; height: 3px; border-radius: 3px; background: var(--nav-accent, var(--maroon));
 }

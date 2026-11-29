@@ -356,9 +356,13 @@ export interface Post {
       }[]
     | null;
   /**
-   * Set this when the news belongs to one department, so it shows on that department’s page. Leave empty for university-wide news.
+   * Set this when the news belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide news.
    */
   department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
   /**
    * The address of the page on the old site. Used to match records on re-import and to redirect.
    */
@@ -2422,6 +2426,14 @@ export interface Notice {
      */
     image?: (number | null) | Media;
   };
+  /**
+   * Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.
+   */
+  department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
   governance?: {
     /**
      * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
@@ -2559,6 +2571,14 @@ export interface Event {
      */
     image?: (number | null) | Media;
   };
+  /**
+   * Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.
+   */
+  department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
   startsAt: string;
   venue?: string | null;
   governance?: {
@@ -3467,6 +3487,7 @@ export interface PostsSelect<T extends boolean = true> {
         id?: T;
       };
   department?: T;
+  programme?: T;
   legacyUrl?: T;
   relatedPosts?: T;
   categories?: T;
@@ -3853,6 +3874,8 @@ export interface NoticesSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  department?: T;
+  programme?: T;
   governance?:
     | T
     | {
@@ -3907,6 +3930,8 @@ export interface EventsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  department?: T;
+  programme?: T;
   startsAt?: T;
   venue?: T;
   governance?:
