@@ -17,3 +17,7 @@
 **Tests.** Integration: links filled in (head, coordinator, kept choice, no fill for an editor without a programme, a head of two departments and the admin; news too), feed by department and programme including a sibling programme and another department. Unit: menu marker. Browser: both menus, both create forms, three public pages.
 
 **Gate.** Lead merges the PR after CI.
+
+## Layout finding (found by the browser job on PR #198)
+
+Two top-level relationship fields (Department and Programme) placed in the sidebar of Notices and Events made the "Ownership and approval" group render with no fields at all (no console error, no server error). Either field alone was fine, and so was the News form, where both sit inside a tab. Wrapping the two in one collapsible ("Department and programme", open) fixes it; field names and data paths are unchanged, so the database and the feed are not affected. The root cause inside Payload was not found. The browser job (`editor-flows`, `urdu-admin`) is the guard; the integration tests cannot see it.

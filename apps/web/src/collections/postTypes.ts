@@ -201,7 +201,16 @@ export function postType(opts: PostTypeOptions): CollectionConfig {
             },
           ],
         },
-        ...(opts.academicLinks ? [departmentLinkField(), programmeLinkField] : []),
+        ...(opts.academicLinks
+          ? [
+              {
+                type: 'collapsible' as const,
+                label: 'Department and programme',
+                admin: { initCollapsed: false },
+                fields: [departmentLinkField(), programmeLinkField],
+              },
+            ]
+          : []),
         ...(opts.extraFields ?? []),
       ],
     },
