@@ -2,6 +2,7 @@ import type { Access, GlobalConfig } from 'payload'
 
 import { hiddenFromEditors } from '../../governance/adminMenu'
 import {
+  ALUMNI_WORKS,
   dateUnlessSample,
   HOME_READ_ROLES,
   ICON_LABELS,
@@ -613,6 +614,96 @@ export const HomeContent: GlobalConfig = {
                   defaultValue: 'document',
                 },
               ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'alumni',
+      label: 'Our Alumni',
+      type: 'group',
+      admin: {
+        description:
+          'The "Our Alumni" cards on the home page. Cards you add here replace the sample cards (and the Sample tag); with none, the sample cards stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.',
+      },
+      fields: [
+        {
+          name: 'heading',
+          label: 'Heading',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'Leave empty to keep "Our Alumni".' },
+        },
+        {
+          name: 'intro',
+          label: 'Sentence under the heading',
+          type: 'textarea',
+          maxLength: 200,
+          admin: { description: 'Leave empty to keep the standard sentence.' },
+        },
+        {
+          name: 'works',
+          label: 'Alumni cards',
+          type: 'array',
+          labels: { singular: 'Alumni card', plural: 'Alumni cards' },
+          maxRows: ALUMNI_WORKS.max,
+          admin: {
+            initCollapsed: true,
+            description: `Up to ${ALUMNI_WORKS.max} cards, shown in this order. Drag to reorder.`,
+          },
+          fields: [
+            {
+              name: 'photo',
+              label: 'Photograph',
+              type: 'upload',
+              relationTo: 'media',
+              required: true,
+              admin: {
+                description:
+                  'A portrait or landscape photograph. It needs alt text and a recorded rights status in the Media library before you can publish.',
+              },
+            },
+            { name: 'name', label: 'Name', type: 'text', required: true, maxLength: 80 },
+            {
+              name: 'department',
+              label: 'Department',
+              type: 'text',
+              maxLength: 120,
+              admin: { description: 'For example: Department of Geology.' },
+            },
+            {
+              name: 'year',
+              label: 'Year',
+              type: 'number',
+              min: ALUMNI_WORKS.minYear,
+              max: ALUMNI_WORKS.maxYear,
+              admin: { step: 1, description: 'The year of graduation or of the thesis.' },
+            },
+            {
+              name: 'title',
+              label: 'Thesis or research title',
+              type: 'text',
+              required: true,
+              maxLength: 200,
+              admin: { description: 'The headline of the card.' },
+            },
+            {
+              name: 'summary',
+              label: 'One-sentence summary',
+              type: 'textarea',
+              maxLength: 300,
+            },
+            {
+              name: 'link',
+              label: 'Link to the work',
+              type: 'text',
+              maxLength: 500,
+              validate: portalHrefValidate,
+              admin: {
+                description:
+                  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). Leave empty and the card is shown without a link.',
+              },
             },
           ],
         },

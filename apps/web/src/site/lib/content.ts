@@ -1,7 +1,8 @@
 import { homeEvents, homeFeeds, homeNews } from '../home/cms'
 import { readHomeContent } from '../home/homeContent'
-import { toAdmissions, toApply, toFooter, toNav, navStyle, toHeroContent, toTopBar, toHeroSlides, toLeadership, toPortals, toStats } from '../home/homeMap'
+import { toAdmissions, toApply, toFooter, toNav, navStyle, toHeroContent, toTopBar, toAlumni, toHeroSlides, toLeadership, toPortals, toStats } from '../home/homeMap'
 import { admissions } from '../content/admissions'
+import { alumniWorkHref, alumniWorks } from '../content/alumni'
 import { events } from '../content/events'
 import { feeds } from '../content/feeds'
 import { hero, heroSlides } from '../content/hero'
@@ -47,6 +48,21 @@ export async function getHero() {
 }
 export async function getStats() { return toStats(await readHomeContent(), stats) }
 export async function getHomeColours() { return (await readHomeContent())?.colours ?? null }
+export async function getAlumni() {
+  return toAlumni(
+    await readHomeContent(),
+    alumniWorks.slice(0, 3).map((w) => ({
+      key: w.slug,
+      name: w.name,
+      meta: `${w.department} · ${w.year}`,
+      title: w.title,
+      summary: w.summary,
+      photo: w.photo,
+      href: alumniWorkHref(w),
+      sample: w.sample,
+    })),
+  )
+}
 export async function getLeadership() { return toLeadership(await readHomeContent(), leadership, images.vc) }
 export async function getAdmissions() { return toAdmissions(await readHomeContent(), admissions) }
 export async function getPortals() { return toPortals(await readHomeContent(), portals) }

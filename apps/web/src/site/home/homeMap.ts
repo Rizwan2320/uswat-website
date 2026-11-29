@@ -77,6 +77,21 @@ export type HomeDoc = {
     paragraphs?: { text?: string | null }[] | null
     closing?: string | null
   } | null
+  alumni?: {
+    heading?: string | null
+    intro?: string | null
+    works?:
+      | {
+          photo?: number | MediaLike | null
+          name?: string | null
+          department?: string | null
+          year?: number | null
+          title?: string | null
+          summary?: string | null
+          link?: string | null
+        }[]
+      | null
+  } | null
   admissions?: {
     session?: string | null
     deadline?: string | null
@@ -457,4 +472,62 @@ export function navStyle(doc: HomeDoc | null | undefined): Record<string, string
   }
   if (accent) out['--nav-accent'] = accent
   return Object.keys(out).length > 0 ? out : undefined
+}
+
+/** One card of "Our Alumni" as the home page draws it. `href` is absent when the editor gave no link: the card is then not a link. */
+export type AlumniCard = {
+  key: string
+  name: string
+  /** Department and year as printed under the name; empty when neither was entered. */
+  meta: string
+  title: string
+  summary: string
+  photo: SiteImage
+  href?: string
+  sample: boolean
+}
+
+export type AlumniShowcaseData = {
+  /** Empty means the standard heading / sentence. */
+  heading: string
+  intro: string
+  /** True when these cards are the editor's own (no Sample tag, and the "view all" page is not theirs). */
+  fromCms: boolean
+  cards: AlumniCard[]
+}
+
+/**
+ * "Our Alumni". Cards the editor entered replace the sample cards entirely, so no sample is ever shown next to a
+ * real graduate. A card needs a name, a title and a photograph that can be shown (the admin refuses to publish
+ * without them); one that does not is left out, not patched with a sample. With no usable card the sample cards stay.
+ * The heading and the sentence under it replace the standard ones when filled. Entered cards carry no Sample tag.
+ */
+export function toAlumni(
+  doc: HomeDoc | null | undefined,
+  fallback: AlumniCard[],
+): AlumniShowcaseData {
+  const a = doc?.alumni
+  const cards: AlumniCard[] = []
+  for (const [i, row] of (a?.works ?? []).entries()) {
+    const photo = toImage(row.photo)
+    if (!photo || !filled(row.name) || !filled(row.title)) continue
+    const meta = [filled(row.department) ? row.department.trim() : '', typeof row.year === 'number' ? String(row.year) : '']
+      .filter((x) => x !== '')
+      .join(' · ')
+    cards.push({
+      key: `home-alumni-${i + 1}`,
+      name: row.name.trim(),
+      meta,
+      title: row.title.trim(),
+      summary: filled(row.summary) ? row.summary.trim() : '',
+      photo,
+      ...(filled(row.link) && isSafeHref(row.link) ? { href: row.link.trim() } : {}),
+      sample: false,
+    })
+  }
+  const heading = filled(a?.heading) ? a.heading.trim() : ''
+  const intro = filled(a?.intro) ? a.intro.trim() : ''
+  return cards.length > 0
+    ? { heading, intro, fromCms: true, cards }
+    : { heading, intro, fromCms: false, cards: fallback }
 }

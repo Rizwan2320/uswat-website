@@ -98,6 +98,7 @@ const complete = () => ({
   },
   hero: { eyebrow: null, lineOne: null, lineTwo: null, lineThree: null, accent: null, sub: null },
   leadership: { photo: null, name: null, role: null, quote: null, paragraphs: [], closing: null },
+  alumni: { heading: null, intro: null, works: [] },
   slides: [slide(m1), slide(m2), slide(m3)],
   stats: [stat(), stat({ label: 'Students', value: 9000 }), stat({ label: 'Faculty', value: 150 })],
 })
@@ -190,6 +191,22 @@ describe('what must be true to publish', () => {
       }),
     ],
     ['a footer social link that is not a page or https', () => ({ ...complete(), footer: { youtube: 'ftp://x.test/a' } })],
+    [
+      'an alumni card with a javascript link',
+      () => ({
+        ...complete(),
+        alumni: { works: [{ photo: m1, name: 'A Graduate', title: 'A thesis', link: 'javascript:alert(1)' }] },
+      }),
+    ],
+    [
+      'seven alumni cards',
+      () => ({
+        ...complete(),
+        alumni: {
+          works: Array.from({ length: 7 }, (_, i) => ({ photo: m1, name: `Graduate ${i}`, title: 'A thesis' })),
+        },
+      }),
+    ],
     [
       'a menu item with a javascript address',
       () => ({
@@ -353,6 +370,42 @@ describe('the pictures', () => {
     }
     expect(await can(() => publish(approver, { ...complete(), leadership: { photo: m1 } }))).toBe(true)
     await publish(approver, complete()) // leave the shared row without a photograph
+  })
+
+  it('an alumni photograph needs alt text and rights too, and good cards publish', async () => {
+    const noAlt = await upload({ rightsStatus: 'owned' }, true)
+    const noRights = await upload({ alt: 'A portrait' }, true)
+    const card = (photo: number, extra: Record<string, unknown> = {}) => ({
+      photo,
+      name: 'A Graduate',
+      title: 'A thesis',
+      ...extra,
+    })
+    for (const [bad, what] of [
+      [noAlt, /alumni card 2.*no alt text/i],
+      [noRights, /alumni card 2.*no recorded rights/i],
+    ] as const) {
+      let message = ''
+      const code = await refusal(async () => {
+        try {
+          await publish(approver, { ...complete(), alumni: { works: [card(m1), card(bad)] } })
+        } catch (e) {
+          message = (e as Error).message
+          throw e
+        }
+      })
+      expect(code).toBe('HOME_MEDIA_PROBLEM')
+      expect(message).toMatch(what)
+    }
+    expect(
+      await can(() =>
+        publish(approver, {
+          ...complete(),
+          alumni: { works: [card(m1, { link: 'https://example.test/thesis.pdf' }), card(m2, { link: '/about' }), card(m3)] },
+        }),
+      ),
+    ).toBe(true)
+    await publish(approver, complete()) // leave the shared row without alumni cards
   })
 
   it('a slide whose picture was deleted is refused', async () => {

@@ -5183,6 +5183,49 @@ export interface HomeContent {
       | null;
   };
   /**
+   * The "Our Alumni" cards on the home page. Cards you add here replace the sample cards (and the Sample tag); with none, the sample cards stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.
+   */
+  alumni?: {
+    /**
+     * Leave empty to keep "Our Alumni".
+     */
+    heading?: string | null;
+    /**
+     * Leave empty to keep the standard sentence.
+     */
+    intro?: string | null;
+    /**
+     * Up to 6 cards, shown in this order. Drag to reorder.
+     */
+    works?:
+      | {
+          /**
+           * A portrait or landscape photograph. It needs alt text and a recorded rights status in the Media library before you can publish.
+           */
+          photo: number | Media;
+          name: string;
+          /**
+           * For example: Department of Geology.
+           */
+          department?: string | null;
+          /**
+           * The year of graduation or of the thesis.
+           */
+          year?: number | null;
+          /**
+           * The headline of the card.
+           */
+          title: string;
+          summary?: string | null;
+          /**
+           * Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). Leave empty and the card is shown without a link.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
    * Change the colours of the home page only. Leave a colour empty to keep the standard one. The darker and lighter shades are worked out for you.
    */
   colours?: {
@@ -5406,6 +5449,24 @@ export interface HomeContentSelect<T extends boolean = true> {
                     icon?: T;
                     id?: T;
                   };
+              id?: T;
+            };
+      };
+  alumni?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        works?:
+          | T
+          | {
+              photo?: T;
+              name?: T;
+              department?: T;
+              year?: T;
+              title?: T;
+              summary?: T;
+              link?: T;
               id?: T;
             };
       };

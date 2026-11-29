@@ -8,6 +8,7 @@ import { portals } from '../../src/site/content/portals'
 import { leadership } from '../../src/site/content/leadership'
 import {
   toAdmissions,
+  toAlumni,
   toHeroContent,
   toHeroSlides,
   navStyle,
@@ -472,5 +473,45 @@ describe('toApply and navStyle', () => {
     expect(navStyle({ navigation: { barColour: '#003b17', textColour: '#ffffff' } })!['--nav-hover']).toBe(
       'color-mix(in srgb, #ffffff 14%, #003b17)',
     )
+  })
+})
+
+describe('toAlumni', () => {
+  const samples = [
+    { key: 's1', name: 'Sample One', meta: 'Dept · 2025', title: 'Sample thesis', summary: 'S.', photo: vcPhoto, href: '/alumni/research/s1', sample: true },
+  ]
+  const row = (over: Record<string, unknown> = {}) => ({
+    photo: media({ alt: 'A graduate', width: 640, height: 640 }),
+    name: ' Ada Khan ',
+    title: ' A real thesis ',
+    ...over,
+  })
+  it('keeps the samples when nothing, or nothing usable, is entered', () => {
+    expect(toAlumni(null, samples)).toEqual({ heading: '', intro: '', fromCms: false, cards: samples })
+    expect(toAlumni({ alumni: { works: [] } }, samples).cards).toBe(samples)
+    expect(toAlumni({ alumni: { works: [row({ photo: 7 }), row({ name: ' ' }), row({ title: null })] } }, samples).fromCms).toBe(false)
+  })
+  it('replaces the samples with the entered cards, in order, without the Sample tag', () => {
+    const out = toAlumni({ alumni: { works: [row(), row({ name: 'Bo Ali', department: 'Geology', year: 2023, summary: ' Short. ', link: ' /about ' })] } }, samples)
+    expect(out.fromCms).toBe(true)
+    expect(out.cards.map((c) => c.name)).toEqual(['Ada Khan', 'Bo Ali'])
+    expect(out.cards.every((c) => c.sample === false)).toBe(true)
+    expect(out.cards[0]).toMatchObject({ title: 'A real thesis', meta: '', summary: '', photo: { alt: 'A graduate' } })
+    expect(out.cards[0]!.href).toBeUndefined()
+    expect(out.cards[1]).toMatchObject({ meta: 'Geology · 2023', summary: 'Short.', href: '/about' })
+  })
+  it('prints only what was entered under the name', () => {
+    const only = (over: Record<string, unknown>) => toAlumni({ alumni: { works: [row(over)] } }, samples).cards[0]!.meta
+    expect(only({ department: 'Geology' })).toBe('Geology')
+    expect(only({ year: 2022 })).toBe('2022')
+  })
+  it('drops an unsafe link but keeps the card', () => {
+    const c = toAlumni({ alumni: { works: [row({ link: 'javascript:alert(1)' })] } }, samples).cards[0]!
+    expect(c.name).toBe('Ada Khan')
+    expect(c.href).toBeUndefined()
+  })
+  it('takes the heading and the sentence only when filled', () => {
+    expect(toAlumni({ alumni: { heading: ' Graduates ', intro: ' Their work. ' } }, samples)).toMatchObject({ heading: 'Graduates', intro: 'Their work.', fromCms: false })
+    expect(toAlumni({ alumni: { heading: '  ', intro: null } }, samples)).toMatchObject({ heading: '', intro: '' })
   })
 })
