@@ -657,6 +657,26 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Programmes they coordinate': 'وہ پروگرام جن کے وہ کوآرڈینیٹر ہیں',
   'For a programme coordinator: the programmes this person writes drafts for. They can edit only these programmes (not the department page, not other programmes) and send them to the head of the department. A head of department can pick only programmes of their own department. Leave empty for an Editor of a whole office.':
     'پروگرام کوآرڈینیٹر کے لیے: وہ پروگرام جن کے مسودے یہ شخص لکھتا ہے۔ وہ صرف انہی پروگراموں میں تبدیلی کر سکتے ہیں (شعبے کا صفحہ نہیں، دوسرے پروگرام نہیں) اور انہیں شعبے کے سربراہ کو بھیجتے ہیں۔ شعبے کا سربراہ صرف اپنے شعبے کے پروگرام چن سکتا ہے۔ پورے دفتر کے ایڈیٹر کے لیے خالی چھوڑ دیں۔',
+  // Home page content: Our Alumni
+  'Our Alumni': 'ہمارے سابق طلبہ',
+  'The "Our Alumni" cards on the home page. Cards you add here replace the sample cards (and the Sample tag); with none, the sample cards stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.':
+    'ہوم پیج پر "ہمارے سابق طلبہ" کے کارڈ۔ یہاں شامل کردہ کارڈ نمونے کے کارڈوں (اور نمونہ ٹیگ) کی جگہ لے لیتے ہیں؛ کوئی کارڈ نہ ہو تو نمونے کے کارڈ رہتے ہیں۔ صرف وہ فارغ التحصیل افراد شامل کریں جنہوں نے تحریری رضامندی دی ہو اور جن کا مقالہ یا تحقیق شعبے نے تصدیق کر دی ہو۔',
+  Heading: 'عنوان',
+  'Leave empty to keep "Our Alumni".': 'خالی چھوڑیں تو "ہمارے سابق طلبہ" برقرار رہے گا۔',
+  'Sentence under the heading': 'عنوان کے نیچے جملہ',
+  'Leave empty to keep the standard sentence.': 'خالی چھوڑیں تو معیاری جملہ برقرار رہے گا۔',
+  'Alumni cards': 'سابق طلبہ کے کارڈ',
+  'Up to 6 cards, shown in this order. Drag to reorder.': 'زیادہ سے زیادہ 6 کارڈ، اسی ترتیب میں دکھائے جاتے ہیں۔ ترتیب بدلنے کے لیے گھسیٹیں۔',
+  'Alumni card': 'سابق طالب علم کا کارڈ',
+  'A portrait or landscape photograph. It needs alt text and a recorded rights status in the Media library before you can publish.':
+    'پورٹریٹ یا لینڈ سکیپ تصویر۔ شائع کرنے سے پہلے میڈیا لائبریری میں اس کا متبادل متن اور حقوق کی حیثیت درج ہونا ضروری ہے۔',
+  'For example: Department of Geology.': 'مثال کے طور پر: شعبۂ ارضیات۔',
+  'The year of graduation or of the thesis.': 'فراغت یا مقالے کا سال۔',
+  'Thesis or research title': 'مقالے یا تحقیق کا عنوان',
+  'The headline of the card.': 'کارڈ کی سرخی۔',
+  'One-sentence summary': 'ایک جملے کا خلاصہ',
+  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). Leave empty and the card is shown without a link.':
+    'مکمل کام جہاں موجود ہے: ریپازیٹری، جریدہ یا پی ڈی ایف (https://…) یا اس سائٹ کا کوئی صفحہ (/…)۔ خالی چھوڑیں تو کارڈ بغیر لنک کے دکھایا جائے گا۔',
 }
 
 /**

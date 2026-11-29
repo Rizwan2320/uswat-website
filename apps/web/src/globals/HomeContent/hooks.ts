@@ -7,6 +7,8 @@ import {
 } from 'payload'
 
 import {
+  alumniPhotoIds,
+  alumniPhotoProblems,
   leadershipPhotoId,
   leadershipPhotoProblems,
   mayPublishHome,
@@ -46,8 +48,9 @@ export const homeBeforeChange: GlobalBeforeChangeHook = async ({ data, req }) =>
 
   const ids = slideImageIds(data.slides)
   const photoId = leadershipPhotoId(data.leadership)
+  const alumniIds = alumniPhotoIds(data.alumni)
   const unique = [
-    ...new Set([...ids, photoId].filter((id): id is string | number => id != null)),
+    ...new Set([...ids, photoId, ...alumniIds].filter((id): id is string | number => id != null)),
   ]
   const media = new Map<string | number, Record<string, unknown> | null>()
   for (const id of unique) {
@@ -69,6 +72,7 @@ export const homeBeforeChange: GlobalBeforeChangeHook = async ({ data, req }) =>
   const problems = [
     ...slideMediaProblems(ids, media),
     ...leadershipPhotoProblems(photoId, photoId == null ? null : (media.get(photoId) ?? null)),
+    ...alumniPhotoProblems(alumniIds, media),
   ]
   if (problems.length > 0) {
     throw new APIError(
