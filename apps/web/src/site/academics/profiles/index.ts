@@ -19,6 +19,7 @@ import { homeEconomics, bsHomeEconomics } from './departments/home-economics'
 import { islamicStudies, bsIslamicStudies } from './departments/islamic-studies'
 import { lawSharia, baLlb } from './departments/law-sharia'
 import { management, bbaHons } from './departments/management'
+import { managementDegrees } from './departments/management-degrees'
 import { media, bsMedia } from './departments/media'
 import { pakistanStudies, bsPakistanStudies } from './departments/pakistan-studies'
 import { pashto, bsPashto } from './departments/pashto'
@@ -26,6 +27,7 @@ import { socialGender, bsSociology, bsCriminology } from './departments/social-g
 import { tourism, bsTourismHospitality, bsCulinaryArts } from './departments/tourism-hospitality'
 import { urdu, bsUrdu } from './departments/urdu'
 import { ds } from './ds'
+import { bsFisheries, bsForensic, pgdGeomatics } from './programmes-named-in-text'
 import { it } from './it'
 import { se } from './se'
 import { biotechnology, bsBiotechnology, bsGenetics, bsMicrobiology } from './sciences/biotechnology'
@@ -44,7 +46,8 @@ export const departmentProfiles: DepartmentProfile[] = [dcst, alliedHealth, phys
 export const disciplineProfiles: DisciplineProfile[] = [cs, se, it, ds, ai, mlt, dt, dpt, rit, bsPhysics, bsChemistry, bsMathematics, bsStatistics,
   bsBotany, bsZoology, bsBiotechnology, bsGenetics, bsMicrobiology, bsPsychology, bsForestry,
   bsGeology, bsArchaeology, bsEnvironmentalSciences, bsEconomics, bsDevelopmentStudies, bsEnglish, bbaHons,
-  bEdHons, bsHomeEconomics, bsIslamicStudies, baLlb, bsMedia, bsPakistanStudies, bsPashto, bsSociology, bsCriminology, bsTourismHospitality, bsCulinaryArts, bsUrdu, bsDisasterClimate]
+  bEdHons, bsHomeEconomics, bsIslamicStudies, baLlb, bsMedia, bsPakistanStudies, bsPashto, bsSociology, bsCriminology, bsTourismHospitality, bsCulinaryArts, bsUrdu, bsDisasterClimate,
+  bsForensic, bsFisheries, pgdGeomatics, ...managementDegrees]
 
 export const profileForDepartment = (slug: string) =>
   departmentProfiles.find((p) => p.slug === slug) ?? null

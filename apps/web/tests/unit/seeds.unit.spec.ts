@@ -9,7 +9,7 @@ const all = Object.entries(rows).flatMap(([c, rs]) => rs.map((r) => ({ c, ...r }
 describe('Sample seed data', () => {
   it('has the planned counts', () => {
     expect(Object.fromEntries(Object.entries(rows).map(([c, r]) => [c, r.length]))).toEqual({
-      faculties: 4, campuses: 3, people: 14, offices: 31, departments: 32, programmes: 47,
+      faculties: 4, campuses: 3, people: 14, offices: 31, departments: 32, programmes: 58,
     })
   })
   it('labels every invented record Sample and gives every record a sample.invalid source', () => {
@@ -36,7 +36,10 @@ describe('Sample seed data', () => {
       'b-ed-hons', 'bs-home-economics', 'bs-islamic-studies-2', 'ba-llb-law-and-shariah', 'bs-journalism-and-mass-communication-2', 'bs-pakistan-studies-2',
       'bs-pashto', 'bs-urdu', 'bs-sociology', 'bs-criminology', 'bs-tourism-and-hospitality-2', 'bs-culinary-arts',
       // 2026-11-28: the illustrative Climate Change and Disaster Management department and its programme.
-      'climate-change-and-disaster-management', 'bs-disaster-preparedness-and-climate-change']
+      'climate-change-and-disaster-management', 'bs-disaster-preparedness-and-climate-change',
+      // 2026-11-29: the eleven programmes that department pages name but the old address list has no page for (illustrative drafts).
+      'bs-forensic-sciences', 'bs-fisheries', 'pg-diploma-geomatics', 'bs-digital-marketing', 'bs-business-analytics', 'bs-accounting-and-finance',
+      'bs-islamic-banking-and-finance', 'mba', 'executive-mba', 'ms-management-sciences', 'phd-management-sciences']
     const real = (r: { c: string; slug: string }) =>
       REAL_ALLIED.includes(r.slug) || REAL_SCIENCES.includes(r.slug) || r.c === 'campuses' || (r.c === 'offices' && REAL_OFFICES.includes(r.slug)) || (r.c === 'departments' && r.slug === 'dcst') || (r.c === 'programmes' && programmes.find((p) => p.slug === r.slug)?.department === 'dcst')
     for (const r of all) {

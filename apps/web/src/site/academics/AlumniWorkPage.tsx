@@ -22,7 +22,7 @@ export default function AlumniWorkPage({ work }: { work: AlumniWork }) {
           ...(programme ? [{ label: programme.shortName, href: programmeHref(work.programme) }] : []),
           { label: work.name },
         ]}
-        lead={`${work.name}, class of ${work.classOf}${programme ? `, BS ${programme.shortName}` : ''}`}
+        lead={`${work.name}, class of ${work.classOf}${programme ? `, ${programme.badge ?? `BS ${programme.shortName}`}` : ''}`}
       />
       <Band id="work" kicker="About the work" title="Summary">
         <div className={styles.workGrid}>

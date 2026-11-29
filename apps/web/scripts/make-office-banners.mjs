@@ -142,6 +142,17 @@ const BANNERS = [
   { key: 'affiliated-colleges', icon: 'cap', pre: 'University of Swat', one: 'Affiliated', two: 'Colleges', tag: 'Academics' },
   { key: 'climate-change-and-disaster-management', icon: 'globe', pre: 'Department of Climate Change', one: 'and Disaster', two: 'Management', tag: 'University of Swat' },
   { key: 'bs-disaster-preparedness-and-climate-change', icon: 'shield', pre: 'Climate Change and Disaster Management', one: 'BS', two: 'Disaster Preparedness', tag: 'University of Swat' },
+  { key: 'bs-forensic-sciences', icon: 'search', pre: 'Biotechnology, Genetics, Forensic and Microbiology', one: 'BS', two: 'Forensic Sciences', tag: 'University of Swat' },
+  { key: 'bs-fisheries', icon: 'globe', pre: 'Department of Zoology', one: 'BS', two: 'Fisheries', tag: 'University of Swat' },
+  { key: 'pg-diploma-geomatics', icon: 'globe', pre: 'Department of Environmental Sciences', one: 'Diploma in', two: 'Geomatics (GIS and RS)', tag: 'University of Swat' },
+  { key: 'bs-digital-marketing', icon: 'rocket', pre: 'Management and Commerce', one: 'BS', two: 'Digital Marketing', tag: 'University of Swat' },
+  { key: 'bs-business-analytics', icon: 'chart', pre: 'Management and Commerce', one: 'BS', two: 'Business Analytics', tag: 'University of Swat' },
+  { key: 'bs-accounting-and-finance', icon: 'chart', pre: 'Management and Commerce', one: 'BS', two: 'Accounting and Finance', tag: 'University of Swat' },
+  { key: 'bs-islamic-banking-and-finance', icon: 'book', pre: 'Management and Commerce', one: 'BS', two: 'Islamic Banking and Finance', tag: 'University of Swat' },
+  { key: 'mba', icon: 'briefcase', pre: 'Management and Commerce', one: 'Master of', two: 'Business Administration', tag: 'University of Swat' },
+  { key: 'executive-mba', icon: 'briefcase', pre: 'Management and Commerce', one: 'Executive', two: 'MBA', tag: 'University of Swat' },
+  { key: 'ms-management-sciences', icon: 'cap', pre: 'Management and Commerce', one: 'MS in', two: 'Management Sciences', tag: 'University of Swat' },
+  { key: 'phd-management-sciences', icon: 'cap', pre: 'Management and Commerce', one: 'PhD in', two: 'Management Sciences', tag: 'University of Swat' },
 ]
 
 const circuit = (flip) => {

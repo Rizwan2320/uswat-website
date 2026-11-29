@@ -378,6 +378,18 @@ const scienceProgrammes: ProgrammeSeed[] = [
   { slug: 'bs-tourism-and-hospitality-2', name: 'BS Tourism and Hospitality', department: 'tourism-and-hospitality', level: 'BS', duration: '4 years', eligibility: 'FA, F.Sc or an equivalent qualification with at least 45% marks.' },
   { slug: 'bs-culinary-arts', name: 'BS Culinary Arts', department: 'tourism-and-hospitality', level: 'BS', duration: '4 years', eligibility: 'FA, F.Sc or an equivalent qualification with at least 45% marks.' },
   { slug: 'bs-disaster-preparedness-and-climate-change', name: 'BS Disaster Preparedness and Climate Change', department: 'climate-change-and-disaster-management', level: 'BS', duration: '4 years', eligibility: null },
+  // 2026-11-29: programmes that a department page names but the old address list has no page for (illustrative drafts; no eligibility is published).
+  { slug: 'bs-forensic-sciences', name: 'BS Forensic Sciences', department: 'biotechnology-genetics-forensic-and-microbiology', level: 'BS', duration: '4 years', eligibility: null },
+  { slug: 'bs-fisheries', name: 'BS Fisheries', department: 'zoology', level: 'BS', duration: '4 years', eligibility: null },
+  { slug: 'pg-diploma-geomatics', name: 'Postgraduate Diploma in Geomatics (GIS and RS)', department: 'environmental-sciences', level: 'PG Diploma', duration: '1 year', eligibility: null },
+  { slug: 'bs-digital-marketing', name: 'BS Digital Marketing', department: 'management-commerce', level: 'BS', duration: '4 years', eligibility: null },
+  { slug: 'bs-business-analytics', name: 'BS Business Analytics', department: 'management-commerce', level: 'BS', duration: '4 years', eligibility: null },
+  { slug: 'bs-accounting-and-finance', name: 'BS Accounting and Finance', department: 'management-commerce', level: 'BS', duration: '4 years', eligibility: null },
+  { slug: 'bs-islamic-banking-and-finance', name: 'BS Islamic Banking and Finance', department: 'management-commerce', level: 'BS', duration: '4 years', eligibility: null },
+  { slug: 'mba', name: 'Master of Business Administration (MBA)', department: 'management-commerce', level: 'MBA', duration: '2 years', eligibility: null },
+  { slug: 'executive-mba', name: 'Executive Master of Business Administration (EMBA)', department: 'management-commerce', level: 'EMBA', duration: '2 years', eligibility: null },
+  { slug: 'ms-management-sciences', name: 'MS in Management Sciences', department: 'management-commerce', level: 'MS', duration: '2 years', eligibility: null },
+  { slug: 'phd-management-sciences', name: 'PhD in Management Sciences', department: 'management-commerce', level: 'PhD', duration: '3 years', eligibility: null },
 ]
 
 export const programmes: ProgrammeSeed[] = [

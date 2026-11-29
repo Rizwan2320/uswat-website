@@ -35,7 +35,7 @@ describe('alumni work (sample data)', () => {
     }
   })
 
-  it('gives each of the forty programmes exactly three entries', () => {
+  it('gives each of the fifty-one programmes exactly three entries', () => {
     expect(disciplineProfiles.map((p) => p.slug).sort()).toEqual(
       [
         'bs-artificial-intelligence',
@@ -82,10 +82,21 @@ describe('alumni work (sample data)', () => {
         'bs-tourism-and-hospitality-2',
         'bs-culinary-arts',
         'bs-disaster-preparedness-and-climate-change',
+        'bs-forensic-sciences',
+        'bs-fisheries',
+        'pg-diploma-geomatics',
+        'bs-digital-marketing',
+        'bs-business-analytics',
+        'bs-accounting-and-finance',
+        'bs-islamic-banking-and-finance',
+        'mba',
+        'executive-mba',
+        'ms-management-sciences',
+        'phd-management-sciences',
       ].sort(),
     )
     for (const p of disciplineProfiles) expect(alumniForProgramme(p.slug)).toHaveLength(3)
-    expect(ALUMNI_WORKS).toHaveLength(120)
+    expect(ALUMNI_WORKS).toHaveLength(153)
   })
 
   it('features three different works on the department page', () => {

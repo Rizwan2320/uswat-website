@@ -55,17 +55,20 @@ describe('department and discipline profiles', () => {
     expect(dcst.campusPhoto?.alt.length).toBeGreaterThan(10)
   })
 
-  it('has a plan of two semesters a year (four years, five for the DPT) with no repeated course in a year', () => {
+  it('has a plan of two semesters a year (four years, five for the DPT, and the length of a diploma, master’s or PhD plan) with no repeated course in a year', () => {
+    // 2026-11-29: the one-year Geomatics diploma, the two-year MBA, EMBA and MS and the three-year PhD in Management Sciences.
+    const YEARS: Record<string, number> = { '1 year': 1, '2 years': 2, '3 years': 3, '5 years': 5 }
     for (const d of disciplineProfiles) {
+      const n = YEARS[d.duration ?? ''] ?? 4
       expect(
         d.years.map((y) => y.year),
         d.slug,
-      ).toEqual(d.duration === '5 years' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4])
+      ).toEqual(Array.from({ length: n }, (_, i) => i + 1))
       for (const y of d.years) {
         const names = y.semesters.flatMap((s) => s.courses)
         expect(y.semesters).toHaveLength(2)
         for (const s of y.semesters)
-          expect(s.courses.length, `${d.slug} ${s.name}`).toBeGreaterThanOrEqual(y.year === 5 ? 3 : 4)
+          expect(s.courses.length, `${d.slug} ${s.name}`).toBeGreaterThanOrEqual(n === 4 ? 4 : n === 5 ? 3 : 2) // a thesis semester has two lines, a postgraduate plan is shorter than a BS
         expect(new Set(names).size, `${d.slug} year ${y.year}`).toBe(names.length)
       }
     }

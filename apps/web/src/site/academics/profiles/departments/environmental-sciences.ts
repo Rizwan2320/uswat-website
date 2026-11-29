@@ -25,7 +25,7 @@ export const environmentalSciences: DepartmentProfile = {
   tile: officeHero(SLUG, 'Illustration for the Department of Environmental Sciences'),
   levelText: 'BS',
   programmesLede:
-    'The page lists BS Environmental Sciences, BS Disaster Preparedness and Climate Change, an MS/MPhil and PhD, and a one-year postgraduate diploma in Geomatics; the BS in Environmental Sciences is shown here.',
+    'The page lists BS Environmental Sciences, BS Disaster Preparedness and Climate Change, an MS/MPhil and PhD, and a one-year postgraduate diploma in Geomatics; the BS in Environmental Sciences and the diploma are shown here.',
   about: [
     'The Department of Environmental Sciences was established in 2012 to give students the knowledge, understanding and skills to preserve, protect and rehabilitate the local and global environment and to build a sustainable future. It aims to prepare graduates to understand environmental systems, predict environmental change and take part in managing the environment.',
     'Its overall goal is to become a leading institution in environmental sciences, judged by the quality of its graduates, the number of research scholars, the quality of its research and its services to the community and the public sector in analyzing and managing environmental issues.',
@@ -43,7 +43,7 @@ export const environmentalSciences: DepartmentProfile = {
     { icon: 'briefcase', title: 'Services to the community', text: 'The mission includes training, analyses, surveys and consultancies for industry and the public sector.' },
     { icon: 'cap', title: 'Degrees from BS to PhD', text: 'The department lists BS, MS/MPhil, PhD and a one-year diploma in Geomatics.' },
   ],
-  disciplines: [BS],
+  disciplines: [BS, 'pg-diploma-geomatics'],
   labs: [
     {
       title: 'Environmental analysis laboratory',
@@ -108,7 +108,7 @@ export const environmentalSciences: DepartmentProfile = {
       'One of the four mission lines on the page is cut off mid-sentence, so it is not shown.',
       'The page gives no department phone number or e-mail address, only personal addresses of staff, which are not shown here.',
       'The MPhil in Environmental Biotechnology and Bioremediation appears next to Dr. Muhammad Ayaz in the research group text, while his staff entry gives no degree; it is shown as the page words it.',
-      'The Geomatics diploma is named in the text only: no page for it is in the old site’s address list. BS Disaster Preparedness and Climate Change has an illustrative page under the Department of Climate Change and Disaster Management.',
+      'The Geomatics diploma is named in the text: no page for it is in the old site’s address list, so its page here is new and illustrative (draft). BS Disaster Preparedness and Climate Change has an illustrative page under the Department of Climate Change and Disaster Management.',
       'The study plan, outcomes and careers on the programme page, and the highlights, laboratories, careers and student life on this page, are illustrative text for the template, not statements by the department.',
     ],
   },
