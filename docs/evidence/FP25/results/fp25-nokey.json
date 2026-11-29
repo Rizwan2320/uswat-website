@@ -1,0 +1,7 @@
+[
+  {
+    "id": "M8 with no key the screen is as before: the message is shown and the service is never called",
+    "ok": true,
+    "note": "copy screen; 0 calls"
+  }
+]
