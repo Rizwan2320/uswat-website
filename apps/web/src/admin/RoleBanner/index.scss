@@ -6,31 +6,19 @@
   padding: 0.5rem var(--gutter-h, 1.5rem);
   font-size: 0.875rem;
   line-height: 1.4;
-  color: #1b3a2a;
-  background: #e8f1ec;
-  border-bottom: 1px solid #b9d3c4;
+  color: var(--adm-navy);
+  background: var(--adm-ivory-deep);
+  border-bottom: 1px solid var(--adm-line);
+  border-inline-start: 4px solid var(--adm-gold);
 
   &__title {
     font-weight: 700;
   }
 
-  &--admin {
-    background: #e7eefb;
-    border-bottom-color: #b6c7ea;
-    color: #1a2f5c;
-  }
-
+  // Roles that write rather than decide get a gold wash, so the two kinds read differently at a glance.
   &--coordinator,
   &--editor,
   &--contributor {
-    background: #fbf3df;
-    border-bottom-color: #e6d29b;
-    color: #4a3a0b;
-  }
-
-  &--auditor {
-    background: #eeeeee;
-    border-bottom-color: #cccccc;
-    color: #333333;
+    background: var(--adm-gold-wash);
   }
 }

@@ -20,6 +20,8 @@ html[lang='ur'] body {
  * and the green accent, because the website has no dark theme.
  */
 @import '../../design/tokens.css';
+@import '../../admin/tokens.scss';
+@import '../../admin/shell.scss';
 @import '@fontsource/lato/400.css';
 @import '@fontsource/lato/700.css';
 @import '@fontsource/poppins/500.css';

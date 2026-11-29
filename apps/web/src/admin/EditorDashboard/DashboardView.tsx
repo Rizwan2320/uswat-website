@@ -3,8 +3,9 @@ import React from 'react'
 import type { CoordinatorRow, HeadRow } from '../../governance/accountBoard'
 import type { QueueResult } from '../../governance/dashboardData'
 import type { BoardItem, Desk } from '../../governance/roleBoards'
-import { CoordinatorsBoard, ForHeading, HeadsBoard } from './AccountViews'
+import { CoordinatorsBoard, HeadsBoard } from './AccountViews'
 import { ControlRoom, CoordinatorDesk, HeadDesk, WritingDesk } from './RoleViews'
+import { WelcomeBand } from './WelcomeBand'
 
 import './index.scss'
 
@@ -28,8 +29,7 @@ export function DashboardView({
 }): React.ReactElement {
   return (
     <section className={`editor-dashboard editor-dashboard--${desk}`} aria-label="Your work">
-      <ForHeading desk={desk} board={board} />
-      {name ? <p className="editor-dashboard__who">{`Welcome, ${name}`}</p> : null}
+      <WelcomeBand desk={desk} name={name} board={board} queues={queues} />
       {queues.some((q) => q.partial) ? (
         <p role="alert" className="editor-dashboard__warn">
           Some lists could not be read, so a number here may be too low.

@@ -1,0 +1,169 @@
+/*
+ * The welcome band and the count tiles at the top of every dashboard (slice 3aw).
+ * Colours are the --adm-* variables from src/admin/tokens.scss. Logical properties keep Urdu (right to left)
+ * correct: the photo sits at the end of the line, so it moves to the left in Urdu with the text.
+ */
+
+.dash-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 15rem;
+  margin-block: calc(var(--base) * 0.5) calc(var(--base) * 1);
+  padding: calc(var(--base) * 1.25) calc(var(--base) * 1.5);
+  border-radius: var(--adm-radius);
+  background-color: var(--adm-ivory-deep);
+  box-shadow: var(--adm-shadow);
+
+  // The owner's campus photo (already in the repo for the home page), at the end of the line.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('/images/hero/hero-6-campus-sunset.jpg') right 78% / cover no-repeat;
+  }
+
+  // A fade from the page colour, so the words always sit on a plain, readable surface.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to right,
+      var(--adm-ivory) 0%,
+      color-mix(in srgb, var(--adm-ivory) 94%, transparent) 36%,
+      color-mix(in srgb, var(--adm-ivory) 40%, transparent) 58%,
+      transparent 78%
+    );
+  }
+
+  &__text {
+    max-width: min(46rem, 100%);
+  }
+
+  &__welcome {
+    margin: 0 0 0.25rem;
+    color: var(--adm-navy);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--adm-navy);
+    font-family: var(--admin-serif);
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__sub {
+    margin: 0.5rem 0 0;
+    max-width: 52ch;
+    color: color-mix(in srgb, var(--adm-navy) 80%, var(--adm-ivory));
+  }
+
+  // The head's and the coordinator's "for ..." heading (slice 3av) is the title here.
+  .for-heading {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+
+    &__kind {
+      margin: 0 0 0.2rem;
+      color: var(--adm-navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    &__name {
+      color: var(--adm-navy);
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      font-weight: 700;
+    }
+
+    &__note {
+      color: color-mix(in srgb, var(--adm-navy) 80%, var(--adm-ivory));
+    }
+  }
+
+  [dir='rtl'] &::after,
+  html[lang='ur'] &::after {
+    transform: scaleX(-1);
+  }
+  html[lang='ur'] &::before {
+    transform: scaleX(-1);
+  }
+
+  @media (max-width: 640px) {
+    min-height: 0;
+    padding: var(--base);
+
+    &::after {
+      background: color-mix(in srgb, var(--adm-ivory) 90%, transparent);
+    }
+  }
+}
+
+.dash-tiles {
+  display: grid;
+  gap: var(--base);
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  margin: 0 0 calc(var(--base) * 1.5);
+  padding: 0;
+  list-style: none;
+}
+
+.dash-tile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'icon label'
+    'icon count';
+  align-items: center;
+  column-gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--adm-radius);
+  background: var(--adm-card);
+  color: var(--adm-on-navy);
+  box-shadow: var(--adm-shadow);
+
+  &__icon {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--adm-ivory) 12%, transparent);
+    color: var(--adm-gold);
+  }
+
+  &__label {
+    grid-area: label;
+    color: var(--adm-on-navy);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  &__count {
+    grid-area: count;
+    font-family: var(--admin-serif);
+    font-size: 2.25rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  // A zero is calm: the count is quieter than a number that needs someone.
+  &[data-zero] &__count {
+    color: var(--adm-on-navy-quiet);
+  }
+}

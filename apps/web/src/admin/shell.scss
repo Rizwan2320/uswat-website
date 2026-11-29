@@ -1,0 +1,232 @@
+/*
+ * The admin shell (slice 3aw, docs/briefs/p3aw-admin-redesign.md): a navy menu the full height of the screen,
+ * a white top bar, gold buttons. Colours are the --adm-* variables (src/admin/tokens.scss).
+ *
+ * Payload's own menu is restyled, not replaced, so its groups, permissions and the role-based hiding keep
+ * working. Everything that changes the layout is inside the desktop media query; on a phone Payload's
+ * slide-in menu is left alone and only the colours apply.
+ */
+
+// ------------------------------------------------------------------------------------------ the menu
+.nav {
+  background: var(--adm-navy);
+  color: var(--adm-on-navy);
+  border-inline-end: 0;
+
+  --nav-padding-block-start: 1rem;
+  --nav-padding-block-end: 1rem;
+
+  a,
+  .nav__label {
+    color: var(--adm-on-navy);
+  }
+
+  .nav__link {
+    margin-block: 1px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    font-family: var(--admin-nav);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: color-mix(in srgb, var(--adm-ivory) 10%, transparent);
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--adm-gold);
+      outline-offset: 1px;
+    }
+
+    &.active,
+    &:has(.nav__link-indicator) {
+      background: var(--adm-navy-2);
+      box-shadow: inset 3px 0 0 var(--adm-gold);
+      font-weight: 600;
+    }
+  }
+
+  // Payload draws a small bar left of the active link; the gold edge above replaces it.
+  .nav__link-indicator {
+    display: none;
+  }
+
+  .nav-group {
+    margin-block-end: 0.75rem;
+  }
+
+  .nav-group__toggle {
+    padding: 0.25rem 0.75rem;
+    color: var(--adm-on-navy-quiet);
+    font-family: var(--admin-nav);
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--adm-on-navy);
+
+      .stroke {
+        stroke: var(--adm-on-navy);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--adm-gold);
+      outline-offset: 1px;
+    }
+  }
+
+  .nav-group__indicator svg .stroke {
+    stroke: var(--adm-on-navy-quiet);
+  }
+
+  .nav__controls {
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid color-mix(in srgb, var(--adm-ivory) 16%, transparent);
+
+    a,
+    button {
+      color: var(--adm-on-navy);
+    }
+  }
+
+  // The "Your page" links for a head and a coordinator (slice 3as).
+  .page-nav__label {
+    color: var(--adm-on-navy-quiet);
+  }
+}
+
+// ----------------------------------------------------------------------------- the desktop layout
+@media (min-width: 1025px) {
+  // The menu is always there, the full height, and everything else sits to its right.
+  .template-default--nav-hydrated,
+  .template-default {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline-start: var(--nav-width);
+  }
+
+  .nav {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: calc(var(--z-modal, 40) + 2);
+    height: 100vh;
+    opacity: 1;
+    display: block;
+  }
+
+  .role-banner,
+  .top-bar {
+    margin-inline-start: var(--nav-width);
+  }
+
+  // The menu button does nothing on a wide screen, so it is not shown.
+  .template-default__nav-toggler-wrapper,
+  .app-header__mobile-nav-toggler {
+    display: none;
+  }
+}
+
+// ----------------------------------------------------------------------------------- the top bars
+.role-banner {
+  background: var(--adm-ivory-deep);
+  border-bottom: 1px solid var(--adm-line);
+  color: var(--adm-navy);
+  border-inline-start: 4px solid var(--adm-gold);
+}
+
+.top-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--adm-line);
+}
+
+// --------------------------------------------------------------------------------------- the buttons
+// Gold is a fill with navy text (9.9:1), never gold text on ivory (1.8:1).
+.btn--style-primary,
+.btn--style-primary.btn--withoutPopup {
+  background: var(--adm-gold);
+  border-color: var(--adm-gold);
+  color: var(--adm-navy);
+  font-weight: 600;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--adm-gold-deep);
+    border-color: var(--adm-gold-deep);
+    color: var(--adm-navy);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--adm-navy);
+    outline-offset: 2px;
+  }
+}
+
+// ----------------------------------------------------------------------------------- dashboard cards
+// The blocks under the band are white cards on the ivory page, with navy text so tables stay readable.
+.operations__card,
+.rd > section,
+.rd > aside,
+.rd__main,
+.rd__columns > section,
+.accounts {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  box-shadow: var(--adm-shadow);
+  padding: calc(var(--base) * 1.1) calc(var(--base) * 1.25);
+}
+
+.operations__title,
+.rd__title {
+  color: var(--adm-navy);
+}
+
+// The tiles above already show the four counts that matter, so the control room's side list of the same
+// counts is left out of the screen (its numbers stay in the page for screen readers).
+.rd--control > .rd__rail {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.rd--control {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+// Payload's collection cards on the home screen: white, with a gold-edged plus button. Only the card and its
+// small action button are styled; the card's own click area and title are left as Payload draws them.
+.card {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  box-shadow: var(--adm-shadow);
+  color: var(--adm-navy);
+
+  &:hover {
+    border-color: var(--adm-gold);
+    background: #fff;
+  }
+
+  &__title {
+    font-family: var(--admin-nav);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__actions .btn {
+    border-color: var(--adm-gold);
+  }
+}
+.dashboard__label {
+  color: var(--adm-navy);
+}
