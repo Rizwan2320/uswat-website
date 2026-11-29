@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
 
 import { AlumniWorkList } from '@/site/components/AlumniWorkPage'
-import { alumniWorks } from '@/site/content/alumni'
+import { getAlumni } from '@/site/lib/content'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Alumni research',
   description: 'Thesis and research by graduates of the University of Swat.',
 }
 
-export default function Page() {
-  return <AlumniWorkList works={alumniWorks} />
+export default async function Page() {
+  return <AlumniWorkList works={(await getAlumni()).works} />
 }

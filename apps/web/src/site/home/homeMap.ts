@@ -1,7 +1,9 @@
+import type { AlumniWork } from '../content/alumni'
 import type { HeroContent, HeroSlide } from '../content/hero'
 import type { admissions as admissionsFile } from '../content/admissions'
 import type { NavItem, Portal, SiteImage, Stat } from '../content/types'
 import { cleanHex, type HomeColours } from '../../governance/homePalette'
+import { uniqueAlumniSlugs } from '../../utilities/alumniSlug'
 import { isSafeHref } from '../../utilities/safeHref'
 
 /* Pure mapping from the published `home-content` global (the admin's "Home page content") to the shapes the
@@ -89,6 +91,9 @@ export type HomeDoc = {
           title?: string | null
           summary?: string | null
           link?: string | null
+          abstract?: { text?: string | null }[] | null
+          keywords?: { word?: string | null }[] | null
+          slug?: string | null
         }[]
       | null
   } | null
@@ -474,60 +479,43 @@ export function navStyle(doc: HomeDoc | null | undefined): Record<string, string
   return Object.keys(out).length > 0 ? out : undefined
 }
 
-/** One card of "Our Alumni" as the home page draws it. `href` is absent when the editor gave no link: the card is then not a link. */
-export type AlumniCard = {
-  key: string
-  name: string
-  /** Department and year as printed under the name; empty when neither was entered. */
-  meta: string
-  title: string
-  summary: string
-  photo: SiteImage
-  href?: string
-  sample: boolean
-}
-
 export type AlumniShowcaseData = {
   /** Empty means the standard heading / sentence. */
   heading: string
   intro: string
-  /** True when these cards are the editor's own (no Sample tag, and the "view all" page is not theirs). */
+  /** True when these works are the editor's own (no Sample tag). */
   fromCms: boolean
-  cards: AlumniCard[]
+  /** Every work, in the editor's order: the cards on the home page are the first few, the list page shows all. */
+  works: AlumniWork[]
 }
 
 /**
- * "Our Alumni". Cards the editor entered replace the sample cards entirely, so no sample is ever shown next to a
- * real graduate. A card needs a name, a title and a photograph that can be shown (the admin refuses to publish
- * without them); one that does not is left out, not patched with a sample. With no usable card the sample cards stay.
- * The heading and the sentence under it replace the standard ones when filled. Entered cards carry no Sample tag.
+ * "Our Alumni". Works the editor entered replace the sample works entirely, so no sample is ever shown next to a real
+ * graduate. A work needs a name, a title and a photograph that can be shown (the admin refuses to publish without
+ * them); one that does not is left out, not patched with a sample. With no usable work the samples stay. Each work has its
+ * own page address (the slug the admin fixed on save; made here the same way if it is missing). The heading and the
+ * sentence under it replace the standard ones when filled. Entered works carry no Sample tag.
  */
-export function toAlumni(
-  doc: HomeDoc | null | undefined,
-  fallback: AlumniCard[],
-): AlumniShowcaseData {
+export function toAlumni(doc: HomeDoc | null | undefined, fallback: AlumniWork[]): AlumniShowcaseData {
   const a = doc?.alumni
-  const cards: AlumniCard[] = []
-  for (const [i, row] of (a?.works ?? []).entries()) {
-    const photo = toImage(row.photo)
-    if (!photo || !filled(row.name) || !filled(row.title)) continue
-    const meta = [filled(row.department) ? row.department.trim() : '', typeof row.year === 'number' ? String(row.year) : '']
-      .filter((x) => x !== '')
-      .join(' · ')
-    cards.push({
-      key: `home-alumni-${i + 1}`,
-      name: row.name.trim(),
-      meta,
-      title: row.title.trim(),
-      summary: filled(row.summary) ? row.summary.trim() : '',
-      photo,
-      ...(filled(row.link) && isSafeHref(row.link) ? { href: row.link.trim() } : {}),
-      sample: false,
-    })
-  }
+  const rows = (a?.works ?? []).filter((row) => toImage(row.photo) && filled(row.name) && filled(row.title))
+  const slugs = uniqueAlumniSlugs(rows)
+  const works: AlumniWork[] = rows.map((row, i) => ({
+    slug: slugs[i]!,
+    name: row.name!.trim(),
+    department: filled(row.department) ? row.department.trim() : '',
+    year: typeof row.year === 'number' ? row.year : null,
+    title: row.title!.trim(),
+    summary: filled(row.summary) ? row.summary.trim() : '',
+    abstract: (row.abstract ?? []).map((p) => (typeof p.text === 'string' ? p.text.trim() : '')).filter((t) => t !== ''),
+    keywords: (row.keywords ?? []).map((k) => (typeof k.word === 'string' ? k.word.trim() : '')).filter((t) => t !== ''),
+    photo: toImage(row.photo)!,
+    ...(filled(row.link) && isSafeHref(row.link) ? { url: row.link.trim() } : {}),
+    sample: false,
+  }))
   const heading = filled(a?.heading) ? a.heading.trim() : ''
   const intro = filled(a?.intro) ? a.intro.trim() : ''
-  return cards.length > 0
-    ? { heading, intro, fromCms: true, cards }
-    : { heading, intro, fromCms: false, cards: fallback }
+  return works.length > 0
+    ? { heading, intro, fromCms: true, works }
+    : { heading, intro, fromCms: false, works: fallback }
 }

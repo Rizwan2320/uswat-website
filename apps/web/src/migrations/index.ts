@@ -25,6 +25,7 @@ import * as migration_20261128_101050_people_profile_fields from './20261128_101
 import * as migration_20261128_103128_alumni_on_academic_pages from './20261128_103128_alumni_on_academic_pages';
 import * as migration_20261128_113232_home_navigation from './20261128_113232_home_navigation';
 import * as migration_20261129_020148_home_alumni from './20261129_020148_home_alumni';
+import * as migration_20261129_022751_home_alumni_pages from './20261129_022751_home_alumni_pages';
 
 export const migrations = [
   {
@@ -160,6 +161,11 @@ export const migrations = [
   {
     up: migration_20261129_020148_home_alumni.up,
     down: migration_20261129_020148_home_alumni.down,
-    name: '20261129_020148_home_alumni'
+    name: '20261129_020148_home_alumni',
+  },
+  {
+    up: migration_20261129_022751_home_alumni_pages.up,
+    down: migration_20261129_022751_home_alumni_pages.down,
+    name: '20261129_022751_home_alumni_pages'
   },
 ];

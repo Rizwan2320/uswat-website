@@ -659,14 +659,25 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
     'پروگرام کوآرڈینیٹر کے لیے: وہ پروگرام جن کے مسودے یہ شخص لکھتا ہے۔ وہ صرف انہی پروگراموں میں تبدیلی کر سکتے ہیں (شعبے کا صفحہ نہیں، دوسرے پروگرام نہیں) اور انہیں شعبے کے سربراہ کو بھیجتے ہیں۔ شعبے کا سربراہ صرف اپنے شعبے کے پروگرام چن سکتا ہے۔ پورے دفتر کے ایڈیٹر کے لیے خالی چھوڑ دیں۔',
   // Home page content: Our Alumni
   'Our Alumni': 'ہمارے سابق طلبہ',
-  'The "Our Alumni" cards on the home page. Cards you add here replace the sample cards (and the Sample tag); with none, the sample cards stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.':
-    'ہوم پیج پر "ہمارے سابق طلبہ" کے کارڈ۔ یہاں شامل کردہ کارڈ نمونے کے کارڈوں (اور نمونہ ٹیگ) کی جگہ لے لیتے ہیں؛ کوئی کارڈ نہ ہو تو نمونے کے کارڈ رہتے ہیں۔ صرف وہ فارغ التحصیل افراد شامل کریں جنہوں نے تحریری رضامندی دی ہو اور جن کا مقالہ یا تحقیق شعبے نے تصدیق کر دی ہو۔',
   Heading: 'عنوان',
   'Leave empty to keep "Our Alumni".': 'خالی چھوڑیں تو "ہمارے سابق طلبہ" برقرار رہے گا۔',
   'Sentence under the heading': 'عنوان کے نیچے جملہ',
   'Leave empty to keep the standard sentence.': 'خالی چھوڑیں تو معیاری جملہ برقرار رہے گا۔',
+  'The "Our Alumni" cards on the home page and the page each card opens. Works you add here replace the sample works (and the Sample tag); with none, the samples stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.':
+    'ہوم پیج پر "ہمارے سابق طلبہ" کے کارڈ اور ہر کارڈ سے کھلنے والا صفحہ۔ یہاں شامل کردہ کام نمونے کے کاموں (اور نمونہ ٹیگ) کی جگہ لے لیتے ہیں؛ کوئی کام نہ ہو تو نمونے رہتے ہیں۔ صرف وہ فارغ التحصیل افراد شامل کریں جنہوں نے تحریری رضامندی دی ہو اور جن کا مقالہ یا تحقیق شعبے نے تصدیق کر دی ہو۔',
+  'Up to 30 works, in this order; drag to reorder. The first 6 are the cards on the home page. Every work has its own page (abstract, keywords, full text) and all of them are listed on the Alumni research page.':
+    'زیادہ سے زیادہ 30 کام، اسی ترتیب میں؛ ترتیب بدلنے کے لیے گھسیٹیں۔ پہلے 6 ہوم پیج کے کارڈ ہیں۔ ہر کام کا اپنا صفحہ ہے (خلاصہ، کلیدی الفاظ، مکمل متن) اور سب "سابق طلبہ کی تحقیق" کے صفحے پر درج ہیں۔',
+  'Link to the full text': 'مکمل متن کا لنک',
+  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). It becomes the "Read the full work" button on the work’s own page. Leave empty if there is none.':
+    'مکمل کام جہاں موجود ہے: ریپازیٹری، جریدہ یا پی ڈی ایف (https://…) یا اس سائٹ کا کوئی صفحہ (/…)۔ یہ کام کے اپنے صفحے پر "مکمل کام پڑھیں" کا بٹن بنتا ہے۔ نہ ہو تو خالی چھوڑیں۔',
+  Abstract: 'خلاصہ',
+  'The abstract on the work’s own page, one paragraph per row, in order.': 'کام کے اپنے صفحے پر خلاصہ، ہر قطار میں ایک پیراگراف، ترتیب سے۔',
+  Keywords: 'کلیدی الفاظ',
+  'Short keywords shown under the abstract.': 'خلاصے کے نیچے دکھائے جانے والے مختصر کلیدی الفاظ۔',
+  'Page address': 'صفحے کا پتہ',
+  'The last part of the work’s page address, /alumni/research/… Leave empty and it is made from the title when you save. Changing it changes the address.':
+    'کام کے صفحے کے پتے کا آخری حصہ، /alumni/research/… خالی چھوڑیں تو محفوظ کرتے وقت عنوان سے بن جاتا ہے۔ اسے بدلنے سے پتہ بدل جاتا ہے۔',
   'Alumni cards': 'سابق طلبہ کے کارڈ',
-  'Up to 6 cards, shown in this order. Drag to reorder.': 'زیادہ سے زیادہ 6 کارڈ، اسی ترتیب میں دکھائے جاتے ہیں۔ ترتیب بدلنے کے لیے گھسیٹیں۔',
   'Alumni card': 'سابق طالب علم کا کارڈ',
   'A portrait or landscape photograph. It needs alt text and a recorded rights status in the Media library before you can publish.':
     'پورٹریٹ یا لینڈ سکیپ تصویر۔ شائع کرنے سے پہلے میڈیا لائبریری میں اس کا متبادل متن اور حقوق کی حیثیت درج ہونا ضروری ہے۔',
@@ -675,8 +686,6 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Thesis or research title': 'مقالے یا تحقیق کا عنوان',
   'The headline of the card.': 'کارڈ کی سرخی۔',
   'One-sentence summary': 'ایک جملے کا خلاصہ',
-  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). Leave empty and the card is shown without a link.':
-    'مکمل کام جہاں موجود ہے: ریپازیٹری، جریدہ یا پی ڈی ایف (https://…) یا اس سائٹ کا کوئی صفحہ (/…)۔ خالی چھوڑیں تو کارڈ بغیر لنک کے دکھایا جائے گا۔',
 }
 
 /**

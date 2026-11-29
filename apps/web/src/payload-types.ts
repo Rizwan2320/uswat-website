@@ -5158,7 +5158,7 @@ export interface HomeContent {
       | null;
   };
   /**
-   * The "Our Alumni" cards on the home page. Cards you add here replace the sample cards (and the Sample tag); with none, the sample cards stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.
+   * The "Our Alumni" cards on the home page and the page each card opens. Works you add here replace the sample works (and the Sample tag); with none, the samples stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.
    */
   alumni?: {
     /**
@@ -5170,7 +5170,7 @@ export interface HomeContent {
      */
     intro?: string | null;
     /**
-     * Up to 6 cards, shown in this order. Drag to reorder.
+     * Up to 30 works, in this order; drag to reorder. The first 6 are the cards on the home page. Every work has its own page (abstract, keywords, full text) and all of them are listed on the Alumni research page.
      */
     works?:
       | {
@@ -5193,9 +5193,31 @@ export interface HomeContent {
           title: string;
           summary?: string | null;
           /**
-           * Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). Leave empty and the card is shown without a link.
+           * Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). It becomes the "Read the full work" button on the work’s own page. Leave empty if there is none.
            */
           link?: string | null;
+          /**
+           * The abstract on the work’s own page, one paragraph per row, in order.
+           */
+          abstract?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          /**
+           * Short keywords shown under the abstract.
+           */
+          keywords?:
+            | {
+                word: string;
+                id?: string | null;
+              }[]
+            | null;
+          /**
+           * The last part of the work’s page address, /alumni/research/… Leave empty and it is made from the title when you save. Changing it changes the address.
+           */
+          slug?: string | null;
           id?: string | null;
         }[]
       | null;
@@ -5442,6 +5464,19 @@ export interface HomeContentSelect<T extends boolean = true> {
               title?: T;
               summary?: T;
               link?: T;
+              abstract?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              keywords?:
+                | T
+                | {
+                    word?: T;
+                    id?: T;
+                  };
+              slug?: T;
               id?: T;
             };
       };
