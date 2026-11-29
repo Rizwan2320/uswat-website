@@ -8,6 +8,7 @@ import { portals } from '../../src/site/content/portals'
 import { leadership } from '../../src/site/content/leadership'
 import {
   toAdmissions,
+  toAlumni,
   toHeroContent,
   toHeroSlides,
   navStyle,
@@ -472,5 +473,49 @@ describe('toApply and navStyle', () => {
     expect(navStyle({ navigation: { barColour: '#003b17', textColour: '#ffffff' } })!['--nav-hover']).toBe(
       'color-mix(in srgb, #ffffff 14%, #003b17)',
     )
+  })
+})
+
+describe('toAlumni', () => {
+  const samples = [
+    { slug: 's1', name: 'Sample One', department: 'Dept', year: 2025, title: 'Sample thesis', summary: 'S.', abstract: ['A.'], keywords: ['k'], photo: vcPhoto, sample: true },
+  ]
+  const row = (over: Record<string, unknown> = {}) => ({
+    photo: media({ alt: 'A graduate', width: 640, height: 640 }),
+    name: ' Ada Khan ',
+    title: ' A real thesis ',
+    ...over,
+  })
+  it('keeps the samples when nothing, or nothing usable, is entered', () => {
+    expect(toAlumni(null, samples)).toEqual({ heading: '', intro: '', fromCms: false, works: samples })
+    expect(toAlumni({ alumni: { works: [] } }, samples).works).toBe(samples)
+    expect(toAlumni({ alumni: { works: [row({ photo: 7 }), row({ name: ' ' }), row({ title: null })] } }, samples).fromCms).toBe(false)
+  })
+  it('replaces the samples with the entered works, in order, without the Sample tag', () => {
+    const out = toAlumni({ alumni: { works: [row(), row({ name: 'Bo Ali', department: 'Geology', year: 2023, summary: ' Short. ', link: ' /about ' })] } }, samples)
+    expect(out.fromCms).toBe(true)
+    expect(out.works.map((c) => c.name)).toEqual(['Ada Khan', 'Bo Ali'])
+    expect(out.works.every((c) => c.sample === false)).toBe(true)
+    expect(out.works[0]).toMatchObject({ title: 'A real thesis', department: '', year: null, summary: '', abstract: [], keywords: [], photo: { alt: 'A graduate' } })
+    expect(out.works[0]!.url).toBeUndefined()
+    expect(out.works[1]).toMatchObject({ department: 'Geology', year: 2023, summary: 'Short.', url: '/about' })
+  })
+  it('gives each work its own page address: the saved slug, else one made from the title, unique', () => {
+    const out = toAlumni({ alumni: { works: [row({ slug: 'my-page' }), row({ title: 'Same Title' }), row({ title: 'Same Title' }), row({ slug: 'Bad Slug!', title: 'Third' })] } }, samples)
+    expect(out.works.map((w) => w.slug)).toEqual(['my-page', 'same-title', 'same-title-2', 'third'])
+  })
+  it('takes the abstract paragraphs and keywords in order, dropping empty ones', () => {
+    const w = toAlumni({ alumni: { works: [row({ abstract: [{ text: ' One. ' }, { text: ' ' }, { text: 'Two.' }], keywords: [{ word: ' GIS ' }, { word: '' }, { word: 'Swat' }] })] } }, samples).works[0]!
+    expect(w.abstract).toEqual(['One.', 'Two.'])
+    expect(w.keywords).toEqual(['GIS', 'Swat'])
+  })
+  it('drops an unsafe link to the full text but keeps the work', () => {
+    const c = toAlumni({ alumni: { works: [row({ link: 'javascript:alert(1)' })] } }, samples).works[0]!
+    expect(c.name).toBe('Ada Khan')
+    expect(c.url).toBeUndefined()
+  })
+  it('takes the heading and the sentence only when filled', () => {
+    expect(toAlumni({ alumni: { heading: ' Graduates ', intro: ' Their work. ' } }, samples)).toMatchObject({ heading: 'Graduates', intro: 'Their work.', fromCms: false })
+    expect(toAlumni({ alumni: { heading: '  ', intro: null } }, samples)).toMatchObject({ heading: '', intro: '' })
   })
 })

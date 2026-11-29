@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 import type { Link as NavLink, NavItem } from '../content/types'
+import { isCurrentPath } from '../lib/navCurrent'
+import { useCurrentPath } from '../lib/useCurrentPath'
 import { T, useI18n } from './I18n'
 import { ArrowRightIcon, ChevronDownIcon, CloseIcon } from './icons'
 import SiteLink from './SiteLink'
@@ -25,6 +27,7 @@ export default function MobileDrawer({
   const ref = useRef<HTMLDialogElement>(null)
   const [expanded, setExpanded] = useState<number | null>(null)
   const { t } = useI18n()
+  const pathname = useCurrentPath()
 
   useEffect(() => {
     const d = ref.current
@@ -65,9 +68,19 @@ export default function MobileDrawer({
             </li>
           ) : (
             <li key={item.label}>
-              <Link href={item.href} className={styles.row} onClick={onClose}>
-                <T k={item.label} />
-              </Link>
+              {(() => {
+                const current = isCurrentPath(item.href, pathname, item.external)
+                return (
+                  <Link
+                    href={item.href}
+                    className={`${styles.row} ${current ? styles.current : ''}`}
+                    aria-current={current ? 'page' : undefined}
+                    onClick={onClose}
+                  >
+                    <T k={item.label} />
+                  </Link>
+                )
+              })()}
             </li>
           ),
         )}

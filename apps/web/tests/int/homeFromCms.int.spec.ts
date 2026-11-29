@@ -18,6 +18,8 @@ vi.mock('next/cache', () => ({
 
 import {
   getAdmissions,
+  getAlumni,
+  getAlumniWorkBySlug,
   getFooter,
   getHero,
   getNav,
@@ -223,6 +225,57 @@ describe('home page reads the home-content global', () => {
       leadership: { photo: null, name: null, quote: null, paragraphs: [], closing: null },
     })
     expect((await getLeadership()).name).toBe('Prof. Dr. Husnul Amin')
+  })
+  it('hands the pages the published alumni works, never the draft; none entered keeps the samples', async () => {
+    await publish({ ...content('Al0'), alumni: { heading: null, intro: null, works: [] } })
+    const samples = await getAlumni()
+    expect(samples.fromCms).toBe(false)
+    expect(samples.works.length).toBe(3)
+    expect(samples.works.every((c) => c.sample)).toBe(true)
+    await publish({
+      ...content('Al1'),
+      alumni: {
+        heading: 'Test Alumni Heading',
+        works: [
+          {
+            photo: media[0]!,
+            name: 'Test Graduate One',
+            department: 'Department of Tests',
+            year: 2024,
+            title: 'First test thesis',
+            summary: 'A sentence.',
+            link: 'https://example.test/one.pdf',
+            abstract: [{ text: 'First paragraph.' }, { text: 'Second paragraph.' }],
+            keywords: [{ word: 'Testing' }],
+          },
+          { photo: media[1]!, name: 'Test Graduate Two', title: 'Second test thesis' },
+          { photo: media[2]!, name: 'Test Graduate Three', title: 'Second test thesis' },
+        ],
+      },
+    })
+    const a = await getAlumni()
+    expect(a).toMatchObject({ fromCms: true, heading: 'Test Alumni Heading', intro: '' })
+    expect(a.works.map((c) => c.name)).toEqual(['Test Graduate One', 'Test Graduate Two', 'Test Graduate Three'])
+    expect(a.works.some((c) => c.sample)).toBe(false) // the samples are gone, with their tag
+    expect(a.works[0]).toMatchObject({
+      department: 'Department of Tests',
+      year: 2024,
+      url: 'https://example.test/one.pdf',
+      summary: 'A sentence.',
+      abstract: ['First paragraph.', 'Second paragraph.'],
+      keywords: ['Testing'],
+    })
+    expect(a.works[0]!.photo).toMatchObject({ alt: 'First photograph', width: 40, height: 30 })
+    expect(a.works[1]!.url).toBeUndefined()
+    // Saving gave every work its own page address (the same title twice gets -2), and each page is found by it.
+    expect(a.works.map((c) => c.slug)).toEqual(['first-test-thesis', 'second-test-thesis', 'second-test-thesis-2'])
+    expect((await getAlumniWorkBySlug('second-test-thesis-2'))?.name).toBe('Test Graduate Three')
+    expect(await getAlumniWorkBySlug('no-such-work')).toBeUndefined()
+    await saveDraft({ alumni: { works: [{ photo: media[2]!, name: 'Draft only', title: 'Draft thesis' }] } })
+    expect((await getAlumni()).works.map((c) => c.name)).toEqual(['Test Graduate One', 'Test Graduate Two', 'Test Graduate Three'])
+    expect(await getAlumniWorkBySlug('draft-thesis')).toBeUndefined()
+    await publish({ ...content('Al2'), alumni: { heading: null, intro: null, works: [] } })
+    expect((await getAlumni()).fromCms).toBe(false)
   })
   it('hands the home page the published headline text, never the draft', async () => {
     await publish({

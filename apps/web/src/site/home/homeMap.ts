@@ -1,7 +1,9 @@
+import type { AlumniWork } from '../content/alumni'
 import type { HeroContent, HeroSlide } from '../content/hero'
 import type { admissions as admissionsFile } from '../content/admissions'
 import type { NavItem, Portal, SiteImage, Stat } from '../content/types'
 import { cleanHex, type HomeColours } from '../../governance/homePalette'
+import { uniqueAlumniSlugs } from '../../utilities/alumniSlug'
 import { isSafeHref } from '../../utilities/safeHref'
 
 /* Pure mapping from the published `home-content` global (the admin's "Home page content") to the shapes the
@@ -76,6 +78,24 @@ export type HomeDoc = {
     quote?: string | null
     paragraphs?: { text?: string | null }[] | null
     closing?: string | null
+  } | null
+  alumni?: {
+    heading?: string | null
+    intro?: string | null
+    works?:
+      | {
+          photo?: number | MediaLike | null
+          name?: string | null
+          department?: string | null
+          year?: number | null
+          title?: string | null
+          summary?: string | null
+          link?: string | null
+          abstract?: { text?: string | null }[] | null
+          keywords?: { word?: string | null }[] | null
+          slug?: string | null
+        }[]
+      | null
   } | null
   admissions?: {
     session?: string | null
@@ -457,4 +477,45 @@ export function navStyle(doc: HomeDoc | null | undefined): Record<string, string
   }
   if (accent) out['--nav-accent'] = accent
   return Object.keys(out).length > 0 ? out : undefined
+}
+
+export type AlumniShowcaseData = {
+  /** Empty means the standard heading / sentence. */
+  heading: string
+  intro: string
+  /** True when these works are the editor's own (no Sample tag). */
+  fromCms: boolean
+  /** Every work, in the editor's order: the cards on the home page are the first few, the list page shows all. */
+  works: AlumniWork[]
+}
+
+/**
+ * "Our Alumni". Works the editor entered replace the sample works entirely, so no sample is ever shown next to a real
+ * graduate. A work needs a name, a title and a photograph that can be shown (the admin refuses to publish without
+ * them); one that does not is left out, not patched with a sample. With no usable work the samples stay. Each work has its
+ * own page address (the slug the admin fixed on save; made here the same way if it is missing). The heading and the
+ * sentence under it replace the standard ones when filled. Entered works carry no Sample tag.
+ */
+export function toAlumni(doc: HomeDoc | null | undefined, fallback: AlumniWork[]): AlumniShowcaseData {
+  const a = doc?.alumni
+  const rows = (a?.works ?? []).filter((row) => toImage(row.photo) && filled(row.name) && filled(row.title))
+  const slugs = uniqueAlumniSlugs(rows)
+  const works: AlumniWork[] = rows.map((row, i) => ({
+    slug: slugs[i]!,
+    name: row.name!.trim(),
+    department: filled(row.department) ? row.department.trim() : '',
+    year: typeof row.year === 'number' ? row.year : null,
+    title: row.title!.trim(),
+    summary: filled(row.summary) ? row.summary.trim() : '',
+    abstract: (row.abstract ?? []).map((p) => (typeof p.text === 'string' ? p.text.trim() : '')).filter((t) => t !== ''),
+    keywords: (row.keywords ?? []).map((k) => (typeof k.word === 'string' ? k.word.trim() : '')).filter((t) => t !== ''),
+    photo: toImage(row.photo)!,
+    ...(filled(row.link) && isSafeHref(row.link) ? { url: row.link.trim() } : {}),
+    sample: false,
+  }))
+  const heading = filled(a?.heading) ? a.heading.trim() : ''
+  const intro = filled(a?.intro) ? a.intro.trim() : ''
+  return works.length > 0
+    ? { heading, intro, fromCms: true, works }
+    : { heading, intro, fromCms: false, works: fallback }
 }
