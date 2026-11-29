@@ -2,7 +2,7 @@
 
 **Objective.** News, notices and events belong to a department or a programme, reach that page, and are linked for a head or coordinator without a step they could forget. A department head's menu shows what a department head uses.
 
-**Paths touched.** `collections/academics/links.ts` (fields and the `beforeValidate` hook), `postTypes.ts`, `Notices.ts`, `Events.ts`, `Posts/index.ts`, migration `20261128_150808_news_links_to_department_programme`, `payload-types.ts`, `site/academics/feed.ts`, `site/organisation/routes.tsx`, `admin/PageNav/` (menu rule), `i18n/urWords.ts`, tests, docs.
+**Paths touched.** `collections/academics/links.ts` (fields and the `beforeValidate` hook), `postTypes.ts`, `Notices.ts`, `Events.ts`, `Posts/index.ts`, migration `20261129_020829_news_links_to_department_programme`, `payload-types.ts`, `site/academics/feed.ts`, `site/organisation/routes.tsx`, `admin/PageNav/` (menu rule), `i18n/urWords.ts`, tests, docs.
 
 **Rules.**
 - The link is filled in only on create, only when empty, only when clear: a coordinator of exactly one programme gets the programme and its department; a head whose office owns exactly one department gets it. Anything else is left for the person.
