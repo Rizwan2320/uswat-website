@@ -76,7 +76,6 @@ export default function AccountFor() {
   const [departments, setDepartments] = useState<DepartmentRef[]>([])
   const [programmes, setProgrammes] = useState<ProgrammeRef[]>([])
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
-  const [missing, setMissing] = useState(false)
   const applied = useRef(false)
   const adminRoute = config.routes.admin
 
@@ -131,14 +130,14 @@ export default function AccountFor() {
       dispatchFields({ type: 'UPDATE', path, value, valid: true, errorMessage: undefined })
     if (wanted.kind === 'head') {
       const dept = departments.find((d) => String(d.id) === wanted.id)
-      if (!dept) return setMissing(true)
+      if (!dept) return
       const a = headAccount(dept)
       set('role', a.role)
       set('offices', a.offices)
       set('programmes', [])
     } else {
       const prog = programmes.find((p) => String(p.id) === wanted.id)
-      if (!prog) return setMissing(true)
+      if (!prog) return
       const a = coordinatorAccount(prog)
       set('role', a.role)
       set('offices', a.offices)
@@ -162,12 +161,15 @@ export default function AccountFor() {
   )
 
   const creating = !id
-  const forName =
-    wanted?.kind === 'head'
-      ? departments.find((d) => String(d.id) === wanted.id)?.name
-      : wanted?.kind === 'coordinator'
-        ? programmes.find((p) => String(p.id) === wanted.id)?.name
-        : undefined
+  // A `for` address pointing at nothing (deleted, or not readable by this person): say so, do not guess.
+  const missing =
+    creating && state === 'ready' && wanted !== null && forNameOf(wanted) === undefined
+  function forNameOf(w: NonNullable<typeof wanted>): string | undefined {
+    return w.kind === 'head'
+      ? departments.find((d) => String(d.id) === w.id)?.name
+      : programmes.find((p) => String(p.id) === w.id)?.name
+  }
+  const forName = wanted ? forNameOf(wanted) : undefined
 
   return (
     <section className="account-for" aria-label={ur ? 'یہ اکاؤنٹ کس کے لیے ہے' : 'Who this account is for'} dir={ur ? 'rtl' : 'ltr'}>
