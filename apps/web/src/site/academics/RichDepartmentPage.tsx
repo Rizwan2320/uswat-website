@@ -31,7 +31,7 @@ import {
 import { ContactList, Sources } from '../offices/blocks'
 
 import AlumniShowcase from './Alumni'
-import { alumniBySlugs } from './alumni'
+import { alumniBySlugs, cardOfWork } from './alumni'
 import { art } from './profiles/art'
 import { disciplinesOf } from './profiles'
 import { PG_STATUS_LABEL, postgraduateOf } from './profiles/postgraduate'
@@ -70,7 +70,9 @@ export default function RichDepartmentPage({
     return { p, d }
   })
 
-  const alumni = alumniBySlugs(profile.alumni ?? [])
+  const alumni = profile.alumniCards?.length
+    ? profile.alumniCards
+    : alumniBySlugs(profile.alumni ?? []).map(cardOfWork)
   const postgraduate = postgraduateOf(profile.slug)
   const ref = profile.reference
 
@@ -283,7 +285,7 @@ export default function RichDepartmentPage({
 
       <AlumniShowcase
         items={alumni}
-        lede="Theses, projects and papers by graduates of the department's programmes. Select a card to read about the work."
+        lede={`Theses, projects and papers by graduates of the department's programmes.${alumni.some((a) => a.href) ? ' Select a card to read about the work.' : ''}`}
       />
 
       <Band id="faq" kicker="Good to know" title="Questions">

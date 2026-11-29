@@ -28,6 +28,7 @@ import { Tenders } from './collections/Tenders'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
+import { EmergencyBanner } from './globals/EmergencyBanner'
 import { HomeContent } from './globals/HomeContent'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
@@ -52,6 +53,8 @@ const built = buildConfig({
       // The editor dashboard (CMS-09): my drafts, review queue, expiring soon, stale, needs alt.
       // Operations (3v): sweep status and work by office, for admin, site manager and auditor only.
       beforeDashboard: ['@/admin/EditorDashboard', '@/admin/OperationsPanel'],
+      // Your own page: one link at the top of the menu for a head and a coordinator (slice 3as).
+      beforeNavLinks: ['@/admin/PageNav'],
       // "You are...": who you are and what that means, on every screen (slice 3ai).
       // Back and Sign out, always visible (slice 3ap).
       header: ['@/admin/RoleBanner', '@/admin/TopBar'],
@@ -132,7 +135,8 @@ const built = buildConfig({
     defaultLocale: 'en',
     fallback: true,
   },
-  // A coordinator sees only their programme pages and media in the menu (slice 3am).
+  // A coordinator sees only their programme page(s), media, news, notices and events in the menu (slices 3am, 3at). A head's and a coordinator's own
+  // page is a link at the top (slice 3as); the Department and Programme list entries are hidden by a style rule, not here.
   collections: [
     Pages,
     Posts,
@@ -156,7 +160,7 @@ const built = buildConfig({
     AuditLogs,
   ].map(forCoordinators),
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, HomeContent].map(forCoordinators),
+  globals: [Header, Footer, HomeContent, EmergencyBanner].map(forCoordinators),
   plugins: [...plugins, governancePlugin],
   // Write paths go through REST and the admin only, where draft versus unpublish is visible to
   // the policy hook (docs/adr/0010). Nothing in the site uses GraphQL.

@@ -1,7 +1,9 @@
 import type { Access, GlobalConfig } from 'payload'
 
-import { hiddenFromContributors } from '../../governance/adminMenu'
+import { hiddenFromEditors } from '../../governance/adminMenu'
 import {
+  ALUMNI_WORKS,
+  alumniSlugValidate,
   dateUnlessSample,
   HOME_READ_ROLES,
   ICON_LABELS,
@@ -10,6 +12,12 @@ import {
   HOME_STATS,
   colourValidate,
   portalsCountValidate,
+  FOOTER_LINKS,
+  NAV_CHILDREN,
+  NAV_ICONS,
+  NAV_ITEMS,
+  navCountValidate,
+  phoneValidate,
   homeHrefValidate,
   portalHrefValidate,
   slidesCountValidate,
@@ -65,7 +73,7 @@ const button = (name: 'primary' | 'secondary', label: string): GlobalConfig['fie
 })
 
 const colour = (
-  name: 'green' | 'yellow' | 'maroon',
+  name: string,
   label: string,
   standard: string,
   description: string,
@@ -83,8 +91,8 @@ const colour = (
 })
 
 /**
- * The home page's photograph slider and statistics bar, editable in the CMS (slice 3z). The headline
- * and the sentence under it stay fixed (owner decision 2026-11-07). Drafts may be incomplete; the
+ * The home page, editable in the CMS (slice 3z onwards). The headline and the sentence under it were fixed
+ * (owner decision 2026-11-07) until the owner asked for the whole landing page to be editable (2026-11-28). Drafts may be incomplete; the
  * rules in governance/homeContent.ts apply when it is published, by approvers and above.
  */
 export const HomeContent: GlobalConfig = {
@@ -92,9 +100,11 @@ export const HomeContent: GlobalConfig = {
   label: 'Home page content',
   admin: {
     group: 'Content',
-    hidden: hiddenFromContributors,
+    // The home page is the web team's work, so heads, coordinators, editors and contributors do not see it in the
+    // menu (slice 3as); admin, site manager and auditor do. Access rules are unchanged.
+    hidden: hiddenFromEditors,
     description:
-      'The home page: photographs, statistics, admissions bar, portal cards and colours. The headline and the sentence under it do not change here.',
+      'The home page: photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text, the navigation menu, the top bar and footer (shown on every page) and colours.',
   },
   access: { read: readHome },
   versions: { max: 25, drafts: true },
@@ -264,6 +274,471 @@ export const HomeContent: GlobalConfig = {
           type: 'select',
           required: true,
           options: iconOptions(PORTAL_ICONS),
+        },
+      ],
+    },
+    {
+      name: 'leadership',
+      label: 'Vice Chancellor’s message',
+      type: 'group',
+      admin: {
+        description:
+          'The Vice Chancellor’s section on the home page and the full message in the window that opens from "Read Full Message". Leave a field empty to keep the standard text or photograph.',
+      },
+      fields: [
+        {
+          name: 'photo',
+          label: 'Photograph',
+          type: 'upload',
+          relationTo: 'media',
+          admin: {
+            description:
+              'A portrait cut out from its background (PNG or WebP with a transparent background) looks best on the home page. It needs alt text and a recorded rights status in the Media library before you can publish. Leave it empty to keep the standard photograph.',
+          },
+        },
+        {
+          name: 'name',
+          label: 'Name',
+          type: 'text',
+          maxLength: 80,
+          admin: { description: 'For example: Prof. Dr. Husnul Amin.' },
+        },
+        {
+          name: 'role',
+          label: 'Job title',
+          type: 'text',
+          maxLength: 120,
+          admin: { description: 'For example: Vice Chancellor, University of Swat.' },
+        },
+        {
+          name: 'quote',
+          label: 'Opening shown on the page',
+          type: 'textarea',
+          maxLength: 700,
+          admin: {
+            description: 'The short passage in quotation marks next to the photograph. Usually the first lines of the message.',
+          },
+        },
+        {
+          name: 'paragraphs',
+          label: 'Full message',
+          type: 'array',
+          labels: { singular: 'Paragraph', plural: 'Paragraphs' },
+          maxRows: 40,
+          admin: {
+            initCollapsed: true,
+            description:
+              'The full message, one paragraph per row, in order. Leave it empty to keep the standard full message.',
+          },
+          fields: [
+            { name: 'text', label: 'Paragraph', type: 'textarea', required: true, maxLength: 4000 },
+          ],
+        },
+        {
+          name: 'closing',
+          label: 'Closing words',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'Shown above the name at the end. For example: With best regards,' },
+        },
+      ],
+    },
+    {
+      name: 'hero',
+      label: 'Headline text',
+      type: 'group',
+      admin: {
+        description:
+          'The words beside the photographs at the top of the home page. Leave a field empty to keep the standard words.',
+      },
+      fields: [
+        {
+          name: 'eyebrow',
+          label: 'Small line above the headline',
+          type: 'text',
+          maxLength: 40,
+          admin: { description: 'Capital letters work best. For example: UNIVERSITY OF SWAT.' },
+        },
+        {
+          name: 'lineOne',
+          label: 'Headline, first line',
+          type: 'text',
+          maxLength: 40,
+          admin: { description: 'For example: Aspiring for' },
+        },
+        {
+          name: 'lineTwo',
+          label: 'Headline, second line',
+          type: 'text',
+          maxLength: 40,
+          admin: { description: 'For example: Quality Education' },
+        },
+        {
+          name: 'lineThree',
+          label: 'Headline, third line',
+          type: 'text',
+          maxLength: 40,
+          admin: { description: 'The words before the highlighted word. For example: with' },
+        },
+        {
+          name: 'accent',
+          label: 'Highlighted word',
+          type: 'text',
+          maxLength: 30,
+          admin: {
+            description: 'Shown in the gold colour at the end of the third line. For example: Relevance',
+          },
+        },
+        {
+          name: 'sub',
+          label: 'Sentence under the headline',
+          type: 'textarea',
+          maxLength: 220,
+        },
+      ],
+    },
+    {
+      name: 'topBar',
+      label: 'Top bar',
+      type: 'group',
+      admin: {
+        description:
+          'The thin dark green bar at the top of every page. Leave a field empty to keep the standard text or link.',
+      },
+      fields: [
+        {
+          name: 'place',
+          label: 'Place',
+          type: 'text',
+          maxLength: 80,
+          admin: { description: 'For example: Swat, Khyber Pakhtunkhwa, Pakistan.' },
+        },
+        {
+          name: 'established',
+          label: 'Line beside the place',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'For example: Established in 2010.' },
+        },
+        {
+          name: 'studentUrl',
+          label: 'Student Portal link',
+          type: 'text',
+          validate: portalHrefValidate,
+          admin: { description: 'Where the Student Portal link in the bar goes.' },
+        },
+        {
+          name: 'facultyUrl',
+          label: 'Faculty Portal link',
+          type: 'text',
+          validate: portalHrefValidate,
+          admin: { description: 'Where the Faculty Portal link in the bar goes.' },
+        },
+      ],
+    },
+    {
+      name: 'footer',
+      label: 'Footer',
+      type: 'group',
+      admin: {
+        description:
+          'The dark green footer at the bottom of every page. Leave a field empty to keep the standard text or link. An address you enter here no longer carries the Sample tag.',
+      },
+      fields: [
+        {
+          name: 'tagline',
+          label: 'Line under the university name',
+          type: 'text',
+          maxLength: 80,
+        },
+        {
+          name: 'address',
+          label: 'Address',
+          type: 'text',
+          maxLength: 120,
+          admin: { description: 'For example: C.T. Road, Odigram, Swat, Khyber Pakhtunkhwa, Pakistan.' },
+        },
+        {
+          name: 'phone',
+          label: 'Telephone',
+          type: 'text',
+          validate: phoneValidate,
+          admin: { description: 'For example: 0946-730510. The link that dials it is worked out for you.' },
+        },
+        {
+          name: 'phoneNote',
+          label: 'Whose telephone it is',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'Shown in brackets after the number. For example: Office of the Vice Chancellor.' },
+        },
+        { name: 'email', label: 'Email', type: 'email' },
+        {
+          name: 'facebook',
+          label: 'Facebook link',
+          type: 'text',
+          validate: portalHrefValidate,
+          admin: { description: 'The Facebook icon.' },
+        },
+        {
+          name: 'youtube',
+          label: 'YouTube link',
+          type: 'text',
+          validate: portalHrefValidate,
+          admin: { description: 'The YouTube icon.' },
+        },
+        {
+          name: 'linkedin',
+          label: 'LinkedIn link',
+          type: 'text',
+          validate: portalHrefValidate,
+          admin: { description: 'The LinkedIn icon.' },
+        },
+        {
+          name: 'tiktok',
+          label: 'TikTok link',
+          type: 'text',
+          validate: portalHrefValidate,
+          admin: { description: 'The TikTok icon.' },
+        },
+        {
+          name: 'mapUrl',
+          label: 'Map link',
+          type: 'text',
+          validate: portalHrefValidate,
+          admin: { description: 'Where "Find Us on Map" goes.' },
+        },
+        {
+          name: 'quickLinks',
+          label: 'Quick Links',
+          type: 'array',
+          labels: { singular: 'Link', plural: 'Links' },
+          maxRows: FOOTER_LINKS.max,
+          admin: { initCollapsed: true, description: 'The list under "Quick Links", in this order. Up to 8, or none to keep the standard links.' },
+          fields: [
+            { name: 'label', label: 'Text', type: 'text', required: true, maxLength: 40 },
+            { name: 'href', label: 'Goes to', type: 'text', required: true, validate: portalHrefValidate },
+          ],
+        },
+        {
+          name: 'usefulLinks',
+          label: 'Useful Links',
+          type: 'array',
+          labels: { singular: 'Link', plural: 'Links' },
+          maxRows: FOOTER_LINKS.max,
+          admin: { initCollapsed: true, description: 'The list under "Useful Links", in this order. Up to 8, or none to keep the standard links.' },
+          fields: [
+            { name: 'label', label: 'Text', type: 'text', required: true, maxLength: 40 },
+            { name: 'href', label: 'Goes to', type: 'text', required: true, validate: portalHrefValidate },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'navigation',
+      label: 'Navigation menu',
+      type: 'group',
+      admin: {
+        description:
+          'The menu in the white bar at the top of every page (and in the phone menu). Add, remove and reorder items and their sub-links, and change the colours. Leave the list empty to keep the standard menu; once you add items, this list is the whole menu.',
+      },
+      fields: [
+        colour('barColour', 'Bar colour', '#ffffff', 'The background of the menu bar. Standard: white.'),
+        colour('textColour', 'Menu text colour', STANDARD.green, 'The menu words, their icons and the lines between. Standard: the deep green.'),
+        colour('accentColour', 'Highlight colour', STANDARD.maroon, 'The line under the page you are on. Standard: maroon.'),
+        {
+          name: 'applyLabel',
+          label: 'Apply button text',
+          type: 'text',
+          maxLength: 30,
+          admin: { description: 'The gold button at the right of the bar. Standard: Apply Here.' },
+        },
+        {
+          name: 'applyUrl',
+          label: 'Apply button goes to',
+          type: 'text',
+          validate: portalHrefValidate,
+          admin: { description: 'A page on this site starting with /, or a full address starting with https://' },
+        },
+        {
+          name: 'items',
+          label: 'Menu items',
+          type: 'array',
+          labels: { singular: 'Menu item', plural: 'Menu items' },
+          maxRows: NAV_ITEMS.max,
+          validate: navCountValidate,
+          admin: {
+            initCollapsed: true,
+            description: `Drag the rows to reorder the menu. ${NAV_ITEMS.min} to ${NAV_ITEMS.max} items, or none to keep the standard menu.`,
+          },
+          fields: [
+            { name: 'label', label: 'Text', type: 'text', required: true, maxLength: 40 },
+            {
+              name: 'href',
+              label: 'Goes to',
+              type: 'text',
+              required: true,
+              validate: portalHrefValidate,
+              admin: { description: 'A page on this site starting with /, or a full address starting with https://' },
+            },
+            {
+              name: 'hideExplore',
+              label: 'Hide the "Explore All" row',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: { description: 'Tick this when the item has no page of its own to open.' },
+            },
+            {
+              name: 'children',
+              label: 'Sub-links',
+              type: 'array',
+              labels: { singular: 'Sub-link', plural: 'Sub-links' },
+              maxRows: NAV_CHILDREN.max,
+              admin: {
+                initCollapsed: true,
+                description: 'The links in the dropdown. With none, the item is a plain link.',
+              },
+              fields: [
+                { name: 'label', label: 'Text', type: 'text', required: true, maxLength: 60 },
+                {
+                  name: 'href',
+                  label: 'Goes to',
+                  type: 'text',
+                  required: true,
+                  validate: portalHrefValidate,
+                },
+                {
+                  name: 'icon',
+                  label: 'Icon',
+                  type: 'select',
+                  options: iconOptions(NAV_ICONS),
+                  defaultValue: 'document',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'alumni',
+      label: 'Our Alumni',
+      type: 'group',
+      admin: {
+        description:
+          'The "Our Alumni" cards on the home page and the page each card opens. Works you add here replace the sample works (and the Sample tag); with none, the samples stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.',
+      },
+      fields: [
+        {
+          name: 'heading',
+          label: 'Heading',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'Leave empty to keep "Our Alumni".' },
+        },
+        {
+          name: 'intro',
+          label: 'Sentence under the heading',
+          type: 'textarea',
+          maxLength: 200,
+          admin: { description: 'Leave empty to keep the standard sentence.' },
+        },
+        {
+          name: 'works',
+          label: 'Alumni cards',
+          type: 'array',
+          labels: { singular: 'Alumni card', plural: 'Alumni cards' },
+          maxRows: ALUMNI_WORKS.max,
+          admin: {
+            initCollapsed: true,
+            description: `Up to ${ALUMNI_WORKS.max} works, in this order; drag to reorder. The first ${ALUMNI_WORKS.onHome} are the cards on the home page. Every work has its own page (abstract, keywords, full text) and all of them are listed on the Alumni research page.`,
+          },
+          fields: [
+            {
+              name: 'photo',
+              label: 'Photograph',
+              type: 'upload',
+              relationTo: 'media',
+              required: true,
+              admin: {
+                description:
+                  'A portrait or landscape photograph. It needs alt text and a recorded rights status in the Media library before you can publish.',
+              },
+            },
+            { name: 'name', label: 'Name', type: 'text', required: true, maxLength: 80 },
+            {
+              name: 'department',
+              label: 'Department',
+              type: 'text',
+              maxLength: 120,
+              admin: { description: 'For example: Department of Geology.' },
+            },
+            {
+              name: 'year',
+              label: 'Year',
+              type: 'number',
+              min: ALUMNI_WORKS.minYear,
+              max: ALUMNI_WORKS.maxYear,
+              admin: { step: 1, description: 'The year of graduation or of the thesis.' },
+            },
+            {
+              name: 'title',
+              label: 'Thesis or research title',
+              type: 'text',
+              required: true,
+              maxLength: 200,
+              admin: { description: 'The headline of the card.' },
+            },
+            {
+              name: 'summary',
+              label: 'One-sentence summary',
+              type: 'textarea',
+              maxLength: 300,
+            },
+            {
+              name: 'link',
+              label: 'Link to the full text',
+              type: 'text',
+              maxLength: 500,
+              validate: portalHrefValidate,
+              admin: {
+                description:
+                  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). It becomes the "Read the full work" button on the work’s own page. Leave empty if there is none.',
+              },
+            },
+            {
+              name: 'abstract',
+              label: 'Abstract',
+              type: 'array',
+              labels: { singular: 'Paragraph', plural: 'Paragraphs' },
+              maxRows: ALUMNI_WORKS.abstractMax,
+              admin: {
+                initCollapsed: true,
+                description: 'The abstract on the work’s own page, one paragraph per row, in order.',
+              },
+              fields: [{ name: 'text', label: 'Paragraph', type: 'textarea', required: true, maxLength: 2000 }],
+            },
+            {
+              name: 'keywords',
+              label: 'Keywords',
+              type: 'array',
+              labels: { singular: 'Keyword', plural: 'Keywords' },
+              maxRows: ALUMNI_WORKS.keywordsMax,
+              admin: { initCollapsed: true, description: 'Short keywords shown under the abstract.' },
+              fields: [{ name: 'word', label: 'Keyword', type: 'text', required: true, maxLength: 60 }],
+            },
+            {
+              name: 'slug',
+              label: 'Page address',
+              type: 'text',
+              maxLength: 80,
+              validate: alumniSlugValidate,
+              admin: {
+                description:
+                  'The last part of the work’s page address, /alumni/research/… Leave empty and it is made from the title when you save. Changing it changes the address.',
+              },
+            },
+          ],
         },
       ],
     },

@@ -143,12 +143,14 @@ export interface Config {
     header: Header;
     footer: Footer;
     'home-content': HomeContent;
+    'emergency-banner': EmergencyBanner;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'home-content': HomeContentSelect<false> | HomeContentSelect<true>;
+    'emergency-banner': EmergencyBannerSelect<false> | EmergencyBannerSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en' | 'ur';
@@ -840,6 +842,33 @@ export interface Department {
         }[]
       | null;
     /**
+     * Graduates whose work you want to show, up to 6. Add a photograph only with the person’s consent. Leave empty to show the example entries.
+     */
+    alumni?:
+      | {
+          name?: string | null;
+          classOf: number;
+          kind: 'Thesis' | 'Final-year project' | 'Research paper';
+          /**
+           * What the work is, in one line.
+           */
+          headline?: string | null;
+          /**
+           * Two or three sentences about the work.
+           */
+          summary?: string | null;
+          /**
+           * A portrait, about 4:5. Only with the person’s consent. It needs alt text in the media library.
+           */
+          photo?: (number | null) | Media;
+          /**
+           * The public address of the thesis, project or paper (https://...). Leave empty if there is none.
+           */
+          workUrl?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
      * Common questions, up to 12.
      */
     faq?:
@@ -1235,6 +1264,33 @@ export interface Programme {
         }[]
       | null;
     /**
+     * Graduates whose work you want to show, up to 6. Add a photograph only with the person’s consent. Leave empty to show the example entries.
+     */
+    alumni?:
+      | {
+          name?: string | null;
+          classOf: number;
+          kind: 'Thesis' | 'Final-year project' | 'Research paper';
+          /**
+           * What the work is, in one line.
+           */
+          headline?: string | null;
+          /**
+           * Two or three sentences about the work.
+           */
+          summary?: string | null;
+          /**
+           * A portrait, about 4:5. Only with the person’s consent. It needs alt text in the media library.
+           */
+          photo?: (number | null) | Media;
+          /**
+           * The public address of the thesis, project or paper (https://...). Leave empty if there is none.
+           */
+          workUrl?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
      * Common questions, up to 12.
      */
     faq?:
@@ -1396,10 +1452,30 @@ export interface Person {
   email?: string | null;
   photo?: (number | null) | Media;
   cvLink?: string | null;
+  /**
+   * Short keywords, one per row. Written by the person in the faculty portal.
+   */
+  researchInterests?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  officeLocation?: string | null;
+  officeHours?: string | null;
+  /**
+   * Like 0000-0002-1825-0097. The faculty portal checks the last character.
+   */
+  orcid?: string | null;
+  scholarUrl?: string | null;
   publications?:
     | {
         title: string;
         url?: string | null;
+        year?: number | null;
+        venue?: string | null;
+        workType?: ('article' | 'conference' | 'chapter' | 'book' | 'thesis' | 'report' | 'patent' | 'other') | null;
+        featured?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -4084,6 +4160,18 @@ export interface DepartmentsSelect<T extends boolean = true> {
               text?: T;
               id?: T;
             };
+        alumni?:
+          | T
+          | {
+              name?: T;
+              classOf?: T;
+              kind?: T;
+              headline?: T;
+              summary?: T;
+              photo?: T;
+              workUrl?: T;
+              id?: T;
+            };
         faq?:
           | T
           | {
@@ -4195,6 +4283,18 @@ export interface ProgrammesSelect<T extends boolean = true> {
               icon?: T;
               title?: T;
               text?: T;
+              id?: T;
+            };
+        alumni?:
+          | T
+          | {
+              name?: T;
+              classOf?: T;
+              kind?: T;
+              headline?: T;
+              summary?: T;
+              photo?: T;
+              workUrl?: T;
               id?: T;
             };
         faq?:
@@ -4337,11 +4437,25 @@ export interface PeopleSelect<T extends boolean = true> {
   email?: T;
   photo?: T;
   cvLink?: T;
+  researchInterests?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  officeLocation?: T;
+  officeHours?: T;
+  orcid?: T;
+  scholarUrl?: T;
   publications?:
     | T
     | {
         title?: T;
         url?: T;
+        year?: T;
+        venue?: T;
+        workType?: T;
+        featured?: T;
         id?: T;
       };
   facultyStatus?: T;
@@ -4730,7 +4844,7 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
- * The home page: photographs, statistics, admissions bar, portal cards and colours. The headline and the sentence under it do not change here.
+ * The home page: photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text, the navigation menu, the top bar and footer (shown on every page) and colours.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-content".
@@ -4828,6 +4942,289 @@ export interface HomeContent {
       }[]
     | null;
   /**
+   * The Vice Chancellor’s section on the home page and the full message in the window that opens from "Read Full Message". Leave a field empty to keep the standard text or photograph.
+   */
+  leadership?: {
+    /**
+     * A portrait cut out from its background (PNG or WebP with a transparent background) looks best on the home page. It needs alt text and a recorded rights status in the Media library before you can publish. Leave it empty to keep the standard photograph.
+     */
+    photo?: (number | null) | Media;
+    /**
+     * For example: Prof. Dr. Husnul Amin.
+     */
+    name?: string | null;
+    /**
+     * For example: Vice Chancellor, University of Swat.
+     */
+    role?: string | null;
+    /**
+     * The short passage in quotation marks next to the photograph. Usually the first lines of the message.
+     */
+    quote?: string | null;
+    /**
+     * The full message, one paragraph per row, in order. Leave it empty to keep the standard full message.
+     */
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Shown above the name at the end. For example: With best regards,
+     */
+    closing?: string | null;
+  };
+  /**
+   * The words beside the photographs at the top of the home page. Leave a field empty to keep the standard words.
+   */
+  hero?: {
+    /**
+     * Capital letters work best. For example: UNIVERSITY OF SWAT.
+     */
+    eyebrow?: string | null;
+    /**
+     * For example: Aspiring for
+     */
+    lineOne?: string | null;
+    /**
+     * For example: Quality Education
+     */
+    lineTwo?: string | null;
+    /**
+     * The words before the highlighted word. For example: with
+     */
+    lineThree?: string | null;
+    /**
+     * Shown in the gold colour at the end of the third line. For example: Relevance
+     */
+    accent?: string | null;
+    sub?: string | null;
+  };
+  /**
+   * The thin dark green bar at the top of every page. Leave a field empty to keep the standard text or link.
+   */
+  topBar?: {
+    /**
+     * For example: Swat, Khyber Pakhtunkhwa, Pakistan.
+     */
+    place?: string | null;
+    /**
+     * For example: Established in 2010.
+     */
+    established?: string | null;
+    /**
+     * Where the Student Portal link in the bar goes.
+     */
+    studentUrl?: string | null;
+    /**
+     * Where the Faculty Portal link in the bar goes.
+     */
+    facultyUrl?: string | null;
+  };
+  /**
+   * The dark green footer at the bottom of every page. Leave a field empty to keep the standard text or link. An address you enter here no longer carries the Sample tag.
+   */
+  footer?: {
+    tagline?: string | null;
+    /**
+     * For example: C.T. Road, Odigram, Swat, Khyber Pakhtunkhwa, Pakistan.
+     */
+    address?: string | null;
+    /**
+     * For example: 0946-730510. The link that dials it is worked out for you.
+     */
+    phone?: string | null;
+    /**
+     * Shown in brackets after the number. For example: Office of the Vice Chancellor.
+     */
+    phoneNote?: string | null;
+    email?: string | null;
+    /**
+     * The Facebook icon.
+     */
+    facebook?: string | null;
+    /**
+     * The YouTube icon.
+     */
+    youtube?: string | null;
+    /**
+     * The LinkedIn icon.
+     */
+    linkedin?: string | null;
+    /**
+     * The TikTok icon.
+     */
+    tiktok?: string | null;
+    /**
+     * Where "Find Us on Map" goes.
+     */
+    mapUrl?: string | null;
+    /**
+     * The list under "Quick Links", in this order. Up to 8, or none to keep the standard links.
+     */
+    quickLinks?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * The list under "Useful Links", in this order. Up to 8, or none to keep the standard links.
+     */
+    usefulLinks?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The menu in the white bar at the top of every page (and in the phone menu). Add, remove and reorder items and their sub-links, and change the colours. Leave the list empty to keep the standard menu; once you add items, this list is the whole menu.
+   */
+  navigation?: {
+    /**
+     * The background of the menu bar. Standard: white.
+     */
+    barColour?: string | null;
+    /**
+     * The menu words, their icons and the lines between. Standard: the deep green.
+     */
+    textColour?: string | null;
+    /**
+     * The line under the page you are on. Standard: maroon.
+     */
+    accentColour?: string | null;
+    /**
+     * The gold button at the right of the bar. Standard: Apply Here.
+     */
+    applyLabel?: string | null;
+    /**
+     * A page on this site starting with /, or a full address starting with https://
+     */
+    applyUrl?: string | null;
+    /**
+     * Drag the rows to reorder the menu. 3 to 12 items, or none to keep the standard menu.
+     */
+    items?:
+      | {
+          label: string;
+          /**
+           * A page on this site starting with /, or a full address starting with https://
+           */
+          href: string;
+          /**
+           * Tick this when the item has no page of its own to open.
+           */
+          hideExplore?: boolean | null;
+          /**
+           * The links in the dropdown. With none, the item is a plain link.
+           */
+          children?:
+            | {
+                label: string;
+                href: string;
+                icon?:
+                  | (
+                      | 'cap'
+                      | 'book'
+                      | 'building'
+                      | 'calendar'
+                      | 'clipboard'
+                      | 'document'
+                      | 'download'
+                      | 'flask'
+                      | 'gavel'
+                      | 'heart'
+                      | 'laptop'
+                      | 'layers'
+                      | 'megaphone'
+                      | 'newspaper'
+                      | 'palette'
+                      | 'people'
+                      | 'person'
+                      | 'badge'
+                      | 'trending'
+                      | 'trophy'
+                      | 'video'
+                      | 'wallet'
+                    )
+                  | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The "Our Alumni" cards on the home page and the page each card opens. Works you add here replace the sample works (and the Sample tag); with none, the samples stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.
+   */
+  alumni?: {
+    /**
+     * Leave empty to keep "Our Alumni".
+     */
+    heading?: string | null;
+    /**
+     * Leave empty to keep the standard sentence.
+     */
+    intro?: string | null;
+    /**
+     * Up to 30 works, in this order; drag to reorder. The first 6 are the cards on the home page. Every work has its own page (abstract, keywords, full text) and all of them are listed on the Alumni research page.
+     */
+    works?:
+      | {
+          /**
+           * A portrait or landscape photograph. It needs alt text and a recorded rights status in the Media library before you can publish.
+           */
+          photo: number | Media;
+          name: string;
+          /**
+           * For example: Department of Geology.
+           */
+          department?: string | null;
+          /**
+           * The year of graduation or of the thesis.
+           */
+          year?: number | null;
+          /**
+           * The headline of the card.
+           */
+          title: string;
+          summary?: string | null;
+          /**
+           * Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). It becomes the "Read the full work" button on the work’s own page. Leave empty if there is none.
+           */
+          link?: string | null;
+          /**
+           * The abstract on the work’s own page, one paragraph per row, in order.
+           */
+          abstract?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          /**
+           * Short keywords shown under the abstract.
+           */
+          keywords?:
+            | {
+                word: string;
+                id?: string | null;
+              }[]
+            | null;
+          /**
+           * The last part of the work’s page address, /alumni/research/… Leave empty and it is made from the title when you save. Changing it changes the address.
+           */
+          slug?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
    * Change the colours of the home page only. Leave a colour empty to keep the standard one. The darker and lighter shades are worked out for you.
    */
   colours?: {
@@ -4844,6 +5241,46 @@ export interface HomeContent {
      */
     maroon?: string | null;
   };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * A notice shown above the top bar of every page, for closures, security alerts and other urgent news. Switch it on, write the message and publish; to take it down, switch it off and publish again. Only an approver, site manager or platform admin can publish.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "emergency-banner".
+ */
+export interface EmergencyBanner {
+  id: number;
+  /**
+   * Off by default. The banner shows on every page once this is on and the change is published.
+   */
+  active?: boolean | null;
+  /**
+   * Notice is green, Warning is gold, Emergency is maroon. The word also appears on the banner. Colours are fixed so that a banner always reads the same way.
+   */
+  kind?: ('notice' | 'warning' | 'emergency') | null;
+  /**
+   * Optional, in bold before the message. For example: Campus closed tomorrow.
+   */
+  heading?: string | null;
+  /**
+   * Required to publish while the banner is on. Keep it to a sentence or two.
+   */
+  message?: string | null;
+  /**
+   * Optional. For example: Read the notice.
+   */
+  linkLabel?: string | null;
+  /**
+   * A page on this site (/…) or an address (https://…). Needed if there is button text.
+   */
+  linkUrl?: string | null;
+  /**
+   * Optional. The banner hides itself after this time without anyone publishing again. Leave empty to keep it until you switch it off.
+   */
+  showUntil?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -4968,6 +5405,123 @@ export interface HomeContentSelect<T extends boolean = true> {
         icon?: T;
         id?: T;
       };
+  leadership?:
+    | T
+    | {
+        photo?: T;
+        name?: T;
+        role?: T;
+        quote?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        closing?: T;
+      };
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        lineOne?: T;
+        lineTwo?: T;
+        lineThree?: T;
+        accent?: T;
+        sub?: T;
+      };
+  topBar?:
+    | T
+    | {
+        place?: T;
+        established?: T;
+        studentUrl?: T;
+        facultyUrl?: T;
+      };
+  footer?:
+    | T
+    | {
+        tagline?: T;
+        address?: T;
+        phone?: T;
+        phoneNote?: T;
+        email?: T;
+        facebook?: T;
+        youtube?: T;
+        linkedin?: T;
+        tiktok?: T;
+        mapUrl?: T;
+        quickLinks?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        usefulLinks?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  navigation?:
+    | T
+    | {
+        barColour?: T;
+        textColour?: T;
+        accentColour?: T;
+        applyLabel?: T;
+        applyUrl?: T;
+        items?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              hideExplore?: T;
+              children?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+      };
+  alumni?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        works?:
+          | T
+          | {
+              photo?: T;
+              name?: T;
+              department?: T;
+              year?: T;
+              title?: T;
+              summary?: T;
+              link?: T;
+              abstract?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              keywords?:
+                | T
+                | {
+                    word?: T;
+                    id?: T;
+                  };
+              slug?: T;
+              id?: T;
+            };
+      };
   colours?:
     | T
     | {
@@ -4975,6 +5529,23 @@ export interface HomeContentSelect<T extends boolean = true> {
         yellow?: T;
         maroon?: T;
       };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "emergency-banner_select".
+ */
+export interface EmergencyBannerSelect<T extends boolean = true> {
+  active?: T;
+  kind?: T;
+  heading?: T;
+  message?: T;
+  linkLabel?: T;
+  linkUrl?: T;
+  showUntil?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
