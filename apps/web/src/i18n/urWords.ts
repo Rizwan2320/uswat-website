@@ -27,6 +27,7 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Google Scholar link': 'گوگل اسکالر کا لنک',
   'Journal or venue': 'جریدہ یا مقام',
   'Kind of work': 'کام کی قسم',
+  'Department and programme': 'شعبہ اور پروگرام',
   'Journal article': 'جریدے کا مقالہ',
   'Conference paper': 'کانفرنس کا مقالہ',
   'Book chapter': 'کتاب کا باب',
