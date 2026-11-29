@@ -2,15 +2,16 @@
 .media { position: absolute; inset: 0; z-index: -2; }
 .ridge { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 70%; }
 
-/* Photographs. The text column (560 px) plus a 48 px gap is plain hero navy on every slide: the photo layer starts after
-   it, so the paragraph, buttons and slide controls never sit on a photograph or on the fade. The photo's near edge then
-   dissolves into the navy through a long, eased mask (many stops, no visible edge). Mirrored in RTL.
+/* Photographs. The photo layer starts at the end of the text column (550 px from the container start, about 46% of the
+   hero at 1440) and its first stretch of the mask is almost fully transparent, so the paragraph, buttons and slide
+   controls sit on plain navy on every slide. The near edge dissolves into the navy through an eased mask (many stops, no
+   visible edge) and reaches full clarity at about 78% of the hero. Mirrored in RTL.
    --edge is where the container starts, so the layer lines up with the text at every width. */
 .photos {
   --edge: calc((100% - min(100% - 2 * var(--gutter), var(--container))) / 2);
   --dir: to right;
-  --fade: min(78%, 620px);
-  position: absolute; z-index: -1; top: 0; bottom: 0; inset-inline-end: 0; inset-inline-start: calc(var(--edge) + 608px);
+  --fade: min(59%, 470px);
+  position: absolute; z-index: -1; top: 0; bottom: 0; inset-inline-end: 0; inset-inline-start: calc(var(--edge) + 550px);
   -webkit-mask-image: linear-gradient(var(--dir), transparent 0, rgb(0 0 0 / 0.02) calc(var(--fade) * 0.08), rgb(0 0 0 / 0.07) calc(var(--fade) * 0.18),
     rgb(0 0 0 / 0.17) calc(var(--fade) * 0.28), rgb(0 0 0 / 0.33) calc(var(--fade) * 0.4), rgb(0 0 0 / 0.55) calc(var(--fade) * 0.52),
     rgb(0 0 0 / 0.76) calc(var(--fade) * 0.65), rgb(0 0 0 / 0.91) calc(var(--fade) * 0.79), rgb(0 0 0 / 0.98) calc(var(--fade) * 0.9), #000 var(--fade));
@@ -23,8 +24,8 @@
 .photo[data-active] { opacity: 1; }
 /* One treatment for all seven photographs: slightly calmer colour, then the same navy tint on each, so a bright campus
    and a dark interior read as one set. */
-.img { object-fit: cover; object-position: 50% 35%; filter: saturate(0.82) contrast(0.96) brightness(0.96); }
-.photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: color-mix(in srgb, var(--forest) 26%, transparent); }
+.img { object-fit: cover; object-position: 50% 35%; filter: saturate(0.85); }
+.photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: color-mix(in srgb, var(--forest) 11%, transparent); }
 /* Soft navy wash over the photographs only (inside the masked layer), so the white wave and the stats card sit on a calm base. */
 .shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--forest-deep) 10%, transparent), color-mix(in srgb, var(--forest-deep) 32%, transparent)); pointer-events: none; }
 

@@ -1286,3 +1286,4 @@ Branch `fp/portal-bridge`. Brief `docs/briefs/fp20-portal-public-bridge.md`, ADR
 - Menus: `site/lib/navCurrent.ts` (`isCurrentPath`) is used by the desktop menu and the phone drawer; the drawer now marks the current page.
 - Tests: `tests/unit/navCurrent.unit.spec.ts`; home 1440 ltr/rtl baselines regenerated.
 - Waiting for the owner to look at it before any push or merge (owner's instruction, 2026-11-29).
+- Owner's tweak (2026-11-29, 17:50): photos start 58 px earlier (550 px from the container start, 46% at 1440), the fade reaches full clarity at about 78% of the hero (was about 93%), the navy tint over the photos is 11% (was 26%) and the extra darkening filter is gone. Text still sits on plain navy (the mask is about 0 for the first 30 px); home 1440 baselines regenerated.
