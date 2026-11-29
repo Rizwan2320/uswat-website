@@ -840,6 +840,33 @@ export interface Department {
         }[]
       | null;
     /**
+     * Graduates whose work you want to show, up to 6. Add a photograph only with the person’s consent. Leave empty to show the example entries.
+     */
+    alumni?:
+      | {
+          name?: string | null;
+          classOf: number;
+          kind: 'Thesis' | 'Final-year project' | 'Research paper';
+          /**
+           * What the work is, in one line.
+           */
+          headline?: string | null;
+          /**
+           * Two or three sentences about the work.
+           */
+          summary?: string | null;
+          /**
+           * A portrait, about 4:5. Only with the person’s consent. It needs alt text in the media library.
+           */
+          photo?: (number | null) | Media;
+          /**
+           * The public address of the thesis, project or paper (https://...). Leave empty if there is none.
+           */
+          workUrl?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
      * Common questions, up to 12.
      */
     faq?:
@@ -1231,6 +1258,33 @@ export interface Programme {
             | 'database';
           title?: string | null;
           text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Graduates whose work you want to show, up to 6. Add a photograph only with the person’s consent. Leave empty to show the example entries.
+     */
+    alumni?:
+      | {
+          name?: string | null;
+          classOf: number;
+          kind: 'Thesis' | 'Final-year project' | 'Research paper';
+          /**
+           * What the work is, in one line.
+           */
+          headline?: string | null;
+          /**
+           * Two or three sentences about the work.
+           */
+          summary?: string | null;
+          /**
+           * A portrait, about 4:5. Only with the person’s consent. It needs alt text in the media library.
+           */
+          photo?: (number | null) | Media;
+          /**
+           * The public address of the thesis, project or paper (https://...). Leave empty if there is none.
+           */
+          workUrl?: string | null;
           id?: string | null;
         }[]
       | null;
@@ -4104,6 +4158,18 @@ export interface DepartmentsSelect<T extends boolean = true> {
               text?: T;
               id?: T;
             };
+        alumni?:
+          | T
+          | {
+              name?: T;
+              classOf?: T;
+              kind?: T;
+              headline?: T;
+              summary?: T;
+              photo?: T;
+              workUrl?: T;
+              id?: T;
+            };
         faq?:
           | T
           | {
@@ -4215,6 +4281,18 @@ export interface ProgrammesSelect<T extends boolean = true> {
               icon?: T;
               title?: T;
               text?: T;
+              id?: T;
+            };
+        alumni?:
+          | T
+          | {
+              name?: T;
+              classOf?: T;
+              kind?: T;
+              headline?: T;
+              summary?: T;
+              photo?: T;
+              workUrl?: T;
               id?: T;
             };
         faq?:
@@ -4764,7 +4842,7 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
- * The home page: photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text and colours.
+ * The home page: photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text, the navigation menu, the top bar and footer (shown on every page) and colours.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-content".
@@ -4920,6 +4998,164 @@ export interface HomeContent {
      */
     accent?: string | null;
     sub?: string | null;
+  };
+  /**
+   * The thin dark green bar at the top of every page. Leave a field empty to keep the standard text or link.
+   */
+  topBar?: {
+    /**
+     * For example: Swat, Khyber Pakhtunkhwa, Pakistan.
+     */
+    place?: string | null;
+    /**
+     * For example: Established in 2010.
+     */
+    established?: string | null;
+    /**
+     * Where the Student Portal link in the bar goes.
+     */
+    studentUrl?: string | null;
+    /**
+     * Where the Faculty Portal link in the bar goes.
+     */
+    facultyUrl?: string | null;
+  };
+  /**
+   * The dark green footer at the bottom of every page. Leave a field empty to keep the standard text or link. An address you enter here no longer carries the Sample tag.
+   */
+  footer?: {
+    tagline?: string | null;
+    /**
+     * For example: C.T. Road, Odigram, Swat, Khyber Pakhtunkhwa, Pakistan.
+     */
+    address?: string | null;
+    /**
+     * For example: 0946-730510. The link that dials it is worked out for you.
+     */
+    phone?: string | null;
+    /**
+     * Shown in brackets after the number. For example: Office of the Vice Chancellor.
+     */
+    phoneNote?: string | null;
+    email?: string | null;
+    /**
+     * The Facebook icon.
+     */
+    facebook?: string | null;
+    /**
+     * The YouTube icon.
+     */
+    youtube?: string | null;
+    /**
+     * The LinkedIn icon.
+     */
+    linkedin?: string | null;
+    /**
+     * The TikTok icon.
+     */
+    tiktok?: string | null;
+    /**
+     * Where "Find Us on Map" goes.
+     */
+    mapUrl?: string | null;
+    /**
+     * The list under "Quick Links", in this order. Up to 8, or none to keep the standard links.
+     */
+    quickLinks?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * The list under "Useful Links", in this order. Up to 8, or none to keep the standard links.
+     */
+    usefulLinks?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The menu in the white bar at the top of every page (and in the phone menu). Add, remove and reorder items and their sub-links, and change the colours. Leave the list empty to keep the standard menu; once you add items, this list is the whole menu.
+   */
+  navigation?: {
+    /**
+     * The background of the menu bar. Standard: white.
+     */
+    barColour?: string | null;
+    /**
+     * The menu words, their icons and the lines between. Standard: the deep green.
+     */
+    textColour?: string | null;
+    /**
+     * The line under the page you are on. Standard: maroon.
+     */
+    accentColour?: string | null;
+    /**
+     * The gold button at the right of the bar. Standard: Apply Here.
+     */
+    applyLabel?: string | null;
+    /**
+     * A page on this site starting with /, or a full address starting with https://
+     */
+    applyUrl?: string | null;
+    /**
+     * Drag the rows to reorder the menu. 3 to 12 items, or none to keep the standard menu.
+     */
+    items?:
+      | {
+          label: string;
+          /**
+           * A page on this site starting with /, or a full address starting with https://
+           */
+          href: string;
+          /**
+           * Tick this when the item has no page of its own to open.
+           */
+          hideExplore?: boolean | null;
+          /**
+           * The links in the dropdown. With none, the item is a plain link.
+           */
+          children?:
+            | {
+                label: string;
+                href: string;
+                icon?:
+                  | (
+                      | 'cap'
+                      | 'book'
+                      | 'building'
+                      | 'calendar'
+                      | 'clipboard'
+                      | 'document'
+                      | 'download'
+                      | 'flask'
+                      | 'gavel'
+                      | 'heart'
+                      | 'laptop'
+                      | 'layers'
+                      | 'megaphone'
+                      | 'newspaper'
+                      | 'palette'
+                      | 'people'
+                      | 'person'
+                      | 'badge'
+                      | 'trending'
+                      | 'trophy'
+                      | 'video'
+                      | 'wallet'
+                    )
+                  | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   /**
    * Change the colours of the home page only. Leave a colour empty to keep the standard one. The darker and lighter shades are worked out for you.
@@ -5086,6 +5322,67 @@ export interface HomeContentSelect<T extends boolean = true> {
         lineThree?: T;
         accent?: T;
         sub?: T;
+      };
+  topBar?:
+    | T
+    | {
+        place?: T;
+        established?: T;
+        studentUrl?: T;
+        facultyUrl?: T;
+      };
+  footer?:
+    | T
+    | {
+        tagline?: T;
+        address?: T;
+        phone?: T;
+        phoneNote?: T;
+        email?: T;
+        facebook?: T;
+        youtube?: T;
+        linkedin?: T;
+        tiktok?: T;
+        mapUrl?: T;
+        quickLinks?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        usefulLinks?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  navigation?:
+    | T
+    | {
+        barColour?: T;
+        textColour?: T;
+        accentColour?: T;
+        applyLabel?: T;
+        applyUrl?: T;
+        items?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              hideExplore?: T;
+              children?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
       };
   colours?:
     | T
