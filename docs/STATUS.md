@@ -1430,3 +1430,8 @@ Branch `fp/portal-bridge`. Brief `docs/briefs/fp20-portal-public-bridge.md`, ADR
 ## Portal stack merged (2026-11-29, main agent; owner said go for the remaining pull requests)
 - #193 (leaver handling, FP-22), #196 (Registrar invitation, FP-23), #201 (departments, FP-24) and #203 (Resend mailer, off until a key is set, FP-25) were stacked; I merged main into the top branch (no conflicts), typecheck and the unit tests passed (1,396; the two files that need environment variables fail locally as before), CI green on that head, and main was fast-forwarded to it (`0baa413`). The four pull requests land together; #201 and #203 had stacked bases, so GitHub may show them closed instead of merged.
 - Not run: the portal screens in a browser on the live site; applying the new portal migrations (0018 and later) to the live portal database is the portal agent's step; the mailer stays off until the Resend key is set (owner).
+
+## #208 and #207 merged (2026-11-29, main agent; owner said go ahead)
+- #208 (agent 4: one-photograph hero on department pages, eleven programme pages, postgraduate section; no schema change): merged main in (only STATUS conflicted, both kept), typecheck and unit tests passed (1,412; the two files that need environment variables fail locally as before), CI green, fast-forwarded to main (`8e0024a`).
+- #207 (portal: local end-to-end demo walkthrough and a phone-width fix, FP-26; evidence plus one source file): same steps, fast-forwarded (`9d11965`); closed by hand because its base was a stacked branch.
+- Left: #209 (CMS admin redesign part 1, draft; based on the 3av branch that is now in main). Not touched until it is marked ready.
