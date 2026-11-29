@@ -2,6 +2,8 @@ import type { Access, GlobalConfig } from 'payload'
 
 import { hiddenFromEditors } from '../../governance/adminMenu'
 import {
+  ALUMNI_WORKS,
+  alumniSlugValidate,
   dateUnlessSample,
   HOME_READ_ROLES,
   ICON_LABELS,
@@ -613,6 +615,128 @@ export const HomeContent: GlobalConfig = {
                   defaultValue: 'document',
                 },
               ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'alumni',
+      label: 'Our Alumni',
+      type: 'group',
+      admin: {
+        description:
+          'The "Our Alumni" cards on the home page and the page each card opens. Works you add here replace the sample works (and the Sample tag); with none, the samples stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.',
+      },
+      fields: [
+        {
+          name: 'heading',
+          label: 'Heading',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'Leave empty to keep "Our Alumni".' },
+        },
+        {
+          name: 'intro',
+          label: 'Sentence under the heading',
+          type: 'textarea',
+          maxLength: 200,
+          admin: { description: 'Leave empty to keep the standard sentence.' },
+        },
+        {
+          name: 'works',
+          label: 'Alumni cards',
+          type: 'array',
+          labels: { singular: 'Alumni card', plural: 'Alumni cards' },
+          maxRows: ALUMNI_WORKS.max,
+          admin: {
+            initCollapsed: true,
+            description: `Up to ${ALUMNI_WORKS.max} works, in this order; drag to reorder. The first ${ALUMNI_WORKS.onHome} are the cards on the home page. Every work has its own page (abstract, keywords, full text) and all of them are listed on the Alumni research page.`,
+          },
+          fields: [
+            {
+              name: 'photo',
+              label: 'Photograph',
+              type: 'upload',
+              relationTo: 'media',
+              required: true,
+              admin: {
+                description:
+                  'A portrait or landscape photograph. It needs alt text and a recorded rights status in the Media library before you can publish.',
+              },
+            },
+            { name: 'name', label: 'Name', type: 'text', required: true, maxLength: 80 },
+            {
+              name: 'department',
+              label: 'Department',
+              type: 'text',
+              maxLength: 120,
+              admin: { description: 'For example: Department of Geology.' },
+            },
+            {
+              name: 'year',
+              label: 'Year',
+              type: 'number',
+              min: ALUMNI_WORKS.minYear,
+              max: ALUMNI_WORKS.maxYear,
+              admin: { step: 1, description: 'The year of graduation or of the thesis.' },
+            },
+            {
+              name: 'title',
+              label: 'Thesis or research title',
+              type: 'text',
+              required: true,
+              maxLength: 200,
+              admin: { description: 'The headline of the card.' },
+            },
+            {
+              name: 'summary',
+              label: 'One-sentence summary',
+              type: 'textarea',
+              maxLength: 300,
+            },
+            {
+              name: 'link',
+              label: 'Link to the full text',
+              type: 'text',
+              maxLength: 500,
+              validate: portalHrefValidate,
+              admin: {
+                description:
+                  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). It becomes the "Read the full work" button on the work’s own page. Leave empty if there is none.',
+              },
+            },
+            {
+              name: 'abstract',
+              label: 'Abstract',
+              type: 'array',
+              labels: { singular: 'Paragraph', plural: 'Paragraphs' },
+              maxRows: ALUMNI_WORKS.abstractMax,
+              admin: {
+                initCollapsed: true,
+                description: 'The abstract on the work’s own page, one paragraph per row, in order.',
+              },
+              fields: [{ name: 'text', label: 'Paragraph', type: 'textarea', required: true, maxLength: 2000 }],
+            },
+            {
+              name: 'keywords',
+              label: 'Keywords',
+              type: 'array',
+              labels: { singular: 'Keyword', plural: 'Keywords' },
+              maxRows: ALUMNI_WORKS.keywordsMax,
+              admin: { initCollapsed: true, description: 'Short keywords shown under the abstract.' },
+              fields: [{ name: 'word', label: 'Keyword', type: 'text', required: true, maxLength: 60 }],
+            },
+            {
+              name: 'slug',
+              label: 'Page address',
+              type: 'text',
+              maxLength: 80,
+              validate: alumniSlugValidate,
+              admin: {
+                description:
+                  'The last part of the work’s page address, /alumni/research/… Leave empty and it is made from the title when you save. Changing it changes the address.',
+              },
             },
           ],
         },

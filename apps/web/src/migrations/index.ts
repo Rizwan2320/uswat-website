@@ -24,6 +24,9 @@ import * as migration_20261128_100553_home_footer_topbar from './20261128_100553
 import * as migration_20261128_101050_people_profile_fields from './20261128_101050_people_profile_fields';
 import * as migration_20261128_103128_alumni_on_academic_pages from './20261128_103128_alumni_on_academic_pages';
 import * as migration_20261128_113232_home_navigation from './20261128_113232_home_navigation';
+import * as migration_20261129_020148_home_alumni from './20261129_020148_home_alumni';
+import * as migration_20261129_022751_home_alumni_pages from './20261129_022751_home_alumni_pages';
+import * as migration_20261129_111951_emergency_banner from './20261129_111951_emergency_banner';
 
 export const migrations = [
   {
@@ -154,6 +157,21 @@ export const migrations = [
   {
     up: migration_20261128_113232_home_navigation.up,
     down: migration_20261128_113232_home_navigation.down,
-    name: '20261128_113232_home_navigation'
+    name: '20261128_113232_home_navigation',
+  },
+  {
+    up: migration_20261129_020148_home_alumni.up,
+    down: migration_20261129_020148_home_alumni.down,
+    name: '20261129_020148_home_alumni',
+  },
+  {
+    up: migration_20261129_022751_home_alumni_pages.up,
+    down: migration_20261129_022751_home_alumni_pages.down,
+    name: '20261129_022751_home_alumni_pages',
+  },
+  {
+    up: migration_20261129_111951_emergency_banner.up,
+    down: migration_20261129_111951_emergency_banner.down,
+    name: '20261129_111951_emergency_banner'
   },
 ];

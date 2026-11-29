@@ -10,9 +10,9 @@ import type { SiteImage } from './types'
 export type AlumniWork = {
   slug: string
   name: string
-  /** Department and year, as printed under the name. */
+  /** Department and year, as printed under the name. Either may be empty when an editor left it out. */
   department: string
-  year: number
+  year: number | null
   /** The headline: the title of the thesis or research. */
   title: string
   /** One sentence for the card. */
@@ -75,5 +75,10 @@ export const alumniWorks: AlumniWork[] = [
 ]
 
 export const alumniWorkPath = '/alumni/research'
+/** The address of a work's own page. */
+export const alumniPagePath = (slug: string) => `${alumniWorkPath}/${encodeURIComponent(slug)}`
+/** "Department · year" as printed under a name; only what was entered. */
+export const alumniMeta = (w: Pick<AlumniWork, 'department' | 'year'>) =>
+  [w.department.trim(), w.year == null ? '' : String(w.year)].filter((x) => x !== '').join(' · ')
 export const alumniWorkHref = (w: Pick<AlumniWork, 'slug' | 'url'>) => w.url ?? `${alumniWorkPath}/${encodeURIComponent(w.slug)}`
 export const getAlumniWork = (slug: string) => alumniWorks.find((w) => w.slug === slug)

@@ -7,6 +7,7 @@
 import type { DateFieldValidation, TextFieldSingleValidation } from 'payload'
 import { date as baseDate, text } from 'payload/shared'
 
+import { ALUMNI_SLUG_RE } from '../utilities/alumniSlug'
 import { isSafeHref } from '../utilities/safeHref'
 import { mediaPublishProblem } from './mediaRules'
 import type { Actor } from './roles'
@@ -39,6 +40,8 @@ export const portalsCountValidate = (value: unknown): true | string => {
     : true
 }
 /** The header menu: 0 items keeps the standard menu, otherwise 3 to 12 (sub-links: up to 12 each). */
+/** The alumni works: how many an editor may enter (the first `onHome` also show on the landing page), the years that make sense, and the limits on the abstract and keywords of a work's own page. */
+export const ALUMNI_WORKS = { max: 30, onHome: 6, minYear: 1980, maxYear: 2100, abstractMax: 20, keywordsMax: 12 } as const
 export const NAV_ITEMS = { min: 3, max: 12 } as const
 export const NAV_CHILDREN = { max: 12 } as const
 export const NAV_ICONS = [
@@ -240,6 +243,49 @@ export function leadershipPhotoProblems(id: string | number | null, m: MediaLike
       message: `The Vice Chancellor’s photograph${name} ${problem.what}. Fix it in the Media library, then publish again.`,
     },
   ]
+}
+
+/** A work's address part is empty (made from its title on save) or lower-case letters, digits and single hyphens. */
+export const alumniSlugValidate: TextFieldSingleValidation = (value, options) => {
+  const base = text(value, options)
+  if (base !== true) return base
+  if (value == null || value === '') return true
+  return typeof value === 'string' && ALUMNI_SLUG_RE.test(value)
+    ? true
+    : 'Use lower-case letters, digits and single hyphens, for example landslide-risk-swat-valley. Leave it empty to make it from the title.'
+}
+
+/** The Media ids the alumni cards point at, in row order (null where a row has no photograph). */
+export function alumniPhotoIds(alumni: unknown): Array<string | number | null> {
+  const works = (alumni as { works?: unknown } | null | undefined)?.works
+  return Array.isArray(works) ? works.map((w) => idOf((w as { photo?: unknown })?.photo)) : []
+}
+
+/** Why an alumnus's photograph cannot be on the live home page. Same rule as the slides: alt text and rights recorded. */
+export function alumniPhotoProblems(
+  ids: Array<string | number | null>,
+  media: Map<string | number, MediaLike | null>,
+): Problem[] {
+  const out: Problem[] = []
+  ids.forEach((id, i) => {
+    const n = i + 1
+    const m = id == null ? null : (media.get(id) ?? null)
+    if (!m) {
+      out.push({
+        code: 'HOME_MEDIA_MISSING',
+        message: `Alumni card ${n} has no photograph, or its photograph was deleted.`,
+      })
+      return
+    }
+    const problem = mediaPublishProblem(m)
+    if (!problem) return
+    const name = typeof m.filename === 'string' ? ` (${m.filename})` : ''
+    out.push({
+      code: problem.code === 'MEDIA_ALT_MISSING' ? 'HOME_MEDIA_ALT' : 'HOME_MEDIA_RIGHTS',
+      message: `The photograph on alumni card ${n}${name} ${problem.what}. Fix it in the Media library, then publish again.`,
+    })
+  })
+  return out
 }
 
 /** A colour is empty (the standard one) or exactly #rrggbb. Runs for drafts too, so a typo is caught early. */

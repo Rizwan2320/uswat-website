@@ -657,6 +657,52 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Programmes they coordinate': 'وہ پروگرام جن کے وہ کوآرڈینیٹر ہیں',
   'For a programme coordinator: the programmes this person writes drafts for. They can edit only these programmes (not the department page, not other programmes) and send them to the head of the department. A head of department can pick only programmes of their own department. Leave empty for an Editor of a whole office.':
     'پروگرام کوآرڈینیٹر کے لیے: وہ پروگرام جن کے مسودے یہ شخص لکھتا ہے۔ وہ صرف انہی پروگراموں میں تبدیلی کر سکتے ہیں (شعبے کا صفحہ نہیں، دوسرے پروگرام نہیں) اور انہیں شعبے کے سربراہ کو بھیجتے ہیں۔ شعبے کا سربراہ صرف اپنے شعبے کے پروگرام چن سکتا ہے۔ پورے دفتر کے ایڈیٹر کے لیے خالی چھوڑ دیں۔',
+  // Home page content: Our Alumni
+  'Our Alumni': 'ہمارے سابق طلبہ',
+  Heading: 'عنوان',
+  'Leave empty to keep "Our Alumni".': 'خالی چھوڑیں تو "ہمارے سابق طلبہ" برقرار رہے گا۔',
+  'Sentence under the heading': 'عنوان کے نیچے جملہ',
+  'Leave empty to keep the standard sentence.': 'خالی چھوڑیں تو معیاری جملہ برقرار رہے گا۔',
+  'The "Our Alumni" cards on the home page and the page each card opens. Works you add here replace the sample works (and the Sample tag); with none, the samples stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.':
+    'ہوم پیج پر "ہمارے سابق طلبہ" کے کارڈ اور ہر کارڈ سے کھلنے والا صفحہ۔ یہاں شامل کردہ کام نمونے کے کاموں (اور نمونہ ٹیگ) کی جگہ لے لیتے ہیں؛ کوئی کام نہ ہو تو نمونے رہتے ہیں۔ صرف وہ فارغ التحصیل افراد شامل کریں جنہوں نے تحریری رضامندی دی ہو اور جن کا مقالہ یا تحقیق شعبے نے تصدیق کر دی ہو۔',
+  'Up to 30 works, in this order; drag to reorder. The first 6 are the cards on the home page. Every work has its own page (abstract, keywords, full text) and all of them are listed on the Alumni research page.':
+    'زیادہ سے زیادہ 30 کام، اسی ترتیب میں؛ ترتیب بدلنے کے لیے گھسیٹیں۔ پہلے 6 ہوم پیج کے کارڈ ہیں۔ ہر کام کا اپنا صفحہ ہے (خلاصہ، کلیدی الفاظ، مکمل متن) اور سب "سابق طلبہ کی تحقیق" کے صفحے پر درج ہیں۔',
+  'Link to the full text': 'مکمل متن کا لنک',
+  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). It becomes the "Read the full work" button on the work’s own page. Leave empty if there is none.':
+    'مکمل کام جہاں موجود ہے: ریپازیٹری، جریدہ یا پی ڈی ایف (https://…) یا اس سائٹ کا کوئی صفحہ (/…)۔ یہ کام کے اپنے صفحے پر "مکمل کام پڑھیں" کا بٹن بنتا ہے۔ نہ ہو تو خالی چھوڑیں۔',
+  Abstract: 'خلاصہ',
+  'The abstract on the work’s own page, one paragraph per row, in order.': 'کام کے اپنے صفحے پر خلاصہ، ہر قطار میں ایک پیراگراف، ترتیب سے۔',
+  Keywords: 'کلیدی الفاظ',
+  'Short keywords shown under the abstract.': 'خلاصے کے نیچے دکھائے جانے والے مختصر کلیدی الفاظ۔',
+  'Page address': 'صفحے کا پتہ',
+  'The last part of the work’s page address, /alumni/research/… Leave empty and it is made from the title when you save. Changing it changes the address.':
+    'کام کے صفحے کے پتے کا آخری حصہ، /alumni/research/… خالی چھوڑیں تو محفوظ کرتے وقت عنوان سے بن جاتا ہے۔ اسے بدلنے سے پتہ بدل جاتا ہے۔',
+  'Alumni cards': 'سابق طلبہ کے کارڈ',
+  'Alumni card': 'سابق طالب علم کا کارڈ',
+  'A portrait or landscape photograph. It needs alt text and a recorded rights status in the Media library before you can publish.':
+    'پورٹریٹ یا لینڈ سکیپ تصویر۔ شائع کرنے سے پہلے میڈیا لائبریری میں اس کا متبادل متن اور حقوق کی حیثیت درج ہونا ضروری ہے۔',
+  'For example: Department of Geology.': 'مثال کے طور پر: شعبۂ ارضیات۔',
+  'The year of graduation or of the thesis.': 'فراغت یا مقالے کا سال۔',
+  'Thesis or research title': 'مقالے یا تحقیق کا عنوان',
+  'The headline of the card.': 'کارڈ کی سرخی۔',
+  'One-sentence summary': 'ایک جملے کا خلاصہ',
+  // Emergency banner
+  'Emergency banner': 'ہنگامی بینر',
+  'Show the banner': 'بینر دکھائیں',
+  'Off by default. The banner shows on every page once this is on and the change is published.': 'پہلے سے بند ہوتا ہے۔ یہ آن ہو اور تبدیلی شائع ہو جائے تو بینر ہر صفحے پر نظر آتا ہے۔',
+  Kind: 'قسم',
+  'Notice is green, Warning is gold, Emergency is maroon. The word also appears on the banner. Colours are fixed so that a banner always reads the same way.':
+    'نوٹس سبز، انتباہ سنہری اور ہنگامی صورتِ حال عنابی ہے۔ یہی لفظ بینر پر بھی لکھا ہوتا ہے۔ رنگ مقرر ہیں تاکہ بینر ہمیشہ ایک ہی مفہوم دے۔',
+  Warning: 'انتباہ',
+  Emergency: 'ہنگامی صورتِ حال',
+  'Optional, in bold before the message. For example: Campus closed tomorrow.': 'اختیاری، پیغام سے پہلے موٹے حروف میں۔ مثال کے طور پر: کیمپس کل بند رہے گا۔',
+  'Required to publish while the banner is on. Keep it to a sentence or two.': 'بینر آن ہو تو شائع کرنے کے لیے ضروری ہے۔ ایک یا دو جملے رکھیں۔',
+  'Optional. For example: Read the notice.': 'اختیاری۔ مثال کے طور پر: نوٹس پڑھیں۔',
+  'Button link': 'بٹن کا لنک',
+  'A page on this site (/…) or an address (https://…). Needed if there is button text.': 'اس سائٹ کا کوئی صفحہ (/…) یا کوئی پتہ (https://…)۔ بٹن کا متن ہو تو ضروری ہے۔',
+  'Hide it after': 'اس کے بعد چھپا دیں',
+  'Optional. The banner hides itself after this time without anyone publishing again. Leave empty to keep it until you switch it off.':
+    'اختیاری۔ اس وقت کے بعد بینر خود چھپ جاتا ہے، دوبارہ شائع کرنے کی ضرورت نہیں۔ خالی چھوڑیں تو آپ کے بند کرنے تک رہے گا۔',
 }
 
 /**
