@@ -9,7 +9,7 @@ export const SEARCH_MAX = 80
 // Same set as the review rules: C0 and C1 controls and the bidirectional overrides, which can make text read differently from how it is stored.
 const CONTROL = /[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/
 
-export type FixedErrors = Partial<Record<'designationEn' | 'designationUr' | 'nameUr' | 'department' | 'source' | 'subject' | 'outcome' | 'confirm', 'required' | 'tooLong' | 'invalid' | 'tooShort'>>
+export type FixedErrors = Partial<Record<'designationEn' | 'designationUr' | 'nameUr' | 'department' | 'source' | 'subject' | 'outcome' | 'confirm', 'required' | 'tooLong' | 'invalid' | 'tooShort' | 'notListed'>>
 
 export const isSubjectId = (v: unknown): v is string => typeof v === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(v)
 

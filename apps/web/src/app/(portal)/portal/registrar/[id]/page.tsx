@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 
 import { COPY } from '@/modules/portal/copy'
+import { departmentsService } from '@/modules/portal/departments/wiring'
 import { readPublicPageStatus } from '@/modules/portal/bridge/wiring'
 import { LeaveForm, ResendButton } from '@/modules/portal/registrar/LeaveForm'
 import RegistrarForm from '@/modules/portal/registrar/RegistrarForm'
@@ -24,6 +25,8 @@ export default async function RegistrarPersonPage({ params }: { params: Promise<
     notFound()
   }
   const d = r.detail
+  const listed = await departmentsService('/portal/registrar').options()
+  const departments = listed.ok ? listed.options : []
   const sync = d.state === 'left' ? await readPublicPageStatus(d.subjectId).catch(() => null) : null
   const when = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
   return (
@@ -33,7 +36,7 @@ export default async function RegistrarPersonPage({ params }: { params: Promise<
       <p>{C.detailIntro}</p>
       <p className="hint">{d.email}</p>
       {d.state === 'left' ? null : (
-        <RegistrarForm subjectId={d.subjectId} fresh={fresh} holdsRole={d.holdsRole} initial={d.current ?? { designationEn: '', designationUr: null, nameUr: null, department: '' }} />
+        <RegistrarForm subjectId={d.subjectId} fresh={fresh} holdsRole={d.holdsRole} departments={departments} initial={d.current ?? { designationEn: '', designationUr: null, nameUr: null, department: '' }} />
       )}
       {d.state === 'left' && d.departure ? (
         <section className="portal-card" aria-labelledby="left-title" data-testid="left-card">

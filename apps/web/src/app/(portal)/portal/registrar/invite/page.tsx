@@ -21,13 +21,14 @@ export default async function InvitePage() {
     if (r.error === 'session') redirect('/portal/sign-in?reason=expired')
     notFound()
   }
+  const listed = await inviteService('/portal/registrar').departments()
   const when = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
   return (
     <Shell email={email} wide>
       <p><Link className="portal-link" href="/portal/registrar">{I.back}</Link></p>
       <h1>{I.title} <span className="portal-sample">{C.sampleBadge}</span></h1>
       <p>{I.intro}</p>
-      <InviteForm fresh={fresh} />
+      <InviteForm fresh={fresh} departments={listed.ok ? listed.options : []} />
       <section aria-labelledby="invites-title">
         <h2 id="invites-title">{I.listTitle}</h2>
         {r.items.length === 0 ? (

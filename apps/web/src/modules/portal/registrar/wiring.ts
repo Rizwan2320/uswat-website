@@ -2,6 +2,7 @@
 import { readPortalConfig } from '../../identity/config'
 import { getIdentityPool } from '../../identity/db'
 import { createPgInvitationStore } from '../../identity/invitations'
+import { createPgDepartmentStore } from '../departments/pgStore'
 import { demoMailer } from '../mail/demoMailer'
 import { strongVerifier } from '../server'
 import { createInviteService } from './invite'
@@ -11,7 +12,8 @@ import { createRegistrarService } from './service'
 export function registrarService(path: string) {
   const config = readPortalConfig(process.env)
   if (!config.enabled) throw new Error('portal disabled')
-  return createRegistrarService({ store: createPgRegistrarStore(getIdentityPool(config.databaseUrl)), getVerifier: () => strongVerifier(path) })
+  const pool = getIdentityPool(config.databaseUrl)
+  return createRegistrarService({ store: createPgRegistrarStore(pool), departments: createPgDepartmentStore(pool), getVerifier: () => strongVerifier(path) })
 }
 
 /** The invitation service for pages and actions: the Registrar from the session, the portal's own origin, and the mailer in use. */
@@ -20,7 +22,7 @@ export function inviteService(path: string) {
   if (!config.enabled) throw new Error('portal disabled')
   const pool = getIdentityPool(config.databaseUrl)
   const store = createPgRegistrarStore(pool)
-  return createInviteService({ isVerifier: (id) => store.isVerifier(id), getVerifier: () => strongVerifier(path), invitations: createPgInvitationStore(pool), mailer: demoMailer, origin: config.origin })
+  return createInviteService({ isVerifier: (id) => store.isVerifier(id), getVerifier: () => strongVerifier(path), invitations: createPgInvitationStore(pool), departments: createPgDepartmentStore(pool), mailer: demoMailer, origin: config.origin })
 }
 
 /** True when the signed-in account may use the Registrar screen; used to show the link. Needs a registered passkey. */
