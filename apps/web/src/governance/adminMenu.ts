@@ -19,6 +19,18 @@ export const hiddenFromEditors = ({ user }: { user?: unknown }): boolean => {
 }
 
 /**
+ * The emergency banner is published by approvers and above, so unlike the home page it is in the menu of
+ * heads of offices (approvers) too; editors, contributors and coordinators do not see it. Tidiness, not security.
+ */
+export const BANNER_MENU_ROLES: readonly Role[] = ['platformAdmin', 'siteManager', 'approver', 'auditor']
+
+export const bannerHidden = ({ user }: { user?: unknown }): boolean => {
+  if (!user) return true
+  const actor = actorFromUser(user as { id: string | number; role?: unknown })
+  return actor.kind !== 'user' || !BANNER_MENU_ROLES.includes(actor.role)
+}
+
+/**
  * Users is the one settings area a head of an office also sees (slice 3hod): scoped to their own team
  * by the collection's access rule, so the screen is theirs, not the whole staff directory.
  */

@@ -51,6 +51,11 @@ export const GLOBAL_ACCESS: Record<string, NonNullable<GlobalConfig['access']>> 
     update: roles('platformAdmin', 'siteManager', 'approver', 'editor'),
     readVersions: roles('platformAdmin', 'siteManager', 'approver', 'editor', 'auditor'),
   },
+  // Same roles as the home page: editors save drafts, the publish step is gated in the global's hook.
+  'emergency-banner': {
+    update: roles('platformAdmin', 'siteManager', 'approver', 'editor'),
+    readVersions: roles('platformAdmin', 'siteManager', 'approver', 'editor', 'auditor'),
+  },
   // Written by Payload on every job run (the lifecycle sweep); operators may read it.
   'payload-jobs-stats': { read: admins, update: nobody },
 }
