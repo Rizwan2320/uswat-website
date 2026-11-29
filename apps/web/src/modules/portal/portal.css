@@ -21,7 +21,7 @@
 .portal-btn.secondary { background: transparent; color: var(--forest); }
 .portal-btn.danger { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 .portal-btn.danger:hover { background: var(--maroon-deep); }
-.portal-table-wrap { overflow-x: auto; }
+.portal-table-wrap { position: relative; overflow-x: auto; }
 .portal-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .portal-table th, .portal-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--ivory-deep); vertical-align: top; }
 .portal-table th { font-family: var(--stack-nav); color: var(--forest); }
