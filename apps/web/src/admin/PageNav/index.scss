@@ -43,3 +43,27 @@
     display: none;
   }
 }
+
+/*
+ * A head of department has the department's news, notices, events, media, tags, team and people. The central
+ * offices' own lists (site pages, jobs, tenders, merit lists, colleges, the contact directory, faculties, offices,
+ * campuses) are not theirs. Menu entries only: access is unchanged, and an office head who has no department page
+ * (the Registrar, say) has no `data-head` and keeps them all. A group left empty goes with them.
+ */
+$head-hidden: pages, affiliated-colleges, contact-directory, merit-lists, jobs, tenders, faculties, offices, campuses;
+$head-not-hidden: '';
+@each $slug in $head-hidden {
+  $head-not-hidden: $head-not-hidden + ':not([href$="/collections/#{$slug}"])';
+}
+
+.nav:has(.page-nav[data-head]) {
+  @each $slug in $head-hidden {
+    a[href$='/collections/#{$slug}'] {
+      display: none;
+    }
+  }
+
+  .nav-group:not(:has(a#{$head-not-hidden}:not([href$='/collections/departments']):not([href$='/collections/programmes']))) {
+    display: none;
+  }
+}

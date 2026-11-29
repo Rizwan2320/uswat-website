@@ -1,0 +1,37 @@
+[
+  {
+    "id": "M1 with a key set the screen says the invitation was emailed and shows no message",
+    "ok": true,
+    "note": "The invitation was sent to nadia.sample@example.invalid."
+  },
+  {
+    "id": "M2 no link is anywhere on the page",
+    "ok": true,
+    "note": "token absent from the page"
+  },
+  {
+    "id": "M3 the service received one message, to the right person, from the test sender, with the bearer key and the link",
+    "ok": true,
+    "note": "1 message; from onboarding@resend.dev"
+  },
+  {
+    "id": "M4 the row says the invitation was sent, and holds no token",
+    "ok": true,
+    "note": "delivery = sent"
+  },
+  {
+    "id": "M5 the emailed link opens the claim page with the person’s name",
+    "ok": true,
+    "note": "claim page"
+  },
+  {
+    "id": "M6 when the service refuses, the Registrar is shown the message with the link instead",
+    "ok": true,
+    "note": "copy screen shown"
+  },
+  {
+    "id": "M7 the refused invitation is not lost: the row exists and says it was shown",
+    "ok": true,
+    "note": "delivery = shown"
+  }
+]

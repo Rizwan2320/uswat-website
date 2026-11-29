@@ -48,7 +48,12 @@ describe('the link to my own page at the top of the menu (slice 3as)', () => {
 
   it('is a labelled navigation region with a real link for each page', () => {
     const html = render({ links: [link()], desk: 'head' })
-    expect(html).toContain('<nav class="page-nav" aria-label="Your department page">')
+    expect(html).toContain('<nav class="page-nav" aria-label="Your department page" data-head="department">')
     expect(html).toMatch(/<a class="nav__link page-nav__link" href="[^"]+">/)
+  })
+
+  it('marks only a head of department, so the style rule that tidies the menu reaches nobody else', () => {
+    expect(render({ links: [link()], desk: 'head' })).toContain('data-head="department"')
+    expect(render({ links: [link()], desk: 'coordinator' })).not.toContain('data-head')
   })
 })

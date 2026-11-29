@@ -21,7 +21,7 @@
 .portal-btn.secondary { background: transparent; color: var(--forest); }
 .portal-btn.danger { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 .portal-btn.danger:hover { background: var(--maroon-deep); }
-.portal-table-wrap { overflow-x: auto; }
+.portal-table-wrap { position: relative; overflow-x: auto; }
 .portal-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .portal-table th, .portal-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--ivory-deep); vertical-align: top; }
 .portal-table th { font-family: var(--stack-nav); color: var(--forest); }
@@ -257,7 +257,7 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 @media (max-width: 700px) { [data-testid='grant-form'] { grid-template-columns: minmax(0, 1fr); } }
 
 /* Registrar's office (FP-V) */
-.portal-form-grid { display: grid; gap: 0 18px; grid-template-columns: minmax(0, 1fr); }
+.portal-form-grid { display: grid; gap: 0 18px; align-items: start; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 760px) { .portal-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .portal-search { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: end; max-width: 640px; }
 .portal-search .portal-field { flex: 1 1 280px; }

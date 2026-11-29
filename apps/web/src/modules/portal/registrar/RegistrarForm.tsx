@@ -11,7 +11,7 @@ import type { FixedValues } from './types'
 const C = COPY.registrar
 
 /** Collects the four values and the source note. The server decides everything; this only shows the answer. */
-export default function RegistrarForm({ subjectId, initial, fresh, holdsRole }: { subjectId: string; initial: FixedValues; fresh: boolean; holdsRole: boolean }) {
+export default function RegistrarForm({ subjectId, initial, fresh, holdsRole, departments }: { subjectId: string; initial: FixedValues; fresh: boolean; holdsRole: boolean; departments: { name: string; sample: boolean }[] }) {
   const uid = useId()
   const router = useRouter()
   const [v, setV] = useState({ designationEn: initial.designationEn, designationUr: initial.designationUr ?? '', nameUr: initial.nameUr ?? '', department: initial.department, source: '' })
@@ -55,6 +55,23 @@ export default function RegistrarForm({ subjectId, initial, fresh, holdsRole }: 
     )
   }
 
+  const departmentField = () => {
+    const id = `${uid}-department`
+    const err = errors.department
+    const listed = departments.some((d) => d.name.toLowerCase() === v.department.toLowerCase())
+    return (
+      <div className="portal-field">
+        <label htmlFor={id}>{C.department}</label>
+        <select id={id} name="department" value={v.department} onChange={set('department')} disabled={holdsRole} aria-invalid={err ? true : undefined} aria-describedby={err ? `${id}-err` : undefined} data-testid="department">
+          <option value="">{C.chooseDepartment}</option>
+          {v.department && !listed ? <option value={v.department}>{C.unlistedCurrent(v.department)}</option> : null}
+          {departments.map((d) => <option key={d.name} value={d.name}>{d.sample ? `${d.name} (${C.sampleBadge})` : d.name}</option>)}
+        </select>
+        {err ? <span id={`${id}-err`} className="field-error" data-testid="department-error">{C.fieldErrors[err] ?? C.fieldErrors.invalid}</span> : null}
+      </div>
+    )
+  }
+
   return (
     <form className="portal-card" onSubmit={(e) => { e.preventDefault(); submit() }} noValidate data-testid="registrar-form">
       {fresh ? null : (
@@ -69,7 +86,7 @@ export default function RegistrarForm({ subjectId, initial, fresh, holdsRole }: 
         {field('designationEn', C.designationEn, { max: NAME_MAX })}
         {field('designationUr', C.designationUr, { max: NAME_MAX, rtl: true })}
         {field('nameUr', C.nameUr, { max: NAME_MAX, rtl: true })}
-        {field('department', C.department, { max: 80, disabled: holdsRole })}
+        {departmentField()}
       </div>
       {field('source', C.source, { hint: C.sourceHint, max: SOURCE_MAX, area: true })}
       <div className="portal-actions">

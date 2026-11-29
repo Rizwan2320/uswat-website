@@ -1,0 +1,53 @@
+/* The top of the account form: which page this account opens (slice 3av). */
+.account-for {
+  --af-accent: var(--forest, #003b17);
+  margin: 0 0 calc(var(--base) * 1);
+  padding: calc(var(--base) * 0.75) var(--base);
+  border: 1px solid var(--theme-elevation-150);
+  border-inline-start: 6px solid var(--af-accent);
+  background: var(--theme-elevation-50);
+
+  p {
+    margin: 0 0 0.35rem;
+  }
+
+  &__creating {
+    color: var(--theme-elevation-700);
+  }
+
+  &__kind {
+    font-family: var(--admin-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--af-accent);
+  }
+
+  &__opens {
+    font-weight: 600;
+  }
+
+  &__meta {
+    color: var(--theme-elevation-600);
+    font-size: 0.9rem;
+  }
+
+  &__problem,
+  &__problems {
+    color: var(--theme-error-700, #8a1c1c);
+  }
+
+  &__problems {
+    margin: 0.35rem 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  &__steps-title {
+    margin-top: 0.75rem;
+    font-weight: 600;
+  }
+
+  &__steps {
+    margin: 0;
+    padding-inline-start: 1.4rem;
+  }
+}

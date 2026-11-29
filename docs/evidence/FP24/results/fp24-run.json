@@ -1,0 +1,112 @@
+[
+  {
+    "id": "D1 the invite screen offers a choice of 27 listed departments and no free text",
+    "ok": true,
+    "note": "28 options (1 prompt + 27); Sample label on the invented one"
+  },
+  {
+    "id": "D2 choosing a department with no head says the Registrar’s office will confirm",
+    "ok": true,
+    "note": "hint shown"
+  },
+  {
+    "id": "D3 after the invitation the Registrar is told this department has no head",
+    "ok": true,
+    "note": "notice shown"
+  },
+  {
+    "id": "D4 the stored department is the listed name",
+    "ok": true,
+    "note": "Physics"
+  },
+  {
+    "id": "D5 the Registrar’s home shows the confirm tile",
+    "ok": true,
+    "note": "tile present"
+  },
+  {
+    "id": "D6 the Registrar sees Nadia with the department and the fallback tag",
+    "ok": true,
+    "note": "Dr Nadia Sample Department Physics Invited address nadia.sample@example.invalid Claimed 29 Nov 2026, 12:11 UTC No active head: the Registrar"
+  },
+  {
+    "id": "D7 the log says the Registrar decided as fallback",
+    "ok": true,
+    "note": "fallback = true"
+  },
+  {
+    "id": "D8 Nadia is let in",
+    "ok": true,
+    "note": "/portal/profile"
+  },
+  {
+    "id": "D9 the Departments screen lists 27 departments and Physics has no active head",
+    "ok": true,
+    "note": "27 rows"
+  },
+  {
+    "id": "D10 the Registrar makes the lead head of Physics, and it is logged",
+    "ok": true,
+    "note": "one role_change row"
+  },
+  {
+    "id": "D11 Physics now shows its head",
+    "ok": true,
+    "note": "head listed"
+  },
+  {
+    "id": "D12 the invite screen no longer warns about Physics",
+    "ok": true,
+    "note": "no hint"
+  },
+  {
+    "id": "D13 no \"no head\" notice this time",
+    "ok": true,
+    "note": "no notice"
+  },
+  {
+    "id": "D14 the Registrar no longer sees Omar, because Physics has a head",
+    "ok": true,
+    "note": "not listed"
+  },
+  {
+    "id": "D15 the head sees Omar, with no fallback tag",
+    "ok": true,
+    "note": "listed, plain"
+  },
+  {
+    "id": "D16 the log says the head decided, not the fallback",
+    "ok": true,
+    "note": "fallback = false"
+  },
+  {
+    "id": "D17 the head’s department page lists Nadia, Omar and themselves, and nobody from another department",
+    "ok": true,
+    "note": "Dr Lead Sample Account Active Roles Head of department Dr Nadia Sample Account Active Roles None Dr Omar Sample Account Active Roles None"
+  },
+  {
+    "id": "D18 the head cannot open the Registrar’s Departments screen",
+    "ok": true,
+    "note": "HTTP 404"
+  },
+  {
+    "id": "D19 the person form shows the department as a list",
+    "ok": true,
+    "note": "select, current Physics"
+  },
+  {
+    "id": "D20 phone width: /portal/registrar/departments does not scroll sideways",
+    "ok": true,
+    "note": "scrollWidth <= clientWidth at 390 px"
+  },
+  {
+    "id": "D20 phone width: /portal/registrar/departments/physics does not scroll sideways",
+    "ok": true,
+    "note": "scrollWidth <= clientWidth at 390 px"
+  },
+  {
+    "id": "D20 phone width: /portal/registrar/invite does not scroll sideways",
+    "ok": true,
+    "note": "scrollWidth <= clientWidth at 390 px"
+  }
+]

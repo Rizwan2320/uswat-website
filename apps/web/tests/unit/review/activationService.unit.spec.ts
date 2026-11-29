@@ -6,6 +6,7 @@ import type { ActivationOutcome, ActivationStore } from '@/modules/portal/activa
 
 const store = (outcome: ActivationOutcome = 'ok', head = true) => ({
   isHead: vi.fn(async () => head),
+  canConfirm: vi.fn(async () => head),
   listPending: vi.fn(async () => []),
   decide: vi.fn(async () => outcome),
 }) satisfies ActivationStore

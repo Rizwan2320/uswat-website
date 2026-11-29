@@ -15,3 +15,10 @@ export async function isHeadAccount(userId: string): Promise<boolean> {
   if (!config.enabled) return false
   return createPgActivationStore(getIdentityPool(config.databaseUrl)).isHead(userId).catch(() => false)
 }
+
+/** Whether the account has any confirming to do: a head of department, or the Registrar's office (fallback). */
+export async function canConfirmAccounts(userId: string): Promise<boolean> {
+  const config = readPortalConfig(process.env)
+  if (!config.enabled) return false
+  return createPgActivationStore(getIdentityPool(config.databaseUrl)).canConfirm(userId).catch(() => false)
+}
