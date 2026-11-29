@@ -1365,3 +1365,10 @@ Branch `fp/portal-bridge`. Brief `docs/briefs/fp20-portal-public-bridge.md`, ADR
 - **The five failures (pre-existing, for whoever owns those specs):** `frontend` homepage expects the old template title; `shell` /posts and /search assert the body font contains "Inter" (the site uses Lato); `shell` on two 404 paths counts two footers, the second being the dev error overlay (same with my change stashed).
 - **Not run:** `legacy-redirects` (it floods the dev server and was killed for memory; run it against a production build), admin and role specs (write data), visual snapshots, production build, a preview of this fix.
 - **Still unbuilt on purpose:** the Institute of Cultural Heritage, Tourism and Hospitality page (an address the lead redirects), Faculty of Life Sciences (no source lists its departments), the Shangla computer page (contradictory source), and separate MS/MPhil/PhD pages (no department has supplied content).
+
+## New pull request for the work after #116 (2026-11-29, branch `p4/real-departments`, agent 4)
+- PR #116 was merged on 21 November. The 15 commits after it (one-photograph hero on every department, programme and office page, eleven programme pages, the postgraduate section and listing page, the shared page header, the breadcrumb fix) had no pull request, and the address `uswat-website.vercel.app` showed `main`, so the owner saw the old design.
+- I merged `main` into the branch so the pull request has no conflicts. One code conflict (`RichDepartmentPage.tsx`): kept main's `alumniCards` code and my postgraduate line. STATUS and predictions: both sides kept.
+- **Repaired on main:** the `A4-z18` row in `docs/predictions.md` was cut off at 2,540 characters with the `HOME-LEADERSHIP-a` row glued on. The full row is restored and the other row is back on its own line, unchanged.
+- **Checks run on the merged tree:** typecheck clean, 1371 unit tests pass. Not run: e2e, production build, a preview of the merge commit.
+- **Left alone:** other prediction ids repeated on main (for example `P3ad-a`, `FP17-a`) and a repeated `P3 slice 3p` heading in this file; they are not mine.
