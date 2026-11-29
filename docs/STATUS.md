@@ -1262,3 +1262,11 @@ Branch `fp/portal-bridge`. Brief `docs/briefs/fp20-portal-public-bridge.md`, ADR
 - **Checks run:** tsc, eslint (0 errors), 2142 integration tests, build, 12 visual checks; a six-card section with plain cards looked at by hand (desktop and phone width). Not run: a publish or an upload from the production admin.
 - **Limit:** the research list (`/alumni/research`) and each work's own page still read the sample file, so a card needs a link to where its work lives. Real work pages need their own records (a later step, CMS lane).
 - **Next:** the emergency banner; then the owner-side items (Students figure, real address, Urdu text for admin-entered fields, the shared secret for the FP bridge in both Vercel projects).
+
+### Landing page from the admin, step 7b: a page for each alumni work (2026-11-29, prediction HOME-ALUMNI-b, brief `docs/briefs/home-alumni.md`)
+- **Owner request:** "when I click on an alumni work it redirects to its work in detail, so that can be editable."
+- **Done:** every card in "Our Alumni" opens the work's own page `/alumni/research/{slug}`, and that page is edited in the admin: abstract (paragraphs), keywords, the link to the full text (the "Read the full work" button) and the page address (made from the title on save, unique; a repeat gets -2). Up to 30 works; the first 6 are the cards on the home page, the Alumni research page lists all of them. "View all alumni research" is always shown. With nothing entered the three sample works and their pages are unchanged. Migration `20261129_022751_home_alumni_pages` (1 column on each card table, 4 new tables), additive.
+- **Checks run:** tsc, eslint (0 errors), 2148 integration tests, build, 12 visual checks, 3 alumni e2e; clicked through card, page, list and a 404 in a browser on a dev server over a filled test database. Not run: a publish or upload from the production admin; the refresh after a save and the on-demand render of a new slug on a production build.
+- **Production:** not filled on purpose (samples stay until real graduates are entered).
+- **Limits:** the sitemap's fixed list does not include entered works (main lane, later). A hand-typed bad page address is replaced, not refused. Changing a page address changes the link (old one gives 404).
+- **Next:** the emergency banner; then the owner-side items.
