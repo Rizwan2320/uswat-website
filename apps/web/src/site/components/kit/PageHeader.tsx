@@ -11,7 +11,7 @@ const NON_LATIN = /[\u0600-\u06FF]/
    headline) or an Urdu one drops that first line, and the hero shrinks a very long one. Exactly one per page; it renders the page's only h1. */
 export default function PageHeader({ title, lede, crumbs, children }: { title: string; lede?: string; crumbs?: Crumb[]; children?: ReactNode }) {
   return (
-    <HeroBanner hero={pageHero(title, undefined, title.length > 40 || NON_LATIN.test(title) ? '' : 'University of Swat')} crumbs={crumbs} lead={lede}>
+    <HeroBanner hero={pageHero(title, undefined, title.length > 40 || NON_LATIN.test(title) ? '' : 'University of Swat')} crumbs={crumbs} showCrumbs lead={lede}>
       {children}
     </HeroBanner>
   )

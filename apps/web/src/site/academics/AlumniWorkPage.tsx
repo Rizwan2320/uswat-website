@@ -16,6 +16,7 @@ export default function AlumniWorkPage({ work }: { work: AlumniWork }) {
     <div className={styles.root}>
       <HeroBanner
         hero={pageHero(work.headline, undefined, work.kind)}
+        showCrumbs
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Academics', href: '/academics' },

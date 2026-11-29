@@ -90,6 +90,7 @@ export function Band({
 export function HeroBanner({
   hero,
   crumbs = [],
+  showCrumbs = false,
   lead,
   facts,
   children,
@@ -99,6 +100,8 @@ export function HeroBanner({
 }: {
   hero: HeroSpec
   crumbs?: Crumb[]
+  /** Draw the trail above the hero. Default: the trail stays in the page for screen readers only (the department, programme and office pages). */
+  showCrumbs?: boolean
   lead?: string
   facts?: [string, string][]
   children?: ReactNode
@@ -108,6 +111,13 @@ export function HeroBanner({
 }) {
   return (
     <header className={`${styles.hb} ${stats?.length ? '' : styles.hbNoStrip}`}>
+      {showCrumbs && crumbs.length ? (
+        <div className={styles.bannerCrumbs}>
+          <div className="container">
+            <Breadcrumbs items={crumbs} tone="dark" />
+          </div>
+        </div>
+      ) : null}
       <div className={styles.hbBand}>
         <div className={styles.hbPhoto} aria-hidden="true">
           <SafeImage src={hero.photo.src} alt="" fill sizes="(max-width: 860px) 100vw, 62vw" priority className={styles.hbImg} />
@@ -168,7 +178,7 @@ export function HeroBanner({
           </div>
         </div>
       ) : null}
-      {crumbs.length ? (
+      {crumbs.length && !showCrumbs ? (
         <div className={`${styles.bannerCrumbs} ${styles.crumbsHidden}`}>
           <div className="container">
             <Breadcrumbs items={crumbs} tone="dark" />
