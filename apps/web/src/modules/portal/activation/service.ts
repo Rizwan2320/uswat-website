@@ -12,7 +12,7 @@ export function createActivationService(deps: { store: ActivationStore; getHead:
     async list(): Promise<PendingResult> {
       const me = await deps.getHead()
       if (!me) return { ok: false, error: 'session' }
-      if (!(await deps.store.isHead(me.id))) return { ok: false, error: 'unavailable' }
+      if (!(await deps.store.canConfirm(me.id))) return { ok: false, error: 'unavailable' }
       return { ok: true, items: await deps.store.listPending(me.id) }
     },
     async decide(input: unknown): Promise<ActivateResult> {
