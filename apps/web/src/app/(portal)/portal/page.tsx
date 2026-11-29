@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { readPortalConfig } from '@/modules/identity/config'
 import { getIdentityPool } from '@/modules/identity/db'
 import { COPY } from '@/modules/portal/copy'
-import { isHeadAccount } from '@/modules/portal/activation/wiring'
+import { canConfirmAccounts } from '@/modules/portal/activation/wiring'
+import { isDepartmentHead } from '@/modules/portal/departments/wiring'
 import { createSampleProfileStore } from '@/modules/portal/profile/sampleStore'
 import { isVerifierAccount } from '@/modules/portal/registrar/wiring'
 import { isReviewerAccount } from '@/modules/portal/review/wiring'
@@ -19,7 +20,8 @@ export const metadata = { title: COPY.home.title }
 export default async function PortalHome() {
   const { email, userId } = await requirePortalPage('/portal')
   const reviewer = userId ? await isReviewerAccount(userId) : false
-  const head = userId ? await isHeadAccount(userId) : false
+  const confirms = userId ? await canConfirmAccounts(userId) : false
+  const deptHead = userId ? await isDepartmentHead(userId) : false
   const registrar = userId ? await isVerifierAccount(userId) : false
   const config = readPortalConfig(process.env)
   // The person's own card. A read failure leaves the card out rather than breaking the page.
@@ -43,7 +45,8 @@ export default async function PortalHome() {
     { href: '/portal/security', label: COPY.home.securityLink, hint: T.security, icon: 'security' },
   ]
   const duties: Tile[] = [
-    ...(head ? [{ href: '/portal/activate', label: COPY.home.activateLink, hint: T.activate, icon: 'activate' } as Tile] : []),
+    ...(confirms ? [{ href: '/portal/activate', label: COPY.home.activateLink, hint: T.activate, icon: 'activate' } as Tile] : []),
+    ...(deptHead ? [{ href: '/portal/department', label: COPY.home.departmentLink, hint: T.department, icon: 'registrar' } as Tile] : []),
     ...(reviewer ? [{ href: '/portal/review', label: COPY.home.reviewLink, hint: T.review, icon: 'review' } as Tile] : []),
     ...(registrar ? [{ href: '/portal/registrar', label: COPY.home.registrarLink, hint: T.registrar, icon: 'registrar' } as Tile] : []),
   ]
