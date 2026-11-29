@@ -1,7 +1,8 @@
 import type { HeroContent, HeroSlide } from '../content/hero'
 import type { admissions as admissionsFile } from '../content/admissions'
-import type { Portal, SiteImage, Stat } from '../content/types'
-import type { HomeColours } from '../../governance/homePalette'
+import type { NavItem, Portal, SiteImage, Stat } from '../content/types'
+import { cleanHex, type HomeColours } from '../../governance/homePalette'
+import { isSafeHref } from '../../utilities/safeHref'
 
 /* Pure mapping from the published `home-content` global (the admin's "Home page content") to the shapes the
    home page reads. Nothing here opens the CMS, so unit tests can use it. A part that the global does not hold
@@ -23,7 +24,43 @@ type CtaDoc = {
   icon?: HeroSlide['primary']['icon'] | null
 }
 
+type LinkRow = { label?: string | null; href?: string | null }
+type NavRow = {
+  label?: string | null
+  href?: string | null
+  hideExplore?: boolean | null
+  children?: (LinkRow & { icon?: string | null })[] | null
+}
+
 export type HomeDoc = {
+  navigation?: {
+    barColour?: string | null
+    textColour?: string | null
+    accentColour?: string | null
+    applyLabel?: string | null
+    applyUrl?: string | null
+    items?: NavRow[] | null
+  } | null
+  topBar?: {
+    place?: string | null
+    established?: string | null
+    studentUrl?: string | null
+    facultyUrl?: string | null
+  } | null
+  footer?: {
+    tagline?: string | null
+    address?: string | null
+    phone?: string | null
+    phoneNote?: string | null
+    email?: string | null
+    facebook?: string | null
+    youtube?: string | null
+    linkedin?: string | null
+    tiktok?: string | null
+    mapUrl?: string | null
+    quickLinks?: LinkRow[] | null
+    usefulLinks?: LinkRow[] | null
+  } | null
   hero?: {
     eyebrow?: string | null
     lineOne?: string | null
@@ -125,6 +162,9 @@ export function toStats(doc: HomeDoc | null | undefined, fallback: Stat[]): Stat
 
 const filled = (v: string | null | undefined): v is string =>
   typeof v === 'string' && v.trim() !== ''
+/** A link the editor typed: used only when it is safe to put in an `href` (the admin checks it too, at publish). */
+const safe = (v: string | null | undefined, fallback: string): string =>
+  filled(v) && isSafeHref(v) ? v.trim() : fallback
 const ICONS: readonly Portal['icon'][] = ['book', 'badge', 'document', 'calendar', 'gear']
 
 export type AdmissionsData = {
@@ -254,4 +294,167 @@ export function toHeroContent(doc: HomeDoc | null | undefined, fallback: HeroCon
     ],
     sub: filled(h.sub) ? h.sub.trim() : fallback.sub,
   }
+}
+
+export type TopBarData = { place: string; established: string; studentUrl: string; facultyUrl: string }
+
+export type TopBarFallback = {
+  place: string
+  established: string
+  studentUrl: string
+  facultyUrl: string
+}
+
+/** The top bar. Each field the editor filled replaces the standard text or link; an empty one keeps it. */
+export function toTopBar(doc: HomeDoc | null | undefined, fallback: TopBarFallback): TopBarData {
+  const t = doc?.topBar
+  return {
+    place: filled(t?.place) ? t.place.trim() : fallback.place,
+    established: filled(t?.established) ? t.established.trim() : fallback.established,
+    studentUrl: safe(t?.studentUrl, fallback.studentUrl),
+    facultyUrl: safe(t?.facultyUrl, fallback.facultyUrl),
+  }
+}
+
+/**
+ * The number to dial for a telephone written the way people write it: 0946-730510 gives +92946730510, a number
+ * that starts with + keeps its country code, 00 becomes +. Anything else cannot be worked out: null.
+ */
+export function telHref(display: string): string | null {
+  const d = display.trim().replace(/[^\d+]/g, '')
+  if (d.startsWith('+') && d.length >= 8) return d
+  if (d.startsWith('00') && d.length >= 9) return `+${d.slice(2)}`
+  if (d.startsWith('0') && d.length >= 8) return `+92${d.slice(1)}`
+  return null
+}
+
+type FooterLink = { label: string; href: string }
+type SocialLink = { id: string; label: string; href: string }
+
+export type FooterFallback = {
+  tagline: string
+  address: { footerLine: string; sample: boolean }
+  phone: { display: string; tel: string; note: string }
+  email: string
+  social: readonly SocialLink[]
+  mapHref: string
+  quick: readonly FooterLink[]
+  useful: readonly FooterLink[]
+}
+
+export type FooterData = {
+  tagline: string
+  addressLine: string
+  addressSample: boolean
+  phone: { display: string; tel: string; note: string }
+  email: string
+  social: SocialLink[]
+  mapHref: string
+  quick: FooterLink[]
+  useful: FooterLink[]
+}
+
+const linkRows = (rows: LinkRow[] | null | undefined, fallback: readonly FooterLink[]): FooterLink[] => {
+  const out: FooterLink[] = []
+  for (const r of rows ?? []) {
+    if (filled(r.label) && filled(r.href) && isSafeHref(r.href))
+      out.push({ label: r.label.trim(), href: r.href.trim() })
+  }
+  return out.length > 0 ? out : [...fallback]
+}
+
+/**
+ * The footer. Each field the editor filled replaces the standard text or link; an empty one keeps it. An address
+ * the editor typed is the university's own and no longer carries the Sample tag. Link lists are complete rows only;
+ * with none, the standard list stays.
+ */
+export function toFooter(doc: HomeDoc | null | undefined, fallback: FooterFallback): FooterData {
+  const f = doc?.footer
+  const display = filled(f?.phone) ? f.phone.trim() : fallback.phone.display
+  const tel = filled(f?.phone) ? (telHref(f.phone) ?? fallback.phone.tel) : fallback.phone.tel
+  const own: Record<string, string | null | undefined> = {
+    facebook: f?.facebook,
+    youtube: f?.youtube,
+    linkedin: f?.linkedin,
+    tiktok: f?.tiktok,
+  }
+  return {
+    tagline: filled(f?.tagline) ? f.tagline.trim() : fallback.tagline,
+    addressLine: filled(f?.address) ? f.address.trim() : fallback.address.footerLine,
+    addressSample: filled(f?.address) ? false : fallback.address.sample,
+    phone: { display, tel, note: filled(f?.phoneNote) ? f.phoneNote.trim() : fallback.phone.note },
+    email: filled(f?.email) && /^[^\s@]+@[^\s@]+$/.test(f.email.trim()) ? f.email.trim() : fallback.email,
+    social: fallback.social.map((s) => {
+      const v = own[s.id]
+      return { id: s.id, label: s.label, href: safe(v, s.href) }
+    }),
+    mapHref: safe(f?.mapUrl, fallback.mapHref),
+    quick: linkRows(f?.quickLinks, fallback.quick),
+    useful: linkRows(f?.usefulLinks, fallback.useful),
+  }
+}
+
+/**
+ * The header menu. With at least one complete item the list in the admin IS the menu, in its order (so an item can
+ * be added, removed or moved); with none the standard menu stays. A row needs a text and a safe address. Sub-links
+ * are complete safe rows only; an item with none is a plain link. An address that does not start with / leaves the
+ * site and is marked external.
+ */
+export function toNav(doc: HomeDoc | null | undefined, fallback: readonly NavItem[]): NavItem[] {
+  const out: NavItem[] = []
+  for (const row of doc?.navigation?.items ?? []) {
+    if (!filled(row.label) || !filled(row.href) || !isSafeHref(row.href)) continue
+    const href = row.href.trim()
+    const children: NonNullable<NavItem['children']> = []
+    for (const c of row.children ?? []) {
+      if (!filled(c.label) || !filled(c.href) || !isSafeHref(c.href)) continue
+      const ch = c.href.trim()
+      const icon = /^[a-z]{3,12}$/.test(c.icon ?? '') ? (c.icon as string) : 'document' // unknown names draw a document
+      children.push({ label: c.label.trim(), href: ch, icon, ...(ch.startsWith('/') ? {} : { external: true }) })
+    }
+    out.push({
+      label: row.label.trim(),
+      href,
+      ...(href.startsWith('/') ? {} : { external: true }),
+      ...(children.length > 0 ? { children } : {}),
+      ...(children.length > 0 && row.hideExplore ? { noExplore: true } : {}),
+    })
+  }
+  return out.length > 0 ? out : [...fallback]
+}
+
+/** The Apply button in the bar: a filled text or address replaces the standard one. */
+export function toApply<T extends { label: string; href: string; external?: boolean }>(
+  doc: HomeDoc | null | undefined,
+  fallback: T,
+): { label: string; href: string; external: boolean } {
+  const n = doc?.navigation
+  const href = safe(n?.applyUrl, fallback.href)
+  return {
+    label: filled(n?.applyLabel) ? n.applyLabel.trim() : fallback.label,
+    href,
+    external: !href.startsWith('/'),
+  }
+}
+
+/**
+ * The menu bar colours as style variables, only for the colours that were chosen (anything but exactly #rrggbb is
+ * ignored). Hover shades come from the text colour over the bar colour; the dropdown panel takes the bar colour. Nothing is returned when nothing was chosen, so the standard
+ * look is untouched.
+ */
+export function navStyle(doc: HomeDoc | null | undefined): Record<string, string> | undefined {
+  const n = doc?.navigation
+  const bar = cleanHex(n?.barColour)
+  const text = cleanHex(n?.textColour)
+  const accent = cleanHex(n?.accentColour)
+  const out: Record<string, string> = {}
+  if (bar) out['--nav-bg'] = bar
+  if (text) {
+    out['--nav-text'] = text
+    // Shades are mixed over the bar colour, so light text on a dark bar gets a slightly lighter pill, not a white one.
+    out['--nav-hover'] = `color-mix(in srgb, ${text} 14%, ${bar ?? '#fff'})`
+    out['--nav-hover-strong'] = `color-mix(in srgb, ${text} 24%, ${bar ?? '#fff'})`
+  }
+  if (accent) out['--nav-accent'] = accent
+  return Object.keys(out).length > 0 ? out : undefined
 }

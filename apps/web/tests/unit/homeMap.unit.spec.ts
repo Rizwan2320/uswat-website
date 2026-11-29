@@ -3,15 +3,22 @@ import { describe, expect, it } from 'vitest'
 import { hero, heroSlides } from '../../src/site/content/hero'
 import { stats } from '../../src/site/content/stats'
 import { admissions } from '../../src/site/content/admissions'
+import { applyLink, nav } from '../../src/site/content/nav'
 import { portals } from '../../src/site/content/portals'
 import { leadership } from '../../src/site/content/leadership'
 import {
   toAdmissions,
   toHeroContent,
   toHeroSlides,
+  navStyle,
+  telHref,
+  toApply,
+  toNav,
+  toFooter,
   toLeadership,
   toPortals,
   toStats,
+  toTopBar,
   type HomeDoc,
 } from '../../src/site/home/homeMap'
 
@@ -281,5 +288,189 @@ describe('toHeroContent', () => {
       accent: 'Purpose',
     })
     expect(toHeroContent({ hero: { lineThree: 'and' } }, hero).lines[2]).toEqual({ text: 'and', accent: 'Relevance' })
+  })
+})
+
+const barFallback = { place: 'Swat, KP', established: 'Established in 2010', studentUrl: 'https://s.test/', facultyUrl: '/people' }
+const footFallback = {
+  tagline: 'The tagline',
+  address: { footerLine: 'Old street, Swat', sample: true },
+  phone: { display: '0946-730510', tel: '+92946730510', note: 'Office of the Vice Chancellor' },
+  email: 'webmaster@uswat.edu.pk',
+  social: [
+    { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/old/' },
+    { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/old' },
+  ],
+  mapHref: 'https://map.test/old',
+  quick: [{ label: 'About Us', href: '/about' }],
+  useful: [{ label: 'News', href: '/news' }],
+}
+
+describe('toTopBar', () => {
+  it('keeps the standard bar when nothing is entered', () => {
+    expect(toTopBar(null, barFallback)).toEqual(barFallback)
+    expect(toTopBar({ topBar: { place: ' ', studentUrl: '' } }, barFallback)).toEqual(barFallback)
+  })
+  it('replaces only what was filled, and never takes an unsafe link', () => {
+    const out = toTopBar(
+      { topBar: { place: ' Mingora ', studentUrl: 'javascript:alert(1)', facultyUrl: 'https://f.test/in' } },
+      barFallback,
+    )
+    expect(out).toEqual({ ...barFallback, place: 'Mingora', facultyUrl: 'https://f.test/in' })
+  })
+})
+
+describe('telHref', () => {
+  it('works out the number to dial', () => {
+    expect(telHref('0946-730510')).toBe('+92946730510')
+    expect(telHref('+92 946 730510')).toBe('+92946730510')
+    expect(telHref('0092 946 730510')).toBe('+92946730510')
+    expect(telHref('(0946) 730510')).toBe('+92946730510')
+  })
+  it('gives up on anything it cannot read', () => {
+    expect(telHref('call me')).toBeNull()
+    expect(telHref('12')).toBeNull()
+  })
+})
+
+describe('toFooter', () => {
+  it('keeps the standard footer, Sample tag included, when nothing is entered', () => {
+    const out = toFooter(null, footFallback)
+    expect(out.addressLine).toBe('Old street, Swat')
+    expect(out.addressSample).toBe(true)
+    expect(out.phone).toEqual(footFallback.phone)
+    expect(out.social).toEqual(footFallback.social)
+    expect(out.quick).toEqual(footFallback.quick)
+    expect(toFooter({ footer: { quickLinks: [{ label: '', href: '/x' }, { label: 'y', href: '' }] } }, footFallback).quick).toEqual(
+      footFallback.quick,
+    )
+  })
+  it('an address the editor typed loses the Sample tag', () => {
+    const out = toFooter({ footer: { address: ' Charbagh, Swat ' } }, footFallback)
+    expect(out.addressLine).toBe('Charbagh, Swat')
+    expect(out.addressSample).toBe(false)
+  })
+  it('a telephone gives its dialling link, and keeps the old one when it cannot be read', () => {
+    expect(toFooter({ footer: { phone: '0300-1234567' } }, footFallback).phone).toMatchObject({
+      display: '0300-1234567',
+      tel: '+923001234567',
+    })
+    expect(toFooter({ footer: { phone: 'abc' } }, footFallback).phone).toMatchObject({ display: 'abc', tel: '+92946730510' })
+  })
+  it('replaces the filled icons and links, ignores unsafe ones and a bad email', () => {
+    const out = toFooter(
+      { footer: { facebook: 'https://fb.test/new', youtube: 'javascript:x', mapUrl: 'https://m.test/new', email: 'not an email' } },
+      footFallback,
+    )
+    expect(out.social).toEqual([
+      { id: 'facebook', label: 'Facebook', href: 'https://fb.test/new' },
+      footFallback.social[1],
+    ])
+    expect(out.mapHref).toBe('https://m.test/new')
+    expect(out.email).toBe('webmaster@uswat.edu.pk')
+  })
+  it('takes complete safe link rows in order, and drops the rest', () => {
+    const out = toFooter(
+      {
+        footer: {
+          usefulLinks: [
+            { label: 'One', href: '/one' },
+            { label: 'Bad', href: 'javascript:x' },
+            { label: 'Two', href: 'https://two.test' },
+          ],
+        },
+      },
+      footFallback,
+    )
+    expect(out.useful).toEqual([
+      { label: 'One', href: '/one' },
+      { label: 'Two', href: 'https://two.test' },
+    ])
+  })
+})
+
+describe('toNav', () => {
+  it('keeps the standard menu when nothing complete is entered', () => {
+    expect(toNav(null, nav)).toEqual(nav)
+    expect(toNav({ navigation: { items: [] } }, nav)).toEqual(nav)
+    expect(toNav({ navigation: { items: [{ label: '', href: '/x' }, { label: 'y', href: 'javascript:alert(1)' }] } }, nav)).toEqual(nav)
+  })
+
+  it('the list in the admin is the whole menu, in its order', () => {
+    const out = toNav(
+      {
+        navigation: {
+          items: [
+            { label: 'Research', href: '/research' },
+            { label: 'Home', href: '/' },
+            { label: 'Library', href: 'https://lib.test/', children: [] },
+          ],
+        },
+      },
+      nav,
+    )
+    expect(out.map((i) => i.label)).toEqual(['Research', 'Home', 'Library'])
+    expect(out[0]!.external).toBeUndefined()
+    expect(out[2]).toEqual({ label: 'Library', href: 'https://lib.test/', external: true })
+  })
+
+  it('builds sub-links from complete safe rows, with an icon, and marks outside addresses external', () => {
+    const [item] = toNav(
+      {
+        navigation: {
+          items: [
+            {
+              label: 'About',
+              href: '/about',
+              hideExplore: true,
+              children: [
+                { label: 'One', href: '/one', icon: 'people' },
+                { label: 'Two', href: 'https://two.test', icon: 'Bad Icon' },
+                { label: 'Bad', href: 'javascript:x', icon: 'cap' },
+                { label: '', href: '/z' },
+              ],
+            },
+          ],
+        },
+      },
+      nav,
+    )
+    expect(item!.noExplore).toBe(true)
+    expect(item!.children).toEqual([
+      { label: 'One', href: '/one', icon: 'people' },
+      { label: 'Two', href: 'https://two.test', icon: 'document', external: true },
+    ])
+  })
+
+  it('an item with no sub-links is a plain link and ignores hideExplore', () => {
+    const [item] = toNav({ navigation: { items: [{ label: 'A', href: '/a', hideExplore: true, children: [] }] } }, nav)
+    expect(item).toEqual({ label: 'A', href: '/a' })
+  })
+})
+
+describe('toApply and navStyle', () => {
+  it('keeps the standard Apply button unless filled, and never takes an unsafe address', () => {
+    expect(toApply(null, applyLink)).toEqual({ label: applyLink.label, href: applyLink.href, external: true })
+    expect(toApply({ navigation: { applyLabel: ' Join us ', applyUrl: '/admissions' } }, applyLink)).toEqual({
+      label: 'Join us',
+      href: '/admissions',
+      external: false,
+    })
+    expect(toApply({ navigation: { applyUrl: 'javascript:alert(1)' } }, applyLink).href).toBe(applyLink.href)
+  })
+
+  it('emits no style when no colour is chosen, and only valid colours otherwise', () => {
+    expect(navStyle(null)).toBeUndefined()
+    expect(navStyle({ navigation: { barColour: '', textColour: 'red', accentColour: '#12' } })).toBeUndefined()
+    expect(navStyle({ navigation: { barColour: '#112233', accentColour: '#AABBCC', textColour: 'x' } })).toEqual({
+      '--nav-bg': '#112233',
+      '--nav-accent': '#aabbcc',
+    })
+    const withText = navStyle({ navigation: { textColour: '#003b17' } })!
+    expect(withText['--nav-text']).toBe('#003b17')
+    expect(withText['--nav-hover']).toBe('color-mix(in srgb, #003b17 14%, #fff)')
+    expect(navStyle({ navigation: { barColour: '#003b17', textColour: '#ffffff' } })!['--nav-hover']).toBe(
+      'color-mix(in srgb, #ffffff 14%, #003b17)',
+    )
   })
 })
