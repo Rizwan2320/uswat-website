@@ -19,6 +19,7 @@ import {
   type TeamDenial,
 } from '../../governance/teamAccess'
 
+import { bi } from '../../i18n/ur'
 import { coordinatorOfficeFromProgrammes } from './coordinatorOffice'
 
 const teamError = (d: TeamDenial) => new APIError(d.message, 403, { code: d.code }, true)
@@ -143,7 +144,12 @@ export const Users: CollectionConfig = {
   auth: true,
   fields: [
     // Says which page this account opens and fills the form from a dashboard button (slice 3av). Stores nothing.
-    { name: 'accountGuide', type: 'ui', admin: { components: { Field: '@/admin/AccountFor' } } },
+    {
+      name: 'accountGuide',
+      label: bi('Which page this account opens', 'یہ اکاؤنٹ کون سا صفحہ کھولتا ہے'),
+      type: 'ui',
+      admin: { components: { Field: '@/admin/AccountFor' } },
+    },
     { name: 'name', type: 'text' },
     {
       name: 'role',
