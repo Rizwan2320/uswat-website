@@ -188,6 +188,14 @@
   width: 8%;
   height: 70px;
 }
+/* no statistics strip (listing pages, the message page): the band needs no room for the overlap */
+.hbNoStrip {
+  padding-bottom: 0;
+}
+.hbNoStrip .hbBand {
+  padding-bottom: 8px;
+  min-height: clamp(300px, 24vw, 380px);
+}
 .hbPhoto {
   position: absolute;
   top: 0;

@@ -5,7 +5,7 @@ import type { Art, DepartmentProfile } from './types'
 /* What the one-photograph hero (`HeroBanner`) shows for a department or programme page. DCST sets its own (`heroBanner`: the laptop photograph);
    every other page uses the university's own campus photographs, because the other slide photographs are group portraits. */
 
-export type HeroSpec = { photo: Art; pre?: string; main?: string; accent: string; line: string }
+export type HeroSpec = { photo: Art; pre?: string; main?: string; accent: string; line?: string }
 
 const slide = (name: string): Art => {
   const s = images.heroSlides.find((x) => x.src.includes(name))
@@ -38,3 +38,6 @@ export function programmeHero(name: string, tagline: string, department: Departm
     line: department?.heroBanner?.line ?? tagline,
   }
 }
+
+/** The hero of a page that is not a department or programme (About, section landings, office pages, listings): "University of Swat" over the page name. */
+export const pageHero = (accent: string, line?: string, pre = 'University of Swat'): HeroSpec => ({ photo: DEFAULT_HERO_PHOTO, pre, accent, ...(line ? { line } : {}) })

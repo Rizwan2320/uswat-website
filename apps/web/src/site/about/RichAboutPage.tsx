@@ -1,5 +1,6 @@
 import styles from '../academics/Academics.module.css'
-import { Band, BannerHeader, Chips, Cta, IconCards, PictureCard, Prose, Hero, SectionNav, Stats } from '../academics/blocks'
+import { Band, Chips, Cta, HeroBanner, IconCards, PictureCard, Prose, SectionNav } from '../academics/blocks'
+import { DEFAULT_STRIP_PHOTO, pageHero } from '../academics/heroSpec'
 import { Sources, Story } from '../offices/blocks'
 import { officeHero } from '../offices/art'
 import { ADMINISTRATION_PATH, RESEARCH_PATH } from '../offices/landings'
@@ -20,17 +21,17 @@ export default function RichAboutPage() {
   ]
   return (
     <div className={styles.root}>
-      <BannerHeader banner={ABOUT.banner} crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
-      <Hero
-        art={ABOUT.hero}
-        badge="About"
+      <HeroBanner
+        hero={pageHero('About the University', ABOUT.motto)}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
         lead={ABOUT.lead}
         actions={[
           { label: 'Read the history', href: '#history' },
           { label: 'Vice Chancellor’s message', href: MESSAGE_PATH, ghost: true },
         ]}
+        stats={ABOUT.stats.map((st, i) => ({ ...st, icon: (['cap', 'users', 'globe', 'book'] as const)[i % 4] }))}
+        campus={DEFAULT_STRIP_PHOTO}
       />
-      <Stats items={ABOUT.stats} />
       <SectionNav items={nav} />
 
       <Band id="history" kicker="About" title="History">
