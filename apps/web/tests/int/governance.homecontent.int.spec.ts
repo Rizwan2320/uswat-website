@@ -199,11 +199,11 @@ describe('what must be true to publish', () => {
       }),
     ],
     [
-      'seven alumni cards',
+      'thirty-one alumni works',
       () => ({
         ...complete(),
         alumni: {
-          works: Array.from({ length: 7 }, (_, i) => ({ photo: m1, name: `Graduate ${i}`, title: 'A thesis' })),
+          works: Array.from({ length: 31 }, (_, i) => ({ photo: m1, name: `Graduate ${i}`, title: 'A thesis' })),
         },
       }),
     ],
@@ -268,6 +268,16 @@ describe('what must be true to publish', () => {
       expect(await can(() => draft(editor, make()))).toBe(true)
     },
   )
+
+  it('alumni page addresses are made on save: a typed bad one is replaced by one made from the title, and repeats get -2', async () => {
+    const work = (slug: string | null) => ({ photo: m1, name: 'A Graduate', title: 'A Fine Thesis', slug })
+    const out = (await publish(approver, {
+      ...complete(),
+      alumni: { works: [work('Not A Slug'), work(null), work('my-own-page')] },
+    })) as Home & { alumni?: { works?: Array<{ slug?: string }> } }
+    expect(out.alumni?.works?.map((w) => w.slug)).toEqual(['a-fine-thesis', 'a-fine-thesis-2', 'my-own-page'])
+    await publish(approver, complete()) // leave the shared row without alumni works
+  })
 
   it('no slides at all publishes: the site then keeps its standard photographs', async () => {
     const out = (await publish(approver, { ...complete(), slides: [] })) as Home
@@ -509,7 +519,7 @@ describe('telling the public site', () => {
     expect(
       vi.mocked(revalidateTag).mock.calls.filter((c) => c[0] === 'global_home-content'),
     ).toEqual([['global_home-content', 'max']])
-    expect(vi.mocked(revalidatePath).mock.calls).toEqual([['/']])
+    expect(vi.mocked(revalidatePath).mock.calls).toEqual([['/'], ['/alumni/research', 'layout']])
   })
 
   it('nothing is refreshed when the request switches it off', async () => {

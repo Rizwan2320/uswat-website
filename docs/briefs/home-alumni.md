@@ -5,8 +5,7 @@
 ## Objective
 - Admin, Globals, Home page content gains **Our Alumni**: a heading, the sentence under it, and up to 6 cards. Each card: photograph (upload), name, department, year, thesis or research title, one-sentence summary, optional link to the work.
 - Cards the editor enters replace the three sample cards entirely, so a sample is never shown next to a real graduate. They carry no Sample tag. With no usable card the samples and their tag stay.
-- A card with a link is one link (a page on this site, or https). A card without one is shown as a plain card, with no "Read the work" arrow.
-- The "View all alumni research" link goes to the sample research list, so it is shown only with the samples.
+- Follow-up 2026-11-29 (owner: "when I click on an alumni work it redirects to its work in detail, so that can be editable"): every card opens the work's own page, `/alumni/research/{slug}`, and that page is edited in the admin too: abstract (paragraphs), keywords, the link to the full text (the "Read the full work" button) and the page address (made from the title on save, unique). Up to 30 works; the first 6 are the cards on the home page, and the Alumni research page lists all of them. The "View all alumni research" link is always shown.
 
 ## Paths
 - CMS lane (one migration, additive and reversible): `globals/HomeContent/index.ts` (group `alumni`), `globals/HomeContent/hooks.ts`, `governance/homeContent.ts` (`ALUMNI_WORKS`, `alumniPhotoIds`, `alumniPhotoProblems`), `i18n/urWords.ts`.
@@ -18,7 +17,8 @@
 - A card with no usable photograph, name or title is left out, not patched with a sample.
 - Entered text is the university's own and carries no source line; the admin's version history records who changed it. Enter only graduates who agreed in writing and whose work the department confirmed (said in the field description).
 - Stored once, not per language; the home page reads the default language only.
-- Not covered: the research list page (`/alumni/research`) and each work's own page still read the sample file. Real works need their own record (a later step); until then give each card a link to where the work lives.
+- The research list and each work's page read the same entries (the samples when none are entered). A work added after the last build is rendered on its first visit and kept for five minutes; a save in the admin refreshes `/alumni/research`. The sitemap's fixed list does not include the entered works (a later step, main lane).
+- Migrations: `20261129_020148_home_alumni` (cards) and a second one for the page fields (slug, abstract, keywords).
 
 ## Tests and gate
 Unit (`toAlumni`): nothing entered keeps the samples; entered cards replace them in order, without the tag; incomplete rows are dropped; unsafe links are dropped; meta line with only a department, only a year, both. Integration: the getter returns the published cards and never the draft; clearing them returns the samples; publishing refuses a photo without alt text or rights and a bad link. Urdu coverage. Typecheck, lint, integration tests, build, 12 visual checks, and the filled section looked at once by hand.

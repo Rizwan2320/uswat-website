@@ -16,6 +16,7 @@ import {
   slideMediaProblems,
 } from '../../governance/homeContent'
 import { actorFromRequest } from '../../governance/roles'
+import { uniqueAlumniSlugs } from '../../utilities/alumniSlug'
 
 /** The cache tag the site's home getter must carry (the contract with the main agent). */
 export const HOME_TAG = 'global_home-content'
@@ -42,6 +43,14 @@ export const homeBeforeOperation: GlobalBeforeOperationHook = ({ args, operation
 
 /** Publishing is for reviewers; the pictures must be fit for a live page. Drafts pass freely. */
 export const homeBeforeChange: GlobalBeforeChangeHook = async ({ data, req }) => {
+  // Every alumni work gets its own, unique page address on every save (draft or published), so the card and the page agree.
+  const works = (data?.alumni as { works?: Array<{ slug?: string | null; title?: string | null; name?: string | null }> } | undefined)?.works
+  if (Array.isArray(works)) {
+    const slugs = uniqueAlumniSlugs(works)
+    works.forEach((w, i) => {
+      w.slug = slugs[i]!
+    })
+  }
   if (data?._status !== 'published') return data
 
   if (!mayPublishHome(actorFromRequest(req))) throw publishForbidden()
@@ -90,6 +99,7 @@ export function refreshHome(log: { error: (o: unknown, m?: string) => void }): v
   try {
     revalidateTag(HOME_TAG, 'max')
     revalidatePath('/')
+    revalidatePath('/alumni/research', 'layout')
   } catch (err) {
     log.error({ err }, 'Could not refresh the home page after a change')
   }

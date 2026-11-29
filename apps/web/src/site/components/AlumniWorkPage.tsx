@@ -1,6 +1,6 @@
 import { safeHref } from '@/utilities/safeHref'
 
-import { alumniWorkPath, type AlumniWork } from '../content/alumni'
+import { alumniMeta, alumniPagePath, alumniWorkPath, type AlumniWork } from '../content/alumni'
 import { SampleNote } from '../organisation/SamplePill'
 import { T } from './I18n'
 import { ArrowRightIcon } from './icons'
@@ -15,7 +15,7 @@ export function AlumniWorkPage({ work }: { work: AlumniWork }) {
   const fullText = safeHref(work.url)
   return (
     <>
-      <PageHeader title={work.title} lede={`${work.name} · ${work.department} · ${work.year}`} crumbs={crumbs(work.name)} />
+      <PageHeader title={work.title} lede={[work.name, alumniMeta(work)].filter(Boolean).join(' · ')} crumbs={crumbs(work.name)} />
       <article className="container">
         <div className={styles.page}>
           {work.sample ? <SampleNote /> : null}
@@ -26,17 +26,30 @@ export function AlumniWorkPage({ work }: { work: AlumniWork }) {
               </div>
               <figcaption>
                 <strong>{work.name}</strong>
-                <span>{work.department}</span>
-                <span>{work.year}</span>
+                {work.department ? <span>{work.department}</span> : null}
+                {work.year != null ? <span>{work.year}</span> : null}
               </figcaption>
             </figure>
             <div className={styles.text}>
-              <h2 className={styles.heading}><T k="Abstract" /></h2>
-              {work.abstract.map((p) => <p key={p}>{p}</p>)}
-              <h2 className={styles.heading}><T k="Keywords" /></h2>
-              <ul className={styles.keywords}>
-                {work.keywords.map((k) => <li key={k}>{k}</li>)}
-              </ul>
+              {work.abstract.length > 0 ? (
+                <>
+                  <h2 className={styles.heading}><T k="Abstract" /></h2>
+                  {work.abstract.map((p, i) => <p key={i}>{p}</p>)}
+                </>
+              ) : work.summary ? (
+                <>
+                  <h2 className={styles.heading}><T k="Abstract" /></h2>
+                  <p>{work.summary}</p>
+                </>
+              ) : null}
+              {work.keywords.length > 0 ? (
+                <>
+                  <h2 className={styles.heading}><T k="Keywords" /></h2>
+                  <ul className={styles.keywords}>
+                    {work.keywords.map((k, i) => <li key={i}>{k}</li>)}
+                  </ul>
+                </>
+              ) : null}
               <h2 className={styles.heading}><T k="Full text" /></h2>
               {fullText ? (
                 <p>
@@ -67,9 +80,9 @@ export function AlumniWorkList({ works }: { works: AlumniWork[] }) {
           <ul className={styles.list}>
             {works.map((w) => (
               <li key={w.slug}>
-                <a href={w.url ?? `${alumniWorkPath}/${encodeURIComponent(w.slug)}`}>
+                <a href={alumniPagePath(w.slug)}>
                   <strong>{w.title}</strong>
-                  <span>{w.name} · {w.department} · {w.year}</span>
+                  <span>{[w.name, alumniMeta(w)].filter(Boolean).join(' · ')}</span>
                 </a>
               </li>
             ))}

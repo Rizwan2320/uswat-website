@@ -3,6 +3,7 @@ import type { Access, GlobalConfig } from 'payload'
 import { hiddenFromEditors } from '../../governance/adminMenu'
 import {
   ALUMNI_WORKS,
+  alumniSlugValidate,
   dateUnlessSample,
   HOME_READ_ROLES,
   ICON_LABELS,
@@ -625,7 +626,7 @@ export const HomeContent: GlobalConfig = {
       type: 'group',
       admin: {
         description:
-          'The "Our Alumni" cards on the home page. Cards you add here replace the sample cards (and the Sample tag); with none, the sample cards stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.',
+          'The "Our Alumni" cards on the home page and the page each card opens. Works you add here replace the sample works (and the Sample tag); with none, the samples stay. Enter only graduates who have agreed in writing to be shown, with their thesis or research confirmed by the department.',
       },
       fields: [
         {
@@ -650,7 +651,7 @@ export const HomeContent: GlobalConfig = {
           maxRows: ALUMNI_WORKS.max,
           admin: {
             initCollapsed: true,
-            description: `Up to ${ALUMNI_WORKS.max} cards, shown in this order. Drag to reorder.`,
+            description: `Up to ${ALUMNI_WORKS.max} works, in this order; drag to reorder. The first ${ALUMNI_WORKS.onHome} are the cards on the home page. Every work has its own page (abstract, keywords, full text) and all of them are listed on the Alumni research page.`,
           },
           fields: [
             {
@@ -696,13 +697,45 @@ export const HomeContent: GlobalConfig = {
             },
             {
               name: 'link',
-              label: 'Link to the work',
+              label: 'Link to the full text',
               type: 'text',
               maxLength: 500,
               validate: portalHrefValidate,
               admin: {
                 description:
-                  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). Leave empty and the card is shown without a link.',
+                  'Where the full work lives: a repository, journal or PDF (https://…) or a page on this site (/…). It becomes the "Read the full work" button on the work’s own page. Leave empty if there is none.',
+              },
+            },
+            {
+              name: 'abstract',
+              label: 'Abstract',
+              type: 'array',
+              labels: { singular: 'Paragraph', plural: 'Paragraphs' },
+              maxRows: ALUMNI_WORKS.abstractMax,
+              admin: {
+                initCollapsed: true,
+                description: 'The abstract on the work’s own page, one paragraph per row, in order.',
+              },
+              fields: [{ name: 'text', label: 'Paragraph', type: 'textarea', required: true, maxLength: 2000 }],
+            },
+            {
+              name: 'keywords',
+              label: 'Keywords',
+              type: 'array',
+              labels: { singular: 'Keyword', plural: 'Keywords' },
+              maxRows: ALUMNI_WORKS.keywordsMax,
+              admin: { initCollapsed: true, description: 'Short keywords shown under the abstract.' },
+              fields: [{ name: 'word', label: 'Keyword', type: 'text', required: true, maxLength: 60 }],
+            },
+            {
+              name: 'slug',
+              label: 'Page address',
+              type: 'text',
+              maxLength: 80,
+              validate: alumniSlugValidate,
+              admin: {
+                description:
+                  'The last part of the work’s page address, /alumni/research/… Leave empty and it is made from the title when you save. Changing it changes the address.',
               },
             },
           ],
