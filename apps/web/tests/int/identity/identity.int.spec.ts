@@ -38,6 +38,8 @@ import { createPgCourseStore } from '@/modules/portal/courses/pgStore'
 import { LIMITS as COURSE_LIMITS } from '@/modules/portal/courses/rules'
 import type { CourseInput } from '@/modules/portal/courses/types'
 import { createPgReviewStore } from '@/modules/portal/review/pgStore'
+import { createInviteService } from '@/modules/portal/registrar/invite'
+import type { Mailer } from '@/modules/portal/mail/types'
 import { createPgRegistrarStore } from '@/modules/portal/registrar/pgStore'
 import { createRegistrarService, type VerifierSession } from '@/modules/portal/registrar/service'
 import { createPgActivationStore } from '@/modules/portal/activation/pgStore'
@@ -87,7 +89,7 @@ describe.skipIf(!DB)('identity schema migration', () => {
   it('applies, is idempotent, rolls back to nothing, and re-applies to an identical schema (up, down, up)', async () => {
     await migrateDown(DB!, {})
     const first = await migrateUp(DB!, {})
-    expect(first).toEqual(['0001_identity', '0002_session_assurance', '0003_recovery_attempt', '0004_signin_failure', '0005_step_up', '0006_session_shared', '0007_profile_draft', '0008_publication_candidate', '0009_course_taught', '0010_security_event', '0011_review_queue', '0012_claim_activation', '0013_delegation', '0014_notifications', '0015_profile_fixed', '0016_verifier', '0017_publication_intake', '0018_public_sync', '0019_departure'])
+    expect(first).toEqual(['0001_identity', '0002_session_assurance', '0003_recovery_attempt', '0004_signin_failure', '0005_step_up', '0006_session_shared', '0007_profile_draft', '0008_publication_candidate', '0009_course_taught', '0010_security_event', '0011_review_queue', '0012_claim_activation', '0013_delegation', '0014_notifications', '0015_profile_fixed', '0016_verifier', '0017_publication_intake', '0018_public_sync', '0019_departure', '0020_invitation_issue'])
     const a = await snapshot()
     expect(await migrateUp(DB!, {})).toEqual([])
     await migrateDown(DB!, {})
@@ -3606,6 +3608,106 @@ describe.skipIf(!DB)('Registrar’s office, the Verifier role (FP-V, AUTH-07), P
       expect(await service(v).open(p.id)).toMatchObject({ ok: true })
       await roles().revokeVerifier(v.email)
       expect(await service(v).save({ subjectId: p.id, ...values() })).toEqual({ ok: false, error: 'unavailable' })
+    })
+  })
+
+  describe('inviting from the Registrar screen (FP-23)', () => {
+    const uniqueRef = () => `inv-${Math.random().toString(36).slice(2, 10)}`
+    const person = (over: Record<string, unknown> = {}) => ({ recordRef: uniqueRef(), email: `${uniqueRef()}@example.invalid`, name: 'New Person', department: 'Dept R', ...over })
+    const invites = () => createPgInvitationStore(pool())
+    const inviter = (me: { id: string } | null, over: Partial<VerifierSession> = {}, mailer?: Mailer, at?: () => number) =>
+      createInviteService({
+        isVerifier: (id) => store().isVerifier(id),
+        getVerifier: async () => (me ? { id: me.id, fresh: true, hasPasskey: true, ...over } : null),
+        invitations: invites(),
+        mailer: mailer ?? { send: async () => ({ ok: false, reason: 'not-configured' }) },
+        origin: 'http://portal.test/',
+        now: at ?? (() => (tick += 1000)),
+      })
+    const rows = async (ref: string) => (await pool().query(`select i.*, row_to_json(i)::text as dump from "invitation" i where "recordRef" = $1 order by "createdAt"`, [ref])).rows
+
+    it('creates one invitation, returns the link once, and stores only the hash, who issued it and how it was passed on', async () => {
+      const v = await account('v', { verifier: true })
+      const p = person()
+      const r = await inviter(v).invite(p)
+      expect(r).toMatchObject({ ok: true, sent: false, to: p.email })
+      const link = (r as { link: string }).link
+      const token = link.split('/portal/claim/')[1]!
+      expect(link.startsWith('http://portal.test/portal/claim/')).toBe(true)
+      expect((r as { text: string }).text).toContain(link)
+      const [row] = await rows(p.recordRef)
+      expect(row.invitedBy).toBe(v.id)
+      expect(row.delivery).toBe('shown')
+      expect(row.dump).not.toContain(token)
+      expect(await invites().peek(token, tick)).toMatchObject({ recordRef: p.recordRef, email: p.email })
+    })
+    it('refuses a plain account, a stale passkey, no session, bad input, an existing account and a claimed record, writing nothing', async () => {
+      const v = await account('v', { verifier: true })
+      const plain = await account('plain')
+      const existing = await account('existing')
+      const p = person()
+      expect(await inviter(plain).invite(p)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await inviter(v, { hasPasskey: false }).invite(p)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await inviter(null).invite(p)).toEqual({ ok: false, error: 'session' })
+      expect(await inviter(v, { fresh: false }).invite(p)).toEqual({ ok: false, error: 'fresh' })
+      expect(await inviter(v).invite({ ...p, email: 'not-an-email' })).toEqual({ ok: false, error: 'invalid', field: 'email' })
+      expect(await inviter(v).invite({ ...p, recordRef: '../x' })).toEqual({ ok: false, error: 'invalid', field: 'record' })
+      expect(await inviter(v).invite({ ...p, email: existing.email.toUpperCase() })).toEqual({ ok: false, error: 'has-account' })
+      const claimed = person()
+      await pool().query(`insert into "invitation" ("tokenHash","recordRef","email","name","department","expiresAt","usedAt") values ($1,$2,$3,'X','D', now() + interval '1 day', now())`, ['a'.repeat(64), claimed.recordRef, 'old@example.invalid'])
+      expect(await inviter(v).invite(claimed)).toEqual({ ok: false, error: 'claimed' })
+      expect(await rows(p.recordRef)).toEqual([])
+      expect(await rows(claimed.recordRef)).toHaveLength(1)
+    })
+    it('inviting the same record again cancels the earlier link', async () => {
+      const v = await account('v', { verifier: true })
+      const p = person()
+      const first = (await inviter(v).invite(p)) as { link: string }
+      const second = (await inviter(v).invite({ ...p, email: `second-${p.email}` })) as { link: string }
+      expect(await invites().peek(first.link.split('/portal/claim/')[1]!, tick)).toBeNull()
+      expect(await invites().peek(second.link.split('/portal/claim/')[1]!, tick)).not.toBeNull()
+    })
+    it('a mailer that sends means the link is not returned, and the row says sent', async () => {
+      const v = await account('v', { verifier: true })
+      const sent: { to: string; text: string }[] = []
+      const p = person()
+      const r = await inviter(v, {}, { send: async (m) => (sent.push(m), { ok: true }) }).invite(p)
+      expect(r).toEqual({ ok: true, to: p.email, expiresAt: expect.any(Number), sent: true })
+      expect(JSON.stringify(r)).not.toContain('/portal/claim/')
+      expect(sent).toHaveLength(1)
+      expect(sent[0]!.to).toBe(p.email)
+      expect(sent[0]!.text).toContain('http://portal.test/portal/claim/')
+      expect((await rows(p.recordRef))[0].delivery).toBe('sent')
+    })
+    it('a mailer that throws is treated as not sent: the Registrar gets the link', async () => {
+      const v = await account('v', { verifier: true })
+      const p = person()
+      const r = await inviter(v, {}, { send: async () => { throw new Error('down') } }).invite(p)
+      expect(r).toMatchObject({ ok: true, sent: false })
+      expect((await rows(p.recordRef))[0].delivery).toBe('shown')
+    })
+    it('lists invitations with their state, and cancels only an open one', async () => {
+      const v = await account('v', { verifier: true })
+      const a = person(), b = person(), c = person()
+      await inviter(v).invite(a)
+      await inviter(v).invite(b)
+      await inviter(v).invite(c)
+      await pool().query(`update "invitation" set "usedAt" = now() where "recordRef" = $1`, [a.recordRef])
+      const list = async (at?: number) => ((await inviter(v, {}, undefined, at ? () => at : undefined).list()) as { items: { recordRef: string; state: string; delivery: string | null }[] }).items
+      const by = (items: { recordRef: string; state: string }[], ref: string) => items.find((i) => i.recordRef === ref)
+      expect(by(await list(), a.recordRef)).toMatchObject({ state: 'used', delivery: 'shown' })
+      expect(by(await list(), b.recordRef)?.state).toBe('open')
+      const bId = (await pool().query(`select "id" from "invitation" where "recordRef" = $1`, [b.recordRef])).rows[0].id as string
+      expect(await inviter(v, { fresh: false }).cancel(bId)).toEqual({ ok: false, error: 'fresh' })
+      expect(await inviter(v).cancel(bId)).toEqual({ ok: true })
+      expect(await inviter(v).cancel(bId)).toEqual({ ok: false, error: 'gone' })
+      expect(by(await list(), b.recordRef)?.state).toBe('cancelled')
+      const aId = (await pool().query(`select "id" from "invitation" where "recordRef" = $1`, [a.recordRef])).rows[0].id as string
+      expect(await inviter(v).cancel(aId)).toEqual({ ok: false, error: 'gone' })
+      expect(await inviter(v).cancel('not-an-id')).toEqual({ ok: false, error: 'gone' })
+      expect(by(await list(Date.now() + 4 * 24 * 3600 * 1000), c.recordRef)?.state).toBe('expired')
+      const plain = await account('plain')
+      expect(await inviter(plain).list()).toEqual({ ok: false, error: 'unavailable' })
     })
   })
 

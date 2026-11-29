@@ -6,7 +6,8 @@
 import { after } from 'next/server'
 
 import { sendAfterApproval, sendPublicPage } from '../bridge/wiring'
-import { registrarService } from './wiring'
+import type { CancelResult, InviteResult } from './invite'
+import { inviteService, registrarService } from './wiring'
 import type { LeaveResult, SaveResult } from './service'
 
 export async function saveFixedFields(input: unknown): Promise<SaveResult> {
@@ -33,4 +34,13 @@ export async function resendDeparture(subjectId: unknown): Promise<ResendResult>
   } catch {
     return { ok: false, error: 'failed' }
   }
+}
+
+/** Invites a person. The link comes back in this one answer only; it is not stored and not listed anywhere. */
+export async function inviteSomeone(input: unknown): Promise<InviteResult> {
+  return inviteService('/portal/registrar').invite(input)
+}
+
+export async function cancelInvitation(id: unknown): Promise<CancelResult> {
+  return inviteService('/portal/registrar').cancel(id)
 }
