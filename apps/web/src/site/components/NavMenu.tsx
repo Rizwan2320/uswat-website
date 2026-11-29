@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 're
 import type { Link as NavLink, NavItem } from '../content/types'
 import { T, useI18n } from './I18n'
 import { ArrowRightIcon, ChevronDownIcon, CloseIcon, MenuIcon } from './icons'
+import { isCurrentPath } from '../lib/navCurrent'
 import { NavIcon } from './navIcons'
 import MobileDrawer from './MobileDrawer'
 import SiteLink from './SiteLink'
@@ -72,7 +73,7 @@ export default function NavMenu({ items, apply }: { items: NavItem[]; apply: Nav
       <nav aria-label="Primary" className={styles.nav}>
         <ul className={styles.list} ref={root}>
           {items.map((item, i) => {
-            const active = !item.external && item.href === pathname
+            const active = isCurrentPath(item.href, pathname, item.external)
             if (!item.children) {
               return (
                 <li key={item.label}>
