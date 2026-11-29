@@ -1,20 +1,18 @@
 import type { ReactNode } from 'react'
 
-import Breadcrumbs, { type Crumb } from './Breadcrumbs'
-import styles from './PageHeader.module.css'
+import { HeroBanner } from '../../academics/blocks'
+import { pageHero } from '../../academics/heroSpec'
 
-/* Top of every inner page: forest band, breadcrumbs, the h1 in Playfair, an optional lede, then a short gold rule.
-   Exactly one per page; it renders the page's only h1. */
+import { type Crumb } from './Breadcrumbs'
+
+const NON_LATIN = /[\u0600-\u06FF]/
+
+/* Top of every inner page that has no profile of its own: the one-photograph hero ("University of Swat" over the title). A long title (a news
+   headline) or an Urdu one drops that first line, and the hero shrinks a very long one. Exactly one per page; it renders the page's only h1. */
 export default function PageHeader({ title, lede, crumbs, children }: { title: string; lede?: string; crumbs?: Crumb[]; children?: ReactNode }) {
   return (
-    <header className={`${styles.header}`}>
-      <div className="container">
-        {crumbs?.length ? <Breadcrumbs items={crumbs} tone="dark" /> : null}
-        <h1 className={styles.title}>{title}</h1>
-        {lede ? <p className={styles.lede}>{lede}</p> : null}
-        {children}
-        <span className={styles.rule} aria-hidden="true" />
-      </div>
-    </header>
+    <HeroBanner hero={pageHero(title, undefined, title.length > 40 || NON_LATIN.test(title) ? '' : 'University of Swat')} crumbs={crumbs} lead={lede}>
+      {children}
+    </HeroBanner>
   )
 }

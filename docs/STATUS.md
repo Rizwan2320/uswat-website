@@ -1252,3 +1252,9 @@ Branch `fp/publications-intake` (from `main`), portal lane only. Brief `docs/bri
 - **Still the old plain header:** the campus pages (`PageHeader`) and the pages of the site that use `PageHeader` (news, notices, CMS pages). Not asked.
 - **Checks run:** tsc, eslint, 1278 unit tests, axe/overflow/broken-image at three widths on ten pages. Not run: all pages one by one, the production build, e2e, pack integrity (#94).
 
+### The new hero on the shared page header (2026-11-29, prediction A4-z28)
+- **Owner request:** "convert them also", about the pages still on the plain header.
+- **Done:** `PageHeader` now renders the one-photograph hero, so every page that uses it changed together: news, notices and events listings and their article pages, search, the 404 page, the contact directory, the people directory and person pages, the alumni research page, the campus pages, the CMS pages and the design page. The alumni-work page had its own header and was converted separately. A title over 40 characters (or in Urdu) drops the "University of Swat" line; over 60 characters the hero uses a smaller size.
+- **Out (three in, two out):** `PageHeader.module.css`, its stray-colours allow-list entry, and five dead `.workHero*` rules.
+- **Checks run:** tsc, eslint, 1278 unit tests, axe/overflow/broken-image at 3 widths on about twenty pages including three sample articles. Not run: a CMS `[slug]` page (no record in the scratch database), e2e (the 404 heading now reads "University of Swat Page not found"), production build, a preview of the latest commits (only f7c51996 was seen READY).
+- **For the lead:** breadcrumbs are visually hidden on every hero page; better photographs for the hero and the strip are still to come; old hero classes in `Academics.module.css` are unused but harmless.

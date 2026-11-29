@@ -89,17 +89,19 @@ export function Band({
     two buttons, and the statistics in a strip that overlaps the hero's bottom edge, with the campus photograph at its right end. */
 export function HeroBanner({
   hero,
-  crumbs,
+  crumbs = [],
   lead,
   facts,
+  children,
   actions,
   stats,
   campus,
 }: {
   hero: HeroSpec
-  crumbs: Crumb[]
-  lead: string
+  crumbs?: Crumb[]
+  lead?: string
   facts?: [string, string][]
+  children?: ReactNode
   actions?: { label: string; href: string; ghost?: boolean }[]
   stats?: { value: string | number; label: string; icon: IconName }[]
   campus?: Art
@@ -112,13 +114,14 @@ export function HeroBanner({
         </div>
         <div className={`container ${styles.hbInner}`}>
           <div className={styles.hbText}>
-            <h1 className={`${styles.hbTitle} ${(hero.main?.length ?? 0) + hero.accent.length > 30 ? styles.hbLong : ''}`}>
+            <h1 className={`${styles.hbTitle} ${(hero.main?.length ?? 0) + hero.accent.length > 30 ? styles.hbLong : ''} ${hero.accent.length > 60 ? styles.hbXL : ''}`}>
               {hero.pre ? <span className={styles.hbPre}>{hero.pre} </span> : null}
               {hero.main ? <span className={styles.hbMain}>{hero.main} </span> : null}
               <span className={styles.hbAccent}>{hero.accent}</span>
             </h1>
             {hero.line ? <p className={styles.hbLine}>{hero.line}</p> : null}
-            <p className={styles.hbLead}>{lead}</p>
+            {lead ? <p className={styles.hbLead}>{lead}</p> : null}
+            {children}
             {facts?.length ? (
               <ul className={styles.hbFacts}>
                 {facts.map(([k, v]) => (
@@ -165,11 +168,13 @@ export function HeroBanner({
           </div>
         </div>
       ) : null}
-      <div className={`${styles.bannerCrumbs} ${styles.crumbsHidden}`}>
-        <div className="container">
-          <Breadcrumbs items={crumbs} tone="dark" />
+      {crumbs.length ? (
+        <div className={`${styles.bannerCrumbs} ${styles.crumbsHidden}`}>
+          <div className="container">
+            <Breadcrumbs items={crumbs} tone="dark" />
+          </div>
         </div>
-      </div>
+      ) : null}
     </header>
   )
 }
