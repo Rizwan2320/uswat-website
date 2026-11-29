@@ -1,4 +1,6 @@
 import { homeEvents, homeFeeds, homeNews } from '../home/cms'
+import { toEmergencyBanner } from '../home/emergencyMap'
+import { readEmergencyBanner } from '../home/emergencyContent'
 import { readHomeContent } from '../home/homeContent'
 import { toAdmissions, toApply, toFooter, toNav, navStyle, toHeroContent, toTopBar, toAlumni, toHeroSlides, toLeadership, toPortals, toStats } from '../home/homeMap'
 import { admissions } from '../content/admissions'
@@ -17,6 +19,8 @@ import { stats } from '../content/stats'
 /* Async getters over content/*. Notices, jobs, tenders, news and events come from published CMS records when there are any
    (home/cms.ts) and otherwise from the sourced files; slider photographs and statistics come from the published `home-content` global when it is complete (home/homeMap.ts); the rest still return the typed files. */
 export async function getSite() { return site }
+/** The emergency banner as it should be drawn right now, or null. The cache holds the document; the time check is made on each render. */
+export async function getEmergencyBanner() { return toEmergencyBanner(await readEmergencyBanner(), new Date()) }
 export async function getNav() { return toNav(await readHomeContent(), nav) }
 export async function getNavBar() {
   const doc = await readHomeContent()

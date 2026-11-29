@@ -143,12 +143,14 @@ export interface Config {
     header: Header;
     footer: Footer;
     'home-content': HomeContent;
+    'emergency-banner': EmergencyBanner;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'home-content': HomeContentSelect<false> | HomeContentSelect<true>;
+    'emergency-banner': EmergencyBannerSelect<false> | EmergencyBannerSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en' | 'ur';
@@ -5244,6 +5246,46 @@ export interface HomeContent {
   createdAt?: string | null;
 }
 /**
+ * A notice shown above the top bar of every page, for closures, security alerts and other urgent news. Switch it on, write the message and publish; to take it down, switch it off and publish again. Only an approver, site manager or platform admin can publish.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "emergency-banner".
+ */
+export interface EmergencyBanner {
+  id: number;
+  /**
+   * Off by default. The banner shows on every page once this is on and the change is published.
+   */
+  active?: boolean | null;
+  /**
+   * Notice is green, Warning is gold, Emergency is maroon. The word also appears on the banner. Colours are fixed so that a banner always reads the same way.
+   */
+  kind?: ('notice' | 'warning' | 'emergency') | null;
+  /**
+   * Optional, in bold before the message. For example: Campus closed tomorrow.
+   */
+  heading?: string | null;
+  /**
+   * Required to publish while the banner is on. Keep it to a sentence or two.
+   */
+  message?: string | null;
+  /**
+   * Optional. For example: Read the notice.
+   */
+  linkLabel?: string | null;
+  /**
+   * A page on this site (/…) or an address (https://…). Needed if there is button text.
+   */
+  linkUrl?: string | null;
+  /**
+   * Optional. The banner hides itself after this time without anyone publishing again. Leave empty to keep it until you switch it off.
+   */
+  showUntil?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -5487,6 +5529,23 @@ export interface HomeContentSelect<T extends boolean = true> {
         yellow?: T;
         maroon?: T;
       };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "emergency-banner_select".
+ */
+export interface EmergencyBannerSelect<T extends boolean = true> {
+  active?: T;
+  kind?: T;
+  heading?: T;
+  message?: T;
+  linkLabel?: T;
+  linkUrl?: T;
+  showUntil?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

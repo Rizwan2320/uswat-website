@@ -686,6 +686,23 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Thesis or research title': 'مقالے یا تحقیق کا عنوان',
   'The headline of the card.': 'کارڈ کی سرخی۔',
   'One-sentence summary': 'ایک جملے کا خلاصہ',
+  // Emergency banner
+  'Emergency banner': 'ہنگامی بینر',
+  'Show the banner': 'بینر دکھائیں',
+  'Off by default. The banner shows on every page once this is on and the change is published.': 'پہلے سے بند ہوتا ہے۔ یہ آن ہو اور تبدیلی شائع ہو جائے تو بینر ہر صفحے پر نظر آتا ہے۔',
+  Kind: 'قسم',
+  'Notice is green, Warning is gold, Emergency is maroon. The word also appears on the banner. Colours are fixed so that a banner always reads the same way.':
+    'نوٹس سبز، انتباہ سنہری اور ہنگامی صورتِ حال عنابی ہے۔ یہی لفظ بینر پر بھی لکھا ہوتا ہے۔ رنگ مقرر ہیں تاکہ بینر ہمیشہ ایک ہی مفہوم دے۔',
+  Warning: 'انتباہ',
+  Emergency: 'ہنگامی صورتِ حال',
+  'Optional, in bold before the message. For example: Campus closed tomorrow.': 'اختیاری، پیغام سے پہلے موٹے حروف میں۔ مثال کے طور پر: کیمپس کل بند رہے گا۔',
+  'Required to publish while the banner is on. Keep it to a sentence or two.': 'بینر آن ہو تو شائع کرنے کے لیے ضروری ہے۔ ایک یا دو جملے رکھیں۔',
+  'Optional. For example: Read the notice.': 'اختیاری۔ مثال کے طور پر: نوٹس پڑھیں۔',
+  'Button link': 'بٹن کا لنک',
+  'A page on this site (/…) or an address (https://…). Needed if there is button text.': 'اس سائٹ کا کوئی صفحہ (/…) یا کوئی پتہ (https://…)۔ بٹن کا متن ہو تو ضروری ہے۔',
+  'Hide it after': 'اس کے بعد چھپا دیں',
+  'Optional. The banner hides itself after this time without anyone publishing again. Leave empty to keep it until you switch it off.':
+    'اختیاری۔ اس وقت کے بعد بینر خود چھپ جاتا ہے، دوبارہ شائع کرنے کی ضرورت نہیں۔ خالی چھوڑیں تو آپ کے بند کرنے تک رہے گا۔',
 }
 
 /**

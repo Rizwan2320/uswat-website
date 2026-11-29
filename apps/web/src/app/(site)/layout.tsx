@@ -16,6 +16,7 @@ import { site } from '@/site/content/site'
 import Footer from '@/site/components/Footer'
 import Header from '@/site/components/Header'
 import { I18nProvider, T } from '@/site/components/I18n'
+import EmergencyBanner from '@/site/components/EmergencyBanner'
 import TopBar from '@/site/components/TopBar'
 
 export const metadata: Metadata = {
@@ -56,6 +57,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
           <a className="skip-link" href="#main">
             <T k="Skip to content" />
           </a>
+          <EmergencyBanner />
           <div className="site-head">
             <TopBar />
             <Header />
