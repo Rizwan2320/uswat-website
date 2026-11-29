@@ -1,11 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
 import type { Link as NavLink, NavItem } from '../content/types'
 import { isCurrentPath } from '../lib/navCurrent'
+import { useCurrentPath } from '../lib/useCurrentPath'
 import { T, useI18n } from './I18n'
 import { ArrowRightIcon, ChevronDownIcon, CloseIcon } from './icons'
 import SiteLink from './SiteLink'
@@ -27,7 +27,7 @@ export default function MobileDrawer({
   const ref = useRef<HTMLDialogElement>(null)
   const [expanded, setExpanded] = useState<number | null>(null)
   const { t } = useI18n()
-  const pathname = usePathname()
+  const pathname = useCurrentPath()
 
   useEffect(() => {
     const d = ref.current

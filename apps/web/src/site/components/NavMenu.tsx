@@ -1,13 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 
 import type { Link as NavLink, NavItem } from '../content/types'
 import { T, useI18n } from './I18n'
 import { ArrowRightIcon, ChevronDownIcon, CloseIcon, MenuIcon } from './icons'
 import { isCurrentPath } from '../lib/navCurrent'
+import { useCurrentPath } from '../lib/useCurrentPath'
 import { NavIcon } from './navIcons'
 import MobileDrawer from './MobileDrawer'
 import SiteLink from './SiteLink'
@@ -17,7 +17,7 @@ import styles from './NavMenu.module.css'
    floating bar with a notch that points at its link). Opens on hover (mouse) and on click/Enter/Space; Esc or an outside
    click closes; Up/Down move between links. Below 1024px the hamburger opens MobileDrawer. */
 export default function NavMenu({ items, apply }: { items: NavItem[]; apply: NavLink }) {
-  const pathname = usePathname()
+  const pathname = useCurrentPath()
   const { t } = useI18n()
   const [open, setOpen] = useState<number | null>(null)
   const [drawer, setDrawer] = useState(false)
