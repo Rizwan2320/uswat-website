@@ -3,7 +3,7 @@ import { readPortalConfig } from '../../identity/config'
 import { getIdentityPool } from '../../identity/db'
 import { createPgInvitationStore } from '../../identity/invitations'
 import { createPgDepartmentStore } from '../departments/pgStore'
-import { demoMailer } from '../mail/demoMailer'
+import { mailerFromEnv } from '../mail/fromEnv'
 import { strongVerifier } from '../server'
 import { createInviteService } from './invite'
 import { createPgRegistrarStore } from './pgStore'
@@ -22,7 +22,7 @@ export function inviteService(path: string) {
   if (!config.enabled) throw new Error('portal disabled')
   const pool = getIdentityPool(config.databaseUrl)
   const store = createPgRegistrarStore(pool)
-  return createInviteService({ isVerifier: (id) => store.isVerifier(id), getVerifier: () => strongVerifier(path), invitations: createPgInvitationStore(pool), departments: createPgDepartmentStore(pool), mailer: demoMailer, origin: config.origin })
+  return createInviteService({ isVerifier: (id) => store.isVerifier(id), getVerifier: () => strongVerifier(path), invitations: createPgInvitationStore(pool), departments: createPgDepartmentStore(pool), mailer: mailerFromEnv(process.env), origin: config.origin })
 }
 
 /** True when the signed-in account may use the Registrar screen; used to show the link. Needs a registered passkey. */
