@@ -1,0 +1,82 @@
+[
+  {
+    "id": "I1 the Registrar search page links to the invite screen, which shows the form and an empty list",
+    "ok": true,
+    "note": "/portal/registrar/invite"
+  },
+  {
+    "id": "I2 an empty form is refused, names the field, and creates nothing",
+    "ok": true,
+    "note": "a field error shown; 0 invitations"
+  },
+  {
+    "id": "I3 the Registrar is shown the message with the link, and told no email is sent",
+    "ok": true,
+    "note": "http://localhost:3050/portal/claim/<token>"
+  },
+  {
+    "id": "I4 the row records who invited and that the link was copied, and holds no token",
+    "ok": true,
+    "note": "true|shown; token in row: false"
+  },
+  {
+    "id": "I5 hiding the message, then reloading, leaves no link anywhere on the page",
+    "ok": true,
+    "note": "token absent from page"
+  },
+  {
+    "id": "I6 the list shows the person, the page address, \"Waiting to be used\" and \"Copied by the Registrar\"",
+    "ok": true,
+    "note": "Dr Nadia Sample nadia.sample@example.invalid · Page address: sample-person-03 · Waiting to be used · Copied by the Registrar (29 Nov 2026, 0"
+  },
+  {
+    "id": "I7 a cancelled invitation shows the unavailable page",
+    "ok": true,
+    "note": "claim-unavailable"
+  },
+  {
+    "id": "I8 the person opens the link and sees their name",
+    "ok": true,
+    "note": "claim page"
+  },
+  {
+    "id": "I9 the person signs in, adds a passkey and waits for the head of department",
+    "ok": true,
+    "note": "/portal/pending"
+  },
+  {
+    "id": "I10 the account is pending and tied to the page address on the invitation",
+    "ok": true,
+    "note": "pending-activation|sample-person-03"
+  },
+  {
+    "id": "I11 the head of the same department sees the person waiting",
+    "ok": true,
+    "note": "Dr Nadia Sample Invited address nadia.sample@example.invalid Claimed 29 Nov 2026, 02:03 UTC Confirm "
+  },
+  {
+    "id": "I12 the person is let in with the same session and the profile opens",
+    "ok": true,
+    "note": "/portal/profile"
+  },
+  {
+    "id": "I13 the Registrar’s list now shows the invitation as Used, with no Cancel button",
+    "ok": true,
+    "note": "Dr Nadia Sample nadia.sample@example.invalid · Page address: sample-person-03 · Used · Copied by the"
+  },
+  {
+    "id": "I14 the same link cannot be used again",
+    "ok": true,
+    "note": "claim-unavailable"
+  },
+  {
+    "id": "I15 inviting an address that already has an account is refused in plain words",
+    "ok": true,
+    "note": "refused; nothing written"
+  },
+  {
+    "id": "I16 phone width: the invite screen does not scroll sideways",
+    "ok": true,
+    "note": "scrollWidth <= clientWidth at 390 px"
+  }
+]
