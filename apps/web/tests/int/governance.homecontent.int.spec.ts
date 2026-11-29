@@ -98,6 +98,7 @@ const complete = () => ({
   },
   hero: { eyebrow: null, lineOne: null, lineTwo: null, lineThree: null, accent: null, sub: null },
   leadership: { photo: null, name: null, role: null, quote: null, paragraphs: [], closing: null },
+  alumni: { heading: null, intro: null, works: [] },
   slides: [slide(m1), slide(m2), slide(m3)],
   stats: [stat(), stat({ label: 'Students', value: 9000 }), stat({ label: 'Faculty', value: 150 })],
 })
@@ -191,6 +192,22 @@ describe('what must be true to publish', () => {
     ],
     ['a footer social link that is not a page or https', () => ({ ...complete(), footer: { youtube: 'ftp://x.test/a' } })],
     [
+      'an alumni card with a javascript link',
+      () => ({
+        ...complete(),
+        alumni: { works: [{ photo: m1, name: 'A Graduate', title: 'A thesis', link: 'javascript:alert(1)' }] },
+      }),
+    ],
+    [
+      'thirty-one alumni works',
+      () => ({
+        ...complete(),
+        alumni: {
+          works: Array.from({ length: 31 }, (_, i) => ({ photo: m1, name: `Graduate ${i}`, title: 'A thesis' })),
+        },
+      }),
+    ],
+    [
       'a menu item with a javascript address',
       () => ({
         ...complete(),
@@ -251,6 +268,16 @@ describe('what must be true to publish', () => {
       expect(await can(() => draft(editor, make()))).toBe(true)
     },
   )
+
+  it('alumni page addresses are made on save: a typed bad one is replaced by one made from the title, and repeats get -2', async () => {
+    const work = (slug: string | null) => ({ photo: m1, name: 'A Graduate', title: 'A Fine Thesis', slug })
+    const out = (await publish(approver, {
+      ...complete(),
+      alumni: { works: [work('Not A Slug'), work(null), work('my-own-page')] },
+    })) as Home & { alumni?: { works?: Array<{ slug?: string }> } }
+    expect(out.alumni?.works?.map((w) => w.slug)).toEqual(['a-fine-thesis', 'a-fine-thesis-2', 'my-own-page'])
+    await publish(approver, complete()) // leave the shared row without alumni works
+  })
 
   it('no slides at all publishes: the site then keeps its standard photographs', async () => {
     const out = (await publish(approver, { ...complete(), slides: [] })) as Home
@@ -355,6 +382,42 @@ describe('the pictures', () => {
     await publish(approver, complete()) // leave the shared row without a photograph
   })
 
+  it('an alumni photograph needs alt text and rights too, and good cards publish', async () => {
+    const noAlt = await upload({ rightsStatus: 'owned' }, true)
+    const noRights = await upload({ alt: 'A portrait' }, true)
+    const card = (photo: number, extra: Record<string, unknown> = {}) => ({
+      photo,
+      name: 'A Graduate',
+      title: 'A thesis',
+      ...extra,
+    })
+    for (const [bad, what] of [
+      [noAlt, /alumni card 2.*no alt text/i],
+      [noRights, /alumni card 2.*no recorded rights/i],
+    ] as const) {
+      let message = ''
+      const code = await refusal(async () => {
+        try {
+          await publish(approver, { ...complete(), alumni: { works: [card(m1), card(bad)] } })
+        } catch (e) {
+          message = (e as Error).message
+          throw e
+        }
+      })
+      expect(code).toBe('HOME_MEDIA_PROBLEM')
+      expect(message).toMatch(what)
+    }
+    expect(
+      await can(() =>
+        publish(approver, {
+          ...complete(),
+          alumni: { works: [card(m1, { link: 'https://example.test/thesis.pdf' }), card(m2, { link: '/about' }), card(m3)] },
+        }),
+      ),
+    ).toBe(true)
+    await publish(approver, complete()) // leave the shared row without alumni cards
+  })
+
   it('a slide whose picture was deleted is refused', async () => {
     const gone = await upload({ alt: 'Soon gone', rightsStatus: 'owned' })
     await payload.delete({
@@ -456,7 +519,7 @@ describe('telling the public site', () => {
     expect(
       vi.mocked(revalidateTag).mock.calls.filter((c) => c[0] === 'global_home-content'),
     ).toEqual([['global_home-content', 'max']])
-    expect(vi.mocked(revalidatePath).mock.calls).toEqual([['/']])
+    expect(vi.mocked(revalidatePath).mock.calls).toEqual([['/'], ['/alumni/research', 'layout']])
   })
 
   it('nothing is refreshed when the request switches it off', async () => {

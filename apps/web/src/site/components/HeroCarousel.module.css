@@ -2,22 +2,32 @@
 .media { position: absolute; inset: 0; z-index: -2; }
 .ridge { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 70%; }
 
-/* Photographs: the whole far side of the hero, edge to edge and full height. Their near edge fades into the hero's
-   own green with a mask, so photo and background merge with no box, border or second green. Mirrored in RTL. */
+/* Photographs. The photo layer starts at the end of the text column (500 px from the container start, about 43% of the
+   hero at 1440) and its first stretch of the mask is almost fully transparent, so the paragraph, buttons and slide
+   controls sit on plain navy on every slide. The near edge dissolves into the navy through an eased mask (many stops, no
+   visible edge) and reaches full clarity at about 74% of the hero. Mirrored in RTL.
+   --edge is where the container starts, so the layer lines up with the text at every width. */
 .photos {
-  position: absolute; z-index: -1; top: 0; bottom: 0; inset-inline-end: 0; width: min(64%, 1150px);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.55) 22%, #000 48%);
-  mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.55) 22%, #000 48%);
+  --edge: calc((100% - min(100% - 2 * var(--gutter), var(--container))) / 2);
+  --dir: to right;
+  --fade: min(55%, 460px);
+  position: absolute; z-index: -1; top: 0; bottom: 0; inset-inline-end: 0; inset-inline-start: calc(var(--edge) + 500px);
+  -webkit-mask-image: linear-gradient(var(--dir), transparent 0, rgb(0 0 0 / 0.02) calc(var(--fade) * 0.08), rgb(0 0 0 / 0.07) calc(var(--fade) * 0.18),
+    rgb(0 0 0 / 0.17) calc(var(--fade) * 0.28), rgb(0 0 0 / 0.33) calc(var(--fade) * 0.4), rgb(0 0 0 / 0.55) calc(var(--fade) * 0.52),
+    rgb(0 0 0 / 0.76) calc(var(--fade) * 0.65), rgb(0 0 0 / 0.91) calc(var(--fade) * 0.79), rgb(0 0 0 / 0.98) calc(var(--fade) * 0.9), #000 var(--fade));
+  mask-image: linear-gradient(var(--dir), transparent 0, rgb(0 0 0 / 0.02) calc(var(--fade) * 0.08), rgb(0 0 0 / 0.07) calc(var(--fade) * 0.18),
+    rgb(0 0 0 / 0.17) calc(var(--fade) * 0.28), rgb(0 0 0 / 0.33) calc(var(--fade) * 0.4), rgb(0 0 0 / 0.55) calc(var(--fade) * 0.52),
+    rgb(0 0 0 / 0.76) calc(var(--fade) * 0.65), rgb(0 0 0 / 0.91) calc(var(--fade) * 0.79), rgb(0 0 0 / 0.98) calc(var(--fade) * 0.9), #000 var(--fade));
 }
-[dir='rtl'] .photos {
-  -webkit-mask-image: linear-gradient(to left, transparent 0%, rgb(0 0 0 / 0.55) 22%, #000 48%);
-  mask-image: linear-gradient(to left, transparent 0%, rgb(0 0 0 / 0.55) 22%, #000 48%);
-}
+[dir='rtl'] .photos { --dir: to left; }
 .photo { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease; }
 .photo[data-active] { opacity: 1; }
-.img { object-fit: cover; object-position: 50% 35%; }
-/* Soft green wash over the photos so the white wave and the stats card sit on a calm base. */
-.shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--forest-deep) 12%, transparent), color-mix(in srgb, var(--forest-deep) 35%, transparent)); pointer-events: none; }
+/* One treatment for all seven photographs: slightly calmer colour, then the same navy tint on each, so a bright campus
+   and a dark interior read as one set. */
+.img { object-fit: cover; object-position: 50% 35%; filter: saturate(0.85); }
+.photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: color-mix(in srgb, var(--forest) 11%, transparent); }
+/* Soft navy wash over the photographs only (inside the masked layer), so the white wave and the stats card sit on a calm base. */
+.shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--forest-deep) 10%, transparent), color-mix(in srgb, var(--forest-deep) 32%, transparent)); pointer-events: none; }
 
 .grid { display: grid; grid-template-columns: minmax(0, 560px) 1fr; align-items: center; }
 .text { display: grid; align-content: center; }
@@ -53,8 +63,8 @@
 
 @media (max-width: 899px) {
   /* Narrow screens: the photograph sits behind the text under a strong green wash so the words stay readable. */
-  .photos { width: 100%; -webkit-mask-image: none; mask-image: none; }
-  .shade { background: color-mix(in srgb, var(--forest-deep) 80%, transparent); }
+  .photos { inset-inline-start: 0; -webkit-mask-image: none; mask-image: none; }
+  .shade { background: color-mix(in srgb, var(--forest-deep) 88%, transparent); }
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

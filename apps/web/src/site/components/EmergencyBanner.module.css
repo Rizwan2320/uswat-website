@@ -1,0 +1,21 @@
+/* The three looks are written out here on purpose, not read from the colour variables: a banner colour is a signal, so the
+   owner's colour picker for the landing page cannot turn an Emergency into something that looks like a Notice.
+   Contrast of text on bar: Notice ivory on #003b17 about 12:1, Warning #002a10 on #f2b705 about 9:1, Emergency ivory on #7a1f26 about 9.8:1. */
+.bar { font-size: 14px; line-height: 1.45; }
+.inner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-block: 8px; }
+.kind {
+  flex: none; font-weight: 700; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 10px; border-radius: 999px; border: 1.5px solid currentColor;
+}
+.text { margin: 0; flex: 1 1 260px; min-width: 0; }
+.heading { font-weight: 700; }
+.link {
+  flex: none; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px;
+  padding: 6px 2px;
+}
+.link:hover { text-decoration-thickness: 2px; }
+.link:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+.notice { background: #003b17; color: #fcfaf4; }
+.warning { background: #f2b705; color: #002a10; }
+.emergency { background: #7a1f26; color: #fcfaf4; }
