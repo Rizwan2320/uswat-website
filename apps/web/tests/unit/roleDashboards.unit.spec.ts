@@ -37,6 +37,7 @@ const prog = (over: Partial<BoardItem> = {}): BoardItem => ({
   sentBackNote: null,
   updatedAt: '2026-11-10T08:00:00.000Z',
   href: '/admin/collections/programmes/5',
+  departmentName: 'Department of Computer and Software Technologies',
   liveHref: null,
   parts: describeParts('programmes', {}),
   ...over,
@@ -119,7 +120,7 @@ describe('head of department: a tray and the department page only (slice 3as)', 
   it('does not list programme pages: their coordinators edit them, and they reach the head through the tray', () => {
     expect(html).not.toContain('Software Engineering')
     expect(html).not.toContain('Artificial Intelligence')
-    expect(html).not.toContain('Coordinator')
+    expect(html).not.toContain('/admin/collections/programmes/')
     expect(html).toContain('Programme pages are edited by their coordinators')
   })
   it('says what is missing when the page is approved but not verified', () => {

@@ -1,7 +1,9 @@
 import React from 'react'
 
+import type { CoordinatorRow, HeadRow } from '../../governance/accountBoard'
 import type { QueueResult } from '../../governance/dashboardData'
 import type { BoardItem, Desk } from '../../governance/roleBoards'
+import { CoordinatorsBoard, ForHeading, HeadsBoard } from './AccountViews'
 import { ControlRoom, CoordinatorDesk, HeadDesk, WritingDesk } from './RoleViews'
 
 import './index.scss'
@@ -12,14 +14,21 @@ export function DashboardView({
   name,
   desk = 'control',
   board = [],
+  heads = [],
+  coordinators = [],
 }: {
   queues: QueueResult[]
   name?: string | null
   desk?: Desk
   board?: BoardItem[]
+  /** Platform admin: every department with its head(s) (slice 3av). */
+  heads?: HeadRow[]
+  /** A head: each programme of their department with its coordinator(s). */
+  coordinators?: CoordinatorRow[]
 }): React.ReactElement {
   return (
     <section className={`editor-dashboard editor-dashboard--${desk}`} aria-label="Your work">
+      <ForHeading desk={desk} board={board} />
       {name ? <p className="editor-dashboard__who">{`Welcome, ${name}`}</p> : null}
       {queues.some((q) => q.partial) ? (
         <p role="alert" className="editor-dashboard__warn">
@@ -32,8 +41,10 @@ export function DashboardView({
       {desk === 'control' && queues.length > 0 ? (
         <ControlRoom queues={queues} readOnly={false} />
       ) : null}
+      {desk === 'control' ? <HeadsBoard rows={heads} /> : null}
       {desk === 'readonly' && queues.length > 0 ? <ControlRoom queues={queues} readOnly /> : null}
       {desk === 'head' ? <HeadDesk queues={queues} board={board} /> : null}
+      {desk === 'head' ? <CoordinatorsBoard rows={coordinators} /> : null}
       {desk === 'coordinator' ? <CoordinatorDesk board={board} /> : null}
       {desk === 'desk' ? <WritingDesk queues={queues} canSend /> : null}
       {desk === 'contributor' ? <WritingDesk queues={queues} canSend={false} /> : null}

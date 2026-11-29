@@ -134,7 +134,7 @@ export const Users: CollectionConfig = {
     }) as Access,
   },
   admin: {
-    defaultColumns: ['name', 'email', 'role'],
+    defaultColumns: ['name', 'email', 'role', 'offices', 'programmes'],
     useAsTitle: 'name',
     group: 'Administration',
     // Everyone can still reach their own account from the avatar at the top right.
@@ -142,6 +142,8 @@ export const Users: CollectionConfig = {
   },
   auth: true,
   fields: [
+    // Says which page this account opens and fills the form from a dashboard button (slice 3av). Stores nothing.
+    { name: 'accountGuide', type: 'ui', admin: { components: { Field: '@/admin/AccountFor' } } },
     { name: 'name', type: 'text' },
     {
       name: 'role',

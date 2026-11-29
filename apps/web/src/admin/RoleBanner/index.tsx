@@ -25,9 +25,42 @@ export default async function RoleBanner({ payload, user, i18n }: ServerProps) {
         user: { ...user, collection: 'users' } as never,
         overrideAccess: false,
       })
-      names = res.docs
-        .map((d) => (d as { name?: unknown }).name)
-        .filter((n): n is string => typeof n === 'string' && n.trim() !== '')
+      const rows = res.docs as unknown as {
+        name?: unknown
+        department?: unknown
+      }[]
+      // Say which department each programme is in (slice 3av), read by name only.
+      const depIds = [
+        ...new Set(
+          rows
+            .map((r) => (typeof r.department === 'object' && r.department ? (r.department as { id?: unknown }).id : r.department))
+            .filter((v): v is string | number => typeof v === 'string' || typeof v === 'number'),
+        ),
+      ]
+      const depName = new Map<string, string>()
+      if (depIds.length > 0) {
+        const deps = await payload
+          .find({
+            collection: 'departments',
+            where: { id: { in: depIds } },
+            draft: true,
+            depth: 0,
+            limit: depIds.length,
+            pagination: false,
+            select: { name: true },
+            overrideAccess: true,
+          })
+          .catch(() => ({ docs: [] as unknown[] }))
+        for (const d of deps.docs as { id: string | number; name?: unknown }[])
+          if (typeof d.name === 'string') depName.set(String(d.id), d.name)
+      }
+      const label = (r: (typeof rows)[number]): string => {
+        const n = typeof r.name === 'string' ? r.name.trim() : ''
+        const id = typeof r.department === 'object' && r.department ? (r.department as { id?: unknown }).id : r.department
+        const dep = depName.get(String(id))
+        return n && dep ? `${n} (${dep})` : n
+      }
+      names = rows.map(label).filter((n) => n !== '')
     } catch {
       names = []
     }
