@@ -19,6 +19,8 @@ import {
   type TeamDenial,
 } from '../../governance/teamAccess'
 
+import { coordinatorOfficeFromProgrammes } from './coordinatorOffice'
+
 const teamError = (d: TeamDenial) => new APIError(d.message, 403, { code: d.code }, true)
 
 /** The people a head manages: Editors and Contributors who share one of the head's offices. */
@@ -246,6 +248,7 @@ export const Users: CollectionConfig = {
         }
         return next
       },
+      coordinatorOfficeFromProgrammes,
     ],
     beforeDelete: [
       async ({ id, req }) => {
