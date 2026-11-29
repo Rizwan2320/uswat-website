@@ -13,6 +13,7 @@ export const nav: NavItem[] = [
     href: '/academics',
     children: [
       { label: 'All faculties and programmes', href: '/academics', icon: 'cap' },
+      { label: 'Postgraduate Programmes', href: '/academics/postgraduate', icon: 'cap' },
       { label: 'Faculty of Allied Health Sciences', href: '/faculties/allied-health-sciences', icon: 'heart' },
       { label: 'Computer and Software Technologies', href: '/academics/departments/dcst', icon: 'laptop' },
       { label: 'Management & Commerce', href: '/academics/departments/management-commerce', icon: 'trending' },
@@ -92,7 +93,7 @@ export const nav: NavItem[] = [
       { label: 'About University', href: '/about', icon: 'building' },
       { label: 'Contact Directory', href: '/contact/directory', icon: 'people' },
       { label: 'Vice Chancellor’s Message', href: '/about/vice-chancellors-message', icon: 'person' },
-      { label: 'Affiliated Colleges', href: `${U}/public-sector-affiliated-colleges/`, external: true, icon: 'cap' },
+      { label: 'Affiliated Colleges', href: '/academics/affiliated-colleges', icon: 'cap' },
       { label: 'Alumni Association', href: '/administration/alumni', icon: 'people' },
     ],
   },

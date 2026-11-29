@@ -12,6 +12,8 @@ import {
 } from '../governance/access'
 import { safeHrefValidate, withGovernance } from '../governance/fields'
 
+import { departmentLinkField, fillAcademicLinks, programmeLinkField } from './academics/links'
+
 /**
  * The announcement-style post types: Notices, Events, Jobs, Tenders (Addendum 7.2, 8). News is the
  * existing `posts` collection for now (see docs/briefs/p3d-post-types.md).
@@ -30,6 +32,8 @@ export interface PostTypeOptions {
   extraFields?: Field[]
   /** Names of `extraFields` whose change counts as a content edit. */
   extraContentFields?: string[]
+  /** Notices and events: link to a department and a programme, filled in for a head or coordinator (slice 3au). */
+  academicLinks?: boolean
 }
 
 const COMMON_CONTENT = [
@@ -62,6 +66,7 @@ export function postType(opts: PostTypeOptions): CollectionConfig {
         readVersions: governedReadVersions,
         update: governedUpdate,
       },
+      ...(opts.academicLinks ? { hooks: { beforeValidate: [fillAcademicLinks] } } : {}),
       versions: { drafts: { autosave: { interval: 1000 } }, maxPerDoc: 25 },
       fields: [
         {
@@ -196,10 +201,24 @@ export function postType(opts: PostTypeOptions): CollectionConfig {
             },
           ],
         },
+        ...(opts.academicLinks
+          ? [
+              {
+                type: 'collapsible' as const,
+                label: 'Department and programme',
+                admin: { initCollapsed: false },
+                fields: [departmentLinkField(), programmeLinkField],
+              },
+            ]
+          : []),
         ...(opts.extraFields ?? []),
       ],
     },
-    [...COMMON_CONTENT, ...(opts.extraContentFields ?? [])],
+    [
+      ...COMMON_CONTENT,
+      ...(opts.academicLinks ? ['department', 'programme'] : []),
+      ...(opts.extraContentFields ?? []),
+    ],
     { expiryRequired: opts.expiryRequired },
   )
 }

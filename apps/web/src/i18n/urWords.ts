@@ -27,6 +27,7 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Google Scholar link': 'گوگل اسکالر کا لنک',
   'Journal or venue': 'جریدہ یا مقام',
   'Kind of work': 'کام کی قسم',
+  'Department and programme': 'شعبہ اور پروگرام',
   'Journal article': 'جریدے کا مقالہ',
   'Conference paper': 'کانفرنس کا مقالہ',
   'Book chapter': 'کتاب کا باب',
@@ -448,8 +449,12 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   Trophy: 'ٹرافی',
   'Where the figure comes from': 'عدد کہاں سے لیا گیا',
   'Head of department': 'شعبے کا سربراہ',
-  'Set this when the news belongs to one department, so it shows on that department’s page. Leave empty for university-wide news.':
-    'جب خبر کسی ایک شعبے سے متعلق ہو تو یہ منتخب کریں، تاکہ وہ اس شعبے کے صفحے پر نظر آئے۔ پوری جامعہ کی خبروں کے لیے خالی چھوڑ دیں۔',
+  'Set this when the news belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide news.':
+    'جب خبر کسی ایک شعبے سے متعلق ہو تو یہ منتخب کریں، تاکہ وہ اس شعبے کے صفحے پر نظر آئے۔ اگر آپ شعبے کے سربراہ یا پروگرام کوآرڈینیٹر ہیں تو یہ خود بخود بھر جاتا ہے۔ پوری جامعہ کی خبروں کے لیے خالی چھوڑ دیں۔',
+  'Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.':
+    'جب یہ اندراج کسی ایک شعبے سے متعلق ہو تو یہ منتخب کریں، تاکہ وہ اس شعبے کے صفحے پر نظر آئے۔ اگر آپ شعبے کے سربراہ یا پروگرام کوآرڈینیٹر ہیں تو یہ خود بخود بھر جاتا ہے۔ پوری جامعہ کے اندراجات کے لیے خالی چھوڑ دیں۔',
+  'Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.':
+    'جب یہ اندراج کسی ایک پروگرام کے بارے میں ہو تو یہ منتخب کریں، تاکہ وہ اس پروگرام کے صفحے پر نظر آئے۔ اگر آپ ایک پروگرام کے کوآرڈینیٹر ہیں تو یہ خود بخود بھر جاتا ہے۔',
   'Head of office': 'دفتر کا سربراہ',
   Vision: 'وژن',
   Mission: 'مشن',

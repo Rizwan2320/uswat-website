@@ -9,8 +9,8 @@ import {
 } from '../organisation/shape'
 
 import styles from './Academics.module.css'
+import { DEFAULT_STRIP_PHOTO, departmentHero } from './heroSpec'
 import {
-  BannerHeader,
   Band,
   CoordinatorCards,
   Cta,
@@ -19,14 +19,13 @@ import {
   FaqList,
   HeadCard,
   HeadIntroCard,
-  Hero,
+  HeroBanner,
   IconCards,
   IconRows,
   Photo,
   PictureCard,
   Prose,
   SectionNav,
-  Stats,
   TitledCards,
 } from './blocks'
 import { ContactList, Sources } from '../offices/blocks'
@@ -35,6 +34,7 @@ import AlumniShowcase from './Alumni'
 import { alumniBySlugs, cardOfWork } from './alumni'
 import { art } from './profiles/art'
 import { disciplinesOf } from './profiles'
+import { PG_STATUS_LABEL, postgraduateOf } from './profiles/postgraduate'
 import type { DepartmentFeed } from './feed'
 import type { DepartmentProfile } from './types'
 
@@ -73,6 +73,7 @@ export default function RichDepartmentPage({
   const alumni = profile.alumniCards?.length
     ? profile.alumniCards
     : alumniBySlugs(profile.alumni ?? []).map(cardOfWork)
+  const postgraduate = postgraduateOf(profile.slug)
   const ref = profile.reference
 
   const stats = [
@@ -81,49 +82,53 @@ export default function RichDepartmentPage({
     { value: profile.labs.length, label: 'laboratories' },
     { value: profile.research.length, label: 'research areas' },
   ]
+  const newsBand = (
+        <Band
+          id="news"
+          tint
+          kicker="Latest"
+          title="News, events and notices"
+          lede={`Announcements from ${profile.shortName}. Items tagged "${profile.shortName}" in the CMS appear here.`}
+        >
+          <DeptFeed feed={feed} />
+        </Band>
+  )
+  const newsItem = { id: 'news', label: 'News and notices' }
   const nav = [
+    newsItem,
     { id: 'overview', label: 'Overview' },
     { id: 'programmes', label: 'Programmes' },
+    ...(postgraduate.length ? [{ id: 'postgraduate', label: 'Postgraduate' }] : []),
     { id: 'labs', label: 'Laboratories' },
     { id: 'research', label: 'Research' },
     { id: 'careers', label: 'Careers' },
     { id: 'student-life', label: 'Student life' },
     { id: 'people', label: 'Faculty' },
     ...(alumni.length ? [{ id: 'alumni', label: 'Alumni' }] : []),
-    { id: 'news', label: 'News and notices' },
     { id: 'faq', label: 'Questions' },
     ...(ref ? [{ id: 'contact', label: 'Contact' }, { id: 'sources', label: 'Sources' }] : []),
   ]
   return (
     <div className={styles.root}>
-      <BannerHeader
-        banner={profile.banner}
+      <HeroBanner
+        hero={departmentHero(profile)}
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Academics', href: '/academics' },
           { label: 'Departments', href: DEPARTMENTS_PATH },
           { label: profile.shortName },
         ]}
-        hideCrumbs
-        photos={profile.heroPhotos}
-      />
-      <Hero
-        art={profile.hero}
-        photo={profile.campusPhoto}
-        badge={profile.shortName}
         lead={profile.intro}
-        facts={[
-          ['Programmes', String(programmes.length)],
-          ['Level', profile.levelText ?? 'BS'],
-          ['Duration', profile.durationText ?? '4 years'],
-        ]}
         actions={[
           { label: 'Explore programmes', href: '#programmes' },
           { label: 'News and notices', href: '#news', ghost: true },
         ]}
+        stats={stats.map((st, i) => ({ ...st, icon: (['cap', 'book', 'flask', 'search'] as const)[i % 4] }))}
+        campus={profile.campusPhoto ?? DEFAULT_STRIP_PHOTO}
       />
-      <Stats items={stats} />
       <SectionNav items={nav} />
+
+      {newsBand}
 
       <Band id="overview" kicker="About" title={`About ${profile.shortName}`}>
         <div className={styles.split}>
@@ -190,6 +195,24 @@ export default function RichDepartmentPage({
           <p>No programmes are listed for this department yet.</p>
         )}
       </Band>
+
+      {postgraduate.length ? (
+        <Band
+          id="postgraduate"
+          tint
+          kicker="Beyond the BS"
+          title="Postgraduate study"
+          lede="Postgraduate degrees that the department’s page names. The page gives no course list, fee or intake date for them, so none is shown here; the admissions notices announce each intake."
+        >
+          <IconCards
+            items={postgraduate.map((i) => ({
+              icon: 'cap' as const,
+              title: i.name,
+              text: `${PG_STATUS_LABEL[i.status]}.${i.note ? ` ${i.note}` : ''}`,
+            }))}
+          />
+        </Band>
+      ) : null}
 
       <Band
         id="labs"
@@ -264,16 +287,6 @@ export default function RichDepartmentPage({
         items={alumni}
         lede={`Theses, projects and papers by graduates of the department's programmes.${alumni.some((a) => a.href) ? ' Select a card to read about the work.' : ''}`}
       />
-
-      <Band
-        id="news"
-        tint
-        kicker="Latest"
-        title="News, events and notices"
-        lede={`Announcements from ${profile.shortName}. Items tagged "${profile.shortName}" in the CMS appear here.`}
-      >
-        <DeptFeed feed={feed} />
-      </Band>
 
       <Band id="faq" kicker="Good to know" title="Questions">
         <FaqList items={profile.faq} />

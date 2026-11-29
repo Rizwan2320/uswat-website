@@ -2,6 +2,8 @@ import { safeHref } from '@/utilities/safeHref'
 
 import { T } from '../components/I18n'
 import PageHeader from '../components/kit/PageHeader'
+import { HeroBanner } from '../academics/blocks'
+import { pageHero } from '../academics/heroSpec'
 
 import { DepartmentGroups, ProgrammeMeta } from './Lists'
 import styles from './Organisation.module.css'
@@ -14,7 +16,11 @@ import { PROGRAMMES_PATH, isSample, programmeHref, str, type DepartmentCard, typ
 export function AcademicsPage({ departments }: { departments: DepartmentCard[] }) {
   return (
     <>
-      <PageHeader title="Academics" crumbs={[{ label: 'Home', href: '/' }, { label: 'Academics' }]} />
+      <HeroBanner
+        hero={pageHero('Academics')}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Academics' }]}
+        lead="Every published department, grouped by faculty, and the way on to all programmes."
+      />
       <div className="container">
         <div className={styles.wrap}>
           <DepartmentGroups departments={departments} />
