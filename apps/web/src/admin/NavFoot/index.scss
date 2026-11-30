@@ -1,13 +1,21 @@
-// Decorative foot of the menu (slice 3aw). Sits behind the links; the nav is position: fixed, so it anchors to it.
+// Decorative foot of the menu (slice 3aw). It is the last thing in the menu: at the bottom of the screen when the
+// menu is short, and below the links (never over them) when sections are open and the menu scrolls.
+.nav__wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: 100%;
+}
 .nav-foot {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: -1; // behind the links, above the menu's own navy
+  position: relative;
+  flex: none;
+  margin-block-start: auto;
+  margin-inline: calc(var(--nav-padding-inline-start, 1rem) * -1);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 16rem;
+  width: calc(100% + var(--nav-padding-inline-start, 1rem) + var(--nav-padding-inline-end, 1rem));
+  height: 14rem;
   padding: 0 1.5rem 1.75rem;
   overflow: hidden;
   pointer-events: none;
