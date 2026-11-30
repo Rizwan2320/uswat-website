@@ -1,5 +1,8 @@
 /* Pure helpers for the department and programme pages (T3, T4). Nothing here opens the CMS, so unit tests can use it. */
 
+import { programmeDisplayName } from '../academics/programmeName'
+import { profileForDiscipline } from '../academics/profiles'
+
 export const DEPARTMENTS_PATH = '/academics/departments'
 export const PROGRAMMES_PATH = '/academics/programmes'
 export const OFFICES_PATH = '/administration'
@@ -80,9 +83,11 @@ export function toDepartmentCard(d: Doc): DepartmentCard | null {
 }
 
 export function toProgrammeCard(p: Doc): ProgrammeCard | null {
-  const name = str(p.name)
+  const stored = str(p.name)
   const slug = str(p.slug)
-  if (!name || !slug) return null
+  if (!stored || !slug) return null
+  // the full name from the programme profile when the stored name is only the abbreviation ("BS CS")
+  const name = programmeDisplayName(stored, profileForDiscipline(slug))
   const dept = rel(p.department)
   return {
     id: p.id,

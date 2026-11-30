@@ -48,6 +48,11 @@ export function SiteLink({
 /* Building blocks shared by the department (T3) and discipline (T4) pages. Each takes plain data, so a new department
    needs a profile, not new components. */
 
+/** One honest line for a section that has no data yet. It says what is missing and nothing about when it will arrive. */
+export function Empty({ children }: { children: ReactNode }) {
+  return <p className={styles.empty}>{children}</p>
+}
+
 export function Band({
   id,
   title,

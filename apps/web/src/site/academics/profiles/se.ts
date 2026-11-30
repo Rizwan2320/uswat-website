@@ -8,6 +8,7 @@ export const se: DisciplineProfile = {
   department: 'dcst',
   status: 'draft',
   shortName: 'SE',
+  name: 'BS Software Engineering',
   tagline: 'How teams plan, build, test and maintain software that people depend on.',
   summary:
     'Requirements, design, testing and project management: the craft of building large software in teams.',

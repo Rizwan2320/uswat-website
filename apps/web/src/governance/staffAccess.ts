@@ -35,6 +35,13 @@ export const COLLECTION_ACCESS: Record<string, Partial<CollectionAccess>> = {
   media: { create: staff, update: reviewers, delete: admins },
   'payload-folders': { create: staff, update: reviewers, delete: admins },
   redirects: { create: admins, update: admins, delete: admins },
+  // Special days: editors save drafts, the publish step is gated in the collection's hook; only admins delete.
+  'special-days': {
+    create: roles('platformAdmin', 'siteManager', 'approver', 'editor'),
+    update: roles('platformAdmin', 'siteManager', 'approver', 'editor'),
+    delete: admins,
+    readVersions: roles('platformAdmin', 'siteManager', 'approver', 'editor', 'auditor'),
+  },
   forms: { create: admins, update: admins, delete: admins },
   // The public submits (create stays as the plugin defines it). Personal data: staff who
   // handle it or audit it may read; nobody edits a submission.

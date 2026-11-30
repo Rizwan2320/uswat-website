@@ -11,6 +11,7 @@ import { AffiliatedColleges } from './collections/AffiliatedColleges'
 import { ArticleTags } from './collections/ArticleTags'
 import { AuditLogs } from './collections/AuditLogs'
 import { Campuses } from './collections/Campuses'
+import { SpecialDays } from './collections/SpecialDays'
 import { Departments } from './collections/Departments'
 import { FacultyGroups } from './collections/FacultyGroups'
 import { Offices } from './collections/Offices'
@@ -149,6 +150,7 @@ const built = buildConfig({
     ContactDirectory,
     MeritLists,
     Notices,
+    SpecialDays,
     Events,
     Jobs,
     Tenders,

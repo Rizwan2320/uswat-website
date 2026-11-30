@@ -1,0 +1,187 @@
+[
+  {
+    "id": "home offers Write an article to an author, and no Review articles",
+    "ok": true,
+    "note": "home tiles"
+  },
+  {
+    "id": "empty list says so and offers a new article",
+    "ok": true,
+    "note": "list"
+  },
+  {
+    "id": "too-short article saves as a draft but is not sent, and says why",
+    "ok": true,
+    "note": "This is too short. Write at least 200 characters. · url has id true"
+  },
+  {
+    "id": "a finished article is sent for review and the list says so",
+    "ok": true,
+    "note": "state"
+  },
+  {
+    "id": "the Physics reviewer was told one article is waiting; nobody else was",
+    "ok": true,
+    "note": "notice rows"
+  },
+  {
+    "id": "a submitted article is locked and can be taken back",
+    "ok": true,
+    "note": "locked page"
+  },
+  {
+    "id": "taking it back makes it a draft again",
+    "ok": true,
+    "note": "draft"
+  },
+  {
+    "id": "a Chemistry reviewer sees an empty queue",
+    "ok": true,
+    "note": "queue"
+  },
+  {
+    "id": "and cannot open the Physics article",
+    "ok": true,
+    "note": "HTTP 404"
+  },
+  {
+    "id": "home offers Review articles to a reviewer",
+    "ok": true,
+    "note": "home"
+  },
+  {
+    "id": "the Physics reviewer sees one article",
+    "ok": true,
+    "note": "queue rows"
+  },
+  {
+    "id": "the reviewer reads the whole article, author and department",
+    "ok": true,
+    "note": "detail"
+  },
+  {
+    "id": "asking for changes without a note is refused with words",
+    "ok": true,
+    "note": "note error"
+  },
+  {
+    "id": "returned with a note: nothing public, nothing queued for the site",
+    "ok": true,
+    "note": "rows"
+  },
+  {
+    "id": "the author sees \"Returned with a note\" and reads it",
+    "ok": true,
+    "note": "state"
+  },
+  {
+    "id": "the note is shown on the article page",
+    "ok": true,
+    "note": "note"
+  },
+  {
+    "id": "the stand-in site received one signed publish message with the right slug, author and department",
+    "ok": true,
+    "note": "{\"n\":1,\"verified\":true,\"action\":\"publish\",\"slug\":\"soil-and-water-in-swat-a6169598\",\"subject\":\"dr-faculty-physics\",\"department\":\"Physics\"}"
+  },
+  {
+    "id": "the author sees Published and \"On the website\"",
+    "ok": true,
+    "note": "list"
+  },
+  {
+    "id": "the author has a notice that it was approved",
+    "ok": true,
+    "note": "notice"
+  },
+  {
+    "id": "the page says a public version exists",
+    "ok": true,
+    "note": "note"
+  },
+  {
+    "id": "saving an edit keeps the public copy as approved",
+    "ok": true,
+    "note": "copy vs draft"
+  },
+  {
+    "id": "taking it down sends one signed unpublish message at once",
+    "ok": true,
+    "note": "{\"n\":2,\"action\":\"unpublish\"}"
+  },
+  {
+    "id": "the list says \"Taken down\" or \"Returned\" for that article, not Published",
+    "ok": true,
+    "note": "Taken down"
+  },
+  {
+    "id": "with the site down the article stays approved and says the site did not accept it",
+    "ok": true,
+    "note": "The website did not accept it yet"
+  },
+  {
+    "id": "Send again reaches the site once it is back, and the list says so",
+    "ok": true,
+    "note": "{\"n\":4}"
+  },
+  {
+    "id": "the Physics reviewer does not see the Botany article",
+    "ok": true,
+    "note": "queue"
+  },
+  {
+    "id": "the Registrar sees it, marked as the fallback",
+    "ok": true,
+    "note": "rows 1"
+  },
+  {
+    "id": "the fallback approval is logged as such and reaches the site with the Botany department",
+    "ok": true,
+    "note": "{\"dept\":\"Botany\"}"
+  },
+  {
+    "id": "an Urdu article reads right to left for the reviewer",
+    "ok": true,
+    "note": "dir=rtl"
+  },
+  {
+    "id": "its address is ASCII, starting \"article-\"",
+    "ok": true,
+    "note": "article-e8426e8a"
+  },
+  {
+    "id": "phone width: phone-author-list does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "phone width: phone-author-editor does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "phone width: phone-author-new does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "phone width: phone-head-queue does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "phone width: phone-head-detail does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "without a session the articles page does not show articles",
+    "ok": true,
+    "note": "ended at /portal/sign-in (HTTP 200)"
+  },
+  {
+    "id": "no browser console errors or page errors during the run",
+    "ok": true,
+    "note": "none"
+  }
+]

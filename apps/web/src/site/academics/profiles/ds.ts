@@ -8,6 +8,7 @@ export const ds: DisciplineProfile = {
   department: 'dcst',
   status: 'draft',
   shortName: 'DS',
+  name: 'BS Data Science',
   tagline: 'Statistics, programming and machine learning, used to turn data into decisions.',
   summary:
     'Statistics, programming and machine learning: collecting, analysing and explaining data.',

@@ -22,6 +22,7 @@ const H = COPY.header
 function entries(roles: HeaderRoles): Entry[] {
   const work: Item[] = [
     ...(roles.review ? [{ href: '/portal/review', label: N.review, hint: H.hints.review }] : []),
+    ...(roles.articleReview ? [{ href: '/portal/articles/review', label: N.articleReview, hint: H.hints.articleReview }] : []),
     ...(roles.activate ? [{ href: '/portal/activate', label: N.activate, hint: H.hints.activate }] : []),
     ...(roles.department ? [{ href: '/portal/department', label: N.department, hint: H.hints.department }] : []),
     ...(roles.registrar ? [{ href: '/portal/registrar', label: N.registrar, hint: H.hints.registrar }] : []),
@@ -35,6 +36,7 @@ function entries(roles: HeaderRoles): Entry[] {
         { href: '/portal/profile', label: N.profile, hint: H.hints.profile },
         { href: '/portal/publications', label: N.publications, hint: H.hints.publications },
         { href: '/portal/courses', label: N.courses, hint: H.hints.courses },
+        { href: '/portal/articles', label: N.articles, hint: H.hints.articles },
         { href: '/portal/cv', label: N.cv, hint: H.hints.cv },
       ],
     },
@@ -45,7 +47,12 @@ function entries(roles: HeaderRoles): Entry[] {
   ]
 }
 
-const isCurrent = (path: string, href: string) => (href === '/portal' ? path === href : path === href || path.startsWith(`${href}/`))
+const isCurrent = (path: string, href: string) => {
+  if (href === '/portal') return path === href
+  // The review list lives under /portal/articles but belongs to Duties, not to Records.
+  if (href === '/portal/articles' && path.startsWith('/portal/articles/review')) return false
+  return path === href || path.startsWith(`${href}/`)
+}
 
 function Menu({ label, items, path }: { label: string; items: Item[]; path: string }) {
   const [open, setOpen] = useState(false)

@@ -348,3 +348,10 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .pub-public p { margin: 6px 0; max-width: 68ch; }
 .pub-public .pub-actions { margin-top: 10px; }
 .pub-public .portal-btn { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Articles (FP-27). The reading view keeps the author's paragraphs; long words and links wrap instead of widening the page. */
+.portal-article-body { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch; line-height: 1.7; background: #fff; border: 1px solid var(--ivory-deep); border-radius: var(--radius); padding: 14px 18px; margin: 10px 0; }
+.portal-article-form .portal-article-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.portal-article-form .portal-field textarea, .portal-article-form .portal-field input, .portal-article-form .portal-field select { box-sizing: border-box; width: 100%; max-width: 70ch; }
+.portal-article-actions { margin-top: 18px; }
+.portal-article-title { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }

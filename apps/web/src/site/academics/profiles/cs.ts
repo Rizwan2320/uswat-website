@@ -8,6 +8,7 @@ export const cs: DisciplineProfile = {
   department: 'dcst',
   status: 'draft',
   shortName: 'CS',
+  name: 'BS Computer Science',
   tagline:
     'The theory and practice of computing: algorithms, systems and the mathematics behind them.',
   summary:
