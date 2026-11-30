@@ -6,7 +6,7 @@
 import type pg from 'pg'
 
 import { isArticleId, makeSlug } from './rules'
-import type { ArticleFields, ArticleRow, ArticleStore, DecideInput, DecideOutcome, Eligibility, QueueItem, ReviewDetail, SaveOutcome, SyncSource } from './types'
+import type { ArticleFields, ArticleRow, ArticleStore, DecideInput, DecideOutcome, Eligibility, QueueItem, SaveOutcome, SyncSource } from './types'
 
 const QUEUE_LIMIT = 200
 
@@ -136,7 +136,8 @@ export function createPgArticleStore(pool: pg.Pool): ArticleStore {
       return transaction(async (c) => {
         const a = await c.query(`select 1 from "article" where "id"=$1 and "authorId"=$2 for update`, [id, authorId])
         if (a.rowCount !== 1) return 'unavailable'
-        const p = await c.query(`select 1 from "article_published" where "articleId"=$1 and "unpublishedAt" is null`, [id])
+        // Anything that has ever been on the site stays, so a waiting "unpublish" message can never be lost with the row.
+        const p = await c.query(`select 1 from "article_published" where "articleId"=$1`, [id])
         if (p.rowCount === 1) return 'published'
         await c.query(`delete from "article" where "id"=$1`, [id])
         return 'ok'
