@@ -1,0 +1,427 @@
+/*
+ * Lists, edit forms and the sign-in screen (slice 3ax, part 2 of the admin redesign,
+ * docs/briefs/p3ax-admin-redesign-2.md). Same palette as the dashboard (src/admin/tokens.scss): white cards on the
+ * ivory page, navy text, gold only as a button fill. Payload's own markup is restyled, never replaced, so every
+ * behaviour, permission and test stays as it was.
+ */
+
+:root {
+  --style-radius-s: 8px;
+  --style-radius-m: 12px;
+  --style-radius-l: 16px;
+}
+html[data-theme='light'] {
+  --theme-input-bg: #fff;
+}
+
+// ------------------------------------------------------------------------------------ buttons, generally
+.btn {
+  border-radius: 10px;
+}
+
+// Secondary buttons (Save draft, Cancel, Add row ...): navy outline on white, never a grey wash.
+.btn--style-secondary {
+  background: #fff;
+  border: 1px solid var(--adm-navy);
+  color: var(--adm-navy);
+  font-weight: 600;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--adm-gold-wash);
+    border-color: var(--adm-navy);
+    color: var(--adm-navy);
+  }
+}
+
+// Small pills (Create New, Columns, Filters, per page ...).
+.btn--style-pill {
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--adm-navy) 28%, var(--adm-ivory));
+  border-radius: 999px;
+  color: var(--adm-navy);
+
+  &:hover:not(:disabled) {
+    background: var(--adm-gold-wash);
+  }
+}
+
+// All Media / By Folder: the open one is a navy pill.
+.btn--style-tab {
+  border-radius: 999px;
+  color: var(--adm-navy);
+
+  &.default-list-view-tabs__button--active,
+  &.btn--disabled.default-list-view-tabs__button--active {
+    background: var(--adm-navy);
+    color: var(--adm-ivory);
+    opacity: 1;
+  }
+}
+
+// "Create New" is the main action of a list: gold, like Save.
+.list-create-new-doc__create-new-button,
+.list-header .btn--style-pill:first-child {
+  background: var(--adm-gold);
+  border-color: var(--adm-gold);
+  color: var(--adm-navy);
+  font-weight: 600;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--adm-gold-deep);
+    border-color: var(--adm-gold-deep);
+    color: var(--adm-navy);
+  }
+}
+
+.pill {
+  border-radius: 999px;
+}
+
+// ---------------------------------------------------------------------------------------------- lists
+.list-header__title {
+  color: var(--adm-navy);
+  font-family: var(--admin-serif);
+  font-weight: 700;
+}
+
+// The search and filter bar is a white card.
+.list-controls {
+  padding: 0.35rem 0.5rem;
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  box-shadow: var(--adm-shadow);
+
+  // Payload fills the inner search box grey; it stays white inside the white card.
+  .search-bar,
+  .search-filter,
+  .search-filter__input {
+    background: transparent;
+    color: var(--adm-navy);
+  }
+
+  .pill--style-light {
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--adm-navy) 28%, var(--adm-ivory));
+    color: var(--adm-navy);
+
+    &:hover {
+      background: var(--adm-gold-wash);
+    }
+  }
+}
+
+.where-builder {
+  background: #fff;
+}
+
+// The table is a white card: no grey stripes, a thin line between rows, navy headings.
+.table-wrap,
+.collection-list__tables {
+  .table {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--adm-line);
+    border-radius: var(--adm-radius);
+    box-shadow: var(--adm-shadow);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  thead th {
+    padding-block: 0.85rem;
+    background: #fff;
+    border-bottom: 2px solid var(--adm-line);
+    color: var(--adm-navy);
+    font-family: var(--admin-nav);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  tbody tr,
+  tbody tr:nth-child(odd),
+  tbody tr:nth-child(even) {
+    background: #fff;
+    border-bottom: 1px solid var(--adm-line);
+  }
+
+  tbody tr:hover {
+    background: var(--adm-gold-wash);
+  }
+
+  tbody td {
+    padding-block: 0.8rem;
+    color: var(--adm-navy);
+  }
+
+  tbody td a {
+    color: var(--adm-navy);
+    font-weight: 600;
+    text-decoration-color: color-mix(in srgb, var(--adm-navy) 35%, transparent);
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-color: var(--adm-gold-deep);
+    }
+  }
+}
+
+.page-controls,
+.per-page {
+  color: var(--adm-navy);
+}
+
+input[type='checkbox'],
+.checkbox-input__input {
+  accent-color: var(--adm-navy);
+}
+.checkbox-input__input > input:checked + .checkbox-input__icon,
+.checkbox-input__input.checkbox-input__input--checked {
+  background: var(--adm-navy);
+}
+
+// ---------------------------------------------------------------------------------------- edit screen
+.doc-header {
+  border-bottom: 1px solid var(--adm-line);
+  background: transparent;
+
+  &__title {
+    color: var(--adm-navy);
+    font-weight: 700;
+  }
+}
+
+// Edit / Versions / API tabs: the open tab is a navy pill, the others are plain.
+.doc-tabs__tabs {
+  gap: 0.35rem;
+}
+.doc-tab {
+  border-radius: 999px;
+  color: var(--adm-navy);
+  font-family: var(--admin-nav);
+  font-weight: 500;
+
+  &:hover {
+    background: var(--adm-gold-wash);
+  }
+
+  &--active,
+  &--active:hover {
+    background: var(--adm-navy);
+    color: var(--adm-ivory);
+
+    .doc-tab__label {
+      color: var(--adm-ivory);
+    }
+  }
+}
+
+// The status strip (Status, Last modified, Created) and the buttons beside it.
+.doc-controls {
+  background: #fff;
+  border-block: 1px solid var(--adm-line);
+  color: var(--adm-navy);
+
+  &__status .status__value,
+  &__value {
+    color: var(--adm-navy);
+    font-weight: 700;
+  }
+}
+
+.document-fields__sidebar-wrap {
+  border-inline-start: 1px solid var(--adm-line);
+}
+
+// Fields: white inputs, a clear border, navy text; the open field has a navy outline (3:1 on ivory).
+.field-label,
+label.field-label {
+  color: var(--adm-navy);
+  font-weight: 600;
+}
+.field-description {
+  color: color-mix(in srgb, var(--adm-navy) 75%, var(--adm-ivory));
+}
+
+.field-type input:not([type='checkbox']):not([type='radio']),
+.field-type textarea,
+.textarea-outer textarea,
+.rs__control,
+.field-type.select .rs__control,
+.date-time-picker__input-wrapper,
+.relationship .rs__control {
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--adm-navy) 28%, var(--adm-ivory));
+  border-radius: 10px;
+  color: var(--adm-navy);
+}
+
+.field-type input:focus-visible,
+.field-type textarea:focus-visible,
+.textarea-outer textarea:focus-visible,
+.rs__control--is-focused {
+  border-color: var(--adm-navy);
+  box-shadow: 0 0 0 1px var(--adm-navy);
+  outline: none;
+}
+
+.field-type input::placeholder,
+.field-type textarea::placeholder {
+  color: color-mix(in srgb, var(--adm-navy) 62%, white);
+}
+
+// Groups and collapsibles are cards with a tinted header.
+.collapsible--style-default,
+.group-field--top-level .group-field__wrap,
+.array-field .collapsible {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+}
+.collapsible__toggle-wrap,
+.collapsible__header-wrap {
+  background: var(--adm-ivory-deep);
+  border-radius: var(--adm-radius) var(--adm-radius) 0 0;
+}
+// The group's own box (Ownership and approval ...) needs room inside, or its title sits on the border.
+.group-field--top-level > .group-field__wrap {
+  padding: calc(var(--base) * 0.9) calc(var(--base) * 1);
+}
+.group-field__title {
+  color: var(--adm-navy);
+  font-family: var(--admin-serif);
+  font-weight: 700;
+}
+
+// ------------------------------------------------------------------------- the status and approval bar
+.workflow-bar {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-inline-start: 4px solid var(--adm-navy-2);
+  border-radius: var(--adm-radius);
+  box-shadow: var(--adm-shadow);
+  color: var(--adm-navy);
+
+  &--waiting {
+    background: var(--adm-gold-wash);
+    border-inline-start-color: var(--adm-gold);
+  }
+
+  &--ready {
+    border-inline-start-color: var(--adm-navy-2);
+  }
+
+  &--readonly {
+    background: var(--adm-ivory-deep);
+    border-inline-start-color: color-mix(in srgb, var(--adm-navy) 40%, var(--adm-ivory));
+  }
+
+  &__badge {
+    background: var(--adm-navy);
+    color: var(--adm-ivory);
+    font-weight: 600;
+  }
+
+  &__button {
+    background: #fff;
+    border: 1px solid var(--adm-navy);
+    border-radius: 10px;
+    color: var(--adm-navy);
+    font-family: var(--admin-nav);
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background: var(--adm-gold-wash);
+    }
+
+    // The one action that moves the page on is gold, like Save and Publish.
+    &--sendForReview,
+    &--approve {
+      background: var(--adm-gold);
+      border-color: var(--adm-gold);
+      color: var(--adm-navy);
+
+      &:hover:not(:disabled) {
+        background: var(--adm-gold-deep);
+        border-color: var(--adm-gold-deep);
+      }
+    }
+  }
+
+  &__note {
+    background: #fff;
+    border-color: var(--adm-line);
+    border-radius: 10px;
+  }
+}
+
+// ------------------------------------------------------------------------------------------- sign-in
+// A white card centred on the ivory page; the form's button is already gold.
+.template-minimal {
+  background: var(--adm-ivory);
+}
+.template-minimal__wrap {
+  padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: 18px;
+  box-shadow: 0 2px 4px rgb(11 37 69 / 0.06), 0 18px 48px rgb(11 37 69 / 0.1);
+}
+
+// ----------------------------------------------------------------------- account and other white cards
+// The email / password box at the top of a person's account, the language switch and the "who this account is for"
+// guide were Payload's grey (and slice 3av's); they are white cards with a gold or navy edge like the rest.
+.auth-fields {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  box-shadow: var(--adm-shadow);
+}
+.localizer-button {
+  background: #fff;
+  border: 1px solid var(--adm-line);
+  color: var(--adm-navy);
+}
+.account-for {
+  background: #fff;
+  border-color: var(--adm-line);
+  border-radius: var(--adm-radius);
+  box-shadow: var(--adm-shadow);
+  --af-accent: var(--adm-navy-2);
+}
+
+// ------------------------------------------------------------------------------------------ phone width
+// A long page title in the breadcrumb must not push the language and account buttons off the screen.
+@media (max-width: 640px) {
+  .app-header__wrapper,
+  .app-header__content,
+  .app-header__controls-wrapper,
+  .step-nav {
+    min-width: 0;
+  }
+  .app-header__controls-wrapper {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 0.5rem;
+    height: auto;
+    padding-block: 0.5rem;
+  }
+  .step-nav {
+    flex: 1 1 100%;
+    height: auto;
+    overflow: hidden;
+  }
+  .doc-controls {
+    overflow-x: hidden;
+  }
+  .doc-controls__meta,
+  .doc-controls__list {
+    flex-wrap: wrap;
+  }
+}
