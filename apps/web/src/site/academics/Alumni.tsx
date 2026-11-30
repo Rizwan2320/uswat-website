@@ -5,7 +5,7 @@ import { ArrowRightIcon } from '../components/icons'
 
 import styles from './Academics.module.css'
 import type { AlumniCard } from './alumni'
-import { Band, initials } from './blocks'
+import { Band, Empty, initials } from './blocks'
 
 /** One alumnus: portrait (initials until a photograph is supplied) or a plain tile of the same shape. */
 export function AlumniPortrait({
@@ -43,7 +43,8 @@ function CardBody({ w }: { w: AlumniCard }) {
         {w.summary ? <span className={styles.alumniSummary}>{w.summary}</span> : null}
         {w.href ? (
           <span className={styles.alumniMore}>
-            See the work{w.external ? <span className={styles.srOnly}> (opens in a new tab)</span> : null}{' '}
+            See the work
+            {w.external ? <span className={styles.srOnly}> (opens in a new tab)</span> : null}{' '}
             <ArrowRightIcon />
           </span>
         ) : null}
@@ -60,12 +61,21 @@ export default function AlumniShowcase({
   items,
   lede,
   tint,
+  emptyText = 'No alumni work has been added yet.',
 }: {
   items: AlumniCard[]
   lede: string
   tint?: boolean
+  emptyText?: string
 }) {
-  if (!items.length) return null
+  // the section is always there (the CMS dashboard offers it to every department); with no work yet it says so
+  if (!items.length) {
+    return (
+      <Band id="alumni" tint={tint} kicker="Our alumni" title="Work by our graduates">
+        <Empty>{emptyText}</Empty>
+      </Band>
+    )
+  }
   const anySample = items.some((w) => w.sample)
   return (
     <Band id="alumni" tint={tint} kicker="Our alumni" title="Work by our graduates" lede={lede}>
@@ -81,7 +91,12 @@ export default function AlumniShowcase({
         {items.map((w) => (
           <li key={w.key}>
             {w.href && w.external ? (
-              <a href={w.href} className={styles.alumniCard} target="_blank" rel="noopener noreferrer">
+              <a
+                href={w.href}
+                className={styles.alumniCard}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <CardBody w={w} />
               </a>
             ) : w.href ? (

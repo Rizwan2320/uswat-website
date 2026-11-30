@@ -1125,6 +1125,21 @@
 .plainList li::marker {
   color: var(--gold);
 }
+.empty {
+  margin: 0;
+  max-width: 78ch;
+  padding: 16px 20px;
+  border: 1px solid var(--ivory-deep);
+  border-radius: var(--radius);
+  background: var(--ivory);
+  color: var(--text);
+  line-height: 1.55;
+}
+.empty a {
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: underline;
+}
 .note {
   margin: 14px 0 0;
   font-size: 0.92rem;
