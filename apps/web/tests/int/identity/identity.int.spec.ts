@@ -44,6 +44,8 @@ import { createPgRegistrarStore } from '@/modules/portal/registrar/pgStore'
 import { createRegistrarService, type VerifierSession } from '@/modules/portal/registrar/service'
 import { createPgActivationStore } from '@/modules/portal/activation/pgStore'
 import { createPgDepartmentStore } from '@/modules/portal/departments/pgStore'
+import { createPgArticleStore } from '@/modules/portal/articles/pgStore'
+import { createAuthorService, createDeciderService } from '@/modules/portal/articles/service'
 import { createDepartmentsService } from '@/modules/portal/departments/service'
 import { createClaimService } from '@/modules/identity/claimService'
 import { createPgInvitationStore, hashToken, INVITATION_TTL_MS, type InvitationStore } from '@/modules/identity/invitations'
@@ -4086,6 +4088,289 @@ describe.skipIf(!DB)('departments, roles and the Registrar fallback (FP-24), Pos
       await account('h', { dept: 'Media and Communication Studies', head: true })
       const again = await svc.invite({ recordRef: `${ref}b`, email: `b-${email}`, name: 'Second Person', department: 'Media and Communication Studies' })
       expect(again).toMatchObject({ ok: true, noHead: false })
+    })
+  })
+})
+
+describe.skipIf(!DB)('faculty articles (FP-27), PostgreSQL', () => {
+  const pool = () => getIdentityPool(DB!)
+  const roles = () => createPgRoleStore(pool())
+  const articles = () => createPgArticleStore(pool())
+  let tick = Date.UTC(2026, 10, 30, 9)
+  const now = () => (tick += 1000)
+  const BODY = 'Sample paragraph about soil and water in the valley. '.repeat(6).trim()
+  const fields = (o: Partial<{ title: string; summary: string; body: string; keywords: string[] }> = {}) => ({ title: 'Soil and water', summary: 'A short sample summary.', body: BODY, language: 'en' as const, keywords: ['soil'], ...o })
+
+  beforeAll(async () => {
+    await migrateDown(DB!, {})
+    await migrateUp(DB!, {})
+  })
+  afterAll(async () => {
+    await closeIdentityPool()
+  })
+
+  type Opts = { dept?: string; reviewer?: boolean; verifier?: boolean; status?: 'active' | 'suspended' | 'left'; ref?: string | null }
+  async function account(tag: string, o: Opts = {}): Promise<{ id: string; email: string }> {
+    const id = `a27-${tag}-${Math.random().toString(36).slice(2, 8)}`
+    const email = `${id}@example.invalid`
+    await pool().query(`insert into "user" ("id","name","email","emailVerified") values ($1,$2,$3,true)`, [id, `Person ${tag}`, email])
+    if (o.dept) await roles().setDepartment(email, o.dept)
+    if (o.reviewer) await roles().grantReviewer(email)
+    if (o.verifier) await roles().grantVerifier(email)
+    if (o.ref !== null && (o.ref || o.status)) await pool().query(`insert into "account_status" ("userId","status","recordRef") values ($1,$2,$3)`, [id, o.status ?? 'active', o.ref === undefined ? `slug-${id}` : o.ref])
+    return { id, email }
+  }
+  const author = (tag = 'au', dept = 'Botany') => account(tag, { dept, ref: `slug-${tag}-${Math.random().toString(36).slice(2, 6)}` })
+  const authorSvc = (me: { id: string } | null, fresh = true) => createAuthorService({ store: articles(), getActor: async () => (me ? { id: me.id, fresh } : null), now })
+  const deciderSvc = (me: { id: string } | null, o: { fresh?: boolean; hasPasskey?: boolean } = {}) => createDeciderService({ store: articles(), getActor: async () => (me ? { id: me.id, fresh: true, hasPasskey: true, ...o } : null), now })
+  async function submitted(a: { id: string }, f = fields()) {
+    const saved = await authorSvc(a).save(f)
+    if (!saved.ok) throw new Error('save')
+    expect(await authorSvc(a).submit({ id: saved.id, rev: saved.rev })).toEqual({ ok: true })
+    return { id: saved.id, rev: saved.rev }
+  }
+  const one = async <T = Record<string, unknown>>(sql: string, args: unknown[] = []) => (await pool().query(sql, args)).rows as T[]
+  const notices = (user: string, kind: string) => one<{ n: number }>(`select count(*)::int as n from "notification" where "userId" = $1 and "kind" = $2`, [user, kind])
+
+  describe('writing', () => {
+    it('only an active, linked author with a department can save', async () => {
+      const ok = await author('ok')
+      expect((await authorSvc(ok).save(fields())).ok).toBe(true)
+      for (const [tag, o, why] of [
+        ['nodept', { ref: 'slug-x1' }, 'no-department'],
+        ['notlinked', { dept: 'Botany', status: 'active', ref: null }, 'not-linked'],
+        ['left', { dept: 'Botany', status: 'left', ref: 'slug-x2' }, 'inactive'],
+        ['susp', { dept: 'Botany', status: 'suspended', ref: 'slug-x3' }, 'inactive'],
+      ] as const) {
+        const a = await account(tag, o)
+        const r = await articles().save(a.id, null, null, fields(), now())
+        expect(r, tag).toEqual({ ok: false, reason: 'ineligible', why })
+      }
+    })
+    it('edits need the revision seen; a stale one is refused; the revision moves on', async () => {
+      const a = await author()
+      const first = await authorSvc(a).save(fields())
+      if (!first.ok) throw new Error('save')
+      const second = await authorSvc(a).save({ ...fields({ title: 'Second' }), id: first.id, rev: first.rev })
+      expect(second).toEqual({ ok: true, id: first.id, rev: first.rev + 1 })
+      expect(await authorSvc(a).save({ ...fields({ title: 'Third' }), id: first.id, rev: first.rev })).toEqual({ ok: false, error: 'stale' })
+      expect((await articles().get(a.id, first.id))?.title).toBe('Second')
+    })
+    it('another person cannot read, save, submit, withdraw, delete or unpublish it', async () => {
+      const a = await author('au')
+      const other = await author('other')
+      const { id, rev } = await submitted(a)
+      expect(await authorSvc(other).open(id)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await authorSvc(other).save({ ...fields(), id, rev })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await authorSvc(other).withdraw(id)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await authorSvc(other).remove(id)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await authorSvc(other).unpublish(id)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await articles().owns(other.id, id)).toBe(false)
+      expect((await articles().get(a.id, id))?.status).toBe('submitted')
+    })
+    it('a submitted article cannot be edited or submitted again, and withdrawing makes it a draft again', async () => {
+      const a = await author()
+      const { id, rev } = await submitted(a)
+      expect(await authorSvc(a).save({ ...fields({ title: 'Changed' }), id, rev })).toEqual({ ok: false, error: 'locked' })
+      expect(await authorSvc(a).submit({ id, rev })).toEqual({ ok: false, error: 'locked' })
+      expect(await authorSvc(a).withdraw(id)).toEqual({ ok: true })
+      const back = await articles().get(a.id, id)
+      expect(back).toMatchObject({ status: 'draft', rev: rev + 1, title: 'Soil and water' })
+    })
+    it('an unfinished draft cannot be submitted', async () => {
+      const a = await author()
+      const saved = await authorSvc(a).save({ title: 'Just a title' })
+      if (!saved.ok) throw new Error('save')
+      expect(await authorSvc(a).submit({ id: saved.id, rev: saved.rev })).toMatchObject({ ok: false, error: 'invalid' })
+    })
+    it('the database itself refuses an over-long body or six keywords', async () => {
+      const a = await author()
+      await expect(pool().query(`insert into "article" ("authorId","body") values ($1,$2)`, [a.id, 'x'.repeat(20001)])).rejects.toThrow()
+      await expect(pool().query(`insert into "article" ("authorId","keywords") values ($1,$2)`, [a.id, ['a1', 'b2', 'c3', 'd4', 'e5', 'f6']])).rejects.toThrow()
+    })
+    it('a never-published draft can be deleted; a published one cannot', async () => {
+      const a = await author()
+      const d = await authorSvc(a).save(fields())
+      if (!d.ok) throw new Error('save')
+      expect(await authorSvc(a).remove(d.id)).toEqual({ ok: true })
+      expect(await articles().get(a.id, d.id)).toBeNull()
+      const rev = await author('rv', 'Botany')
+      const reviewer = await account('rvw', { dept: 'Botany', reviewer: true })
+      const s = await submitted(rev)
+      expect((await deciderSvc(reviewer).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })).ok).toBe(true)
+      expect(await authorSvc(rev).remove(s.id)).toEqual({ ok: false, error: 'published' })
+    })
+  })
+
+  describe('who can decide', () => {
+    it('a reviewer in the same department sees it; another department, a plain person and the author do not', async () => {
+      const a = await account('au2', { dept: 'Zoology', reviewer: true, ref: 'slug-au2' })
+      const same = await account('same', { dept: 'zoology', reviewer: true })
+      const elsewhere = await account('else', { dept: 'Chemistry', reviewer: true })
+      const plain = await account('plain', { dept: 'Zoology' })
+      const { id, rev } = await submitted(a)
+      expect((await deciderSvc(same).queue())).toMatchObject({ ok: true, kind: 'reviewer', items: [{ id, rev, department: 'Zoology', fallback: false }] })
+      expect(await deciderSvc(elsewhere).queue()).toMatchObject({ ok: true, items: [] })
+      expect(await deciderSvc(plain).queue()).toEqual({ ok: false, error: 'unavailable' })
+      expect(await deciderSvc(a).queue()).toMatchObject({ ok: true, items: [] })
+      expect(await deciderSvc(elsewhere).open(id)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await deciderSvc(a).open(id)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await deciderSvc(elsewhere).decide({ articleId: id, rev, decision: 'approved' })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await deciderSvc(a).decide({ articleId: id, rev, decision: 'approved' })).toEqual({ ok: false, error: 'unavailable' })
+      expect((await articles().get(a.id, id))?.status).toBe('submitted')
+      expect(await one(`select 1 from "article_review" where "articleId" = $1`, [id])).toHaveLength(0)
+    })
+    it('the Registrar decides only where the department has no active reviewer other than the author', async () => {
+      const v = await account('v', { verifier: true })
+      const covered = await author('cov', 'Geology')
+      await account('gr', { dept: 'Geology', reviewer: true })
+      const open = await author('open', 'Statistics')
+      const sCov = await submitted(covered)
+      const sOpen = await submitted(open)
+      const q = await deciderSvc(v).queue()
+      expect(q.ok && q.kind).toBe('registrar')
+      expect(q.ok && q.items.map((i) => i.id)).toEqual([sOpen.id])
+      expect(q.ok && q.items[0]?.fallback).toBe(true)
+      expect(await deciderSvc(v).decide({ articleId: sCov.id, rev: sCov.rev, decision: 'approved' })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await deciderSvc(v, { hasPasskey: false }).decide({ articleId: sOpen.id, rev: sOpen.rev, decision: 'approved' })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await deciderSvc(v).decide({ articleId: sOpen.id, rev: sOpen.rev, decision: 'approved' })).toMatchObject({ ok: true })
+      expect((await one<{ fallback: boolean }>(`select "fallback" from "article_review" where "articleId" = $1`, [sOpen.id]))[0]?.fallback).toBe(true)
+    })
+    it('a reviewer who has left no longer counts, so the Registrar covers that department', async () => {
+      const v = await account('v', { verifier: true })
+      const gone = await account('gone', { dept: 'Philosophy', reviewer: true, status: 'left', ref: 'slug-gone' })
+      const a = await author('ph', 'Philosophy')
+      const s = await submitted(a)
+      expect(await deciderSvc(gone).queue()).toEqual({ ok: false, error: 'unavailable' })
+      expect(await deciderSvc(gone).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })).toEqual({ ok: false, error: 'unavailable' })
+      const q = await deciderSvc(v).queue()
+      expect(q.ok && q.items.some((i) => i.id === s.id)).toBe(true)
+    })
+    it('needs a fresh second factor, and the revision the decider saw', async () => {
+      const a = await author('fr', 'Sociology')
+      const r = await account('fr-r', { dept: 'Sociology', reviewer: true })
+      const s = await submitted(a)
+      expect(await deciderSvc(r, { fresh: false }).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })).toEqual({ ok: false, error: 'fresh' })
+      expect(await deciderSvc(r).decide({ articleId: s.id, rev: s.rev + 5, decision: 'approved' })).toEqual({ ok: false, error: 'stale' })
+      expect((await articles().get(a.id, s.id))?.status).toBe('submitted')
+    })
+    it('asking for changes needs a note', async () => {
+      const a = await author('nn', 'Sociology')
+      const r = await account('nn-r', { dept: 'Sociology', reviewer: true })
+      const s = await submitted(a)
+      expect(await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested' })).toMatchObject({ ok: false, error: 'invalid' })
+    })
+  })
+
+  describe('deciding', () => {
+    it('returning it with a note makes it a draft with the note, tells the author, and publishes nothing', async () => {
+      const a = await author('ret', 'Law')
+      const r = await account('ret-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a)
+      expect(await notices(r.id, 'article-waiting')).toEqual([{ n: 1 }])
+      expect(await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'Please add a source for the figure.' })).toMatchObject({ ok: true })
+      const row = await articles().get(a.id, s.id)
+      expect(row).toMatchObject({ status: 'draft', rev: s.rev + 1, reviewNote: 'Please add a source for the figure.', published: null })
+      expect(await notices(a.id, 'article-returned')).toEqual([{ n: 1 }])
+      expect(await one(`select 1 from "article_published" where "articleId" = $1`, [s.id])).toHaveLength(0)
+      expect(await one(`select 1 from "article_sync" where "articleId" = $1`, [s.id])).toHaveLength(0)
+      expect(await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })).toEqual({ ok: false, error: 'stale' })
+    })
+    it('approving writes the public copy, the review row and the queue entry together, and tells the author', async () => {
+      const a = await author('app', 'Law')
+      const r = await account('app-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ title: 'Law in the valley' }))
+      expect(await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })).toEqual({ ok: true, decision: 'approved', articleId: s.id })
+      const pub = (await one<{ slug: string; title: string; department: string; rev: number; reviewerId: string; unpublishedAt: Date | null }>(`select * from "article_published" where "articleId" = $1`, [s.id]))[0]!
+      expect(pub).toMatchObject({ title: 'Law in the valley', department: 'Law', rev: s.rev, reviewerId: r.id, unpublishedAt: null })
+      expect(pub.slug).toMatch(/^law-in-the-valley-[0-9a-f]{8}$/)
+      expect(await one(`select "action","doneAt" from "article_sync" where "articleId" = $1`, [s.id])).toEqual([{ action: 'publish', doneAt: null }])
+      expect(await one(`select "decision","fallback" from "article_review" where "articleId" = $1`, [s.id])).toEqual([{ decision: 'approved', fallback: false }])
+      expect(await notices(a.id, 'article-approved')).toEqual([{ n: 1 }])
+      expect((await articles().get(a.id, s.id))?.published).toMatchObject({ slug: pub.slug, unpublishedAt: null, sync: 'waiting' })
+    })
+    it('the public copy does not change while the author edits again; approving again replaces it and keeps the slug', async () => {
+      const a = await author('re', 'Law')
+      const r = await account('re-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ title: 'First title' }))
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })
+      const slug = (await one<{ slug: string }>(`select "slug" from "article_published" where "articleId" = $1`, [s.id]))[0]!.slug
+      const draft = await articles().get(a.id, s.id)
+      const edit = await authorSvc(a).save({ ...fields({ title: 'Second title', summary: 'New sample summary.' }), id: s.id, rev: draft!.rev })
+      if (!edit.ok) throw new Error('save')
+      expect((await one<{ title: string }>(`select "title" from "article_published" where "articleId" = $1`, [s.id]))[0]!.title).toBe('First title')
+      expect(await authorSvc(a).submit({ id: s.id, rev: edit.rev })).toEqual({ ok: true })
+      const q = await deciderSvc(r).queue()
+      expect(q.ok && q.items.find((i) => i.id === s.id)?.republication).toBe(true)
+      expect(await deciderSvc(r).decide({ articleId: s.id, rev: edit.rev, decision: 'approved' })).toMatchObject({ ok: true })
+      const pub = (await one<{ slug: string; title: string; summary: string }>(`select * from "article_published" where "articleId" = $1`, [s.id]))[0]!
+      expect(pub).toMatchObject({ slug, title: 'Second title', summary: 'New sample summary.' })
+      expect(await one(`select 1 from "article_review" where "articleId" = $1`, [s.id])).toHaveLength(2)
+    })
+    it('two deciders at once: one wins, the other is told it is no longer waiting', async () => {
+      const a = await author('race', 'Law')
+      const r1 = await account('race-1', { dept: 'Law', reviewer: true })
+      const r2 = await account('race-2', { dept: 'Law', reviewer: true })
+      const s = await submitted(a)
+      const [x, y] = await Promise.all([
+        deciderSvc(r1).decide({ articleId: s.id, rev: s.rev, decision: 'approved' }),
+        deciderSvc(r2).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'Too long.' }),
+      ])
+      expect([x.ok, y.ok].filter(Boolean)).toHaveLength(1)
+      expect(await one(`select 1 from "article_review" where "articleId" = $1`, [s.id])).toHaveLength(1)
+    })
+    it('the review log cannot be changed or have its rows rewritten', async () => {
+      const a = await author('log', 'Law')
+      const r = await account('log-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a)
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'Add a source.' })
+      await expect(pool().query(`update "article_review" set "note" = 'changed' where "articleId" = $1`, [s.id])).rejects.toThrow(/append-only/)
+      await expect(pool().query(`update "article_review" set "decision" = 'approved' where "articleId" = $1`, [s.id])).rejects.toThrow(/append-only/)
+    })
+  })
+
+  describe('taking it down and sending it to the site', () => {
+    it('unpublish is immediate, needs a fresh passkey, keeps the slug, and a later approval puts it back', async () => {
+      const a = await author('up', 'Law')
+      const r = await account('up-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a)
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })
+      const slug = (await articles().get(a.id, s.id))!.published!.slug
+      expect(await authorSvc(a, false).unpublish(s.id)).toEqual({ ok: false, error: 'fresh' })
+      expect(await authorSvc(a).unpublish(s.id)).toEqual({ ok: true })
+      expect((await articles().get(a.id, s.id))!.published).toMatchObject({ slug, sync: 'waiting' })
+      expect((await articles().get(a.id, s.id))!.published!.unpublishedAt).not.toBeNull()
+      expect(await one(`select "action" from "article_sync" where "articleId" = $1`, [s.id])).toEqual([{ action: 'unpublish' }])
+      expect(await authorSvc(a).unpublish(s.id)).toEqual({ ok: false, error: 'unavailable' })
+      const draft = await articles().get(a.id, s.id)
+      expect(await authorSvc(a).submit({ id: s.id, rev: draft!.rev })).toEqual({ ok: true })
+      await deciderSvc(r).decide({ articleId: s.id, rev: draft!.rev, decision: 'approved' })
+      expect((await articles().get(a.id, s.id))!.published).toMatchObject({ slug, unpublishedAt: null })
+    })
+    it('the message to send is built from the approved copy and the author\'s public slug, and recording a result updates the state', async () => {
+      const a = await author('sy', 'Law')
+      const r = await account('sy-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ title: 'Sent title' }))
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })
+      const src = await articles().pendingSync(s.id)
+      expect(src).toMatchObject({ action: 'publish', portalId: s.id, department: 'Law', fields: { title: 'Sent title' } })
+      expect(src!.subject).toMatch(/^slug-sy-/)
+      expect(await articles().waiting(50)).toContain(s.id)
+      await articles().recordSync(s.id, { ok: false, error: 'site not reachable' }, now())
+      expect((await articles().get(a.id, s.id))!.published!.sync).toBe('failed')
+      expect(await articles().waiting(50)).toContain(s.id)
+      await articles().recordSync(s.id, { ok: true }, now())
+      expect((await articles().get(a.id, s.id))!.published!.sync).toBe('sent')
+      expect(await articles().pendingSync(s.id)).toBeNull()
+      expect(await articles().waiting(50)).not.toContain(s.id)
+    })
+    it('an author without a public page link has nothing to send', async () => {
+      const a = await author('nl', 'Law')
+      const r = await account('nl-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a)
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })
+      await pool().query(`update "account_status" set "recordRef" = null where "userId" = $1`, [a.id])
+      expect(await articles().pendingSync(s.id)).toBeNull()
     })
   })
 })
