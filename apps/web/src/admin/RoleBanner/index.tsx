@@ -6,6 +6,9 @@ import { whoAmI } from '../../governance/whoAmI'
 
 import './index.scss'
 
+// Roles that write and send for review get a pencil; roles that run, decide or read get a shield.
+const WRITES = new Set(['coordinator', 'editor', 'contributor'])
+
 /**
  * A thin bar at the top of every admin screen saying who you are and what that means (slice 3ai).
  * Programme names are read with the person's own access; if that fails the bar still shows.
@@ -33,7 +36,11 @@ export default async function RoleBanner({ payload, user, i18n }: ServerProps) {
       const depIds = [
         ...new Set(
           rows
-            .map((r) => (typeof r.department === 'object' && r.department ? (r.department as { id?: unknown }).id : r.department))
+            .map((r) =>
+              typeof r.department === 'object' && r.department
+                ? (r.department as { id?: unknown }).id
+                : r.department,
+            )
             .filter((v): v is string | number => typeof v === 'string' || typeof v === 'number'),
         ),
       ]
@@ -56,7 +63,10 @@ export default async function RoleBanner({ payload, user, i18n }: ServerProps) {
       }
       const label = (r: (typeof rows)[number]): string => {
         const n = typeof r.name === 'string' ? r.name.trim() : ''
-        const id = typeof r.department === 'object' && r.department ? (r.department as { id?: unknown }).id : r.department
+        const id =
+          typeof r.department === 'object' && r.department
+            ? (r.department as { id?: unknown }).id
+            : r.department
         const dep = depName.get(String(id))
         return n && dep ? `${n} (${dep})` : n
       }
@@ -97,8 +107,35 @@ export default async function RoleBanner({ payload, user, i18n }: ServerProps) {
       dir={ur ? 'rtl' : 'ltr'}
       lang={ur ? 'ur' : 'en'}
     >
-      <strong className="role-banner__title">{ur ? me.title.ur : me.title.en}</strong>
-      <span className="role-banner__detail">{ur ? me.detail.ur : me.detail.en}</span>
+      <span className="role-banner__icon" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          focusable="false"
+        >
+          {WRITES.has(me.kind) ? (
+            <>
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+            </>
+          ) : (
+            <>
+              <path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z" />
+              <path d="m9 12 2.2 2.2L15.5 10" />
+            </>
+          )}
+        </svg>
+      </span>
+      <div className="role-banner__text">
+        <strong className="role-banner__title">{ur ? me.title.ur : me.title.en}</strong>
+        <span className="role-banner__detail">{ur ? me.detail.ur : me.detail.en}</span>
+      </div>
     </section>
   )
 }

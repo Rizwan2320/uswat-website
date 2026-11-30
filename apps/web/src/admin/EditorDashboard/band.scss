@@ -128,25 +128,26 @@
   align-items: center;
   column-gap: 1rem;
   padding: 1rem 1.25rem;
+  border: 1px solid var(--adm-line);
   border-radius: var(--adm-radius);
   background: var(--adm-card);
-  color: var(--adm-on-navy);
+  color: var(--adm-navy);
   box-shadow: var(--adm-shadow);
 
   &__icon {
     grid-area: icon;
     display: grid;
     place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 3.5rem;
+    height: 3.5rem;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--adm-ivory) 12%, transparent);
-    color: var(--adm-gold);
+    background: var(--adm-ivory-deep);
+    color: var(--adm-navy);
   }
 
   &__label {
     grid-area: label;
-    color: var(--adm-on-navy);
+    color: var(--adm-navy);
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.25;
@@ -154,16 +155,16 @@
 
   &__count {
     grid-area: count;
+    color: var(--adm-navy);
     font-family: var(--admin-serif);
     font-size: 2.25rem;
     font-variant-numeric: lining-nums tabular-nums;
     font-weight: 700;
     line-height: 1.1;
-    color: #fff;
   }
 
-  // A zero is calm: the count is quieter than a number that needs someone.
+  // A zero is calm: the count and the icon are quieter than a number that needs someone.
   &[data-zero] &__count {
-    color: var(--adm-on-navy-quiet);
+    color: color-mix(in srgb, var(--adm-navy) 78%, var(--adm-ivory));
   }
 }

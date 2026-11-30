@@ -1,0 +1,42 @@
+// Decorative foot of the menu (slice 3aw). Sits behind the links; the nav is position: fixed, so it anchors to it.
+.nav-foot {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: -1; // behind the links, above the menu's own navy
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 16rem;
+  padding: 0 1.5rem 1.75rem;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('/images/hero/hero-6-campus-sunset.jpg') 62% 70% / cover no-repeat;
+    filter: grayscale(1) contrast(1.1);
+    opacity: 0.32;
+    mask-image: linear-gradient(to top, #000 15%, transparent 92%);
+  }
+
+  &__line {
+    margin: 0;
+    color: var(--adm-on-navy);
+    font-family: var(--admin-serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  &__rule {
+    display: block;
+    width: 2.25rem;
+    height: 2px;
+    margin-block-start: 0.75rem;
+    background: var(--adm-gold);
+  }
+}

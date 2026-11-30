@@ -2,7 +2,7 @@
  * The admin's colours (slice 3aw, docs/briefs/p3aw-admin-redesign.md). The owner's three values, once, here.
  *
  *   navy  #0B2545  the menu, the welcome band, headings
- *   navy2 #13315C  stat tiles, section headers, the active menu item
+ *   navy2 #13315C  the active menu item and the foot of the menu
  *   gold  #F2B705  buttons and highlights (a fill or a border, never text on ivory: 1.8:1)
  *   ivory #FAF7F0  the page
  *
@@ -26,8 +26,8 @@
   --adm-on-navy: var(--adm-ivory);
   --adm-on-navy-quiet: color-mix(in srgb, var(--adm-ivory) 72%, var(--adm-navy));
 
-  // What a stat tile and a section header sit on. Owner's cards colour; set to #ffffff for white tiles.
-  --adm-card: var(--adm-navy-2);
+  // What the count tiles and the cards sit on: white, as in the owner's mockup.
+  --adm-card: #ffffff;
   --adm-radius: 14px;
   --adm-shadow: 0 1px 2px rgb(11 37 69 / 0.06), 0 6px 18px rgb(11 37 69 / 0.07);
 

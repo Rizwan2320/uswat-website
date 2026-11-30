@@ -65,3 +65,43 @@
     }
   }
 }
+
+// The signed-in person as a round avatar and their name (slice 3aw), as in the owner's mockup.
+.top-bar {
+  &__who {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 18rem;
+    color: var(--adm-navy);
+  }
+
+  &__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--adm-navy);
+    color: var(--adm-ivory);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // The words "Signed in as" stay for screen readers; the avatar and name say it to the eye.
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

@@ -1,24 +1,40 @@
+// Who you are and what that means, at the top of every admin screen (slices 3ai, 3aw).
+// An icon, a bold line and one plain sentence on white, with a gold edge. Wraps cleanly on a phone.
 .role-banner {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  align-items: baseline;
-  padding: 0.5rem var(--gutter-h, 1.5rem);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--adm-navy);
-  background: var(--adm-ivory-deep);
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.8rem var(--gutter-h, 1.5rem);
+  background: #fff;
   border-bottom: 1px solid var(--adm-line);
   border-inline-start: 4px solid var(--adm-gold);
+  color: var(--adm-navy);
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  &__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--adm-gold-wash);
+    color: var(--adm-navy);
+  }
+
+  &__text {
+    display: grid;
+    gap: 0.1rem;
+    max-width: 100ch;
+  }
 
   &__title {
+    font-size: 1rem;
     font-weight: 700;
   }
 
-  // Roles that write rather than decide get a gold wash, so the two kinds read differently at a glance.
-  &--coordinator,
-  &--editor,
-  &--contributor {
-    background: var(--adm-gold-wash);
+  &__detail {
+    color: color-mix(in srgb, var(--adm-navy) 78%, var(--adm-ivory));
   }
 }

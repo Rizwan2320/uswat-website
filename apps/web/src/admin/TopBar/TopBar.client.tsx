@@ -7,6 +7,23 @@ import React, { useEffect, useRef } from 'react'
 
 import { parentPath, showBack, TOP_BAR_COPY } from './rules'
 
+/** Up to two capital letters from a name or an email, for the round avatar. */
+const initials = (who: string): string => {
+  const first = (word: string): string => word.match(/\p{L}/u)?.[0] ?? ''
+  const words = who
+    .split('@')[0]!
+    .split(/[\s._-]+/)
+    .filter((w) => first(w) !== '')
+  const letters =
+    words.length > 1
+      ? first(words[0]!) + first(words[1]!)
+      : [...(words[0] ?? '').matchAll(/\p{L}/gu)]
+          .slice(0, 2)
+          .map((m) => m[0])
+          .join('')
+  return (letters || '?').toUpperCase()
+}
+
 /** Back and Sign out, always visible (slice 3ap). Sign out is Payload's own logout address. */
 export function TopBarClient({ who }: { who: string }) {
   const pathname = usePathname() ?? ''
@@ -41,7 +58,12 @@ export function TopBarClient({ who }: { who: string }) {
   return (
     <nav className="top-bar" aria-label={t('bar')} dir={ur ? 'rtl' : 'ltr'} lang={ur ? 'ur' : 'en'}>
       {back ? (
-        <button type="button" className="top-bar__btn top-bar__back" onClick={goBack} title={t('backTo')}>
+        <button
+          type="button"
+          className="top-bar__btn top-bar__back"
+          onClick={goBack}
+          title={t('backTo')}
+        >
           <span aria-hidden="true" className="top-bar__arrow">
             {ur ? '→' : '←'}
           </span>
@@ -52,8 +74,14 @@ export function TopBarClient({ who }: { who: string }) {
       )}
       <span className="top-bar__right">
         {who ? (
-          <span className="top-bar__who">
-            {t('signedInAs')} <strong>{who}</strong>
+          <span className="top-bar__who" title={`${t('signedInAs')} ${who}`}>
+            <span className="top-bar__avatar" aria-hidden="true">
+              {initials(who)}
+            </span>
+            <span className="top-bar__name">
+              <span className="top-bar__sr">{t('signedInAs')} </span>
+              <strong>{who}</strong>
+            </span>
           </span>
         ) : null}
         <a className="top-bar__btn top-bar__out" href={logout}>
