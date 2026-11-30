@@ -29,6 +29,7 @@ import {
   TitledCards,
 } from './blocks'
 import { DEFAULT_STRIP_PHOTO, programmeHero } from './heroSpec'
+import { programmeDisplayName } from './programmeName'
 import { coordinatorOf, departmentPath, profileForDepartment } from './profiles'
 import type { DepartmentFeed } from './feed'
 import type { DisciplineProfile } from './types'
@@ -59,7 +60,8 @@ export default function RichDisciplinePage({
   profile: DisciplineProfile
   feed: DepartmentFeed
 }) {
-  const name = str(doc.name) ?? profile.shortName
+  // the full name ("BS Computer Science"), never the abbreviation alone, even when the stored record only has "BS CS"
+  const name = programmeDisplayName(str(doc.name), profile)
   const dept = rel(doc.department)
   const campus = rel(doc.campus)
   const eligibility = str(doc.eligibility) ?? profile.eligibility ?? null
@@ -119,7 +121,7 @@ export default function RichDisciplinePage({
   return (
     <div className={styles.root}>
       <HeroBanner
-        hero={programmeHero(profile.name ?? name, profile.tagline, department)}
+        hero={programmeHero(name, profile.tagline, department)}
         crumbs={crumbs}
         lead={profile.summary}
         facts={facts}

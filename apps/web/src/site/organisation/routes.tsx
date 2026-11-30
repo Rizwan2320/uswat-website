@@ -6,6 +6,7 @@ import RichDepartmentPage from '../academics/RichDepartmentPage'
 import RichDisciplinePage from '../academics/RichDisciplinePage'
 import { departmentFeed } from '../academics/feed'
 import { applyDepartmentContent, applyProgrammeContent } from '../academics/cmsContent'
+import { programmeDisplayName } from '../academics/programmeName'
 import { departmentPath, disciplinesOf, profileForDepartment, profileForDiscipline } from '../academics/profiles'
 import RichAboutPage from '../about/RichAboutPage'
 import RichMessagePage from '../about/RichMessagePage'
@@ -94,7 +95,8 @@ export async function programmeMetadata({ params }: { params: SlugParams }): Pro
   const slug = decode((await params).slug ?? '')
   const doc = await getProgramme(slug, await preview())
   const own = profileForDiscipline(slug)
-  const title = (doc && str(doc.name)) ?? own?.name ?? (own ? `BS ${own.shortName}` : undefined)
+  const stored = doc ? str(doc.name) : null
+  const title = stored || own ? programmeDisplayName(stored, own) : undefined
   return title
     ? { title, description: (doc && str(doc.eligibility)?.slice(0, 160)) || own?.summary || undefined, alternates: { canonical: `${PROGRAMMES_PATH}/${encodeURIComponent(slug)}` } }
     : { title: 'Programme' }

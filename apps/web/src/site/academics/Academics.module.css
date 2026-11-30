@@ -161,8 +161,10 @@
 .hbBand {
   position: relative;
   overflow: hidden;
-  min-height: clamp(400px, 32vw, 480px);
-  padding-bottom: 80px;
+  /* 20% shorter than the first version (owner request 2026-11-30): minimum and bottom padding together were clamp(400px, 32vw, 480px) + 80px and are now
+     80% of that. The 76px padding is the room the statistics card hangs into (its top margin is -64px) plus 12px of clearance under the buttons. */
+  min-height: clamp(308px, calc(25.6vw - 12px), 372px);
+  padding-bottom: 76px;
   background: linear-gradient(100deg, var(--forest-deep) 0%, var(--forest) 55%, var(--forest-deep) 100%);
 }
 /* gold wedges, as in the mock-up: one beside the photograph's lower edge, one at the bottom right */
@@ -194,7 +196,7 @@
 }
 .hbNoStrip .hbBand {
   padding-bottom: 8px;
-  min-height: clamp(300px, 24vw, 380px);
+  min-height: clamp(240px, 19.2vw, 304px);
 }
 .hbPhoto {
   position: absolute;
@@ -359,6 +361,10 @@
     min-height: 0;
     padding-bottom: 72px;
   }
+  /* on a phone the text sets the height, so only the padding and the gaps give way (the 20% cut is full on wide screens) */
+  .hbInner {
+    padding-top: 18px;
+  }
   .hbBand::before,
   .hbBand::after {
     display: none;
@@ -372,6 +378,7 @@
   }
   .hbText {
     width: 100%;
+    gap: 8px;
   }
   .hbStats {
     grid-template-columns: repeat(2, 1fr);
@@ -670,18 +677,21 @@
 }
 .picImg {
   position: relative;
-  aspect-ratio: 3 / 2;
+  /* was 3 / 2; shorter cards on department pages (owner request 2026-11-30) */
+  aspect-ratio: 2 / 1;
   background: var(--forest);
 }
 .picImg img {
   object-fit: cover;
+  /* the 2:1 crop takes more from the top, where the pictures have spare margin, so the bottom symbols stay whole */
+  object-position: center 66%;
 }
 .picBody {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 18px 20px 20px;
+  gap: 6px;
+  padding: 14px 18px 16px;
 }
 .picTitle {
   margin: 0;
