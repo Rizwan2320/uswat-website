@@ -1,5 +1,6 @@
 import styles from '../academics/Academics.module.css'
-import { Band, BannerHeader, Cta, Hero, Prose, SectionNav } from '../academics/blocks'
+import { Band, Cta, HeroBanner, Prose, SectionNav } from '../academics/blocks'
+import { pageHero } from '../academics/heroSpec'
 import { PeopleCards, Sources } from '../offices/blocks'
 
 import { ABOUT_PATH, MESSAGE } from './data'
@@ -8,13 +9,9 @@ import { ABOUT_PATH, MESSAGE } from './data'
 export default function RichMessagePage() {
   return (
     <div className={styles.root}>
-      <BannerHeader
-        banner={MESSAGE.banner}
+      <HeroBanner
+        hero={pageHero('Vice Chancellor', undefined, 'Message from the')}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: ABOUT_PATH }, { label: 'Vice Chancellor’s Message' }]}
-      />
-      <Hero
-        art={MESSAGE.hero}
-        badge="Message"
         lead={MESSAGE.lead}
         actions={[
           { label: 'Read the message', href: '#message' },

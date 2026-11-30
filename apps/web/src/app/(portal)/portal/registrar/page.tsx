@@ -27,6 +27,7 @@ export default async function RegistrarPage({ searchParams }: { searchParams: Pr
     <Shell email={email} wide>
       <h1>{C.title} <span className="portal-sample">{C.sampleBadge}</span></h1>
       <p>{C.intro}</p>
+      <p><Link className="portal-link" href="/portal/registrar/invite" data-testid="registrar-invite-link">{C.invite.link}</Link> · <Link className="portal-link" href="/portal/registrar/departments" data-testid="registrar-departments-link">{COPY.departments.link}</Link></p>
       <form method="get" action="/portal/registrar" className="portal-search" role="search">
         <div className="portal-field">
           <label htmlFor="registrar-q">{C.searchLabel}</label>

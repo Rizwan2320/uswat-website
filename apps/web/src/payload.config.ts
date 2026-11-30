@@ -28,6 +28,7 @@ import { Tenders } from './collections/Tenders'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
+import { EmergencyBanner } from './globals/EmergencyBanner'
 import { HomeContent } from './globals/HomeContent'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
@@ -159,7 +160,7 @@ const built = buildConfig({
     AuditLogs,
   ].map(forCoordinators),
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, HomeContent].map(forCoordinators),
+  globals: [Header, Footer, HomeContent, EmergencyBanner].map(forCoordinators),
   plugins: [...plugins, governancePlugin],
   // Write paths go through REST and the admin only, where draft versus unpublish is visible to
   // the policy hook (docs/adr/0010). Nothing in the site uses GraphQL.

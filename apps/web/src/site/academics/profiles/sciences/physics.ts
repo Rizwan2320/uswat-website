@@ -10,7 +10,7 @@ import { pictures, scienceFaq } from './core'
    EVERYTHING ELSE (highlights, laboratories, research areas, careers, student life, questions and the study plan) is illustrative text for the
    template that nobody in the department has checked: `status: 'draft'`. Replace it, then set `reviewed`. */
 
-const PAGE = 'https://uswat.edu.pk/department-of-physics/'
+const PAGE = 'https://uswat.edu.pk/department_of_physics/'
 export const SLUG = 'physics'
 export const BS = 'bs-physics-2'
 

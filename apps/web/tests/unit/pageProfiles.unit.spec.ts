@@ -13,17 +13,19 @@ const sitemap = readFileSync(path.join(root, 'src/site/sitemap/entries.ts'), 'ut
 const MENU = ['academic-calendar', 'central-library-office', 'quality-enhancement-cell']
 
 describe('office-style pages at their own address (PAGE_PROFILES)', () => {
-  it('has the thirteen pages, each with a unique slug and a path that starts with a slash', () => {
+  it('has the fifteen pages, each with a unique slug and a path that starts with a slash', () => {
     expect(PAGE_PROFILES.map((p) => p.slug).sort()).toEqual(
       [
         'academic-calendar',
         'admissions',
+        'affiliated-colleges',
         'central-library-office',
         'convocation-2022',
         'downloads',
         'maincampus',
         'merit-list',
         'open-day',
+        'postgraduate-programmes',
         'quality-enhancement-cell',
         'red-crescent-building',
         'research-group',
@@ -102,7 +104,7 @@ describe('office-style pages at their own address (PAGE_PROFILES)', () => {
     const own = new Set(PAGE_PROFILES.map((p) => p.path))
     for (const p of [...PAGE_PROFILES, ...OFFICE_PROFILES])
       for (const l of p.links ?? []) {
-        if (l.href.startsWith('/')) expect(own.has(l.href) || l.href.startsWith('/administration/') || l.href === '/notices', `${p.slug}: ${l.href}`).toBe(true)
+        if (l.href.startsWith('/')) expect(own.has(l.href) || l.href.startsWith('/administration/') || ['/notices', '/academics/departments', '/academics/programmes'].includes(l.href), `${p.slug}: ${l.href}`).toBe(true)
         else expect(l.href, `${p.slug}: ${l.href}`).toMatch(/^https:\/\/(cms1\.)?uswat\.edu\.pk\//)
       }
   })

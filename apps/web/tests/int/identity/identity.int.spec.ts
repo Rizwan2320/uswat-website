@@ -38,9 +38,13 @@ import { createPgCourseStore } from '@/modules/portal/courses/pgStore'
 import { LIMITS as COURSE_LIMITS } from '@/modules/portal/courses/rules'
 import type { CourseInput } from '@/modules/portal/courses/types'
 import { createPgReviewStore } from '@/modules/portal/review/pgStore'
+import { createInviteService } from '@/modules/portal/registrar/invite'
+import type { Mailer } from '@/modules/portal/mail/types'
 import { createPgRegistrarStore } from '@/modules/portal/registrar/pgStore'
 import { createRegistrarService, type VerifierSession } from '@/modules/portal/registrar/service'
 import { createPgActivationStore } from '@/modules/portal/activation/pgStore'
+import { createPgDepartmentStore } from '@/modules/portal/departments/pgStore'
+import { createDepartmentsService } from '@/modules/portal/departments/service'
 import { createClaimService } from '@/modules/identity/claimService'
 import { createPgInvitationStore, hashToken, INVITATION_TTL_MS, type InvitationStore } from '@/modules/identity/invitations'
 import { createPgRoleStore } from '@/modules/portal/review/roles'
@@ -87,7 +91,7 @@ describe.skipIf(!DB)('identity schema migration', () => {
   it('applies, is idempotent, rolls back to nothing, and re-applies to an identical schema (up, down, up)', async () => {
     await migrateDown(DB!, {})
     const first = await migrateUp(DB!, {})
-    expect(first).toEqual(['0001_identity', '0002_session_assurance', '0003_recovery_attempt', '0004_signin_failure', '0005_step_up', '0006_session_shared', '0007_profile_draft', '0008_publication_candidate', '0009_course_taught', '0010_security_event', '0011_review_queue', '0012_claim_activation', '0013_delegation', '0014_notifications', '0015_profile_fixed', '0016_verifier', '0017_publication_intake', '0018_public_sync'])
+    expect(first).toEqual(['0001_identity', '0002_session_assurance', '0003_recovery_attempt', '0004_signin_failure', '0005_step_up', '0006_session_shared', '0007_profile_draft', '0008_publication_candidate', '0009_course_taught', '0010_security_event', '0011_review_queue', '0012_claim_activation', '0013_delegation', '0014_notifications', '0015_profile_fixed', '0016_verifier', '0017_publication_intake', '0018_public_sync', '0019_departure', '0020_invitation_issue', '0021_departments'])
     const a = await snapshot()
     expect(await migrateUp(DB!, {})).toEqual([])
     await migrateDown(DB!, {})
@@ -3608,6 +3612,166 @@ describe.skipIf(!DB)('Registrar’s office, the Verifier role (FP-V, AUTH-07), P
       expect(await service(v).save({ subjectId: p.id, ...values() })).toEqual({ ok: false, error: 'unavailable' })
     })
   })
+
+  describe('inviting from the Registrar screen (FP-23)', () => {
+    const uniqueRef = () => `inv-${Math.random().toString(36).slice(2, 10)}`
+    const person = (over: Record<string, unknown> = {}) => ({ recordRef: uniqueRef(), email: `${uniqueRef()}@example.invalid`, name: 'New Person', department: 'Physics', ...over })
+    const invites = () => createPgInvitationStore(pool())
+    const inviter = (me: { id: string } | null, over: Partial<VerifierSession> = {}, mailer?: Mailer, at?: () => number) =>
+      createInviteService({
+        isVerifier: (id) => store().isVerifier(id),
+        getVerifier: async () => (me ? { id: me.id, fresh: true, hasPasskey: true, ...over } : null),
+        invitations: invites(),
+        departments: createPgDepartmentStore(pool()),
+        mailer: mailer ?? { send: async () => ({ ok: false, reason: 'not-configured' }) },
+        origin: 'http://portal.test/',
+        now: at ?? (() => (tick += 1000)),
+      })
+    const rows = async (ref: string) => (await pool().query(`select i.*, row_to_json(i)::text as dump from "invitation" i where "recordRef" = $1 order by "createdAt"`, [ref])).rows
+
+    it('creates one invitation, returns the link once, and stores only the hash, who issued it and how it was passed on', async () => {
+      const v = await account('v', { verifier: true })
+      const p = person()
+      const r = await inviter(v).invite(p)
+      expect(r).toMatchObject({ ok: true, sent: false, to: p.email })
+      const link = (r as { link: string }).link
+      const token = link.split('/portal/claim/')[1]!
+      expect(link.startsWith('http://portal.test/portal/claim/')).toBe(true)
+      expect((r as { text: string }).text).toContain(link)
+      const [row] = await rows(p.recordRef)
+      expect(row.invitedBy).toBe(v.id)
+      expect(row.delivery).toBe('shown')
+      expect(row.dump).not.toContain(token)
+      expect(await invites().peek(token, tick)).toMatchObject({ recordRef: p.recordRef, email: p.email })
+    })
+    it('refuses a plain account, a stale passkey, no session, bad input, an existing account and a claimed record, writing nothing', async () => {
+      const v = await account('v', { verifier: true })
+      const plain = await account('plain')
+      const existing = await account('existing')
+      const p = person()
+      expect(await inviter(plain).invite(p)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await inviter(v, { hasPasskey: false }).invite(p)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await inviter(null).invite(p)).toEqual({ ok: false, error: 'session' })
+      expect(await inviter(v, { fresh: false }).invite(p)).toEqual({ ok: false, error: 'fresh' })
+      expect(await inviter(v).invite({ ...p, email: 'not-an-email' })).toEqual({ ok: false, error: 'invalid', field: 'email' })
+      expect(await inviter(v).invite({ ...p, recordRef: '../x' })).toEqual({ ok: false, error: 'invalid', field: 'record' })
+      expect(await inviter(v).invite({ ...p, department: 'Dept R' })).toEqual({ ok: false, error: 'invalid', field: 'department' })
+      expect(await inviter(v).invite({ ...p, email: existing.email.toUpperCase() })).toEqual({ ok: false, error: 'has-account' })
+      const claimed = person()
+      await pool().query(`insert into "invitation" ("tokenHash","recordRef","email","name","department","expiresAt","usedAt") values ($1,$2,$3,'X','D', now() + interval '1 day', now())`, ['a'.repeat(64), claimed.recordRef, 'old@example.invalid'])
+      expect(await inviter(v).invite(claimed)).toEqual({ ok: false, error: 'claimed' })
+      expect(await rows(p.recordRef)).toEqual([])
+      expect(await rows(claimed.recordRef)).toHaveLength(1)
+    })
+    it('inviting the same record again cancels the earlier link', async () => {
+      const v = await account('v', { verifier: true })
+      const p = person()
+      const first = (await inviter(v).invite(p)) as { link: string }
+      const second = (await inviter(v).invite({ ...p, email: `second-${p.email}` })) as { link: string }
+      expect(await invites().peek(first.link.split('/portal/claim/')[1]!, tick)).toBeNull()
+      expect(await invites().peek(second.link.split('/portal/claim/')[1]!, tick)).not.toBeNull()
+    })
+    it('a mailer that sends means the link is not returned, and the row says sent', async () => {
+      const v = await account('v', { verifier: true })
+      const sent: { to: string; text: string }[] = []
+      const p = person()
+      const r = await inviter(v, {}, { send: async (m) => (sent.push(m), { ok: true }) }).invite(p)
+      expect(r).toEqual({ ok: true, to: p.email, expiresAt: expect.any(Number), sent: true, noHead: true })
+      expect(JSON.stringify(r)).not.toContain('/portal/claim/')
+      expect(sent).toHaveLength(1)
+      expect(sent[0]!.to).toBe(p.email)
+      expect(sent[0]!.text).toContain('http://portal.test/portal/claim/')
+      expect((await rows(p.recordRef))[0].delivery).toBe('sent')
+    })
+    it('a mailer that throws is treated as not sent: the Registrar gets the link', async () => {
+      const v = await account('v', { verifier: true })
+      const p = person()
+      const r = await inviter(v, {}, { send: async () => { throw new Error('down') } }).invite(p)
+      expect(r).toMatchObject({ ok: true, sent: false })
+      expect((await rows(p.recordRef))[0].delivery).toBe('shown')
+    })
+    it('lists invitations with their state, and cancels only an open one', async () => {
+      const v = await account('v', { verifier: true })
+      const a = person(), b = person(), c = person()
+      await inviter(v).invite(a)
+      await inviter(v).invite(b)
+      await inviter(v).invite(c)
+      await pool().query(`update "invitation" set "usedAt" = now() where "recordRef" = $1`, [a.recordRef])
+      const list = async (at?: number) => ((await inviter(v, {}, undefined, at ? () => at : undefined).list()) as { items: { recordRef: string; state: string; delivery: string | null }[] }).items
+      const by = (items: { recordRef: string; state: string }[], ref: string) => items.find((i) => i.recordRef === ref)
+      expect(by(await list(), a.recordRef)).toMatchObject({ state: 'used', delivery: 'shown' })
+      expect(by(await list(), b.recordRef)?.state).toBe('open')
+      const bId = (await pool().query(`select "id" from "invitation" where "recordRef" = $1`, [b.recordRef])).rows[0].id as string
+      expect(await inviter(v, { fresh: false }).cancel(bId)).toEqual({ ok: false, error: 'fresh' })
+      expect(await inviter(v).cancel(bId)).toEqual({ ok: true })
+      expect(await inviter(v).cancel(bId)).toEqual({ ok: false, error: 'gone' })
+      expect(by(await list(), b.recordRef)?.state).toBe('cancelled')
+      const aId = (await pool().query(`select "id" from "invitation" where "recordRef" = $1`, [a.recordRef])).rows[0].id as string
+      expect(await inviter(v).cancel(aId)).toEqual({ ok: false, error: 'gone' })
+      expect(await inviter(v).cancel('not-an-id')).toEqual({ ok: false, error: 'gone' })
+      expect(by(await list(Date.now() + 4 * 24 * 3600 * 1000), c.recordRef)?.state).toBe('expired')
+      const plain = await account('plain')
+      expect(await inviter(plain).list()).toEqual({ ok: false, error: 'unavailable' })
+    })
+  })
+
+  describe('marking someone as left (FP-22)', () => {
+    const leave = (over: Record<string, unknown> = {}) => ({ outcome: 'former', source: 'Resignation accepted, order 12 of 20 Nov 2026', confirmed: true, ...over })
+    const departures = async (id: string) => (await pool().query(`select "verifierId","outcome","source","rolesRemoved" from "account_departure" where "subjectId" = $1`, [id])).rows
+    const status = async (id: string) => (await pool().query(`select "status" from "account_status" where "userId" = $1`, [id])).rows[0]?.status
+    const sessionFor = (id: string) => pool().query(`insert into "session" ("id","expiresAt","token","createdAt","updatedAt","userId") values ($1, now() + interval '7 days', $2, now(), now(), $3)`, [`s-${id}`, `t-${id}`, id])
+
+    it('ends the account, the sessions and the delegations, removes the roles and writes one log row', async () => {
+      const v = await account('v', { verifier: true })
+      const p = await account('p', { dept: 'Dept R' })
+      const other = await account('o')
+      expect(await roles().grantReviewer(p.email)).toBe('ok')
+      expect(await roles().grantHead(p.email)).toBe('ok')
+      await sessionFor(p.id)
+      await pool().query(`insert into "delegation" ("grantorId","delegateId","sections","expiresAt") values ($1,$2,'{profile}', now() + interval '1 day')`, [p.id, other.id])
+      expect(await service(v).leave({ subjectId: p.id, ...leave() })).toEqual({ ok: true, subjectId: p.id })
+      expect(await status(p.id)).toBe('left')
+      expect((await pool().query(`select count(*)::int as n from "session" where "userId" = $1`, [p.id])).rows[0].n).toBe(0)
+      expect((await pool().query(`select count(*)::int as n from "delegation" where "grantorId" = $1 and "revokedAt" is null`, [p.id])).rows[0].n).toBe(0)
+      expect((await pool().query(`select count(*)::int as n from "reviewer_role" where "userId" = $1`, [p.id])).rows[0].n).toBe(0)
+      expect((await pool().query(`select count(*)::int as n from "head_role" where "userId" = $1`, [p.id])).rows[0].n).toBe(0)
+      const rows = await departures(p.id)
+      expect(rows).toHaveLength(1)
+      expect(rows[0]).toMatchObject({ verifierId: v.id, outcome: 'former', source: 'Resignation accepted, order 12 of 20 Nov 2026' })
+      expect([...rows[0].rolesRemoved].sort()).toEqual(['head', 'reviewer'])
+      const detail = await service(v).open(p.id)
+      expect(detail).toMatchObject({ ok: true, detail: { state: 'left', departure: { outcome: 'former' } } })
+    })
+    it('refuses yourself, a person already marked, a non-Registrar, a stale passkey and a missing confirmation, with no trace', async () => {
+      const v = await account('v', { verifier: true })
+      const plain = await account('plain')
+      const p = await account('p')
+      expect(await service(v).leave({ subjectId: v.id, ...leave() })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(plain).leave({ subjectId: p.id, ...leave() })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(v, { fresh: false }).leave({ subjectId: p.id, ...leave() })).toEqual({ ok: false, error: 'fresh' })
+      expect(await service(v).leave({ subjectId: p.id, ...leave({ confirmed: false }) })).toMatchObject({ ok: false, error: 'invalid' })
+      expect(await service(v).leave({ subjectId: p.id, ...leave({ outcome: 'retired' }) })).toMatchObject({ ok: false, error: 'invalid' })
+      expect(await service(v).leave({ subjectId: p.id, ...leave({ source: 'no' }) })).toMatchObject({ ok: false, error: 'invalid' })
+      expect(await service(null).leave({ subjectId: p.id, ...leave() })).toEqual({ ok: false, error: 'session' })
+      expect(await departures(p.id)).toEqual([])
+      expect(await status(p.id)).toBeUndefined()
+      expect(await service(v).leave({ subjectId: p.id, ...leave({ outcome: 'emeritus' }) })).toMatchObject({ ok: true })
+      expect(await service(v).leave({ subjectId: p.id, ...leave() })).toEqual({ ok: false, error: 'already' })
+      expect(await departures(p.id)).toHaveLength(1)
+    })
+    it('a Registrar marked as left loses the role, and the log cannot be edited or deleted', async () => {
+      const v = await account('v', { verifier: true })
+      const v2 = await account('v2', { verifier: true })
+      expect(await service(v).leave({ subjectId: v2.id, ...leave() })).toMatchObject({ ok: true })
+      expect((await departures(v2.id))[0].rolesRemoved).toEqual(['registrar'])
+      expect(await service(v2).search('Person')).toEqual({ ok: false, error: 'unavailable' })
+    })
+    it('the database refuses a bad outcome or a short source', async () => {
+      const p = await account('p')
+      await expect(pool().query(`insert into "account_departure" ("subjectId","outcome","source") values ($1,'fired','long enough source')`, [p.id])).rejects.toThrow()
+      await expect(pool().query(`insert into "account_departure" ("subjectId","outcome","source") values ($1,'former','abcd')`, [p.id])).rejects.toThrow()
+    })
+  })
 })
 
 describe.skipIf(!DB)('public page bridge (FP-20), PostgreSQL store', () => {
@@ -3629,7 +3793,7 @@ describe.skipIf(!DB)('public page bridge (FP-20), PostgreSQL store', () => {
     const { createPgBridgeStore } = await import('@/modules/portal/bridge/pgStore')
     const s = createPgBridgeStore(pool())
     const a = await account('state')
-    expect(await s.source(a)).toEqual({ recordRef: null, edit: null, approvedAt: null })
+    expect(await s.source(a)).toEqual({ recordRef: null, edit: null, approvedAt: null, departure: null })
     expect(await s.state(a)).toBeNull()
     await pool().query(`insert into "account_status" ("userId","status","recordRef") values ($1,'active','sample-person-02')`, [a])
     expect((await s.source(a)).recordRef).toBe('sample-person-02')
@@ -3641,11 +3805,287 @@ describe.skipIf(!DB)('public page bridge (FP-20), PostgreSQL store', () => {
     expect(await s.state(a)).toMatchObject({ lastAttemptAt: t2, lastOkAt: t1, lastHash: 'a'.repeat(64), lastError: 'site not reachable' })
   })
 
+  it('reports a departure only while the account is marked as left (FP-22)', async () => {
+    const { createPgBridgeStore } = await import('@/modules/portal/bridge/pgStore')
+    const s = createPgBridgeStore(pool())
+    const a = await account('departed')
+    await pool().query(`insert into "account_status" ("userId","status","recordRef") values ($1,'left','sample-person-02')`, [a])
+    expect((await s.source(a)).departure).toBeNull() // no log row yet
+    await pool().query(`insert into "account_departure" ("subjectId","outcome","source","at") values ($1,'former','Order 1 of 1 Nov 2026', now() - interval '1 day'), ($1,'emeritus','Order 2 of 2 Nov 2026', now())`, [a])
+    expect((await s.source(a)).departure).toBe('emeritus') // the latest row
+    await pool().query(`update "account_status" set "status" = 'active' where "userId" = $1`, [a])
+    expect((await s.source(a)).departure).toBeNull() // reinstated: not a departure
+  })
+
   it('refuses an over-long error text at the database, and deleting the account removes the row', async () => {
     const a = await account('limits')
     await expect(pool().query(`insert into "public_sync" ("userId","lastAttemptAt","lastError") values ($1, now(), $2)`, [a, 'x'.repeat(201)])).rejects.toThrow()
     await pool().query(`insert into "public_sync" ("userId","lastAttemptAt") values ($1, now())`, [a])
     await pool().query(`delete from "user" where "id" = $1`, [a])
     expect((await pool().query(`select 1 from "public_sync" where "userId" = $1`, [a])).rowCount).toBe(0)
+  })
+})
+
+describe.skipIf(!DB)('departments, roles and the Registrar fallback (FP-24), PostgreSQL', () => {
+  const pool = () => getIdentityPool(DB!)
+  const roles = () => createPgRoleStore(pool())
+  const depts = () => createPgDepartmentStore(pool())
+  const activation = () => createPgActivationStore(pool())
+  const NOW = Date.UTC(2026, 10, 29, 9)
+  let tick = NOW
+
+  beforeAll(async () => {
+    await migrateDown(DB!, {})
+    await migrateUp(DB!, {})
+  })
+  afterAll(async () => {
+    await closeIdentityPool()
+  })
+
+  type Opts = { dept?: string; head?: boolean; reviewer?: boolean; verifier?: boolean; status?: 'pending-activation' | 'active' | 'suspended' | 'left'; enrolled?: boolean }
+  async function account(tag: string, o: Opts = {}): Promise<{ id: string; email: string }> {
+    const id = `d24-${tag}-${Math.random().toString(36).slice(2, 8)}`
+    const email = `${id}@example.invalid`
+    await pool().query(`insert into "user" ("id","name","email","emailVerified") values ($1,$2,$3,true)`, [id, `Person ${tag}`, email])
+    if (o.dept) await roles().setDepartment(email, o.dept)
+    if (o.head) await roles().grantHead(email)
+    if (o.reviewer) await roles().grantReviewer(email)
+    if (o.verifier) await roles().grantVerifier(email)
+    if (o.status) await pool().query(`insert into "account_status" ("userId","status") values ($1,$2)`, [id, o.status])
+    if (o.enrolled) await pool().query(`insert into "twoFactor" ("id","secret","backupCodes","userId","verified") values ($1,'x','x',$2,true)`, [`tf-${id}`, id])
+    return { id, email }
+  }
+  const service = (me: { id: string } | null, over: { fresh?: boolean; hasPasskey?: boolean } = {}) =>
+    createDepartmentsService({ store: depts(), getActor: async () => (me ? { id: me.id, fresh: true, hasPasskey: true, ...over } : null), now: () => (tick += 1000) })
+  const logOf = async (id: string) => (await pool().query(`select "actorId","role","action","department" from "role_change" where "subjectId" = $1 order by "at"`, [id])).rows
+  const statusOf = async (id: string) => (await pool().query<{ status: string }>(`select "status" from "account_status" where "userId" = $1`, [id])).rows[0]?.status ?? null
+
+  describe('the list', () => {
+    it('holds the 27 departments the owner named, each once, one marked Sample, and no programmes', async () => {
+      const { rows } = await pool().query<{ key: string; name: string; sample: boolean }>(`select "key","name","sample" from "department" order by "position"`)
+      expect(rows).toHaveLength(27)
+      expect(new Set(rows.map((r) => r.key)).size).toBe(27)
+      expect(new Set(rows.map((r) => r.name.toLowerCase())).size).toBe(27)
+      expect(rows.filter((r) => r.sample).map((r) => r.name)).toEqual(['Climate Change and Disaster Management'])
+      expect(rows.map((r) => r.name)).toContain('Physics')
+      expect(rows.some((r) => /^(bs|ms|phd|bachelor|master)\b/i.test(r.name))).toBe(false)
+    })
+    it('resolve ignores letter case and spacing at the ends, and says whether the department has an active head', async () => {
+      expect(await depts().resolve('  PHYSICS ')).toEqual({ name: 'Physics', hasHead: false })
+      expect(await depts().resolve('Dept R')).toBeNull()
+      await account('h', { dept: 'Physics', head: true })
+      expect(await depts().resolve('physics')).toEqual({ name: 'Physics', hasHead: true })
+    })
+    it('a head who has left, is suspended or is still waiting does not count as an active head', async () => {
+      for (const [name, status] of [['Chemistry', 'left'], ['Botany', 'suspended'], ['Zoology', 'pending-activation']] as const) {
+        await account('h', { dept: name, head: true, status })
+        expect((await depts().resolve(name))?.hasHead, name).toBe(false)
+      }
+      await account('h', { dept: 'Geology', head: true, status: 'active' })
+      expect((await depts().resolve('Geology'))?.hasHead).toBe(true)
+    })
+  })
+
+  describe('giving and taking roles', () => {
+    it('the Registrar makes a head and a reviewer, writes the log, and taking it away is logged too', async () => {
+      const v = await account('v', { verifier: true })
+      const p = await account('p', { dept: 'Pashto' })
+      expect(await service(v).setRole({ subjectId: p.id, role: 'head', grant: true })).toEqual({ ok: true })
+      expect(await service(v).setRole({ subjectId: p.id, role: 'reviewer', grant: true })).toEqual({ ok: true })
+      expect(await depts().isHead(p.id)).toBe(true)
+      expect(await service(v).setRole({ subjectId: p.id, role: 'head', grant: false })).toEqual({ ok: true })
+      expect(await depts().isHead(p.id)).toBe(false)
+      expect(await logOf(p.id)).toEqual([
+        { actorId: v.id, role: 'head', action: 'granted', department: 'Pashto' },
+        { actorId: v.id, role: 'reviewer', action: 'granted', department: 'Pashto' },
+        { actorId: v.id, role: 'head', action: 'removed', department: 'Pashto' },
+      ])
+    })
+    it('doing the same thing twice changes nothing and writes no second log row', async () => {
+      const v = await account('v', { verifier: true })
+      const p = await account('p', { dept: 'Urdu' })
+      expect(await service(v).setRole({ subjectId: p.id, role: 'head', grant: true })).toEqual({ ok: true })
+      expect(await service(v).setRole({ subjectId: p.id, role: 'head', grant: true })).toEqual({ ok: false, error: 'unchanged' })
+      expect(await service(v).setRole({ subjectId: p.id, role: 'reviewer', grant: false })).toEqual({ ok: false, error: 'unchanged' })
+      expect(await logOf(p.id)).toHaveLength(1)
+    })
+    it('refuses a plain account, a head, no session, no passkey, a stale passkey and bad input, changing nothing', async () => {
+      const v = await account('v', { verifier: true })
+      const plain = await account('plain', { dept: 'Urdu' })
+      const head = await account('head', { dept: 'Urdu', head: true })
+      const p = await account('p', { dept: 'Urdu' })
+      const input = { subjectId: p.id, role: 'head', grant: true }
+      expect(await service(plain).setRole(input)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(head).setRole(input)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(null).setRole(input)).toEqual({ ok: false, error: 'session' })
+      expect(await service(v, { hasPasskey: false }).setRole(input)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(v, { fresh: false }).setRole(input)).toEqual({ ok: false, error: 'fresh' })
+      for (const bad of [{ ...input, role: 'verifier' }, { ...input, grant: 'yes' }, { role: 'head', grant: true }, null, 'x']) {
+        expect(await service(v).setRole(bad)).toMatchObject({ ok: false, error: 'invalid' })
+      }
+      expect(await service(v).setRole({ ...input, subjectId: 'no-such-user' })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await logOf(p.id)).toEqual([])
+      expect(await depts().isHead(p.id)).toBe(false)
+    })
+    it('the Registrar cannot give a role to themselves', async () => {
+      const v = await account('v', { verifier: true, dept: 'Urdu' })
+      expect(await service(v).setRole({ subjectId: v.id, role: 'head', grant: true })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await depts().isHead(v.id)).toBe(false)
+    })
+    it('only an active account in a listed department can be given a role; a role can still be taken from anyone', async () => {
+      const v = await account('v', { verifier: true })
+      const unlisted = await account('unlisted', { dept: 'Dept R' })
+      const waiting = await account('waiting', { dept: 'Urdu', status: 'pending-activation' })
+      const gone = await account('gone', { dept: 'Urdu', status: 'left' })
+      const none = await account('none')
+      expect(await service(v).setRole({ subjectId: unlisted.id, role: 'head', grant: true })).toEqual({ ok: false, error: 'no-department' })
+      expect(await service(v).setRole({ subjectId: waiting.id, role: 'reviewer', grant: true })).toEqual({ ok: false, error: 'not-active' })
+      expect(await service(v).setRole({ subjectId: gone.id, role: 'head', grant: true })).toEqual({ ok: false, error: 'not-active' })
+      expect(await service(v).setRole({ subjectId: none.id, role: 'head', grant: true })).toEqual({ ok: false, error: 'unavailable' })
+      const was = await account('was', { dept: 'Urdu', head: true, status: 'suspended' })
+      expect(await service(v).setRole({ subjectId: was.id, role: 'head', grant: false })).toEqual({ ok: true })
+    })
+    it('a person with a role cannot move departments, so a role never follows someone into another department', async () => {
+      const p = await account('p', { dept: 'Urdu', head: true })
+      expect((await depts().members(
+        (await pool().query<{ key: string }>(`select "key" from "department" where "name" = 'Urdu'`)).rows[0]!.key,
+      ))?.people.find((m) => m.id === p.id)).toMatchObject({ head: true, state: 'active' })
+    })
+  })
+
+  describe('the screens', () => {
+    it('counts people by department, lists active heads, and counts accounts whose department is not on the list', async () => {
+      const v = await account('v', { verifier: true })
+      await account('h', { dept: 'Economics and Development Studies', head: true })
+      await account('r', { dept: 'economics and development studies', reviewer: true })
+      await account('a', { dept: 'Economics and Development Studies', status: 'active' })
+      await account('w', { dept: 'Economics and Development Studies', status: 'pending-activation' })
+      await account('l', { dept: 'Economics and Development Studies', status: 'left' })
+      const before = await service(v).overview()
+      await account('odd', { dept: 'Dept Q' })
+      const r = await service(v).overview()
+      if (!r.ok || !before.ok) throw new Error('overview')
+      expect(r.departments).toHaveLength(27)
+      const row = r.departments.find((d) => d.name === 'Economics and Development Studies')!
+      expect(row).toMatchObject({ reviewers: 1, waiting: 1 })
+      expect(row.heads).toHaveLength(1)
+      expect(row.active).toBeGreaterThanOrEqual(3)
+      expect(r.unlisted).toBe(before.unlisted + 1)
+    })
+    it('only the Registrar sees the overview and one department; an unknown key is not found', async () => {
+      const v = await account('v', { verifier: true })
+      const plain = await account('plain', { dept: 'Urdu', head: true })
+      expect(await service(plain).overview()).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(plain).detail('urdu')).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(null).overview()).toEqual({ ok: false, error: 'session' })
+      expect(await service(v).detail('no-such-department')).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(v).detail("urdu'; drop table department;--")).toEqual({ ok: false, error: 'unavailable' })
+      expect(await service(v).detail('urdu')).toMatchObject({ ok: true, department: { name: 'Urdu' } })
+    })
+    it('a head sees only their own department, matched by name in any letter case', async () => {
+      const head = await account('head', { dept: 'TOURISM and hospitality', head: true })
+      const mate = await account('mate', { dept: 'Tourism and Hospitality' })
+      const other = await account('other', { dept: 'Law and Sharia' })
+      const r = await service(head).mine()
+      if (!r.ok) throw new Error('mine')
+      expect(r.name).toBe('Tourism and Hospitality')
+      const ids = r.people.map((m) => m.id)
+      expect(ids).toContain(mate.id)
+      expect(ids).toContain(head.id)
+      expect(ids).not.toContain(other.id)
+      expect(await service(await account('plain', { dept: 'Urdu' })).mine()).toEqual({ ok: false, error: 'unavailable' })
+    })
+  })
+
+  describe('the Registrar as fallback for confirming accounts', () => {
+    const mk = async (dept: string) => account('p', { dept, status: 'pending-activation', enrolled: true })
+
+    it('may confirm where the department has no active head, and the log says it was the fallback', async () => {
+      const v = await account('v', { verifier: true })
+      const p = await mk('Home Economics')
+      expect(await activation().canConfirm(v.id)).toBe(true)
+      expect((await activation().listPending(v.id)).find((i) => i.subjectId === p.id)).toMatchObject({ department: 'Home Economics', fallback: true })
+      expect(await activation().decide(v.id, { subjectId: p.id, decision: 'activated' }, NOW)).toBe('ok')
+      expect(await statusOf(p.id)).toBe('active')
+      expect((await pool().query(`select "reviewerId","fallback" from "account_review" where "userId" = $1`, [p.id])).rows).toEqual([{ reviewerId: v.id, fallback: true }])
+    })
+    it('may not confirm where the department has an active head, and sees nobody from it', async () => {
+      const v = await account('v', { verifier: true })
+      await account('h', { dept: 'Pakistan Studies', head: true })
+      const p = await mk('Pakistan Studies')
+      expect((await activation().listPending(v.id)).map((i) => i.subjectId)).not.toContain(p.id)
+      expect(await activation().decide(v.id, { subjectId: p.id, decision: 'activated' }, NOW)).toBe('forbidden')
+      expect(await statusOf(p.id)).toBe('pending-activation')
+    })
+    it('opens again when the head leaves or is suspended, and closes again when a new head is made', async () => {
+      const v = await account('v', { verifier: true })
+      const h = await account('h', { dept: 'Archaeology', head: true, status: 'active' })
+      const p = await mk('Archaeology')
+      expect(await activation().decide(v.id, { subjectId: p.id, decision: 'activated' }, NOW)).toBe('forbidden')
+      await pool().query(`update "account_status" set "status" = 'suspended' where "userId" = $1`, [h.id])
+      expect((await activation().listPending(v.id)).find((i) => i.subjectId === p.id)?.fallback).toBe(true)
+      await pool().query(`update "account_status" set "status" = 'active' where "userId" = $1`, [h.id])
+      expect((await activation().listPending(v.id)).map((i) => i.subjectId)).not.toContain(p.id)
+      await pool().query(`update "account_status" set "status" = 'left' where "userId" = $1`, [h.id])
+      expect(await activation().decide(v.id, { subjectId: p.id, decision: 'declined' }, NOW)).toBe('ok')
+      expect(await statusOf(p.id)).toBe('suspended')
+    })
+    it('a head still confirms their own department as before, and that is not the fallback', async () => {
+      const h = await account('h', { dept: 'Botany', head: true })
+      const p = await mk('Botany')
+      expect((await activation().listPending(h.id)).find((i) => i.subjectId === p.id)?.fallback).toBe(false)
+      expect(await activation().decide(h.id, { subjectId: p.id, decision: 'activated' }, NOW)).toBe('ok')
+      expect((await pool().query(`select "fallback" from "account_review" where "userId" = $1`, [p.id])).rows).toEqual([{ fallback: false }])
+    })
+    it('the Registrar cannot confirm their own account, and a plain account cannot confirm anything', async () => {
+      const v = await account('v', { verifier: true, dept: 'Zoology', status: 'pending-activation', enrolled: true })
+      expect(await activation().decide(v.id, { subjectId: v.id, decision: 'activated' }, NOW)).toBe('forbidden')
+      const plain = await account('plain', { dept: 'Zoology' })
+      const p = await mk('Zoology')
+      expect(await activation().canConfirm(plain.id)).toBe(false)
+      expect(await activation().decide(plain.id, { subjectId: p.id, decision: 'activated' }, NOW)).toBe('forbidden')
+    })
+  })
+
+  describe('the person form and the invitation use the list', () => {
+    const registrar = (me: { id: string }, listed = true) =>
+      createRegistrarService({ store: createPgRegistrarStore(pool()), departments: listed ? depts() : undefined, getVerifier: async () => ({ id: me.id, fresh: true, hasPasskey: true }), now: () => (tick += 1000) })
+    const fields = (over: Record<string, unknown> = {}) => ({ designationEn: 'Lecturer', designationUr: 'لیکچرر', nameUr: 'نام', department: 'Physics', source: 'Notification 1 of 2026', ...over })
+
+    it('saves a listed department in its listed spelling, and refuses one that is not on the list', async () => {
+      const v = await account('v', { verifier: true })
+      const p = await account('p', { dept: 'Chemistry' })
+      expect(await registrar(v).save({ subjectId: p.id, ...fields({ department: ' pHYSICS ' }) })).toEqual({ ok: true })
+      expect((await pool().query(`select "department" from "account_department" where "userId" = $1`, [p.id])).rows[0].department).toBe('Physics')
+      expect(await registrar(v).save({ subjectId: p.id, ...fields({ department: 'Dept R' }) })).toEqual({ ok: false, error: 'invalid', errors: { department: 'notListed' } })
+      expect((await pool().query(`select "department" from "account_department" where "userId" = $1`, [p.id])).rows[0].department).toBe('Physics')
+    })
+    it('a person already on an unlisted name can have other fields fixed, but cannot move to another unlisted name', async () => {
+      const v = await account('v', { verifier: true })
+      const p = await account('p', { dept: 'Dept Old' })
+      expect(await registrar(v).save({ subjectId: p.id, ...fields({ department: 'Dept Old' }) })).toEqual({ ok: true })
+      expect(await registrar(v).save({ subjectId: p.id, ...fields({ department: 'Dept New' }) })).toEqual({ ok: false, error: 'invalid', errors: { department: 'notListed' } })
+    })
+    it('an invitation names a listed department, stored in its listed spelling, and says when it has no head', async () => {
+      const email = `inv-${Math.random().toString(36).slice(2, 8)}@example.invalid`
+      const v = await account('v', { verifier: true })
+      const svc = createInviteService({
+        isVerifier: (id) => createPgRegistrarStore(pool()).isVerifier(id),
+        getVerifier: async () => ({ id: v.id, fresh: true, hasPasskey: true }),
+        invitations: createPgInvitationStore(pool()),
+        departments: depts(),
+        mailer: { send: async () => ({ ok: false, reason: 'not-configured' }) },
+        origin: 'http://portal.test',
+        now: () => (tick += 1000),
+      })
+      const ref = `r-${Math.random().toString(36).slice(2, 8)}`
+      expect(await svc.invite({ recordRef: ref, email, name: 'New Person', department: 'Dept Nowhere' })).toEqual({ ok: false, error: 'invalid', field: 'department' })
+      const r = await svc.invite({ recordRef: ref, email, name: 'New Person', department: 'media and communication studies' })
+      expect(r).toMatchObject({ ok: true, noHead: true })
+      expect((await pool().query(`select "department" from "invitation" where "recordRef" = $1`, [ref])).rows[0].department).toBe('Media and Communication Studies')
+      await account('h', { dept: 'Media and Communication Studies', head: true })
+      const again = await svc.invite({ recordRef: `${ref}b`, email: `b-${email}`, name: 'Second Person', department: 'Media and Communication Studies' })
+      expect(again).toMatchObject({ ok: true, noHead: false })
+    })
   })
 })

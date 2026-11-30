@@ -1,6 +1,7 @@
 import styles from '../academics/Academics.module.css'
-import { Band, BannerHeader, Cta, DeptFeed, Hero, IconCards, SectionNav, SiteLink, Stats } from '../academics/blocks'
+import { Band, Cta, DeptFeed, HeroBanner, IconCards, SectionNav, SiteLink } from '../academics/blocks'
 import type { DepartmentFeed } from '../academics/feed'
+import { DEFAULT_STRIP_PHOTO, pageHero } from '../academics/heroSpec'
 import { str, type Doc } from '../organisation/shape'
 
 import { ContactList, Milestones, PeopleCards, Sources } from './blocks'
@@ -19,7 +20,6 @@ export default function RichOfficePage({ doc, profile, feed }: { doc: Doc; profi
   const hasAbout = Boolean(profile.about?.length)
 
   const facts: [string, string][] = [
-    ['Group', profile.group],
     ...(profile.hours ? ([['Hours', profile.hours]] as [string, string][]) : []),
     ...(profile.phones?.length === 1 ? ([['Telephone', profile.phones[0].number]] as [string, string][]) : []),
   ]
@@ -28,7 +28,7 @@ export default function RichOfficePage({ doc, profile, feed }: { doc: Doc; profi
     ...(profile.links?.length ? [{ id: 'links', label: 'Where to go' }] : []),
     ...(profile.statements?.length ? [{ id: 'statements', label: profile.statements.map((x) => x.title).join(' and ') }] : []),
     ...(profile.services?.length ? [{ id: 'services', label: profile.servicesTitle ?? 'Services' }] : []),
-    ...(profile.itemLists?.length ? [{ id: 'lists', label: profile.itemLists[0].title }] : []),
+    ...(profile.itemLists?.length ? [{ id: 'lists', label: profile.itemLists.length === 1 ? profile.itemLists[0].title : 'What the page lists' }] : []),
     ...(hasPeople ? [{ id: 'people', label: 'People' }] : []),
     ...(profile.milestones?.length ? [{ id: 'milestones', label: profile.milestonesTitle ?? 'Dates' }] : []),
     ...(hasContact ? [{ id: 'contact', label: 'Contact' }] : []),
@@ -37,21 +37,18 @@ export default function RichOfficePage({ doc, profile, feed }: { doc: Doc; profi
   ]
   return (
     <div className={styles.root}>
-      <BannerHeader
-        banner={profile.banner}
+      <HeroBanner
+        hero={pageHero(profile.name, profile.group)}
         crumbs={[{ label: 'Home', href: '/' }, ...trail, { label: profile.shortName }]}
-      />
-      <Hero
-        art={profile.hero}
-        badge={profile.shortName}
         lead={profile.lead}
         facts={facts}
         actions={[
-          hasContact ? { label: 'Contact details', href: '#contact' } : hasPeople ? { label: 'People', href: '#people' } : { label: 'Sources', href: '#sources' },
+          hasContact ? { label: 'Contact details', href: '#contact' } : hasPeople ? { label: 'People', href: '#people' } : profile.itemLists?.length ? { label: 'See the list', href: '#lists' } : { label: 'Sources', href: '#sources' },
           { label: 'Open the university’s page', href: profile.officialPage, ghost: true },
         ]}
+        stats={(profile.stats ?? []).map((st, i) => ({ ...st, icon: (['cap', 'book', 'globe', 'users'] as const)[i % 4] }))}
+        campus={DEFAULT_STRIP_PHOTO}
       />
-      {profile.stats?.length ? <Stats items={profile.stats} /> : null}
       <SectionNav items={nav} />
 
       {hasAbout ? (

@@ -44,9 +44,20 @@ export type OpenInvitation = { id: string; recordRef: string; email: string; nam
 
 export type ConsumeResult = 'ok' | 'unavailable'
 
+export type InvitationState = 'open' | 'used' | 'cancelled' | 'expired'
+export type InvitationRow = { id: string; recordRef: string; email: string; name: string; department: string; createdAt: number; expiresAt: number; state: InvitationState; delivery: 'shown' | 'sent' | null }
+
 export interface InvitationStore {
   /** Creates the invitation and revokes any earlier open one for the same record, in one transaction. Returns the one-time token. */
-  create(input: InviteInput, now: number): Promise<{ token: string; expiresAt: number }>
+  create(input: InviteInput, now: number, invitedBy?: string): Promise<{ token: string; expiresAt: number; id: string }>
+  /** Why this invitation could not work: the address already has an account, or the record is already claimed. Null when it can. */
+  blocker(input: Pick<InviteInput, 'recordRef' | 'email'>): Promise<'has-account' | 'claimed' | null>
+  /** How the link reached the person. Never the link itself. */
+  setDelivery(id: string, delivery: 'shown' | 'sent'): Promise<void>
+  /** The most recent invitations, newest first. Holds no token and no hash. */
+  recent(limit: number, now: number): Promise<InvitationRow[]>
+  /** Cancels an invitation that is still open. False when it was already used, cancelled or unknown. */
+  cancel(id: string, now: number): Promise<boolean>
   /** The invitation this token names, if it is unused, unrevoked and unexpired. Does not use it. */
   peek(token: string, now: number): Promise<OpenInvitation | null>
   /**
@@ -58,25 +69,60 @@ export interface InvitationStore {
 
 export function createPgInvitationStore(pool: pg.Pool): InvitationStore {
   return {
-    async create(input, now) {
+    async create(input, now, invitedBy) {
       const token = newToken()
       const at = new Date(now)
       const client = await pool.connect()
       try {
         await client.query('begin')
         await client.query(`update "invitation" set "revokedAt" = $2 where "recordRef" = $1 and "usedAt" is null and "revokedAt" is null`, [input.recordRef, at])
-        await client.query(
-          `insert into "invitation" ("tokenHash","recordRef","email","name","department","createdAt","expiresAt") values ($1,$2,$3,$4,$5,$6,$7)`,
-          [hashToken(token), input.recordRef, input.email, input.name, input.department, at, new Date(now + INVITATION_TTL_MS)],
+        const made = await client.query<{ id: string }>(
+          `insert into "invitation" ("tokenHash","recordRef","email","name","department","createdAt","expiresAt","invitedBy") values ($1,$2,$3,$4,$5,$6,$7,$8) returning "id"`,
+          [hashToken(token), input.recordRef, input.email, input.name, input.department, at, new Date(now + INVITATION_TTL_MS), invitedBy ?? null],
         )
         await client.query('commit')
-        return { token, expiresAt: now + INVITATION_TTL_MS }
+        return { token, expiresAt: now + INVITATION_TTL_MS, id: made.rows[0]!.id }
       } catch (e) {
         await client.query('rollback').catch(() => {})
         throw e
       } finally {
         client.release()
       }
+    },
+
+    async blocker(input) {
+      const acct = await pool.query(`select 1 from "user" where lower("email") = lower($1)`, [input.email])
+      if (acct.rowCount) return 'has-account'
+      const claimed = await pool.query(`select 1 from "invitation" where "recordRef" = $1 and "usedAt" is not null`, [input.recordRef])
+      return claimed.rowCount ? 'claimed' : null
+    },
+
+    async setDelivery(id, delivery) {
+      await pool.query(`update "invitation" set "delivery" = $2 where "id" = $1`, [id, delivery])
+    },
+
+    async recent(limit, now) {
+      const { rows } = await pool.query<{ id: string; recordRef: string; email: string; name: string; department: string; createdAt: Date; expiresAt: Date; usedAt: Date | null; revokedAt: Date | null; delivery: 'shown' | 'sent' | null }>(
+        `select "id","recordRef","email","name","department","createdAt","expiresAt","usedAt","revokedAt","delivery" from "invitation" order by "createdAt" desc, "id" limit $1`,
+        [Math.max(1, Math.min(50, limit))],
+      )
+      return rows.map((r) => ({
+        id: r.id,
+        recordRef: r.recordRef,
+        email: r.email,
+        name: r.name,
+        department: r.department,
+        createdAt: r.createdAt.getTime(),
+        expiresAt: r.expiresAt.getTime(),
+        state: r.usedAt ? 'used' : r.revokedAt ? 'cancelled' : r.expiresAt.getTime() <= now ? 'expired' : 'open',
+        delivery: r.delivery,
+      }))
+    },
+
+    async cancel(id, now) {
+      if (!/^[0-9a-f-]{36}$/i.test(id)) return false
+      const r = await pool.query(`update "invitation" set "revokedAt" = $2 where "id" = $1 and "usedAt" is null and "revokedAt" is null and "expiresAt" > $2`, [id, new Date(now)])
+      return r.rowCount === 1
     },
 
     async peek(token, now) {

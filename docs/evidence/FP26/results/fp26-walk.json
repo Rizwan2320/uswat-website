@@ -1,0 +1,285 @@
+{
+  "results": [
+    {
+      "id": "faculty /portal",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "faculty /portal/profile",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "faculty /portal/publications",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "faculty /portal/courses",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "faculty /portal/cv",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "faculty /portal/delegation",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "faculty /portal/notifications",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "faculty /portal/security",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "faculty /portal/registrar",
+      "ok": true,
+      "note": "HTTP 404 (expected 404)"
+    },
+    {
+      "id": "faculty /portal/registrar/departments",
+      "ok": true,
+      "note": "HTTP 404 (expected 404)"
+    },
+    {
+      "id": "faculty /portal/registrar/invite",
+      "ok": true,
+      "note": "HTTP 404 (expected 404)"
+    },
+    {
+      "id": "faculty /portal/department",
+      "ok": true,
+      "note": "HTTP 404 (expected 404)"
+    },
+    {
+      "id": "head /portal",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/profile",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/publications",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/courses",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/cv",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/delegation",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/notifications",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/security",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/review",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/activate",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/department",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "head /portal/registrar",
+      "ok": true,
+      "note": "HTTP 404 (expected 404)"
+    },
+    {
+      "id": "head /portal/registrar/departments",
+      "ok": true,
+      "note": "HTTP 404 (expected 404)"
+    },
+    {
+      "id": "head sees only Physics people",
+      "ok": true,
+      "note": "Dr Faculty Physics Account Active Roles None Dr Head Physics Account Active Roles Head of department, Reviewer"
+    },
+    {
+      "id": "registrar /portal",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/profile",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/publications",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/courses",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/cv",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/delegation",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/notifications",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/security",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/registrar",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/registrar/departments",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/registrar/departments/physics",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/registrar/departments/botany",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/registrar/invite",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/activate",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "registrar /portal/registrar/departments/no-such",
+      "ok": true,
+      "note": "HTTP 404 (expected 404)"
+    },
+    {
+      "id": "Botany has no head, Physics and Chemistry do",
+      "ok": true,
+      "note": "head column"
+    },
+    {
+      "id": "invite into Botany warns there is no head and shows the link (demo mailer)",
+      "ok": true,
+      "note": "notice + link"
+    },
+    {
+      "id": "newbotany /portal/pending",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "Registrar sees the new Botany person tagged as fallback",
+      "ok": true,
+      "note": "listed with tag"
+    },
+    {
+      "id": "the Physics head does not see the Botany person",
+      "ok": true,
+      "note": "not listed"
+    },
+    {
+      "id": "the new Botany person is let in",
+      "ok": true,
+      "note": "/portal/profile"
+    },
+    {
+      "id": "newbotany /portal/profile",
+      "ok": true,
+      "note": "HTTP 200 (expected 200)"
+    },
+    {
+      "id": "Botany now shows its head",
+      "ok": true,
+      "note": "head listed"
+    },
+    {
+      "id": "faculty /portal at phone width has no sideways scroll",
+      "ok": true,
+      "note": "wider than the screen: rect.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px"
+    },
+    {
+      "id": "faculty /portal/profile at phone width has no sideways scroll",
+      "ok": true,
+      "note": "390 px"
+    },
+    {
+      "id": "head /portal at phone width has no sideways scroll",
+      "ok": true,
+      "note": "wider than the screen: rect.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px"
+    },
+    {
+      "id": "head /portal/profile at phone width has no sideways scroll",
+      "ok": true,
+      "note": "390 px"
+    },
+    {
+      "id": "registrar /portal at phone width has no sideways scroll",
+      "ok": true,
+      "note": "wider than the screen: rect.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px; path.[object SVGAnimatedString][] 560px"
+    },
+    {
+      "id": "registrar /portal/profile at phone width has no sideways scroll",
+      "ok": true,
+      "note": "390 px"
+    },
+    {
+      "id": "no browser console errors or page errors anywhere",
+      "ok": true,
+      "note": "none"
+    }
+  ],
+  "problems": []
+}

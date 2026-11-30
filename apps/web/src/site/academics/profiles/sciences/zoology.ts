@@ -28,7 +28,7 @@ export const zoology: DepartmentProfile = {
   banner: officeBanner(SLUG, 'Department of Zoology. University of Swat. BS Zoology.'),
   tile: officeHero(SLUG, 'Illustration for the Department of Zoology'),
   levelText: 'BS',
-  programmesLede: 'The department’s page lists the BS in Zoology, the BS in Fisheries and an MSc in Zoology; the BS in Zoology is shown here.',
+  programmesLede: 'The department’s page lists the BS in Zoology, the BS in Fisheries and an MSc in Zoology; both BS programmes are shown here.',
   about: [
     'The Department of Zoology, established in 2011, is one of the prominent departments of the University of Swat. Its aim is to let students get a quality education and do research at their own door.',
     'It offers the four-year BS Zoology and the four-year BS Fisheries. The page says the department receives a high number of applications every year for the programmes it offers.',
@@ -45,7 +45,7 @@ export const zoology: DepartmentProfile = {
     { icon: 'rocket', title: 'A final-year research project', text: 'Each student carries out a field or laboratory study and presents the result.' },
     { icon: 'cap', title: 'Paths to further study', text: 'The department’s page also lists an MSc in Zoology.' },
   ],
-  disciplines: [BS],
+  disciplines: [BS, 'bs-fisheries'],
   labs: [
     {
       title: 'General zoology laboratory',
@@ -111,7 +111,7 @@ export const zoology: DepartmentProfile = {
     verifiedAt: '2026-11-06',
     openPoints: [
       'The page lists BS Zoology, MSc in Zoology and BS Fisheries (the introduction says both BS programmes run four years). It gives no entry requirement, seat numbers, fees or intake dates.',
-      'BS Fisheries has no programme page in the old site’s address list, so it appears here in the text only.',
+      'BS Fisheries has no programme page in the old site’s address list; its page here is new and illustrative (draft).',
       'The page calls the unit both a department and a “Centre”.',
       'The page names a senior clerk and a laboratory assistant; support staff are not listed here. Staff e-mail addresses on the page are not shown.',
       'The BS Zoology programme pages on the old site hold only links to scheme-of-studies files, so the study plan, outcomes and careers on the programme page are illustrative.',

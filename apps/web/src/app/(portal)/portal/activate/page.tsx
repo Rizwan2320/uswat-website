@@ -37,9 +37,11 @@ export default async function ActivatePage({ searchParams }: { searchParams: Pro
             <li key={i.subjectId}>
               <p className="portal-row-name">{i.name}</p>
               <dl className="portal-row-meta">
+                <dt>{C.colDepartment}</dt><dd>{i.department}</dd>
                 <dt>{C.colEmail}</dt><dd>{i.email}</dd>
                 <dt>{C.colWhen}</dt><dd><time dateTime={new Date(i.claimedAt).toISOString()}>{when.format(new Date(i.claimedAt))} UTC</time></dd>
               </dl>
+              {i.fallback ? <p className="hint" data-testid="fallback-tag">{C.fallbackTag}</p> : null}
               <ActivateButtons subjectId={i.subjectId} name={i.name} fresh={fresh} />
             </li>
           ))}

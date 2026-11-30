@@ -21,7 +21,7 @@
 .portal-btn.secondary { background: transparent; color: var(--forest); }
 .portal-btn.danger { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 .portal-btn.danger:hover { background: var(--maroon-deep); }
-.portal-table-wrap { overflow-x: auto; }
+.portal-table-wrap { position: relative; overflow-x: auto; }
 .portal-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .portal-table th, .portal-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--ivory-deep); vertical-align: top; }
 .portal-table th { font-family: var(--stack-nav); color: var(--forest); }
@@ -57,9 +57,9 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .portal-field .field-error { color: var(--maroon-deep); font-weight: 600; font-size: 0.95rem; }
 .portal-fieldset { min-width: 0; border: 1px solid var(--ivory-deep); border-radius: var(--radius); padding: 2px 16px 8px; margin: 10px 0; background: #fff; }
 .portal-fieldset legend { font-family: var(--stack-serif, Georgia, serif); color: var(--forest); font-size: 1.15rem; padding: 0 8px; }
-.portal-fixed { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 8px 0 12px; }
+.portal-fixed { display: grid; grid-template-columns: max-content minmax(0, 1fr); min-width: 0; gap: 6px 16px; margin: 8px 0 12px; }
 .portal-fixed dt { font-weight: 600; color: var(--forest); }
-.portal-fixed dd { margin: 0; }
+.portal-fixed dd { margin: 0; overflow-wrap: anywhere; }
 .portal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .portal-preview { background: #fff; border: 2px solid var(--forest); border-radius: var(--radius); padding: 14px 18px; }
 .portal-previews { display: grid; gap: 16px; }
@@ -257,7 +257,7 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 @media (max-width: 700px) { [data-testid='grant-form'] { grid-template-columns: minmax(0, 1fr); } }
 
 /* Registrar's office (FP-V) */
-.portal-form-grid { display: grid; gap: 0 18px; grid-template-columns: minmax(0, 1fr); }
+.portal-form-grid { display: grid; gap: 0 18px; align-items: start; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 760px) { .portal-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .portal-search { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: end; max-width: 640px; }
 .portal-search .portal-field { flex: 1 1 280px; }

@@ -1,4 +1,5 @@
-import PageHeader from '../components/kit/PageHeader'
+import { HeroBanner } from '../academics/blocks'
+import { pageHero } from '../academics/heroSpec'
 import { T } from '../components/I18n'
 
 import styles from './Organisation.module.css'
@@ -43,7 +44,11 @@ export function DepartmentGroups({ departments }: { departments: DepartmentCard[
 export function DepartmentsIndex({ departments }: { departments: DepartmentCard[] }) {
   return (
     <>
-      <PageHeader title="Departments" crumbs={[{ label: 'Home', href: '/' }, { label: 'Academics', href: '/academics' }, { label: 'Departments' }]} />
+      <HeroBanner
+        hero={pageHero('Departments')}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Academics', href: '/academics' }, { label: 'Departments' }]}
+        lead={`${departments.length} departments, grouped by faculty.`}
+      />
       <div className="container">
         <div className={styles.wrap}>
           <DepartmentGroups departments={departments} />
@@ -57,7 +62,11 @@ export function ProgrammesIndex({ programmes }: { programmes: ProgrammeCard[] })
   const groups = groupBy(programmes, (p) => ({ id: p.departmentId, label: p.departmentName }))
   return (
     <>
-      <PageHeader title="Programmes" crumbs={[{ label: 'Home', href: '/' }, { label: 'Academics', href: '/academics' }, { label: 'Programmes' }]} />
+      <HeroBanner
+        hero={pageHero('Programmes')}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Academics', href: '/academics' }, { label: 'Programmes' }]}
+        lead={`${programmes.length} programmes, grouped by department.`}
+      />
       <div className="container">
         <div className={styles.wrap}>
           {groups.length === 0 ? (

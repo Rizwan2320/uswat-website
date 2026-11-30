@@ -79,7 +79,7 @@ export default function HeroCarousel({ content, slides }: { content: HeroContent
     >
       {anyMissing ? <div className={styles.media} aria-hidden="true"><Ridge /></div> : null}
 
-      {/* Photographs fill the far side of the hero and fade into the green (a mask), as in the mockup. */}
+      {/* Photographs fill the far side of the hero, start after the text column and fade into the navy (a long mask). */}
       <div className={styles.photos} aria-live={rotating ? 'off' : 'polite'}>
         {slides.map((s, i) => (
           <div
@@ -102,8 +102,8 @@ export default function HeroCarousel({ content, slides }: { content: HeroContent
             />
           </div>
         ))}
+        <div className={styles.shade} aria-hidden="true" />
       </div>
-      <div className={styles.shade} aria-hidden="true" />
 
       <div className={`container ${styles.grid}`}>
         <div className={styles.text}>

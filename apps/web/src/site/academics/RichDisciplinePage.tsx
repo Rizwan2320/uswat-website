@@ -12,7 +12,6 @@ import styles from './Academics.module.css'
 import AlumniShowcase from './Alumni'
 import { alumniForProgramme, cardOfWork } from './alumni'
 import {
-  BannerHeader,
   Band,
   Chips,
   CoordinatorNote,
@@ -21,15 +20,15 @@ import {
   DeptFeed,
   DraftNote,
   FaqList,
-  Hero,
+  HeroBanner,
   IconCards,
   IconRows,
   Photo,
   Prose,
   SectionNav,
-  Stats,
   TitledCards,
 } from './blocks'
+import { DEFAULT_STRIP_PHOTO, programmeHero } from './heroSpec'
 import { coordinatorOf, departmentPath, profileForDepartment } from './profiles'
 import type { DepartmentFeed } from './feed'
 import type { DisciplineProfile } from './types'
@@ -82,7 +81,20 @@ export default function RichDisciplinePage({
     ...(profile.centre ? ([['Centre', profile.centre]] as [string, string][]) : []),
     ...(campus && str(campus.name) ? ([['Campus', str(campus.name)!]] as [string, string][]) : []),
   ]
+  const crumbs = [
+      { label: 'Home', href: '/' },
+      { label: 'Academics', href: '/academics' },
+      ...(deptHref
+        ? [{ label: (dept && str(dept.name)) || department?.shortName || 'Department', href: deptHref }]
+        : dept && str(dept.slug)
+          ? [{ label: str(dept.name) ?? 'Department', href: departmentHref(str(dept.slug)!) }]
+          : [{ label: 'Departments', href: DEPARTMENTS_PATH }]),
+      { label: profile.shortName },
+    
+  ]
+  const newsItem = { id: 'news', label: 'News and notices' }
   const nav = [
+    newsItem,
     { id: 'overview', label: 'Overview' },
     { id: 'why', label: 'Why study it' },
     { id: 'outcomes', label: 'What you learn' },
@@ -92,44 +104,40 @@ export default function RichDisciplinePage({
     ...(alumni.length ? [{ id: 'alumni', label: 'Alumni' }] : []),
     { id: 'admission', label: 'Admission' },
     { id: 'faq', label: 'Questions' },
-    { id: 'news', label: 'News and notices' },
   ]
+  const newsBand = (
+        <Band
+          id="news"
+          tint
+          kicker="From the department"
+          title="News, events and notices"
+          lede="Announcements from the department that runs this programme."
+        >
+          <DeptFeed feed={feed} />
+        </Band>
+  )
   return (
     <div className={styles.root}>
-      <BannerHeader
-        banner={profile.banner}
-        crumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Academics', href: '/academics' },
-          ...(deptHref
-            ? [{ label: (dept && str(dept.name)) || department?.shortName || 'Department', href: deptHref }]
-            : dept && str(dept.slug)
-              ? [{ label: str(dept.name) ?? 'Department', href: departmentHref(str(dept.slug)!) }]
-              : [{ label: 'Departments', href: DEPARTMENTS_PATH }]),
-          { label: profile.shortName },
-        ]}
-        hideCrumbs
-        photos={department?.heroPhotos}
-      />
-      <Hero
-        art={profile.hero}
-        badge={profile.badge ?? `BS ${profile.shortName}`}
+      <HeroBanner
+        hero={programmeHero(profile.name ?? name, profile.tagline, department)}
+        crumbs={crumbs}
         lead={profile.summary}
         facts={facts}
         actions={[
           { label: 'See the curriculum', href: '#curriculum' },
           { label: 'How to apply', href: '#admission', ghost: true },
         ]}
-      />
-      <Stats
-        items={[
-          { value: profile.years.length, label: 'years' },
-          { value: profile.years.length * 2, label: 'semesters' },
-          { value: courseCount, label: 'courses in the plan' },
-          { value: profile.tracks.length, label: 'elective tracks' },
+        stats={[
+          { value: profile.years.length, label: 'years', icon: 'cap' },
+          { value: profile.years.length * 2, label: 'semesters', icon: 'book' },
+          { value: courseCount, label: 'courses in the plan', icon: 'layers' },
+          { value: profile.tracks.length, label: 'elective tracks', icon: 'spark' },
         ]}
+        campus={department?.campusPhoto ?? DEFAULT_STRIP_PHOTO}
       />
       <SectionNav items={nav} />
+
+      {newsBand}
 
       <Band id="overview" kicker="About the programme" title={`About ${name}`}>
         <div className={styles.split}>
@@ -207,16 +215,6 @@ export default function RichDisciplinePage({
 
       <Band id="faq" kicker="Good to know" title="Questions">
         <FaqList items={profile.faq} />
-      </Band>
-
-      <Band
-        id="news"
-        tint
-        kicker="From the department"
-        title="News, events and notices"
-        lede="Announcements from the department that runs this programme."
-      >
-        <DeptFeed feed={feed} />
       </Band>
 
       <div className="container">

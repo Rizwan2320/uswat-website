@@ -23,6 +23,7 @@ function entries(roles: HeaderRoles): Entry[] {
   const work: Item[] = [
     ...(roles.review ? [{ href: '/portal/review', label: N.review, hint: H.hints.review }] : []),
     ...(roles.activate ? [{ href: '/portal/activate', label: N.activate, hint: H.hints.activate }] : []),
+    ...(roles.department ? [{ href: '/portal/department', label: N.department, hint: H.hints.department }] : []),
     ...(roles.registrar ? [{ href: '/portal/registrar', label: N.registrar, hint: H.hints.registrar }] : []),
   ]
   return [

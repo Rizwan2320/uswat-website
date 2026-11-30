@@ -3,7 +3,8 @@ import { programmeHref } from '../organisation/shape'
 import styles from './Academics.module.css'
 import { AlumniPortrait } from './Alumni'
 import { alumniForProgramme, alumniHref, type AlumniWork } from './alumni'
-import { Band, Chips, SiteLink } from './blocks'
+import { Band, Chips, HeroBanner, SiteLink } from './blocks'
+import { pageHero } from './heroSpec'
 import { profileForDiscipline } from './profiles'
 
 /* /academics/alumni-work/<slug>: the page a card on the alumni band opens. It holds the summary of the work and, when the work has a
@@ -13,16 +14,17 @@ export default function AlumniWorkPage({ work }: { work: AlumniWork }) {
   const others = alumniForProgramme(work.programme).filter((w) => w.slug !== work.slug)
   return (
     <div className={styles.root}>
-      <header className={styles.workHero}>
-        <div className="container">
-          <p className={styles.workHeroKicker}>{work.kind}</p>
-          <h1 className={styles.workHeroTitle}>{work.headline}</h1>
-          <p className={styles.workHeroMeta}>
-            {work.name}, class of {work.classOf}
-            {programme ? `, BS ${programme.shortName}` : ''}
-          </p>
-        </div>
-      </header>
+      <HeroBanner
+        hero={pageHero(work.headline, undefined, work.kind)}
+        showCrumbs
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Academics', href: '/academics' },
+          ...(programme ? [{ label: programme.shortName, href: programmeHref(work.programme) }] : []),
+          { label: work.name },
+        ]}
+        lead={`${work.name}, class of ${work.classOf}${programme ? `, ${programme.badge ?? `BS ${programme.shortName}`}` : ''}`}
+      />
       <Band id="work" kicker="About the work" title="Summary">
         <div className={styles.workGrid}>
           <div className={styles.workPortrait}>
