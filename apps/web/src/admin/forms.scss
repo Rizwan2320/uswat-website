@@ -420,6 +420,10 @@ label.field-label {
   .doc-controls {
     overflow-x: hidden;
   }
+  // Payload's own language and theme box on the account page is 76 px wider than a phone inside its own box.
+  .payload-settings {
+    overflow-x: clip;
+  }
   .doc-controls__meta,
   .doc-controls__list {
     flex-wrap: wrap;

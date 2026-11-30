@@ -7,7 +7,7 @@
 export const TOP_BAR_COPY = {
   back: { en: 'Back', ur: 'واپس' },
   backTo: { en: 'Go back to the previous screen', ur: 'پچھلی سکرین پر واپس جائیں' },
-  home: { en: 'University of Swat admin home', ur: 'یونیورسٹی آف سوات ایڈمن ہوم' },
+  home: { en: 'UOS University of Swat, admin home', ur: 'UOS یونیورسٹی آف سوات، ایڈمن ہوم' },
   university: { en: 'University of Swat', ur: 'یونیورسٹی آف سوات' },
   signOut: { en: 'Sign out', ur: 'لاگ آؤٹ' },
   signedInAs: { en: 'Signed in as', ur: 'سائن ان:' },
