@@ -57,7 +57,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       ) : null}
       <ArticleEditor
         key={`${a?.id ?? 'new'}-${a?.rev ?? 0}`}
-        initial={{ id: a?.id ?? null, rev: a?.rev ?? null, title: a?.title ?? '', summary: a?.summary ?? '', body: a?.body ?? '', language: a?.language ?? 'en', keywords: a?.keywords ?? [] }}
+        initial={{ id: a?.id ?? null, rev: a?.rev ?? null, title: a?.title ?? '', summary: a?.summary ?? '', body: a?.body ?? '', language: a?.language ?? 'en', topic: a?.topic ?? null, keywords: a?.keywords ?? [] }}
         locked={a?.status === 'submitted'}
         publishedNote={live}
       />
