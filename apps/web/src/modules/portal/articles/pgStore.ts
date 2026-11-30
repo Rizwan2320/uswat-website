@@ -162,8 +162,8 @@ export function createPgArticleStore(pool: pg.Pool): ArticleStore {
 
     async deciderKind(userId) {
       const r = await pool.query<{ reviewer: boolean; registrar: boolean }>(
-        `select exists (select 1 from "reviewer_role" r join "account_department" d on d."userId" = r."userId" where r."userId" = $1) as reviewer,
-                exists (select 1 from "verifier_role" v where v."userId" = $1) as registrar`,
+        `select (exists (select 1 from "reviewer_role" r join "account_department" d on d."userId" = r."userId" where r."userId" = $1) and ${ACTIVE('$1')}) as reviewer,
+                (exists (select 1 from "verifier_role" v where v."userId" = $1) and ${ACTIVE('$1')}) as registrar`,
         [userId],
       )
       const x = r.rows[0]
@@ -273,7 +273,7 @@ const VISIBLE_SELECT = `select a."id", a."title", u."name", ad."department", a."
                   where r2."userId" <> a."authorId" and ${ACTIVE('r2."userId"')})) as "fallback",
     exists (select 1 from "article_published" p where p."articleId" = a."id") as "republication"
   from "article" a join "user" u on u."id" = a."authorId" join "account_department" ad on ad."userId" = a."authorId"`
-const VISIBLE_WHERE = `where a."status" = 'submitted' and a."authorId" <> $1 and (
+const VISIBLE_WHERE = `where a."status" = 'submitted' and a."authorId" <> $1 and ${ACTIVE('$1')} and (
     exists (select 1 from "reviewer_role" r join "account_department" rd on rd."userId" = r."userId" and lower(rd."department") = lower(ad."department") where r."userId" = $1)
     or (exists (select 1 from "verifier_role" v where v."userId" = $1)
         and not exists (select 1 from "reviewer_role" r3 join "account_department" rd3 on rd3."userId" = r3."userId" and lower(rd3."department") = lower(ad."department")
@@ -282,6 +282,8 @@ const VISIBLE_WHERE = `where a."status" = 'submitted' and a."authorId" <> $1 and
 /** Inside the decision transaction: 'reviewer' (same department, share-locked role row), 'registrar' (department has no active reviewer), or null. */
 async function decideKindFor(c: pg.PoolClient, userId: string, authorId: string): Promise<'reviewer' | 'registrar' | null> {
   if (userId === authorId) return null
+  // An account that has left or is suspended decides nothing, whatever role rows it still holds.
+  if ((await c.query(`select 1 where ${ACTIVE('$1')}`, [userId])).rowCount !== 1) return null
   const rev = await c.query(
     `select 1 from "reviewer_role" r join "account_department" rd on rd."userId" = r."userId"
        join "account_department" ad on lower(ad."department") = lower(rd."department") and ad."userId" = $2 where r."userId" = $1 for share of r`,
