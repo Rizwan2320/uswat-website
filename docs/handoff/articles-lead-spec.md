@@ -23,7 +23,7 @@ Origin of writes is `faculty` (like people), through the Local API with `context
 `/articles` (newest first, filter by department, paginate), `/articles/[slug]` (title, byline linking to the person's page, department, date, body, keywords). `/people/[slug]` may list that person's articles. Add to the sitemap; `noindex` any `unpublished` slug (return 404 or 410). Urdu articles render right to left.
 
 ## 3. Receiver
-Reuse `POST /api/portal/publish` and its signature check. The shared contract file `apps/web/src/modules/portal/bridge/contract.ts` (portal lane, in my PR) gains `parseArticleMessage`. A body with `"kind": "article"` is routed to a new `applyArticleMessage(payload, msg)`; any other body is parsed exactly as today. Message:
+Reuse `POST /api/portal/publish` and its signature check. The shared contract for articles is the new file `apps/web/src/modules/portal/bridge/articleContract.ts` (portal lane, in my PR; `contract.ts` is unchanged). It exports `isArticleBody(raw)` (true when `raw.kind === "article"`), `parseArticleMessage(raw)` (an allow-list parser: returns a clean message or `null`) and the `ArticleMessage` type. After the signature check, call `isArticleBody` on the parsed JSON: when true, route to a new `applyArticleMessage(payload, msg)` with `parseArticleMessage`'s result (answer 404 on `null`, as for any refused message); any other body is parsed exactly as today. Message:
 
 ```json
 { "kind": "article", "action": "publish" | "unpublish", "portalId": "uuid", "slug": "...", "subject": "<People slug>",
@@ -31,4 +31,4 @@ Reuse `POST /api/portal/publish` and its signature check. The shared contract fi
 ```
 Rules: refuse (`no-record`) if no People record has `subject`; upsert by `portalId`; `unpublish` sets `status = unpublished` and never deletes; unknown keys are refused; lengths as above; revalidate `/articles`, the article and the author's page.
 
-I will write the stand-in receiver test in my PR; the real `applyArticleMessage` is yours (or tell me to write it under an ADR-0027-style exception and I will).
+The portal side is already tested against a stand-in receiver (`docs/evidence/FP27/scripts/fake-site.mjs`, which re-implements the HMAC check on its own): signed `publish` and `unpublish` messages arrive with the fields above, a refusal or an outage leaves the approval in place and the author gets a Send again button, and the same message may arrive twice (an upsert by `portalId` makes that safe). The real `applyArticleMessage` is yours (or tell me to write it under an ADR-0027-style exception and I will).
