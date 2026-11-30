@@ -16,7 +16,7 @@ const browser = await chromium.launch()
 const problems = []
 const BODY1 = 'Sample text about the soil and water of the Swat valley. '.repeat(5).trim()
 const BODY2 = 'Sample text about glaciers and rivers in the north of the valley. '.repeat(6).trim()
-const shot = (p, name) => p.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true })
+const shot = (p, name) => p.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true, caret: 'initial' })
 const uuid = (u) => u.match(/articles\/([0-9a-f-]{36})/)?.[1]
 const siteLines = () => (fs.existsSync(SITE_LOG) ? fs.readFileSync(SITE_LOG, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [])
 async function waitSite(n, ms = 20000) {
@@ -48,8 +48,9 @@ async function enrol(p, email) {
   await p.getByRole('button', { name: 'Continue to the portal' }).click()
   await p.waitForURL('**/portal', { timeout: 30000 })
 }
-async function fillArticle(p, { title, summary, body, language = 'en', keywords = 'soil, water' }) {
+async function fillArticle(p, { title, summary, body, language = 'en', keywords = 'soil, water', topic = 'research' }) {
   await p.getByLabel('Language').selectOption(language)
+  await p.getByLabel('Topic').selectOption(topic)
   await p.locator('input[name=title]').fill(title)
   await p.locator('textarea[name=summary]').fill(summary)
   await p.locator('textarea[name=body]').fill(body)
@@ -82,11 +83,12 @@ rec('empty list says so and offers a new article', (await A.getByTestId('article
 await A.getByTestId('new-article').click()
 await A.waitForURL('**/portal/articles/new')
 await fillArticle(A, { title: 'Soil and water in Swat', summary: 'A sample summary about the valley.', body: 'Too short.' })
-await A.getByTestId('submit-article').click()
-await A.getByTestId('error-body').waitFor()
-const shortMsg = await A.getByTestId('error-body').innerText()
+// FP-28: the editor keeps Send for review off until the checklist is ready, and saves the draft by itself
+const sendOff = await A.getByTestId('submit-article').isDisabled()
+const shortMsg = await A.getByTestId('check-body').innerText()
+await A.getByTestId('save-state').filter({ hasText: /^Saved\s/ }).waitFor({ timeout: 20000 })
 const id1 = uuid(A.url())
-rec('too-short article saves as a draft but is not sent, and says why', /at least 200/.test(shortMsg) && !!id1 && sql(`select status from identity.article where id='${id1}'`) === 'draft', `${shortMsg} · url has id ${!!id1}`)
+rec('too-short article is saved as a draft but cannot be sent, and says why', sendOff && /200/.test(shortMsg) && !!id1 && sql(`select status from identity.article where id='${id1}'`) === 'draft', `${shortMsg} · url has id ${!!id1}`)
 await shot(A, 'author-too-short')
 await A.locator('textarea[name=body]').fill(BODY1)
 await A.getByTestId('submit-article').click()
@@ -157,7 +159,7 @@ await A.goto(ORIGIN + `/portal/articles/${id1}`)
 rec('the page says a public version exists', (await A.getByTestId('published-note').count()) === 1, 'note')
 await A.locator('input[name=title]').fill('Soil and water in Swat, second edition')
 await A.getByTestId('save-draft').click()
-await A.getByTestId('article-message').waitFor()
+await A.getByTestId('save-state').filter({ hasText: /^Saved\s/ }).waitFor({ timeout: 20000 })
 rec('saving an edit keeps the public copy as approved', sql(`select title from identity.article_published where "articleId"='${id1}'`) === 'Soil and water in Swat' && sql(`select title from identity.article where id='${id1}'`) === 'Soil and water in Swat, second edition', 'copy vs draft')
 
 // ---- take it down
