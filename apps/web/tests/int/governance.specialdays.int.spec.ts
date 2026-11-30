@@ -120,6 +120,7 @@ describe('what must be true to publish', () => {
     ['a popup on a Standard day', { level: 'standard', popupEnabled: true, popupMessage: 'Joy' }, 'SPECIAL_DAY_PROBLEM'],
     ['a popup with no message', { popupEnabled: true }, 'SPECIAL_DAY_PROBLEM'],
     ['a button with text but no link', { linkLabel: 'Read' }, 'SPECIAL_DAY_PROBLEM'],
+    ['a special logo with no picture', { logoStyle: 'custom' }, 'SPECIAL_DAY_PROBLEM'],
   ]
   it.each(cases)('refuses %s at publish, and the same content saves as a draft', async (_label, over, code) => {
     expect(await refusal(() => create(approver, day(over), false))).toBe(code)

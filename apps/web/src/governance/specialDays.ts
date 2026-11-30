@@ -20,6 +20,36 @@ export const SPECIAL_LEVEL_LABELS: Record<SpecialLevel, string> = {
   quiet: 'Quiet or solemn (calm message, muted look)',
 }
 
+/** Optional festive look of a day (ornaments on the greeting slide, the ribbon and the logo). A quiet day ignores it. */
+export const SPECIAL_THEMES = ['none', 'crescent', 'national', 'sparkle', 'learning', 'nature'] as const
+export type SpecialTheme = (typeof SPECIAL_THEMES)[number]
+
+export const SPECIAL_THEME_LABELS: Record<SpecialTheme, string> = {
+  none: 'None (plain)',
+  crescent: 'Crescent and lanterns (Eid, Rabi ul Awal)',
+  national: 'National (flag bunting, star and crescent)',
+  sparkle: 'Celebration (sparkles)',
+  learning: 'Learning (books and pencils)',
+  nature: 'Nature (mountains and leaves)',
+}
+
+/** What happens to the university crest in the top bar: nothing, a small badge and glow beside it, or a picture in its place. */
+export const LOGO_STYLES = ['none', 'badge', 'custom'] as const
+export type LogoStyle = (typeof LOGO_STYLES)[number]
+
+export const LOGO_STYLE_LABELS: Record<LogoStyle, string> = {
+  none: 'Unchanged crest',
+  badge: 'Crest with a small badge and glow (the crest itself is not altered)',
+  custom: 'A special logo picture instead of the crest, for the day',
+}
+
+/** The look the site draws: a quiet day is always "calm" (no festive ornaments, only a black mourning ribbon on the crest). */
+export type EffectiveTheme = Exclude<SpecialTheme, 'none'> | 'calm'
+export function effectiveTheme(level: SpecialLevel, theme: unknown): EffectiveTheme | null {
+  if (level === 'quiet') return 'calm'
+  return (SPECIAL_THEMES as readonly unknown[]).includes(theme) && theme !== 'none' ? (theme as EffectiveTheme) : null
+}
+
 export const SPECIAL_LIMITS = {
   headline: 80,
   message: 280,
@@ -54,6 +84,10 @@ export type SpecialDayData = {
   popupTitle?: string | null
   popupMessage?: string | null
   footerLine?: string | null
+  theme?: string | null
+  logoStyle?: string | null
+  /** The picture for a special logo: an id or a populated record; the rules only ask whether one is chosen. */
+  logoImage?: unknown
 }
 
 export type SpecialWindow = { start: number; end: number }
@@ -143,11 +177,32 @@ export type Treatment<T extends SpecialDayView> = {
   slides: { day: T; level: SpecialLevel; until: number }[]
   popup: { day: T; until: number } | null
   footer: { text: string; until: number } | null
+  /** What happens to the crest in the top bar. `theme` is what the badge shows (a quiet day: a mourning ribbon). */
+  logo: { day: T; level: SpecialLevel; style: 'badge' | 'custom'; theme: EffectiveTheme; until: number } | null
 }
 
-export const NO_TREATMENT: Treatment<never> = { muted: null, ribbon: null, slides: [], popup: null, footer: null }
+export const NO_TREATMENT: Treatment<never> = { muted: null, ribbon: null, slides: [], popup: null, footer: null, logo: null }
 
 export const MAX_GREETING_SLIDES = 2
+
+const hasPicture = (v: unknown) => v != null && v !== '' && v !== false
+
+/** The first active day (in the order given) that changes the crest. A custom logo needs its picture, else it is a badge. */
+function logoOf<T extends SpecialDayView>(list: readonly ActiveDay<T>[]): Treatment<T>['logo'] {
+  for (const a of list) {
+    const style = a.day.logoStyle
+    if (style !== 'badge' && style !== 'custom') continue
+    if (style === 'custom' && !hasPicture(a.day.logoImage)) continue
+    return {
+      day: a.day,
+      level: a.level,
+      style,
+      theme: effectiveTheme(a.level, a.day.theme) ?? 'sparkle',
+      until: a.window.end,
+    }
+  }
+  return null
+}
 
 export function treatmentFor<T extends SpecialDayView>(days: readonly T[], now: Date): Treatment<T> {
   const active = activeDays(days, now)
@@ -162,6 +217,7 @@ export function treatmentFor<T extends SpecialDayView>(days: readonly T[], now: 
       slides: [{ day: quiet.day, level: 'quiet', until: quiet.window.end }],
       popup: null,
       footer: null,
+      logo: logoOf([quiet]),
     }
   }
 
@@ -183,6 +239,7 @@ export function treatmentFor<T extends SpecialDayView>(days: readonly T[], now: 
       .map((a) => ({ day: a.day, level: a.level, until: a.window.end })),
     popup: popupDay ? { day: popupDay.day, until: popupDay.window.end } : null,
     footer: footerDay ? { text: footerDay.day.footerLine as string, until: footerDay.window.end } : null,
+    logo: logoOf([...majors, ...standards]),
   }
 }
 
@@ -200,6 +257,7 @@ export interface SpecialDayProblem {
     | 'SPECIAL_POPUP_INCOMPLETE'
     | 'SPECIAL_POPUP_LEVEL'
     | 'SPECIAL_BUTTON_INCOMPLETE'
+    | 'SPECIAL_LOGO_IMAGE_MISSING'
   message: string
 }
 
@@ -257,6 +315,9 @@ export function specialDayPublishProblems(
   }
   if (filled(data.linkLabel) !== filled(data.linkUrl)) {
     add('SPECIAL_BUTTON_INCOMPLETE', 'The button needs both its text and its link, or neither.')
+  }
+  if (data.logoStyle === 'custom' && !hasPicture(data.logoImage)) {
+    add('SPECIAL_LOGO_IMAGE_MISSING', 'Choose the special logo picture, or pick "Crest with a small badge" or "Unchanged crest".')
   }
   return out
 }

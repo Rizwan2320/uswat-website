@@ -2540,6 +2540,18 @@ export interface SpecialDay {
    */
   photo?: (number | null) | Media;
   /**
+   * Optional decoration on the greeting slide and the ribbon: lanterns, bunting, sparkles and so on. Quiet days ignore it and stay plain.
+   */
+  theme?: ('none' | 'crescent' | 'national' | 'sparkle' | 'learning' | 'nature') | null;
+  /**
+   * The official crest is never edited. A badge sits beside it for the day (a quiet day gets a black mourning ribbon). A special logo picture replaces it for the day only.
+   */
+  logoStyle?: ('none' | 'badge' | 'custom') | null;
+  /**
+   * Square or round, on a transparent or plain background. Used instead of the crest while the day lasts.
+   */
+  logoImage?: (number | null) | Media;
+  /**
    * The thin line under the top bar. Required for Major and Quiet days; for a Standard day, leave empty to show no ribbon.
    */
   ribbonText?: string | null;
@@ -4004,6 +4016,9 @@ export interface SpecialDaysSelect<T extends boolean = true> {
   headline?: T;
   message?: T;
   photo?: T;
+  theme?: T;
+  logoStyle?: T;
+  logoImage?: T;
   ribbonText?: T;
   linkLabel?: T;
   linkUrl?: T;

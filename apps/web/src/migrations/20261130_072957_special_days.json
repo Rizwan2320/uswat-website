@@ -14299,6 +14299,28 @@
           "primaryKey": false,
           "notNull": false
         },
+        "theme": {
+          "name": "theme",
+          "type": "enum_special_days_theme",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'none'"
+        },
+        "logo_style": {
+          "name": "logo_style",
+          "type": "enum_special_days_logo_style",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'none'"
+        },
+        "logo_image_id": {
+          "name": "logo_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "ribbon_text": {
           "name": "ribbon_text",
           "type": "varchar",
@@ -14387,6 +14409,21 @@
           "method": "btree",
           "with": {}
         },
+        "special_days_logo_image_idx": {
+          "name": "special_days_logo_image_idx",
+          "columns": [
+            {
+              "expression": "logo_image_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "special_days_news_post_idx": {
           "name": "special_days_news_post_idx",
           "columns": [
@@ -14455,6 +14492,19 @@
           "tableTo": "media",
           "columnsFrom": [
             "photo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "special_days_logo_image_id_media_id_fk": {
+          "name": "special_days_logo_image_id_media_id_fk",
+          "tableFrom": "special_days",
+          "tableTo": "media",
+          "columnsFrom": [
+            "logo_image_id"
           ],
           "columnsTo": [
             "id"
@@ -14571,6 +14621,28 @@
         },
         "version_photo_id": {
           "name": "version_photo_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_theme": {
+          "name": "version_theme",
+          "type": "enum__special_days_v_version_theme",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'none'"
+        },
+        "version_logo_style": {
+          "name": "version_logo_style",
+          "type": "enum__special_days_v_version_logo_style",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'none'"
+        },
+        "version_logo_image_id": {
+          "name": "version_logo_image_id",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
@@ -14699,6 +14771,21 @@
           "columns": [
             {
               "expression": "version_photo_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_logo_image_idx": {
+          "name": "_special_days_v_version_version_logo_image_idx",
+          "columns": [
+            {
+              "expression": "version_logo_image_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -14865,6 +14952,19 @@
           "tableTo": "media",
           "columnsFrom": [
             "version_photo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_special_days_v_version_logo_image_id_media_id_fk": {
+          "name": "_special_days_v_version_logo_image_id_media_id_fk",
+          "tableFrom": "_special_days_v",
+          "tableTo": "media",
+          "columnsFrom": [
+            "version_logo_image_id"
           ],
           "columnsTo": [
             "id"
@@ -47747,6 +47847,27 @@
         "quiet"
       ]
     },
+    "public.enum_special_days_theme": {
+      "name": "enum_special_days_theme",
+      "schema": "public",
+      "values": [
+        "none",
+        "crescent",
+        "national",
+        "sparkle",
+        "learning",
+        "nature"
+      ]
+    },
+    "public.enum_special_days_logo_style": {
+      "name": "enum_special_days_logo_style",
+      "schema": "public",
+      "values": [
+        "none",
+        "badge",
+        "custom"
+      ]
+    },
     "public.enum_special_days_status": {
       "name": "enum_special_days_status",
       "schema": "public",
@@ -47762,6 +47883,27 @@
         "major",
         "standard",
         "quiet"
+      ]
+    },
+    "public.enum__special_days_v_version_theme": {
+      "name": "enum__special_days_v_version_theme",
+      "schema": "public",
+      "values": [
+        "none",
+        "crescent",
+        "national",
+        "sparkle",
+        "learning",
+        "nature"
+      ]
+    },
+    "public.enum__special_days_v_version_logo_style": {
+      "name": "enum__special_days_v_version_logo_style",
+      "schema": "public",
+      "values": [
+        "none",
+        "badge",
+        "custom"
       ]
     },
     "public.enum__special_days_v_version_status": {
@@ -49533,6 +49675,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "b59c9378-dc08-4b10-8213-c1c25cf1a6cf",
+  "id": "eee0fccf-3dcc-4b35-bba8-4f8e520e60de",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

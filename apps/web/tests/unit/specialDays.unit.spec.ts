@@ -4,6 +4,7 @@ import {
   activeDays,
   activeWindow,
   daysInMonth,
+  effectiveTheme,
   nextWindow,
   NO_TREATMENT,
   specialDayPublishProblems,
@@ -178,5 +179,51 @@ describe('specialDayPublishProblems', () => {
   it('needs both parts of a button or neither', () => {
     expect(codes({ linkLabel: 'Read', linkUrl: '' })).toContain('SPECIAL_BUTTON_INCOMPLETE')
     expect(codes({ linkLabel: 'Read', linkUrl: '/news' })).toEqual([])
+  })
+})
+
+describe('festive look and the crest', () => {
+  const now = at('2027-08-14T06:00:00Z')
+  const day = (over: object): SpecialDayView => ({ ...aug14, headline: 'H', message: 'M', ribbonText: 'R', ...over })
+
+  it('a quiet day is always calm and ignores any festive theme', () => {
+    expect(effectiveTheme('quiet', 'crescent')).toBe('calm')
+    expect(effectiveTheme('major', 'crescent')).toBe('crescent')
+    expect(effectiveTheme('major', 'none')).toBeNull()
+    expect(effectiveTheme('standard', 'anything-else')).toBeNull()
+  })
+  it('leaves the crest alone unless the day asks for a badge or a picture', () => {
+    expect(treatmentFor([day({})], now).logo).toBeNull()
+    const t = treatmentFor([day({ logoStyle: 'badge', theme: 'national' })], now)
+    expect(t.logo).toMatchObject({ style: 'badge', theme: 'national', level: 'major' })
+    expect(t.logo?.until).toBeGreaterThan(now.getTime())
+  })
+  it('a badge with no festive theme still shows a sparkle, and a quiet day gets the mourning ribbon', () => {
+    expect(treatmentFor([day({ logoStyle: 'badge' })], now).logo?.theme).toBe('sparkle')
+    expect(treatmentFor([day({ level: 'quiet', logoStyle: 'badge', theme: 'crescent' })], now).logo?.theme).toBe('calm')
+  })
+  it('a special logo needs its picture; without one nothing changes', () => {
+    expect(treatmentFor([day({ logoStyle: 'custom' })], now).logo).toBeNull()
+    expect(treatmentFor([day({ logoStyle: 'custom', logoImage: { src: '/x.png' } })], now).logo?.style).toBe('custom')
+  })
+  it('quiet wins: a major day active at the same time does not change the crest', () => {
+    const t = treatmentFor([day({ id: 'm', logoStyle: 'badge' }), day({ id: 'q', level: 'quiet' })], now)
+    expect(t.logo).toBeNull()
+    const t2 = treatmentFor([day({ id: 'm', logoStyle: 'badge' }), day({ id: 'q', level: 'quiet', logoStyle: 'badge' })], now)
+    expect(t2.logo?.theme).toBe('calm')
+  })
+  it('the first active day that changes the crest wins, major before standard', () => {
+    const t = treatmentFor(
+      [day({ id: 's', level: 'standard', logoStyle: 'badge', theme: 'learning' }), day({ id: 'm', logoStyle: 'badge', theme: 'crescent' })],
+      now,
+    )
+    expect(t.logo).toMatchObject({ level: 'major', theme: 'crescent' })
+  })
+  it('refuses to publish a special logo with no picture', () => {
+    const ok = { ...day({}), repeats: true } as Parameters<typeof specialDayPublishProblems>[0]
+    const codes = (d: object) => specialDayPublishProblems({ ...ok, ...d }, at('2027-06-01T00:00:00Z')).map((p) => p.code)
+    expect(codes({ logoStyle: 'custom' })).toContain('SPECIAL_LOGO_IMAGE_MISSING')
+    expect(codes({ logoStyle: 'custom', logoImage: 5 })).toEqual([])
+    expect(codes({ logoStyle: 'badge' })).toEqual([])
   })
 })

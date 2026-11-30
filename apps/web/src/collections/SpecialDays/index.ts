@@ -4,7 +4,15 @@ import { specialDaysHidden } from '../../governance/adminMenu'
 import { bannerLinkValidate } from '../../governance/emergencyBanner'
 import { HOME_READ_ROLES } from '../../governance/homeContent'
 import { actorFromRequest } from '../../governance/roles'
-import { SPECIAL_LEVEL_LABELS, SPECIAL_LEVELS, SPECIAL_LIMITS } from '../../governance/specialDays'
+import {
+  LOGO_STYLE_LABELS,
+  LOGO_STYLES,
+  SPECIAL_LEVEL_LABELS,
+  SPECIAL_LEVELS,
+  SPECIAL_LIMITS,
+  SPECIAL_THEME_LABELS,
+  SPECIAL_THEMES,
+} from '../../governance/specialDays'
 import {
   specialDayAfterChange,
   specialDayAfterDelete,
@@ -21,6 +29,7 @@ const readSpecialDays: Access = ({ req }) => {
 
 const yearly = (_: unknown, sibling: { repeats?: boolean }) => Boolean(sibling?.repeats)
 const oneOff = (_: unknown, sibling: { repeats?: boolean }) => !sibling?.repeats
+const customLogo = (_: unknown, sibling: { logoStyle?: string }) => sibling?.logoStyle === 'custom'
 const isMajor = (_: unknown, sibling: { level?: string }) => sibling?.level === 'major'
 
 const fields: Field[] = [
@@ -136,6 +145,35 @@ const fields: Field[] = [
     type: 'upload',
     relationTo: 'media',
     admin: { description: 'Optional. Without one the slide is plain navy with the greeting. Quiet days ignore festive pictures: choose a calm one.' },
+  },
+  {
+    name: 'theme',
+    label: 'Festive look',
+    type: 'select',
+    defaultValue: 'none',
+    options: SPECIAL_THEMES.map((value) => ({ value, label: SPECIAL_THEME_LABELS[value] })),
+    admin: {
+      description:
+        'Optional decoration on the greeting slide and the ribbon: lanterns, bunting, sparkles and so on. Quiet days ignore it and stay plain.',
+    },
+  },
+  {
+    name: 'logoStyle',
+    label: 'University crest in the top bar',
+    type: 'select',
+    defaultValue: 'none',
+    options: LOGO_STYLES.map((value) => ({ value, label: LOGO_STYLE_LABELS[value] })),
+    admin: {
+      description:
+        'The official crest is never edited. A badge sits beside it for the day (a quiet day gets a black mourning ribbon). A special logo picture replaces it for the day only.',
+    },
+  },
+  {
+    name: 'logoImage',
+    label: 'Special logo picture',
+    type: 'upload',
+    relationTo: 'media',
+    admin: { condition: customLogo, description: 'Square or round, on a transparent or plain background. Used instead of the crest while the day lasts.' },
   },
   {
     name: 'ribbonText',
