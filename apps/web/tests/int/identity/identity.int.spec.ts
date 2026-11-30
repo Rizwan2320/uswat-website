@@ -45,6 +45,7 @@ import { createRegistrarService, type VerifierSession } from '@/modules/portal/r
 import { createPgActivationStore } from '@/modules/portal/activation/pgStore'
 import { createPgDepartmentStore } from '@/modules/portal/departments/pgStore'
 import { createPgArticleStore } from '@/modules/portal/articles/pgStore'
+import type { ArticleTopic } from '@/modules/portal/articles/types'
 import { createAuthorService, createDeciderService } from '@/modules/portal/articles/service'
 import { createDepartmentsService } from '@/modules/portal/departments/service'
 import { createClaimService } from '@/modules/identity/claimService'
@@ -93,7 +94,7 @@ describe.skipIf(!DB)('identity schema migration', () => {
   it('applies, is idempotent, rolls back to nothing, and re-applies to an identical schema (up, down, up)', async () => {
     await migrateDown(DB!, {})
     const first = await migrateUp(DB!, {})
-    expect(first).toEqual(['0001_identity', '0002_session_assurance', '0003_recovery_attempt', '0004_signin_failure', '0005_step_up', '0006_session_shared', '0007_profile_draft', '0008_publication_candidate', '0009_course_taught', '0010_security_event', '0011_review_queue', '0012_claim_activation', '0013_delegation', '0014_notifications', '0015_profile_fixed', '0016_verifier', '0017_publication_intake', '0018_public_sync', '0019_departure', '0020_invitation_issue', '0021_departments', '0022_articles'])
+    expect(first).toEqual(['0001_identity', '0002_session_assurance', '0003_recovery_attempt', '0004_signin_failure', '0005_step_up', '0006_session_shared', '0007_profile_draft', '0008_publication_candidate', '0009_course_taught', '0010_security_event', '0011_review_queue', '0012_claim_activation', '0013_delegation', '0014_notifications', '0015_profile_fixed', '0016_verifier', '0017_publication_intake', '0018_public_sync', '0019_departure', '0020_invitation_issue', '0021_departments', '0022_articles', '0023_article_topic_versions'])
     const a = await snapshot()
     expect(await migrateUp(DB!, {})).toEqual([])
     await migrateDown(DB!, {})
@@ -4099,7 +4100,7 @@ describe.skipIf(!DB)('faculty articles (FP-27), PostgreSQL', () => {
   let tick = Date.UTC(2026, 10, 30, 9)
   const now = () => (tick += 1000)
   const BODY = 'Sample paragraph about soil and water in the valley. '.repeat(6).trim()
-  const fields = (o: Partial<{ title: string; summary: string; body: string; keywords: string[] }> = {}) => ({ title: 'Soil and water', summary: 'A short sample summary.', body: BODY, language: 'en' as const, keywords: ['soil'], ...o })
+  const fields = (o: Partial<{ title: string; summary: string; body: string; keywords: string[]; topic: ArticleTopic | null }> = {}) => ({ title: 'Soil and water', summary: 'A short sample summary.', body: BODY, language: 'en' as const, topic: 'research' as ArticleTopic | null, keywords: ['soil'], ...o })
 
   beforeAll(async () => {
     await migrateDown(DB!, {})
@@ -4326,6 +4327,71 @@ describe.skipIf(!DB)('faculty articles (FP-27), PostgreSQL', () => {
       await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'Add a source.' })
       await expect(pool().query(`update "article_review" set "note" = 'changed' where "articleId" = $1`, [s.id])).rejects.toThrow(/append-only/)
       await expect(pool().query(`update "article_review" set "decision" = 'approved' where "articleId" = $1`, [s.id])).rejects.toThrow(/append-only/)
+    })
+  })
+
+  describe('topic, versions and the frozen tree (FP-28)', () => {
+    it('the database refuses a topic outside the list', async () => {
+      const a = await author('tp')
+      await expect(pool().query(`insert into "article" ("authorId","topic") values ($1,'gossip')`, [a.id])).rejects.toThrow()
+      expect((await pool().query(`insert into "article" ("authorId","topic") values ($1,'health') returning "topic"`, [a.id])).rows[0].topic).toBe('health')
+    })
+    it('a topic is needed to send for review, and is kept through save and approval', async () => {
+      const a = await author('tq', 'Law')
+      const r = await account('tq-r', { dept: 'Law', reviewer: true })
+      const saved = await authorSvc(a).save({ ...fields({ topic: null }) })
+      if (!saved.ok) throw new Error('save')
+      expect(await authorSvc(a).submit({ id: saved.id, rev: saved.rev })).toMatchObject({ ok: false, error: 'invalid', errors: { topic: 'required' } })
+      const again = await authorSvc(a).save({ ...fields({ topic: 'culture' }), id: saved.id, rev: saved.rev })
+      if (!again.ok) throw new Error('save')
+      expect(await authorSvc(a).submit({ id: saved.id, rev: again.rev })).toEqual({ ok: true })
+      await deciderSvc(r).decide({ articleId: saved.id, rev: again.rev, decision: 'approved' })
+      expect((await one<{ topic: string }>(`select "topic" from "article_published" where "articleId" = $1`, [saved.id]))[0]!.topic).toBe('culture')
+    })
+    it('each submission is kept as a version, and a version can never be changed', async () => {
+      const a = await author('vr', 'Law')
+      const s = await submitted(a, fields({ title: 'Version one' }))
+      const v = await one<{ rev: number; title: string; topic: string }>(`select "rev","title","topic" from "article_version" where "articleId" = $1`, [s.id])
+      expect(v).toEqual([{ rev: s.rev, title: 'Version one', topic: 'research' }])
+      await expect(pool().query(`update "article_version" set "title" = 'changed' where "articleId" = $1`, [s.id])).rejects.toThrow(/append-only/)
+      expect(await authorSvc(a).withdraw(s.id)).toEqual({ ok: true })
+      const d = await articles().get(a.id, s.id)
+      expect(await authorSvc(a).submit({ id: s.id, rev: d!.rev })).toEqual({ ok: true })
+      expect(await one(`select 1 from "article_version" where "articleId" = $1`, [s.id])).toHaveLength(2)
+    })
+    it('approval freezes the block tree, the reading time and the topic, and the site message carries them', async () => {
+      const a = await author('fz', 'Law')
+      const r = await account('fz-r', { dept: 'Law', reviewer: true })
+      const body = '## Heading\n\nSome **bold** text with a [link](https://example.org/x) in it. ' + 'More words here. '.repeat(30) + '\n\n- one\n- two'
+      const s = await submitted(a, fields({ body }))
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })
+      const row = (await one<{ blocks: Array<{ type: string }>; readingMinutes: number; topic: string }>(`select "blocks","readingMinutes","topic" from "article_published" where "articleId" = $1`, [s.id]))[0]!
+      expect(row.blocks.map((b) => b.type)).toEqual(['h2', 'p', 'ul'])
+      expect(row.readingMinutes).toBe(1)
+      const src = await articles().pendingSync(s.id)
+      expect(src!.blocks.map((b) => b.type)).toEqual(['h2', 'p', 'ul'])
+      expect(src!.fields.topic).toBe('research')
+      // Frozen: a later edit does not touch it; changing the stored tree changes what is sent (so the stored copy is the one used).
+      await pool().query(`update "article_published" set "blocks" = '[{"type":"p","c":[{"t":"text","v":"stored"}]}]'::jsonb where "articleId" = $1`, [s.id])
+      expect((await articles().pendingSync(s.id))!.blocks).toEqual([{ type: 'p', c: [{ t: 'text', v: 'stored' }] }])
+    })
+    it('a row approved before the tree was stored gets one derived from its body', async () => {
+      const a = await author('lg', 'Law')
+      const r = await account('lg-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a)
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })
+      await pool().query(`update "article_published" set "blocks" = null, "readingMinutes" = null where "articleId" = $1`, [s.id])
+      const src = await articles().pendingSync(s.id)
+      expect(src!.blocks.length).toBeGreaterThan(0)
+      expect(src!.readingMinutes).toBe(1)
+    })
+    it('the review log also keeps its comments column append-only', async () => {
+      const a = await author('cm', 'Law')
+      const r = await account('cm-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a)
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'Please fix.' })
+      await expect(pool().query(`update "article_review" set "comments" = '[{"block":0,"text":"x"}]'::jsonb where "articleId" = $1`, [s.id])).rejects.toThrow(/append-only/)
+      await expect(pool().query(`update "article_review" set "comments" = '"x"'::jsonb where "articleId" = $1`, [s.id])).rejects.toThrow()
     })
   })
 

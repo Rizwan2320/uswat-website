@@ -1,11 +1,17 @@
-/** Faculty articles (FP-27, ADR-0032). Shapes only; no I/O. Every id that identifies the person comes from the session. */
+/** Faculty articles (FP-27, ADR-0032; markup in FP-28, ADR-0033). Shapes only; no I/O. Every id that identifies the person comes from the session. */
+import type { Block } from './markup'
+
 export const LANGUAGES = ['en', 'ur'] as const
 export type ArticleLanguage = (typeof LANGUAGES)[number]
+
+/** The topics an article can have (Sample list; the database holds the same list in a check constraint, migration 0023). */
+export const TOPICS = ['research', 'teaching', 'community', 'environment', 'technology', 'health', 'culture', 'policy', 'students', 'other'] as const
+export type ArticleTopic = (typeof TOPICS)[number]
 
 export const LIMITS = { title: 200, summary: 400, bodyMin: 200, bodyMax: 20000, keywords: 5, keywordMin: 2, keywordMax: 40, note: 500 } as const
 
 /** What an author types. Keywords arrive as a list. */
-export type ArticleFields = { title: string; summary: string; body: string; language: ArticleLanguage; keywords: string[] }
+export type ArticleFields = { title: string; summary: string; body: string; language: ArticleLanguage; topic: ArticleTopic | null; keywords: string[] }
 
 export type ArticleStatus = 'draft' | 'submitted'
 
@@ -27,7 +33,7 @@ export type SaveOutcome = { ok: true; id: string; rev: number } | { ok: false; r
 export type MoveOutcome = 'ok' | 'unavailable' | 'stale' | 'locked'
 
 export type QueueItem = { id: string; title: string; authorName: string; department: string; language: ArticleLanguage; rev: number; submittedAt: number; fallback: boolean; republication: boolean }
-export type ReviewDetail = QueueItem & { summary: string; body: string; keywords: string[] }
+export type ReviewDetail = QueueItem & { summary: string; body: string; topic: ArticleTopic | null; keywords: string[] }
 
 export type Decision = 'approved' | 'changes-requested'
 export const DECISIONS: readonly Decision[] = ['approved', 'changes-requested']
@@ -43,6 +49,9 @@ export type SyncSource = {
   fields: ArticleFields
   department: string
   approvedAt: Date
+  /** The tree the reviewer approved (frozen at approval; derived from the body for older rows). */
+  blocks: Block[]
+  readingMinutes: number
 }
 
 export interface ArticleStore {

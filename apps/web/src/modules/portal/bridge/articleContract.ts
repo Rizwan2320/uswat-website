@@ -3,7 +3,8 @@
  * `kind: "article"`. Both sides import this file. The site accepts a message only through `parseArticleMessage`, an allow-list with
  * length limits; nothing outside it is ever read.
  */
-import { LANGUAGES, LIMITS, type ArticleLanguage, type SyncSource } from '../articles/types'
+import { validateBlocks, type Block } from '../articles/markup'
+import { LANGUAGES, LIMITS, TOPICS, type ArticleLanguage, type ArticleTopic, type SyncSource } from '../articles/types'
 
 export type ArticleMessage = {
   kind: 'article'
@@ -14,8 +15,13 @@ export type ArticleMessage = {
   subject: string
   title: string
   summary: string
+  /** The markup source the author wrote (markup-v1). The site renders `blocks`, never this. */
   body: string
+  /** The validated block tree the reviewer approved. The only thing the site renders. */
+  blocks: Block[]
   language: ArticleLanguage
+  topic: ArticleTopic | null
+  readingMinutes: number
   keywords: string[]
   department: string
   approvedAt: string
@@ -39,7 +45,10 @@ export function buildArticleMessage(src: SyncSource): ArticleMessage | null {
     title: src.fields.title,
     summary: src.fields.summary,
     body: src.fields.body,
+    blocks: src.blocks,
     language: src.fields.language,
+    topic: src.fields.topic,
+    readingMinutes: src.readingMinutes,
     keywords: src.fields.keywords.slice(0, LIMITS.keywords),
     department: src.department,
     approvedAt: src.approvedAt.toISOString(),
@@ -47,7 +56,7 @@ export function buildArticleMessage(src: SyncSource): ArticleMessage | null {
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
-const KEYS = ['kind', 'action', 'portalId', 'slug', 'subject', 'title', 'summary', 'body', 'language', 'keywords', 'department', 'approvedAt']
+const KEYS = ['kind', 'action', 'portalId', 'slug', 'subject', 'title', 'summary', 'body', 'blocks', 'language', 'topic', 'readingMinutes', 'keywords', 'department', 'approvedAt']
 const str = (v: unknown, min: number, max: number, multiline = false): string | null => {
   if (typeof v !== 'string') return null
   const n = [...v].length
@@ -71,6 +80,10 @@ export function parseArticleMessage(raw: unknown): ArticleMessage | null {
   const approvedAt = str(raw.approvedAt, 10, 40)
   if (!title || !summary || !body || !department || !approvedAt || Number.isNaN(Date.parse(approvedAt))) return null
   if (!(LANGUAGES as readonly unknown[]).includes(raw.language)) return null
+  if (raw.topic !== null && !(TOPICS as readonly unknown[]).includes(raw.topic)) return null
+  if (typeof raw.readingMinutes !== 'number' || !Number.isInteger(raw.readingMinutes) || raw.readingMinutes < 1 || raw.readingMinutes > 600) return null
+  const blocks = validateBlocks(raw.blocks)
+  if (!blocks) return null
   if (!Array.isArray(raw.keywords) || raw.keywords.length > LIMITS.keywords) return null
   const keywords: string[] = []
   for (const k of raw.keywords) {
@@ -78,5 +91,5 @@ export function parseArticleMessage(raw: unknown): ArticleMessage | null {
     if (v === null) return null
     keywords.push(v)
   }
-  return { kind: 'article', action: raw.action, portalId: raw.portalId, slug: raw.slug, subject: raw.subject, title, summary, body, language: raw.language as ArticleLanguage, keywords, department, approvedAt }
+  return { kind: 'article', action: raw.action, portalId: raw.portalId, slug: raw.slug, subject: raw.subject, title, summary, body, blocks, language: raw.language as ArticleLanguage, topic: raw.topic as ArticleTopic | null, readingMinutes: raw.readingMinutes, keywords, department, approvedAt }
 }
