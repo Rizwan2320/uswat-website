@@ -2,6 +2,7 @@
 
 import { formatAdminURL } from 'payload/shared'
 import { useConfig, useTranslation } from '@payloadcms/ui'
+import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import React, { useEffect, useRef } from 'react'
 
@@ -57,21 +58,31 @@ export function TopBarClient({ who }: { who: string }) {
 
   return (
     <nav className="top-bar" aria-label={t('bar')} dir={ur ? 'rtl' : 'ltr'} lang={ur ? 'ur' : 'en'}>
-      {back ? (
-        <button
-          type="button"
-          className="top-bar__btn top-bar__back"
-          onClick={goBack}
-          title={t('backTo')}
-        >
-          <span aria-hidden="true" className="top-bar__arrow">
-            {ur ? '→' : '←'}
+      <span className="top-bar__left">
+        {/* The crest and name, for when the side menu is a drawer (it holds them on a wide screen). */}
+        <a className="top-bar__brand" href={adminRoute} aria-label={t('home')}>
+          <Image src="/images/crest.png" alt="" width={40} height={40} className="top-bar__crest" />
+          <span className="top-bar__brand-text">
+            <strong>UOS</strong>
+            <span>{t('university')}</span>
           </span>
-          {t('back')}
-        </button>
-      ) : (
-        <span />
-      )}
+        </a>
+        {back ? (
+          <button
+            type="button"
+            className="top-bar__back"
+            onClick={goBack}
+            title={t('backTo')}
+          >
+            <span aria-hidden="true" className="top-bar__back-icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                <path d="m15 5-7 7 7 7" />
+              </svg>
+            </span>
+            {t('back')}
+          </button>
+        ) : null}
+      </span>
       <span className="top-bar__right">
         {who ? (
           <span className="top-bar__who" title={`${t('signedInAs')} ${who}`}>

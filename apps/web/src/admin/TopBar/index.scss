@@ -105,3 +105,114 @@
     clip-path: inset(50%);
   }
 }
+
+// Logo, and the redesigned Back button (slice 3ay).
+.top-bar {
+  &__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  // The crest and name are in the side menu on a wide screen; the top bar carries them when the menu is a drawer.
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--adm-navy);
+    text-decoration: none;
+
+    @media (min-width: 1025px) {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--adm-navy);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+  }
+
+  &__crest {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+  }
+
+  &__brand-text {
+    display: grid;
+    line-height: 1.15;
+
+    strong {
+      font-family: var(--admin-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    span {
+      font-size: 0.72rem;
+      color: color-mix(in srgb, var(--adm-navy) 80%, white);
+
+      @media (max-width: 640px) {
+        display: none;
+      }
+    }
+  }
+
+  // Back: a pill with a round navy chevron. Hover tints it gold; the chevron points the way the page reads.
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.2rem 1rem 0.2rem 0.3rem;
+    border: 1px solid color-mix(in srgb, var(--adm-navy) 28%, var(--adm-ivory));
+    border-radius: 999px;
+    background: #fff;
+    color: var(--adm-navy);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+
+    &:hover {
+      background: var(--adm-gold-wash);
+      border-color: var(--adm-navy);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--adm-navy);
+      outline-offset: 2px;
+    }
+  }
+
+  &__back-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--adm-navy);
+    color: var(--adm-ivory);
+  }
+}
+[dir='rtl'].top-bar .top-bar__back {
+  padding: 0.2rem 0.3rem 0.2rem 1rem;
+}
+[dir='rtl'].top-bar .top-bar__back-icon svg {
+  transform: scaleX(-1);
+}
+
+// The top bar already shows the crest when the menu is a drawer, so the breadcrumb's own crest (and the slash
+// after it) is left out there.
+@media (max-width: 1024px) {
+  .step-nav__home,
+  .step-nav__home + .step-nav__sep,
+  .step-nav__home + span {
+    display: none;
+  }
+}

@@ -58,7 +58,7 @@ const built = buildConfig({
       afterNavLinks: ['@/admin/NavFoot'],
       // "You are...": who you are and what that means, on every screen (slice 3ai).
       // Back and Sign out, always visible (slice 3ap).
-      header: ['@/admin/RoleBanner', '@/admin/TopBar'],
+      header: ['@/admin/TopBar', '@/admin/RoleBanner'],
     },
     importMap: {
       baseDir: path.resolve(dirname),
