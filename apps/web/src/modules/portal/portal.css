@@ -354,3 +354,4 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .portal-article-form .portal-article-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
 .portal-article-form .portal-field textarea, .portal-article-form .portal-field input, .portal-article-form .portal-field select { box-sizing: border-box; width: 100%; max-width: 70ch; }
 .portal-article-actions { margin-top: 18px; }
+.portal-article-title { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }

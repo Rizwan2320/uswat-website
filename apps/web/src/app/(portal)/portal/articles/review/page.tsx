@@ -39,7 +39,7 @@ export default async function ArticleQueuePage({ searchParams }: { searchParams:
             <tbody>
               {r.items.map((i) => (
                 <tr key={i.id} data-testid="queue-row">
-                  <th scope="row" lang={i.language === 'ur' ? 'ur' : undefined} dir={i.language === 'ur' ? 'rtl' : undefined}>{i.title}{i.republication ? <span className="portal-tag">{C.newVersion}</span> : null}</th>
+                  <th scope="row" className="portal-article-title" lang={i.language === 'ur' ? 'ur' : undefined} dir={i.language === 'ur' ? 'rtl' : undefined}>{i.title}{i.republication ? <span className="portal-tag">{C.newVersion}</span> : null}</th>
                   <td>{i.authorName}</td>
                   <td>{i.department}{i.fallback ? <span className="portal-tag">{C.fallbackTag}</span> : null}</td>
                   <td><time dateTime={new Date(i.submittedAt).toISOString()}>{when.format(new Date(i.submittedAt))} UTC</time></td>

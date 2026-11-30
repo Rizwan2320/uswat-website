@@ -25,7 +25,7 @@ export default async function ArticleReviewDetailPage({ params }: { params: Prom
   const text = { lang: ur ? 'ur' : undefined, dir: ur ? ('rtl' as const) : undefined }
   return (
     <Shell email={email} wide>
-      <h1 {...text}>{d.title}</h1>
+      <h1 {...text} className="portal-article-title">{d.title}</h1>
       <p>{C.detailIntro}</p>
       {d.republication ? <div className="portal-notice" role="note" data-testid="republication">{C.republication}</div> : null}
       {d.fallback ? <div className="portal-notice" role="note" data-testid="fallback-note">{C.fallbackNote}</div> : null}

@@ -38,7 +38,7 @@ export default async function ArticlesPage({ searchParams }: { searchParams: Pro
             return (
               <li key={a.id} data-testid="article-row" data-state={state}>
                 <p className="portal-row-name">
-                  <Link className="portal-link" href={`/portal/articles/${a.id}`} lang={a.language === 'ur' ? 'ur' : undefined} dir={a.language === 'ur' ? 'rtl' : undefined}>{a.title || '—'}</Link>
+                  <Link className="portal-link portal-article-title" href={`/portal/articles/${a.id}`} lang={a.language === 'ur' ? 'ur' : undefined} dir={a.language === 'ur' ? 'rtl' : undefined}>{a.title || '—'}</Link>
                 </p>
                 <dl className="portal-row-meta">
                   <dt>{C.colState}</dt><dd data-testid="article-state">{C.states[state]}</dd>

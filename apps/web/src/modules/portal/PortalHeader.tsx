@@ -47,7 +47,12 @@ function entries(roles: HeaderRoles): Entry[] {
   ]
 }
 
-const isCurrent = (path: string, href: string) => (href === '/portal' ? path === href : path === href || path.startsWith(`${href}/`))
+const isCurrent = (path: string, href: string) => {
+  if (href === '/portal') return path === href
+  // The review list lives under /portal/articles but belongs to Duties, not to Records.
+  if (href === '/portal/articles' && path.startsWith('/portal/articles/review')) return false
+  return path === href || path.startsWith(`${href}/`)
+}
 
 function Menu({ label, items, path }: { label: string; items: Item[]; path: string }) {
   const [open, setOpen] = useState(false)

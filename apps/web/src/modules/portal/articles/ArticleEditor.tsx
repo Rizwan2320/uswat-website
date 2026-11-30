@@ -49,14 +49,14 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
         setRev(r.rev)
         if (!thenSubmit) {
           setMessage({ kind: 'ok', text: C.saved })
-          if (!initial.id) router.replace(`/portal/articles/${r.id}`)
+          if (!initial.id) window.history.replaceState(null, '', `/portal/articles/${r.id}`)
           return
         }
         const s = await submitArticle({ id: r.id, rev: r.rev })
         if (s.ok) return router.push('/portal/articles?sent=1')
         if (s.error === 'invalid') setErrors(s.errors as Errors)
         setMessage({ kind: 'error', text: C.errors[s.error] ?? C.errors.generic })
-        if (!initial.id) router.replace(`/portal/articles/${r.id}`)
+        if (!initial.id) window.history.replaceState(null, '', `/portal/articles/${r.id}`)
       } catch {
         setMessage({ kind: 'error', text: C.errors.generic })
       }
