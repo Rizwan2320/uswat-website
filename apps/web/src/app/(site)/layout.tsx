@@ -17,6 +17,10 @@ import Footer from '@/site/components/Footer'
 import Header from '@/site/components/Header'
 import { I18nProvider, T } from '@/site/components/I18n'
 import EmergencyBanner from '@/site/components/EmergencyBanner'
+import OccasionMute from '@/site/components/OccasionMute'
+import OccasionPopup from '@/site/components/OccasionPopup'
+import OccasionRibbon from '@/site/components/OccasionRibbon'
+import { getSpecialTreatment } from '@/site/lib/content'
 import TopBar from '@/site/components/TopBar'
 
 export const metadata: Metadata = {
@@ -44,7 +48,8 @@ export const viewport: Viewport = {
 
 /* Root layout of the redesigned pages. `data-js` is set before first paint so CSS can tell "JS is running" (used by the
    counters); `suppressHydrationWarning` covers that attribute and the lang/dir the language toggle changes. */
-export default function SiteLayout({ children }: { children: ReactNode }) {
+export default async function SiteLayout({ children }: { children: ReactNode }) {
+  const { muted, popup } = await getSpecialTreatment()
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
@@ -52,7 +57,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       </head>
-      <body>
+      <body {...(muted ? { 'data-occasion': 'quiet' } : {})}>
         <I18nProvider>
           <a className="skip-link" href="#main">
             <T k="Skip to content" />
@@ -60,12 +65,23 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
           <EmergencyBanner />
           <div className="site-head">
             <TopBar />
+            <OccasionRibbon />
             <Header />
           </div>
           <main id="main" tabIndex={-1}>
             {children}
           </main>
           <Footer />
+          {muted ? <OccasionMute until={muted.until} /> : null}
+          {popup ? (
+            <OccasionPopup
+              id={`${popup.day.id}:${popup.until}`}
+              title={popup.day.popupTitle ?? popup.day.headline ?? ''}
+              message={popup.day.popupMessage ?? ''}
+              cta={popup.day.cta}
+              until={popup.until}
+            />
+          ) : null}
         </I18nProvider>
       </body>
     </html>

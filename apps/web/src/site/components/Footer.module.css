@@ -28,3 +28,6 @@
 @media (max-width: 1199px) { .grid { grid-template-columns: repeat(3, 1fr); } .brand { grid-column: 1 / -1; } }
 @media (max-width: 639px) { .grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 479px) { .grid { grid-template-columns: 1fr; } }
+
+/* The themed line of a Major special day, above the copyright row; absent on every other day. */
+.occasion { position: relative; z-index: 1; margin: 0; padding-block: 14px 2px; text-align: center; font-family: var(--stack-serif); font-size: 1.02rem; color: var(--gold); }

@@ -75,6 +75,9 @@ const COLLECTIONS: Record<string, Rule> = {
     update: NOBODY,
     delete: ['platformAdmin'],
   },
+  // Special days: everyone reads the published ones; editors save drafts, publishing is gated in the hook
+  // (governance.specialdays.int.spec.ts); only admins delete.
+  'special-days': { read: ALL, create: [...REVIEWERS, 'editor'], update: [...REVIEWERS, 'editor'], delete: ADMINS },
   'payload-folders': { create: STAFF, update: REVIEWERS, delete: ADMINS }, // media folders
   search: { create: NOBODY, update: NOBODY, delete: NOBODY },
 }
