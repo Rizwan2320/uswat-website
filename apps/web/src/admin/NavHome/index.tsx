@@ -39,6 +39,15 @@ export default function NavHome(): React.ReactElement {
     }
     let tries = 0
     let timer = 0
+    let stopped = false
+    // Payload saves each section's state with its own request that rewrites the whole record, so presses are
+    // made one at a time, a moment apart; pressed together, only the last one would be kept.
+    const press = (queue: HTMLButtonElement[]) => {
+      const next = queue.shift()
+      if (!next || stopped) return
+      next.click()
+      timer = window.setTimeout(() => press(queue), 350)
+    }
     const tick = () => {
       tries += 1
       const groups = document.querySelectorAll<HTMLElement>('.nav .nav-group')
@@ -46,16 +55,19 @@ export default function NavHome(): React.ReactElement {
         if (tries < 15) timer = window.setTimeout(tick, 200)
         return
       }
+      const queue: HTMLButtonElement[] = []
       groups.forEach((group) => {
         const folded = group.classList.contains('nav-group--collapsed')
-        const here = [...group.querySelectorAll<HTMLAnchorElement>('a.nav__link')].some((a) =>
-          inside(pathname, a),
+        // The page you are on is drawn by Payload as a plain box (not a link), so a box counts as "here".
+        const here = [...group.querySelectorAll<HTMLElement>('.nav__link')].some((el) =>
+          el instanceof HTMLAnchorElement ? inside(pathname, el) : true,
         )
         const toggle = group.querySelector<HTMLButtonElement>('.nav-group__toggle')
         if (!toggle) return
-        if (here && folded) toggle.click()
-        else if (!here && !folded && first) toggle.click()
+        if (here && folded) queue.push(toggle)
+        else if (!here && !folded && first) queue.push(toggle)
       })
+      press(queue)
       if (first) {
         try {
           window.localStorage.setItem(KEY, '1')
@@ -65,7 +77,10 @@ export default function NavHome(): React.ReactElement {
       }
     }
     timer = window.setTimeout(tick, 150)
-    return () => window.clearTimeout(timer)
+    return () => {
+      stopped = true
+      window.clearTimeout(timer)
+    }
   }, [pathname])
 
   return (
