@@ -450,3 +450,20 @@ label.field-label {
 .dropzone .btn--style-secondary {
   background: #fff;
 }
+
+// "Select a file" and other quiet buttons are white with a navy edge; status pills (Current Draft, the version
+// count) are a soft ivory tint with navy text.
+.btn--style-subtle {
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--adm-navy) 28%, var(--adm-ivory));
+  color: var(--adm-navy);
+
+  &:hover:not(:disabled) {
+    background: var(--adm-gold-wash);
+  }
+}
+.pill--style-light:not(.pill--has-action) {
+  background: var(--adm-ivory-deep);
+  border: 1px solid var(--adm-line);
+  color: var(--adm-navy);
+}
