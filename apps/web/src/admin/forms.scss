@@ -425,3 +425,28 @@ label.field-label {
     flex-wrap: wrap;
   }
 }
+
+// ------------------------------------------------------------------------ versions, drawers, uploads
+// The version history table and the upload drop area follow the same rules as lists.
+.table tbody tr,
+.table tbody tr:nth-child(odd),
+.table tbody tr:nth-child(even) {
+  background: #fff;
+  border-bottom: 1px solid var(--adm-line);
+}
+.table thead th {
+  background: #fff;
+  color: var(--adm-navy);
+}
+.dropzone,
+.file-field__upload,
+.bulk-upload--drop-area {
+  background: #fff;
+  border: 2px dashed color-mix(in srgb, var(--adm-navy) 35%, var(--adm-ivory));
+  border-radius: var(--adm-radius);
+  color: var(--adm-navy);
+}
+.dropzone .btn--style-pill,
+.dropzone .btn--style-secondary {
+  background: #fff;
+}
