@@ -77,6 +77,7 @@ export interface Config {
     'contact-directory': ContactDirectory;
     'merit-lists': MeritList;
     notices: Notice;
+    'special-days': SpecialDay;
     events: Event;
     jobs: Job;
     tenders: Tender;
@@ -114,6 +115,7 @@ export interface Config {
     'contact-directory': ContactDirectorySelect<false> | ContactDirectorySelect<true>;
     'merit-lists': MeritListsSelect<false> | MeritListsSelect<true>;
     notices: NoticesSelect<false> | NoticesSelect<true>;
+    'special-days': SpecialDaysSelect<false> | SpecialDaysSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
     tenders: TendersSelect<false> | TendersSelect<true>;
@@ -2488,6 +2490,86 @@ export interface Notice {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Greetings for national and religious days, and calm notes for solemn ones. They show on the site only between their dates and then go away by themselves.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "special-days".
+ */
+export interface SpecialDay {
+  id: number;
+  /**
+   * For staff only, to find it in the list. For example: Independence Day.
+   */
+  title: string;
+  /**
+   * Major: greeting slide first, a ribbon, an optional popup and a footer line. Standard: one greeting slide. Quiet: a calm message and a muted look with nothing festive; it wins if it overlaps another day.
+   */
+  level: 'major' | 'standard' | 'quiet';
+  /**
+   * Switch on for a fixed date such as 14 August. Leave off for a day that moves, such as Eid: enter its own start and end instead.
+   */
+  repeats?: boolean | null;
+  month?: number | null;
+  day?: number | null;
+  /**
+   * How many days it runs, starting on that date.
+   */
+  lengthDays?: number | null;
+  /**
+   * Pakistan time.
+   */
+  startsAt?: string | null;
+  /**
+   * The day goes back to normal by itself after this time.
+   */
+  endsAt?: string | null;
+  /**
+   * Tick it while the date is not confirmed, and untick it when it is. Staff see this in the list; visitors are not told.
+   */
+  tentative?: boolean | null;
+  /**
+   * Required to publish. For example: Happy Independence Day.
+   */
+  headline?: string | null;
+  /**
+   * Required to publish. One or two sentences, shown on the greeting slide.
+   */
+  message?: string | null;
+  /**
+   * Optional. Without one the slide is plain navy with the greeting. Quiet days ignore festive pictures: choose a calm one.
+   */
+  photo?: (number | null) | Media;
+  /**
+   * The thin line under the top bar. Required for Major and Quiet days; for a Standard day, leave empty to show no ribbon.
+   */
+  ribbonText?: string | null;
+  /**
+   * Optional. For example: Read the message.
+   */
+  linkLabel?: string | null;
+  /**
+   * A page on this site (/…) or an address (https://…). Needed if there is button text.
+   */
+  linkUrl?: string | null;
+  /**
+   * Optional. When there is no button link, the slide links to this news post.
+   */
+  newsPost?: (number | null) | Post;
+  /**
+   * Shown once to each visitor on their first visit during the day, and easy to close.
+   */
+  popupEnabled?: boolean | null;
+  popupTitle?: string | null;
+  popupMessage?: string | null;
+  /**
+   * One short line at the bottom of every page during the day.
+   */
+  footerLine?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
@@ -3213,6 +3295,10 @@ export interface PayloadLockedDocument {
         value: number | Notice;
       } | null)
     | ({
+        relationTo: 'special-days';
+        value: number | SpecialDay;
+      } | null)
+    | ({
         relationTo: 'events';
         value: number | Event;
       } | null)
@@ -3897,6 +3983,35 @@ export interface NoticesSelect<T extends boolean = true> {
         pinned?: T;
         createdBy?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "special-days_select".
+ */
+export interface SpecialDaysSelect<T extends boolean = true> {
+  title?: T;
+  level?: T;
+  repeats?: T;
+  month?: T;
+  day?: T;
+  lengthDays?: T;
+  startsAt?: T;
+  endsAt?: T;
+  tentative?: T;
+  headline?: T;
+  message?: T;
+  photo?: T;
+  ribbonText?: T;
+  linkLabel?: T;
+  linkUrl?: T;
+  newsPost?: T;
+  popupEnabled?: T;
+  popupTitle?: T;
+  popupMessage?: T;
+  footerLine?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
