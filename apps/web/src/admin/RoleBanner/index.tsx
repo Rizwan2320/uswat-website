@@ -133,7 +133,15 @@ export default async function RoleBanner({ payload, user, i18n }: ServerProps) {
         </svg>
       </span>
       <div className="role-banner__text">
-        <strong className="role-banner__title">{ur ? me.title.ur : me.title.en}</strong>
+        <span className="role-banner__sr">{ur ? me.title.ur : me.title.en}. </span>
+        <span className="role-banner__head" aria-hidden="true">
+          <strong className="role-banner__place">
+            {me.place ? (ur ? me.place.ur : me.place.en) : ur ? me.role.ur : me.role.en}
+          </strong>
+          {me.place ? (
+            <span className="role-banner__role">{ur ? me.role.ur : me.role.en}</span>
+          ) : null}
+        </span>
         <span className="role-banner__detail">{ur ? me.detail.ur : me.detail.en}</span>
       </div>
     </section>

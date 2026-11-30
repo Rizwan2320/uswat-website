@@ -111,6 +111,14 @@ describe('queues per person (slice 3ai)', () => {
 })
 
 describe('whoAmI', () => {
+  it('keeps every line short: one sentence of at most 22 words, in both languages', () => {
+    for (const role of ROLES) {
+      const me = whoAmI(actorFromUser({ id: 1, role, offices: ['registrar'] }))
+      expect(me.detail.en.split(/\s+/).length).toBeLessThanOrEqual(22)
+      expect(me.detail.ur.split(/\s+/).length).toBeLessThanOrEqual(26)
+      expect(me.role.ur).not.toBe(me.role.en)
+    }
+  })
   it('says something different, in both languages, for every role', () => {
     const seen = new Set<string>()
     for (const role of ROLES) {
@@ -123,15 +131,24 @@ describe('whoAmI', () => {
     expect(seen.size).toBe(ROLES.length)
   })
   it('names the office of a head and the programmes of a coordinator, and a coordinator is told Publish comes from the head', () => {
-    expect(whoAmI(actorFromUser({ id: 1, role: 'approver', offices: ['dcst'] })).title.en).toBe(
-      'You are the head of dcst',
-    )
+    const head = whoAmI(actorFromUser({ id: 1, role: 'approver', offices: ['dcst'] }))
+    expect(head.title.en).toBe('You are the head of DCST office')
+    expect(head.place?.en).toBe('DCST office')
+    expect(head.role.en).toBe('Head of office')
+    const reg = whoAmI(actorFromUser({ id: 1, role: 'approver', offices: ['registrar'] }))
+    expect(reg.place?.en).toBe('Registrar office')
+    // A head of a department is named by the department, with the role beside it.
+    const dep = whoAmI(actorFromUser({ id: 1, role: 'approver', offices: ['cs'] }), [], ['Department of Computer Science'])
+    expect(dep.place?.en).toBe('Department of Computer Science')
+    expect(dep.role.en).toBe('Head of department')
     const c = whoAmI(actorFromUser({ id: 2, role: 'editor', offices: [], programmes: [5] }), [
       'Software Engineering',
     ])
     expect(c.title.en).toBe('You are the coordinator of Software Engineering')
     expect(c.kind).toBe('coordinator')
-    expect(c.detail.en).toMatch(/head approves and verifies it/)
+    expect(c.role.en).toBe('Programme coordinator')
+    expect(c.place?.en).toBe('Software Engineering')
+    expect(c.detail.en).toMatch(/Publish once your head approves/)
   })
   it('says the admin has no reviewer, and the auditor changes nothing', () => {
     expect(whoAmI(actorFromUser({ id: 1, role: 'platformAdmin', offices: [] })).detail.en).toMatch(
