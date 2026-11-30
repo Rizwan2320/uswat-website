@@ -361,7 +361,7 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
           </>
         )}
         <Link className="portal-link" href="/portal/articles" onClick={(e) => { if (dirty && !locked && !window.confirm(C.leaveSure)) e.preventDefault() }}>{C.back}</Link>
-        <span className="portal-savestate" role="status" aria-live="polite" data-testid="save-state" data-state={save === 'idle' && dirty ? 'dirty' : save}>
+        <span className="portal-savestate" role="status" aria-live="polite" data-testid="save-state" data-state={save !== 'saving' && save !== 'error' && save !== 'stale' && dirty ? 'dirty' : save}>
           {status}
           {save === 'stale' ? <> <a className="portal-link" href="">{C.autosave.reload}</a></> : null}
         </span>
