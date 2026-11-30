@@ -17,6 +17,13 @@ Replace the plain text box with a writing tool a faculty member would actually u
 - **What changed.** When a published article is edited and sent again, the reviewer sees a word-level comparison with the public copy and with the previous version.
 - **Comments on paragraphs.** When asking for changes the reviewer can attach up to 10 short comments to specific blocks; the author sees each beside its block and the overall note.
 
+## Slice b: how it will be built (written 2026-11-30, before the code)
+- **Diff** (`articles/diff.ts`, pure): block-level comparison (longest common run of blocks), then a word-level comparison inside a block that was edited. Plain-text only, never markup. Size caps (400 blocks, 3,000 words per edited block); past a cap the block shows as removed and added, so a hostile article cannot make the server spend long. Shown with `ins`/`del` and hidden words "added:" / "removed:", so colour is not the only signal.
+- **Reviewer** reads "What changed" on the review page: against the public copy (if there is one) or against the previous version sent (if there is one); a link switches between them. Title, summary and topic changes are listed above the text.
+- **Comments.** A decision to ask for changes may carry up to 10 comments, each `{block, text}` (text 1 to 300 characters). The store checks inside the decision transaction that every `block` exists in the revision being decided. Comments are stored in `article_review.comments` (append-only with the row). Approving carries no comments (refused if sent).
+- **Author** sees the note, then "Comments on the version you sent": that version's blocks with each comment under its block. A "Version history" page lists the versions sent, the reviews (decision, date, comment count) and a comparison of any version against the one before, and of the current draft against the last one sent. Only the author reads it; anything else is 'unavailable'.
+- **Not built:** restoring an old version into the editor (the author can copy text), comments on a draft before it is sent, replies to comments.
+
 ## Not built (named)
 Images and a cover picture (media is the CMS lane; needs an agreement with the lead on uploads, rights and alt text), tables, code blocks, co-authors, scheduling, categories beyond one topic, comments between several reviewers, real-time collaboration, spell checking beyond the browser's own.
 
