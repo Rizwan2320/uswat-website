@@ -4,6 +4,7 @@ import { readPortalConfig } from '@/modules/identity/config'
 import { getIdentityPool } from '@/modules/identity/db'
 import { COPY } from '@/modules/portal/copy'
 import { canConfirmAccounts } from '@/modules/portal/activation/wiring'
+import { articleDeciderKind } from '@/modules/portal/articles/wiring'
 import { isDepartmentHead } from '@/modules/portal/departments/wiring'
 import { createSampleProfileStore } from '@/modules/portal/profile/sampleStore'
 import { isVerifierAccount } from '@/modules/portal/registrar/wiring'
@@ -23,6 +24,7 @@ export default async function PortalHome() {
   const confirms = userId ? await canConfirmAccounts(userId) : false
   const deptHead = userId ? await isDepartmentHead(userId) : false
   const registrar = userId ? await isVerifierAccount(userId) : false
+  const articleDecider = userId ? (await articleDeciderKind(userId)) !== null : false
   const config = readPortalConfig(process.env)
   // The person's own card. A read failure leaves the card out rather than breaking the page.
   const loaded =
@@ -38,6 +40,7 @@ export default async function PortalHome() {
     { href: '/portal/publications', label: COPY.home.publicationsLink, hint: T.publications, icon: 'publications' },
     { href: '/portal/courses', label: COPY.home.coursesLink, hint: T.courses, icon: 'courses' },
     { href: '/portal/cv', label: COPY.home.cvLink, hint: T.cv, icon: 'cv' },
+    { href: '/portal/articles', label: COPY.home.articlesLink, hint: T.articles, icon: 'articles' },
   ]
   const account: Tile[] = [
     { href: '/portal/delegation', label: COPY.home.delegationLink, hint: T.delegation, icon: 'delegation' },
@@ -48,6 +51,7 @@ export default async function PortalHome() {
     ...(confirms ? [{ href: '/portal/activate', label: COPY.home.activateLink, hint: T.activate, icon: 'activate' } as Tile] : []),
     ...(deptHead ? [{ href: '/portal/department', label: COPY.home.departmentLink, hint: T.department, icon: 'registrar' } as Tile] : []),
     ...(reviewer ? [{ href: '/portal/review', label: COPY.home.reviewLink, hint: T.review, icon: 'review' } as Tile] : []),
+    ...(articleDecider ? [{ href: '/portal/articles/review', label: COPY.home.articleReviewLink, hint: T.articleReview, icon: 'articles' } as Tile] : []),
     ...(registrar ? [{ href: '/portal/registrar', label: COPY.home.registrarLink, hint: T.registrar, icon: 'registrar' } as Tile] : []),
   ]
   const state = loaded ? profileState(loaded) : null
