@@ -8,6 +8,19 @@ type Cta = { label: string; href: string; icon?: 'cap' | 'document' | 'book' | '
 
 export type HeroSlide = { image: SiteImage; primary: Cta; secondary: Cta }
 
+/** A greeting slide for a special day (governance/specialDays.ts). It carries its own words; the picture is optional. */
+export type GreetingSlide = {
+  id: string | number
+  level: 'major' | 'standard' | 'quiet'
+  headline: string
+  message: string
+  image: SiteImage | null
+  /** One optional button. */
+  cta: { label: string; href: string } | null
+  /** Milliseconds since 1970 after which the slide goes away without a reload. */
+  until: number
+}
+
 export type HeroContent = {
   eyebrow: string
   /** Headline lines; `accent` is the part set in gold. Together they spell the tagline. */

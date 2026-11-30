@@ -1,0 +1,10 @@
+/* One thin line under the top bar. Major: navy with a gold edge. Standard: the same, slimmer. Quiet: muted, no gold. */
+.ribbon { background: var(--forest); color: var(--ivory); border-bottom: 2px solid var(--gold); font-size: 13px; line-height: 1.4; }
+.inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 14px; padding-block: 5px; text-align: center; }
+.text { margin: 0; font-family: var(--stack-nav); font-weight: 500; letter-spacing: 0.01em; }
+.link { color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px; }
+.link:hover { text-decoration-thickness: 2px; }
+.link:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.standard { font-size: 12.5px; }
+.quiet { background: color-mix(in srgb, var(--forest-deep) 70%, gray); border-bottom: 2px solid rgb(252 250 244 / 0.35); }
+.quiet .link { color: var(--ivory); }
