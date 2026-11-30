@@ -34,6 +34,7 @@ import {
 import { ContactList, Sources } from '../offices/blocks'
 
 import AlumniShowcase from './Alumni'
+import { contactOf } from './cmsContent'
 import { alumniBySlugs, cardOfWork } from './alumni'
 import { art } from './profiles/art'
 import { disciplinesOf } from './profiles'
@@ -81,7 +82,9 @@ export default function RichDepartmentPage({
   // degrees that have a programme page of their own are shown under Programmes, so this section points there instead of repeating them
   const postgraduateLinked = (POSTGRADUATE[profile.slug] ?? []).filter((i) => i.programme)
   const ref = profile.reference
-  const hasContact = Boolean(ref?.phones?.length || ref?.emails?.length)
+  // phones and e-mails from the CMS record first, the profile's sourced ones as the fallback
+  const contact = contactOf(doc, ref)
+  const hasContact = Boolean(contact.phones.length || contact.emails.length)
 
   const stats = [
     { value: programmes.length, label: 'degree programmes' },
@@ -344,7 +347,7 @@ export default function RichDepartmentPage({
 
       <Band id="contact" tint kicker="Contact" title={`Contact ${profile.shortName}`}>
         {hasContact ? (
-          <ContactList phones={ref?.phones} emails={ref?.emails} />
+          <ContactList phones={contact.phones} emails={contact.emails} />
         ) : (
           <Empty>
             The department has not added contact details yet. The{' '}

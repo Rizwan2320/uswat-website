@@ -1451,3 +1451,9 @@ Branch `fp/portal-bridge`. Brief `docs/briefs/fp20-portal-public-bridge.md`, ADR
 - **Checks run:** tsc, eslint, 1430 unit tests (6 new), axe on 7 pages at 2 widths, overflow, broken-image and one-h1 checks on 107 pages at 3 widths. Not run: e2e, visual snapshots, production build, a preview.
 - **For the owner:** DCST's contact details (phone, e-mail) are needed to fill its Contact section; I did not invent them. Which sections the dashboard offers is now the two lists in `sectionSet.ts`.
 - **For the lead:** this PR is stacked on #210 (hero and card sizes, full programme names); merge #210 first.
+
+## Department contact details come from the CMS, not from code (2026-11-30, branch `p4/fixed-section-set`, agent 4, owner instruction; prediction A4-z35)
+- **Owner instruction:** real phone numbers and e-mails are filled in the CMS, not hardcoded.
+- **Done (my lane):** the Contact section of a department page reads the CMS record's `emails` field first (the field already exists on departments; the page used to ignore it) and the profile's sourced values only as the fallback, field by field. A malformed address and any address on the reserved `.invalid` domain are not shown. The DCST seed record holds the placeholder `dcst@sample.invalid`, so DCST still shows "not added yet" until a real address is entered in the dashboard.
+- **Needs the CMS agent or the lead (schema and migrations are theirs, so I did not touch them):** a `phones` field on departments, the same shape as offices (a list of `{ number }`), added to `contentFields`, with its migration. The page already reads `phones` when it exists, so no page change is needed afterwards. Until then a department can enter e-mails but not phones.
+- **Checks run:** tsc, eslint, 1435 unit tests (6 in the new `departmentContact` spec), the section audit (menus unchanged), and a real page with an address entered in a scratch database. Not run: e2e, a preview.

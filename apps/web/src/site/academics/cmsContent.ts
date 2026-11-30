@@ -7,6 +7,8 @@
 import { safeHref } from '../../utilities/safeHref'
 import { paragraphs as splitParagraphs, rel, str, type Doc } from '../organisation/shape'
 
+import type { OfficePhone } from '../offices/types'
+
 import type { AlumniCard, AlumniKind } from './alumni'
 
 import type {
@@ -83,8 +85,7 @@ function faqOf(v: unknown): Faq[] {
   })
 }
 
-const paragraphList = (v: unknown): string[] =>
-  rows(v).flatMap((r) => splitParagraphs(r.text))
+const paragraphList = (v: unknown): string[] => rows(v).flatMap((r) => splitParagraphs(r.text))
 
 const ALUMNI_KINDS: readonly AlumniKind[] = ['Thesis', 'Final-year project', 'Research paper']
 
@@ -99,7 +100,14 @@ export function alumniCardsOf(v: unknown): AlumniCard[] {
     const headline = str(r.headline)
     const kind = ALUMNI_KINDS.find((k) => k === r.kind)
     const classOf = typeof r.classOf === 'number' ? r.classOf : Number(r.classOf)
-    if (!name || !headline || !kind || !Number.isInteger(classOf) || classOf < 1990 || classOf > 2100)
+    if (
+      !name ||
+      !headline ||
+      !kind ||
+      !Number.isInteger(classOf) ||
+      classOf < 1990 ||
+      classOf > 2100
+    )
       return []
     const pic = pictureOf(r.photo)
     const href = safeHref(str(r.workUrl))
@@ -123,11 +131,16 @@ export function alumniCardsOf(v: unknown): AlumniCard[] {
 /** `{ alumniCards }` when the CMS has alumni rows, else nothing, so a page nobody edited is unchanged. */
 const alumniOf = (pc: Row, profile: { alumniCards?: AlumniCard[] }) => {
   const cards = alumniCardsOf(pc.alumni)
-  return cards.length > 0 ? { alumniCards: cards } : profile.alumniCards ? { alumniCards: profile.alumniCards } : {}
+  return cards.length > 0
+    ? { alumniCards: cards }
+    : profile.alumniCards
+      ? { alumniCards: profile.alumniCards }
+      : {}
 }
 
 /** The CMS list when it has rows, else the profile's. */
-const pick = <T>(fromCms: T[], fromProfile: T[]): T[] => (fromCms.length > 0 ? fromCms : fromProfile)
+const pick = <T>(fromCms: T[], fromProfile: T[]): T[] =>
+  fromCms.length > 0 ? fromCms : fromProfile
 
 export function applyDepartmentContent(profile: DepartmentProfile, doc: Doc): DepartmentProfile {
   const pc = group(doc)
@@ -135,7 +148,8 @@ export function applyDepartmentContent(profile: DepartmentProfile, doc: Doc): De
     const title = str(r.title)
     const text = str(r.text)
     if (!title || !text) return []
-    const art: Art = pictureOf(r.image) ?? profile.labs[i]?.art ?? profile.labs[0]?.art ?? profile.hero
+    const art: Art =
+      pictureOf(r.image) ?? profile.labs[i]?.art ?? profile.labs[0]?.art ?? profile.hero
     return [{ title, text, art, tools: words(r.tools) }]
   })
   const research: ResearchArea[] = rows(pc.researchAreas).flatMap((r) => {
@@ -210,5 +224,34 @@ export function applyProgrammeContent(profile: DisciplineProfile, doc: Doc): Dis
     careers: pick(iconTitled(pc.careers), profile.careers),
     ...alumniOf(pc, profile),
     faq: pick(faqOf(pc.faq), profile.faq),
+  }
+}
+
+/** The seed's stand-in addresses end in `.invalid`, a reserved domain that never exists; they are not published as a contact. */
+const PLACEHOLDER_HOST = /\.invalid$/i
+const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/
+
+/**
+ * The contact details of a department. The CMS record's `emails` (a list of addresses) and `phones` (a list of numbers, once the
+ * collection has the field) replace the profile's sourced ones, field by field; an empty CMS list falls back to the profile. So a
+ * department fills its numbers in the dashboard and no number needs to be written in code. A malformed address, or a placeholder one on a `.invalid` domain, is not shown.
+ */
+export function contactOf(
+  doc: Doc,
+  profile?: { phones?: OfficePhone[]; emails?: string[] } | null,
+): { phones: OfficePhone[]; emails: string[] } {
+  const emails = rows(doc.emails)
+    .map((r) => str(r.email))
+    .filter((e): e is string => e !== null && EMAIL.test(e) && !PLACEHOLDER_HOST.test(e))
+  const phones = rows(doc.phones)
+    .map((r) => {
+      const number = str(r.number)
+      const label = str(r.label)
+      return number ? ({ number, ...(label ? { label } : {}) } as OfficePhone) : null
+    })
+    .filter((p): p is OfficePhone => p !== null)
+  return {
+    phones: phones.length ? phones : (profile?.phones ?? []),
+    emails: emails.length ? emails : (profile?.emails ?? []),
   }
 }
