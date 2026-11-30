@@ -1,0 +1,19 @@
+/* A badge and a soft ring around the crest on a special day. The crest picture itself is untouched. */
+.wrap { position: relative; display: inline-flex; border-radius: 50%; }
+.ring { position: absolute; inset: -3px; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--gold), 0 0 14px 2px color-mix(in srgb, var(--gold) 55%, transparent); }
+.badge { position: absolute; inset-inline-end: -7px; bottom: -6px; width: calc(var(--size) * 0.5); height: calc(var(--size) * 0.5);
+  display: grid; place-items: center; border-radius: 50%; color: var(--gold);
+  background: var(--forest-deep); border: 1.5px solid var(--gold); box-shadow: 0 1px 4px color-mix(in srgb, black 35%, transparent); }
+.emblem { width: 68%; height: 68%; }
+.custom { flex: none; border-radius: 50%; height: auto; object-fit: contain; }
+
+/* A quiet or solemn day: no gold, no glow; a thin pale ring and a black ribbon. */
+.calm .ring { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ivory) 70%, gray); }
+.calm .badge { background: var(--ivory); border-color: gray; }
+
+@keyframes occ-ring { from { box-shadow: 0 0 0 2px var(--gold), 0 0 8px 1px color-mix(in srgb, var(--gold) 35%, transparent); }
+  to { box-shadow: 0 0 0 2px var(--gold), 0 0 18px 4px color-mix(in srgb, var(--gold) 65%, transparent); } }
+@media (prefers-reduced-motion: no-preference) {
+  .wrap:not(.calm) .ring { animation: occ-ring 2.4s ease-in-out infinite alternate; }
+}

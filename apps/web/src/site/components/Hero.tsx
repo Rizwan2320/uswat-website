@@ -1,3 +1,4 @@
+import { effectiveTheme } from '../../governance/specialDays'
 import type { GreetingSlide } from '../content/hero'
 import { getHero, getSpecialTreatment } from '../lib/content'
 import HeroCarousel from './HeroCarousel'
@@ -14,6 +15,7 @@ export default async function Hero() {
     headline: day.headline ?? '',
     message: day.message ?? '',
     image: day.photo,
+    theme: effectiveTheme(level, day.theme),
     cta: day.cta,
     until,
   }))

@@ -8,6 +8,7 @@ import {
   ArrowRightIcon, BadgeIcon, BookIcon, CalendarIcon, CapIcon, DocumentIcon, DoubleChevronLeftIcon,
   DoubleChevronRightIcon, PauseIcon, PeopleIcon, PlayIcon,
 } from './icons'
+import { Backdrop, StarPattern } from './OccasionArt'
 import SafeImage from './SafeImage'
 import SiteLink from './SiteLink'
 import styles from './HeroCarousel.module.css'
@@ -145,7 +146,9 @@ export default function HeroCarousel({
                 style={s.image.focus ? { objectPosition: s.image.focus } : undefined}
               />
             ) : (
-              <div className={`${styles.plain} ${s.greeting ? styles[s.greeting.level] : ''}`} aria-hidden="true" />
+              <div className={`${styles.plain} ${s.greeting ? styles[s.greeting.level] : ''}`} aria-hidden="true">
+                {s.greeting && s.greeting.theme && s.greeting.theme !== 'calm' ? <StarPattern /> : null}
+              </div>
             )}
           </div>
         ))}
@@ -251,7 +254,8 @@ export default function HeroCarousel({
    and under the sub line on narrow ones; only one of the two is displayed (CSS), and inactive ones are hidden. */
 function GreetingCard({ g, active }: { g: GreetingSlide; active: boolean }) {
   return (
-    <div className={`${styles.greet} ${styles[g.level]}`} data-active={active ? '' : undefined} aria-hidden={active ? undefined : true}>
+    <div className={`${styles.greet} ${styles[g.level]}`} data-art={g.theme && g.theme !== 'calm' ? '' : undefined} data-active={active ? '' : undefined} aria-hidden={active ? undefined : true}>
+      <Backdrop theme={g.theme} />
       <p className={styles.greetHead}>{g.headline}</p>
       <p className={styles.greetMsg}>{g.message}</p>
     </div>

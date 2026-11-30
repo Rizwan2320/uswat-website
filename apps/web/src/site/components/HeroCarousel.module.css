@@ -40,7 +40,7 @@
 .greetDesk { grid-column: 2; display: grid; justify-items: end; align-items: center; }
 .greetMob { display: none; margin-top: 14px; }
 .greet {
-  grid-area: 1 / 1; max-width: 400px; padding: 18px 22px; border-radius: 14px; border-inline-start: 4px solid var(--gold);
+  position: relative; grid-area: 1 / 1; max-width: 400px; padding: 18px 22px; border-radius: 14px; border-inline-start: 4px solid var(--gold);
   background: color-mix(in srgb, var(--forest-deep) 74%, transparent); color: var(--ivory);
   opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s;
 }
@@ -90,6 +90,8 @@
   .greetDesk { display: none; }
   .greetMob { display: grid; }
   .greetMob .greet { max-width: none; }
+  /* Ornaments hang above the card: leave room so they do not cross the sub line. */
+  .greetMob:has(.greet[data-art]) { margin-top: 58px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .photo, .ctas, .greet { transition: none; }

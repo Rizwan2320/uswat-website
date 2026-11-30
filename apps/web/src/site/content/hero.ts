@@ -1,3 +1,4 @@
+import type { EffectiveTheme } from '../../governance/specialDays'
 import { images } from './images'
 import { site } from './site'
 import type { SiteImage } from './types'
@@ -15,6 +16,8 @@ export type GreetingSlide = {
   headline: string
   message: string
   image: SiteImage | null
+  /** The festive look (a quiet day is always calm: no ornaments). */
+  theme: EffectiveTheme | null
   /** One optional button. */
   cta: { label: string; href: string } | null
   /** Milliseconds since 1970 after which the slide goes away without a reload. */
