@@ -9,6 +9,7 @@ export const Events = postType({
   singular: 'Event',
   plural: 'Events',
   expiryRequired: true,
+  academicLinks: true,
   extraFields: [
     {
       name: 'startsAt',

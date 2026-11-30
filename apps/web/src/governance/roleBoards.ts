@@ -24,6 +24,8 @@ export interface BoardItem {
   sentBackNote: string | null
   updatedAt: string | null
   href: string
+  /** The department a programme belongs to (empty for a department page itself). */
+  departmentName: string
   /** The public address, only while the page is live. */
   liveHref: string | null
   /** The parts of the page this person controls, and which are filled. */
@@ -77,11 +79,46 @@ export async function loadBoard(payload: Payload, user: UserLike): Promise<Board
       sort: 'name',
       ...as,
     })
+    // A programme says which department it is in (slice 3av). Names only, so a draft department is fine to read.
+    const deptName = new Map<string, string>()
+    if (collection === 'programmes') {
+      const ids = [
+        ...new Set(
+          res.docs
+            .map((d) => (d as unknown as { department?: unknown }).department)
+            .map((v) => (typeof v === 'object' && v !== null ? (v as { id?: unknown }).id : v))
+            .filter((v): v is string | number => typeof v === 'string' || typeof v === 'number'),
+        ),
+      ]
+      if (ids.length > 0) {
+        try {
+          const found = await payload.find({
+            collection: 'departments',
+            where: { id: { in: ids } },
+            draft: true,
+            depth: 0,
+            limit: ids.length,
+            pagination: false,
+            select: { name: true },
+            overrideAccess: true,
+          })
+          for (const d of found.docs as unknown as { id: string | number; name?: unknown }[])
+            deptName.set(String(d.id), text(d.name) ?? '')
+        } catch {
+          /* the heading just leaves the department out */
+        }
+      }
+    }
     return res.docs.map((d) => {
       const doc = d as unknown as Record<string, unknown> & {
         id: string | number
+        department?: unknown
         governance?: Record<string, unknown>
       }
+      const depId =
+        typeof doc.department === 'object' && doc.department !== null
+          ? (doc.department as { id?: unknown }).id
+          : doc.department
       const stage = String(doc.governance?.status ?? 'draft')
       return {
         collection,
@@ -92,6 +129,7 @@ export async function loadBoard(payload: Payload, user: UserLike): Promise<Board
         sentBackNote: text(doc.governance?.reviewNote),
         updatedAt: text(doc.updatedAt),
         href: `${adminRoute}/collections/${collection}/${doc.id}`,
+        departmentName: deptName.get(String(depId)) ?? '',
         liveHref:
           stage === 'published' && text(doc.slug)
             ? collection === 'departments'

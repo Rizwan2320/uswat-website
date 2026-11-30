@@ -3825,6 +3825,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "programme_id": {
+          "name": "programme_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "legacy_url": {
           "name": "legacy_url",
           "type": "varchar",
@@ -4023,6 +4029,21 @@
           "method": "btree",
           "with": {}
         },
+        "posts_programme_idx": {
+          "name": "posts_programme_idx",
+          "columns": [
+            {
+              "expression": "programme_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "posts_legacy_url_idx": {
           "name": "posts_legacy_url_idx",
           "columns": [
@@ -4194,6 +4215,19 @@
           "tableTo": "departments",
           "columnsFrom": [
             "department_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "posts_programme_id_programmes_id_fk": {
+          "name": "posts_programme_id_programmes_id_fk",
+          "tableFrom": "posts",
+          "tableTo": "programmes",
+          "columnsFrom": [
+            "programme_id"
           ],
           "columnsTo": [
             "id"
@@ -4830,6 +4864,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "version_programme_id": {
+          "name": "version_programme_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "version_legacy_url": {
           "name": "version_legacy_url",
           "type": "varchar",
@@ -5070,6 +5110,21 @@
           "columns": [
             {
               "expression": "version_department_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_posts_v_version_version_programme_idx": {
+          "name": "_posts_v_version_version_programme_idx",
+          "columns": [
+            {
+              "expression": "version_programme_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -5354,6 +5409,19 @@
           "tableTo": "departments",
           "columnsFrom": [
             "version_department_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_posts_v_version_programme_id_programmes_id_fk": {
+          "name": "_posts_v_version_programme_id_programmes_id_fk",
+          "tableFrom": "_posts_v",
+          "tableTo": "programmes",
+          "columnsFrom": [
+            "version_programme_id"
           ],
           "columnsTo": [
             "id"
@@ -12345,6 +12413,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "department_id": {
+          "name": "department_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "programme_id": {
+          "name": "programme_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "governance_status": {
           "name": "governance_status",
           "type": "enum_notices_governance_status",
@@ -12555,6 +12635,36 @@
           "method": "btree",
           "with": {}
         },
+        "notices_department_idx": {
+          "name": "notices_department_idx",
+          "columns": [
+            {
+              "expression": "department_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "notices_programme_idx": {
+          "name": "notices_programme_idx",
+          "columns": [
+            {
+              "expression": "programme_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "notices_governance_governance_status_idx": {
           "name": "notices_governance_governance_status_idx",
           "columns": [
@@ -12696,6 +12806,32 @@
           "tableTo": "media",
           "columnsFrom": [
             "meta_image_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "notices_department_id_departments_id_fk": {
+          "name": "notices_department_id_departments_id_fk",
+          "tableFrom": "notices",
+          "tableTo": "departments",
+          "columnsFrom": [
+            "department_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "notices_programme_id_programmes_id_fk": {
+          "name": "notices_programme_id_programmes_id_fk",
+          "tableFrom": "notices",
+          "tableTo": "programmes",
+          "columnsFrom": [
+            "programme_id"
           ],
           "columnsTo": [
             "id"
@@ -13218,6 +13354,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "version_department_id": {
+          "name": "version_department_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_programme_id": {
+          "name": "version_programme_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "version_governance_status": {
           "name": "version_governance_status",
           "type": "enum__notices_v_version_governance_status",
@@ -13480,6 +13628,36 @@
           "method": "btree",
           "with": {}
         },
+        "_notices_v_version_version_department_idx": {
+          "name": "_notices_v_version_version_department_idx",
+          "columns": [
+            {
+              "expression": "version_department_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_notices_v_version_version_programme_idx": {
+          "name": "_notices_v_version_version_programme_idx",
+          "columns": [
+            {
+              "expression": "version_programme_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "_notices_v_version_governance_version_governance_status_idx": {
           "name": "_notices_v_version_governance_version_governance_status_idx",
           "columns": [
@@ -13724,6 +13902,32 @@
           "tableTo": "media",
           "columnsFrom": [
             "version_meta_image_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_notices_v_version_department_id_departments_id_fk": {
+          "name": "_notices_v_version_department_id_departments_id_fk",
+          "tableFrom": "_notices_v",
+          "tableTo": "departments",
+          "columnsFrom": [
+            "version_department_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_notices_v_version_programme_id_programmes_id_fk": {
+          "name": "_notices_v_version_programme_id_programmes_id_fk",
+          "tableFrom": "_notices_v",
+          "tableTo": "programmes",
+          "columnsFrom": [
+            "version_programme_id"
           ],
           "columnsTo": [
             "id"
@@ -14234,6 +14438,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "department_id": {
+          "name": "department_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "programme_id": {
+          "name": "programme_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "starts_at": {
           "name": "starts_at",
           "type": "timestamp(3) with time zone",
@@ -14450,6 +14666,36 @@
           "method": "btree",
           "with": {}
         },
+        "events_department_idx": {
+          "name": "events_department_idx",
+          "columns": [
+            {
+              "expression": "department_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "events_programme_idx": {
+          "name": "events_programme_idx",
+          "columns": [
+            {
+              "expression": "programme_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "events_governance_governance_status_idx": {
           "name": "events_governance_governance_status_idx",
           "columns": [
@@ -14591,6 +14837,32 @@
           "tableTo": "media",
           "columnsFrom": [
             "meta_image_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "events_department_id_departments_id_fk": {
+          "name": "events_department_id_departments_id_fk",
+          "tableFrom": "events",
+          "tableTo": "departments",
+          "columnsFrom": [
+            "department_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "events_programme_id_programmes_id_fk": {
+          "name": "events_programme_id_programmes_id_fk",
+          "tableFrom": "events",
+          "tableTo": "programmes",
+          "columnsFrom": [
+            "programme_id"
           ],
           "columnsTo": [
             "id"
@@ -15119,6 +15391,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "version_department_id": {
+          "name": "version_department_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_programme_id": {
+          "name": "version_programme_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "version_starts_at": {
           "name": "version_starts_at",
           "type": "timestamp(3) with time zone",
@@ -15387,6 +15671,36 @@
           "method": "btree",
           "with": {}
         },
+        "_events_v_version_version_department_idx": {
+          "name": "_events_v_version_version_department_idx",
+          "columns": [
+            {
+              "expression": "version_department_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_events_v_version_version_programme_idx": {
+          "name": "_events_v_version_version_programme_idx",
+          "columns": [
+            {
+              "expression": "version_programme_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "_events_v_version_governance_version_governance_status_idx": {
           "name": "_events_v_version_governance_version_governance_status_idx",
           "columns": [
@@ -15631,6 +15945,32 @@
           "tableTo": "media",
           "columnsFrom": [
             "version_meta_image_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_events_v_version_department_id_departments_id_fk": {
+          "name": "_events_v_version_department_id_departments_id_fk",
+          "tableFrom": "_events_v",
+          "tableTo": "departments",
+          "columnsFrom": [
+            "version_department_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_events_v_version_programme_id_programmes_id_fk": {
+          "name": "_events_v_version_programme_id_programmes_id_fk",
+          "tableFrom": "_events_v",
+          "tableTo": "programmes",
+          "columnsFrom": [
+            "version_programme_id"
           ],
           "columnsTo": [
             "id"

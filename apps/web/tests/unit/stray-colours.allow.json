@@ -16,9 +16,6 @@
     ],
     "site/components/SearchOverlay.module.css": [
       "#b4d0a9"
-    ],
-    "site/components/kit/PageHeader.module.css": [
-      "#0b4a22"
     ]
   }
 }

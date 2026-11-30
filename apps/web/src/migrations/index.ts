@@ -26,7 +26,9 @@ import * as migration_20261128_103128_alumni_on_academic_pages from './20261128_
 import * as migration_20261128_113232_home_navigation from './20261128_113232_home_navigation';
 import * as migration_20261129_020148_home_alumni from './20261129_020148_home_alumni';
 import * as migration_20261129_022751_home_alumni_pages from './20261129_022751_home_alumni_pages';
+import * as migration_20261129_072208_news_links_to_department_programme from './20261129_072208_news_links_to_department_programme';
 import * as migration_20261129_111951_emergency_banner from './20261129_111951_emergency_banner';
+import * as migration_20261130_072957_special_days from './20261130_072957_special_days';
 
 export const migrations = [
   {
@@ -170,8 +172,18 @@ export const migrations = [
     name: '20261129_022751_home_alumni_pages',
   },
   {
+    up: migration_20261129_072208_news_links_to_department_programme.up,
+    down: migration_20261129_072208_news_links_to_department_programme.down,
+    name: '20261129_072208_news_links_to_department_programme',
+  },
+  {
     up: migration_20261129_111951_emergency_banner.up,
     down: migration_20261129_111951_emergency_banner.down,
-    name: '20261129_111951_emergency_banner'
+    name: '20261129_111951_emergency_banner',
+  },
+  {
+    up: migration_20261130_072957_special_days.up,
+    down: migration_20261130_072957_special_days.down,
+    name: '20261130_072957_special_days'
   },
 ];

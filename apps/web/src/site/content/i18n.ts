@@ -53,6 +53,7 @@ export const ur: Record<string, string> = {
   Subscribe: 'سبسکرائب',
   'UNIVERSITY OF SWAT': 'جامعہ سوات',
   'Skip to content': 'مواد پر جائیں',
+  'Read more': 'مزید پڑھیں',
   Menu: 'مینو',
   Close: 'بند کریں',
   Announcements: 'اعلانات',

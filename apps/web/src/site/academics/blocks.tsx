@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { AnchorHTMLAttributes, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, CSSProperties, ReactNode } from 'react'
 
 import { T } from '../components/I18n'
 import SafeImage from '../components/SafeImage'
@@ -15,11 +15,10 @@ import eventStyles from '../components/NewsEvents.module.css'
 import feedStyles from '../components/FeedCards.module.css'
 
 import AcademicIcon from './AcademicIcon'
-import HeroPhotos from './HeroPhotos'
-import { CAMPUS_PHOTOS } from './campusPhotos'
 import styles from './Academics.module.css'
 import type { DepartmentFeed } from './feed'
-import type { Art, Faq, IconTitled, TeamMember, Titled, Year } from './types'
+import type { HeroSpec } from './heroSpec'
+import type { Art, Faq, IconName, IconTitled, TeamMember, Titled, Year } from './types'
 
 /* Next Link for pages of this site, a plain link for in-page anchors and other sites. */
 export function SiteLink({
@@ -48,6 +47,11 @@ export function SiteLink({
 
 /* Building blocks shared by the department (T3) and discipline (T4) pages. Each takes plain data, so a new department
    needs a profile, not new components. */
+
+/** One honest line for a section that has no data yet. It says what is missing and nothing about when it will arrive. */
+export function Empty({ children }: { children: ReactNode }) {
+  return <p className={styles.empty}>{children}</p>
+}
 
 export function Band({
   id,
@@ -86,64 +90,65 @@ export function Band({
   )
 }
 
-export function Hero({
-  art,
-  badge,
+/** The whole top of a department page as one hero (see `DepartmentProfile.heroBanner`): title as text, one photograph that fades into the green,
+    two buttons, and the statistics in a strip that overlaps the hero's bottom edge, with the campus photograph at its right end. */
+export function HeroBanner({
+  hero,
+  crumbs = [],
+  showCrumbs = false,
   lead,
   facts,
+  children,
   actions,
-  photo,
+  stats,
+  campus,
 }: {
-  art: Art
-  /** A photograph on the right of the card, in place of the illustration, that fades into the green on its left. */
-  photo?: Art
-  badge: string
-  lead: string
+  hero: HeroSpec
+  crumbs?: Crumb[]
+  /** Draw the trail above the hero. Default: the trail stays in the page for screen readers only (the department, programme and office pages). */
+  showCrumbs?: boolean
+  lead?: string
   facts?: [string, string][]
-  actions: { label: string; href: string; ghost?: boolean }[]
+  children?: ReactNode
+  actions?: { label: string; href: string; ghost?: boolean }[]
+  stats?: { value: string | number; label: string; icon: IconName }[]
+  campus?: Art
 }) {
   return (
-    <div className="container">
-      <div className={styles.heroWrap}>
-        <div className={photo ? `${styles.hero} ${styles.heroWithPhotos}` : styles.hero}>
-          {photo ? (
-            <div className={styles.heroCardPhoto} aria-hidden="true">
-              <SafeImage src={photo.src} alt="" fill sizes="(max-width: 860px) 100vw, 720px" priority />
-            </div>
-          ) : null}
-          {photo ? null : (
-            <div className={styles.heroArt}>
-              <SafeImage
-                src={art.src}
-                alt={art.alt}
-                fill
-                sizes="(max-width: 860px) 100vw, 1200px"
-                priority
-              />
-            </div>
-          )}
-          <div className={styles.heroText}>
-            <span className={styles.badge}>{badge}</span>
-            <p className={styles.heroLead}>{lead}</p>
+    <header className={`${styles.hb} ${stats?.length ? '' : styles.hbNoStrip}`}>
+      {showCrumbs && crumbs.length ? (
+        <div className={styles.bannerCrumbs}>
+          <div className="container">
+            <Breadcrumbs items={crumbs} tone="dark" />
+          </div>
+        </div>
+      ) : null}
+      <div className={styles.hbBand}>
+        <div className={styles.hbPhoto} aria-hidden="true">
+          <SafeImage src={hero.photo.src} alt="" fill sizes="(max-width: 860px) 100vw, 62vw" priority className={styles.hbImg} />
+        </div>
+        <div className={`container ${styles.hbInner}`}>
+          <div className={styles.hbText}>
+            <h1 className={`${styles.hbTitle} ${(hero.main?.length ?? 0) + hero.accent.length > 30 ? styles.hbLong : ''} ${hero.accent.length > 60 ? styles.hbXL : ''}`}>
+              {hero.pre ? <span className={styles.hbPre}>{hero.pre} </span> : null}
+              {hero.main ? <span className={styles.hbMain}>{hero.main} </span> : null}
+              <span className={styles.hbAccent}>{hero.accent}</span>
+            </h1>
+            {hero.line ? <p className={styles.hbLine}>{hero.line}</p> : null}
+            {lead ? <p className={styles.hbLead}>{lead}</p> : null}
+            {children}
             {facts?.length ? (
-              <ul className={styles.heroFacts}>
-                {facts.map(([label, value]) => (
-                  <li key={label}>
-                    <span>
-                      <T k={label} />
-                    </span>
-                    {value}
+              <ul className={styles.hbFacts}>
+                {facts.map(([k, v]) => (
+                  <li key={k}>
+                    <span>{k}</span> {v}
                   </li>
                 ))}
               </ul>
             ) : null}
             <div className={styles.actions}>
-              {actions.map((a) => (
-                <SiteLink
-                  key={a.label}
-                  href={a.href}
-                  className={a.ghost ? styles.btnGhost : styles.btn}
-                >
+              {(actions ?? []).map((a) => (
+                <SiteLink key={a.label} href={a.href} className={a.ghost ? styles.btnGhost : styles.btn}>
                   <T k={a.label} />
                 </SiteLink>
               ))}
@@ -151,24 +156,41 @@ export function Hero({
           </div>
         </div>
       </div>
-    </div>
-  )
-}
-
-export function Stats({ items }: { items: { value: string | number; label: string }[] }) {
-  return (
-    <div className="container">
-      <ul className={styles.stats}>
-        {items.map((s) => (
-          <li key={s.label} className={styles.stat}>
-            <span className={styles.statValue}>{s.value}</span>
-            <span className={styles.statLabel}>
-              <T k={s.label} />
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+      {stats?.length ? (
+        <div className="container">
+          <div className={styles.hbStrip}>
+            <ul className={styles.hbStats} style={{ '--hb-cols': stats.length } as CSSProperties}>
+              {stats.map((s) => (
+                <li key={s.label} className={styles.hbStat}>
+                  <span className={styles.hbStatIcon} aria-hidden="true">
+                    <AcademicIcon name={s.icon} size="28px" />
+                  </span>
+                  <span className={styles.hbStatValue}>{s.value}</span>
+                  <span className={styles.hbStatLabel}>
+                    <T k={s.label} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {campus ? (
+              <div className={styles.hbCampus} aria-hidden="true">
+                <span className={styles.hbCampusGold} />
+                <div className={styles.hbCampusPhoto}>
+                  <SafeImage src={campus.src} alt="" fill sizes="(max-width: 860px) 0px, 440px" className={styles.hbCampusImg} />
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      {crumbs.length && !showCrumbs ? (
+        <div className={`${styles.bannerCrumbs} ${styles.crumbsHidden}`}>
+          <div className="container">
+            <Breadcrumbs items={crumbs} tone="dark" />
+          </div>
+        </div>
+      ) : null}
+    </header>
   )
 }
 
@@ -542,49 +564,6 @@ export function CoordinatorNote({ member }: { member: TeamMember }) {
         ))}
       </div>
     </aside>
-  )
-}
-
-/** The first hero section: the page's banner fills the whole band edge to edge, with the breadcrumbs over its top edge.
-    The title is in the picture, so the h1 holds the picture and its alt text is the title. On phones the picture is
-    shown whole (16:9) under the breadcrumbs. */
-export function BannerHeader({
-  banner,
-  crumbs,
-  hideCrumbs = true,
-  photos = CAMPUS_PHOTOS,
-}: {
-  banner: Art
-  crumbs: Crumb[]
-  /** Pictures that rotate every seven seconds on the right of the band and fade into the banner on their left, the way
-      the landing page's pictures fade into its green. The banner picture keeps the left 60% of the band, so its title is
-      set smaller. Defaults to the university's own photographs (CAMPUS_PHOTOS); pass `[]` for the plain banner. Phones
-      show the plain banner. */
-  photos?: Art[]
-  /** No green strip under the navigation on any page. The trail stays in the page for screen readers; pass `false` to show it. */
-  hideCrumbs?: boolean
-}) {
-  return (
-    <header className={styles.bannerHeader}>
-      <h1 className={photos?.length ? `${styles.bannerTitle} ${styles.bannerSplit}` : styles.bannerTitle}>
-        {photos?.length ? <HeroPhotos photos={photos} className={styles.bannerPhotos} /> : null}
-        <div className={photos?.length ? styles.bannerPic : styles.bannerPicFull}>
-          <SafeImage
-            src={banner.src}
-            alt={banner.alt}
-            fill
-            sizes="100vw"
-            priority
-            className={styles.bannerImg}
-          />
-        </div>
-      </h1>
-      <div className={hideCrumbs ? `${styles.bannerCrumbs} ${styles.crumbsHidden}` : styles.bannerCrumbs}>
-        <div className="container">
-          <Breadcrumbs items={crumbs} tone="dark" />
-        </div>
-      </div>
-    </header>
   )
 }
 

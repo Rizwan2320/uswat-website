@@ -77,6 +77,7 @@ export interface Config {
     'contact-directory': ContactDirectory;
     'merit-lists': MeritList;
     notices: Notice;
+    'special-days': SpecialDay;
     events: Event;
     jobs: Job;
     tenders: Tender;
@@ -114,6 +115,7 @@ export interface Config {
     'contact-directory': ContactDirectorySelect<false> | ContactDirectorySelect<true>;
     'merit-lists': MeritListsSelect<false> | MeritListsSelect<true>;
     notices: NoticesSelect<false> | NoticesSelect<true>;
+    'special-days': SpecialDaysSelect<false> | SpecialDaysSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
     tenders: TendersSelect<false> | TendersSelect<true>;
@@ -356,9 +358,13 @@ export interface Post {
       }[]
     | null;
   /**
-   * Set this when the news belongs to one department, so it shows on that department’s page. Leave empty for university-wide news.
+   * Set this when the news belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide news.
    */
   department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
   /**
    * The address of the page on the old site. Used to match records on re-import and to redirect.
    */
@@ -2422,6 +2428,14 @@ export interface Notice {
      */
     image?: (number | null) | Media;
   };
+  /**
+   * Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.
+   */
+  department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
   governance?: {
     /**
      * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
@@ -2471,6 +2485,98 @@ export interface Notice {
     pinned?: boolean | null;
     createdBy?: (number | null) | User;
   };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Greetings for national and religious days, and calm notes for solemn ones. They show on the site only between their dates and then go away by themselves.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "special-days".
+ */
+export interface SpecialDay {
+  id: number;
+  /**
+   * For staff only, to find it in the list. For example: Independence Day.
+   */
+  title: string;
+  /**
+   * Major: greeting slide first, a ribbon, an optional popup and a footer line. Standard: one greeting slide. Quiet: a calm message and a muted look with nothing festive; it wins if it overlaps another day.
+   */
+  level: 'major' | 'standard' | 'quiet';
+  /**
+   * Switch on for a fixed date such as 14 August. Leave off for a day that moves, such as Eid: enter its own start and end instead.
+   */
+  repeats?: boolean | null;
+  month?: number | null;
+  day?: number | null;
+  /**
+   * How many days it runs, starting on that date.
+   */
+  lengthDays?: number | null;
+  /**
+   * Pakistan time.
+   */
+  startsAt?: string | null;
+  /**
+   * The day goes back to normal by itself after this time.
+   */
+  endsAt?: string | null;
+  /**
+   * Tick it while the date is not confirmed, and untick it when it is. Staff see this in the list; visitors are not told.
+   */
+  tentative?: boolean | null;
+  /**
+   * Required to publish. For example: Happy Independence Day.
+   */
+  headline?: string | null;
+  /**
+   * Required to publish. One or two sentences, shown on the greeting slide.
+   */
+  message?: string | null;
+  /**
+   * Optional. Without one the slide is plain navy with the greeting. Quiet days ignore festive pictures: choose a calm one.
+   */
+  photo?: (number | null) | Media;
+  /**
+   * Optional decoration on the greeting slide and the ribbon: lanterns, bunting, sparkles and so on. Quiet days ignore it and stay plain.
+   */
+  theme?: ('none' | 'crescent' | 'national' | 'sparkle' | 'learning' | 'nature') | null;
+  /**
+   * The official crest is never edited. A badge sits beside it for the day (a quiet day gets a black mourning ribbon). A special logo picture replaces it for the day only.
+   */
+  logoStyle?: ('none' | 'badge' | 'custom') | null;
+  /**
+   * Square or round, on a transparent or plain background. Used instead of the crest while the day lasts.
+   */
+  logoImage?: (number | null) | Media;
+  /**
+   * The thin line under the top bar. Required for Major and Quiet days; for a Standard day, leave empty to show no ribbon.
+   */
+  ribbonText?: string | null;
+  /**
+   * Optional. For example: Read the message.
+   */
+  linkLabel?: string | null;
+  /**
+   * A page on this site (/…) or an address (https://…). Needed if there is button text.
+   */
+  linkUrl?: string | null;
+  /**
+   * Optional. When there is no button link, the slide links to this news post.
+   */
+  newsPost?: (number | null) | Post;
+  /**
+   * Shown once to each visitor on their first visit during the day, and easy to close.
+   */
+  popupEnabled?: boolean | null;
+  popupTitle?: string | null;
+  popupMessage?: string | null;
+  /**
+   * One short line at the bottom of every page during the day.
+   */
+  footerLine?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -2559,6 +2665,14 @@ export interface Event {
      */
     image?: (number | null) | Media;
   };
+  /**
+   * Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.
+   */
+  department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
   startsAt: string;
   venue?: string | null;
   governance?: {
@@ -3193,6 +3307,10 @@ export interface PayloadLockedDocument {
         value: number | Notice;
       } | null)
     | ({
+        relationTo: 'special-days';
+        value: number | SpecialDay;
+      } | null)
+    | ({
         relationTo: 'events';
         value: number | Event;
       } | null)
@@ -3467,6 +3585,7 @@ export interface PostsSelect<T extends boolean = true> {
         id?: T;
       };
   department?: T;
+  programme?: T;
   legacyUrl?: T;
   relatedPosts?: T;
   categories?: T;
@@ -3853,6 +3972,8 @@ export interface NoticesSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  department?: T;
+  programme?: T;
   governance?:
     | T
     | {
@@ -3874,6 +3995,38 @@ export interface NoticesSelect<T extends boolean = true> {
         pinned?: T;
         createdBy?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "special-days_select".
+ */
+export interface SpecialDaysSelect<T extends boolean = true> {
+  title?: T;
+  level?: T;
+  repeats?: T;
+  month?: T;
+  day?: T;
+  lengthDays?: T;
+  startsAt?: T;
+  endsAt?: T;
+  tentative?: T;
+  headline?: T;
+  message?: T;
+  photo?: T;
+  theme?: T;
+  logoStyle?: T;
+  logoImage?: T;
+  ribbonText?: T;
+  linkLabel?: T;
+  linkUrl?: T;
+  newsPost?: T;
+  popupEnabled?: T;
+  popupTitle?: T;
+  popupMessage?: T;
+  footerLine?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -3907,6 +4060,8 @@ export interface EventsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  department?: T;
+  programme?: T;
   startsAt?: T;
   venue?: T;
   governance?:

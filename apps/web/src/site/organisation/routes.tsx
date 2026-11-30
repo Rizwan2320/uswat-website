@@ -6,6 +6,7 @@ import RichDepartmentPage from '../academics/RichDepartmentPage'
 import RichDisciplinePage from '../academics/RichDisciplinePage'
 import { departmentFeed } from '../academics/feed'
 import { applyDepartmentContent, applyProgrammeContent } from '../academics/cmsContent'
+import { programmeDisplayName } from '../academics/programmeName'
 import { departmentPath, disciplinesOf, profileForDepartment, profileForDiscipline } from '../academics/profiles'
 import RichAboutPage from '../about/RichAboutPage'
 import RichMessagePage from '../about/RichMessagePage'
@@ -21,7 +22,7 @@ import { AcademicsPage, CampusPage } from './Landing'
 import OfficePage from './Office'
 import { DepartmentPage, ProgrammePage } from './Pages'
 import { getCampus, getDepartment, getOffice, getProgramme, listDepartments, listProgrammes, peopleOfDepartment, programmesAtCampus, programmesOfDepartment } from './queries'
-import { ACADEMICS_PATH, CAMPUSES_PATH, DEPARTMENTS_PATH, OFFICES_PATH, PROGRAMMES_PATH, str, type Doc, type ProgrammeCard } from './shape'
+import { ACADEMICS_PATH, CAMPUSES_PATH, DEPARTMENTS_PATH, OFFICES_PATH, PROGRAMMES_PATH, rel, str, type Doc, type ProgrammeCard } from './shape'
 
 /* The route files under (site)/(cms)/academics/{departments,programmes} are one-liners over these. */
 
@@ -57,7 +58,7 @@ export async function DepartmentRoute({ params }: { params: SlugParams }) {
   const profile = base && doc ? applyDepartmentContent(base, doc) : base
   if (!doc && !profile) notFound()
   if (profile) {
-    const [stored, feed] = await Promise.all([doc ? programmesOfDepartment(doc.id) : Promise.resolve([] as ProgrammeCard[]), departmentFeed(profile.slug)])
+    const [stored, feed] = await Promise.all([doc ? programmesOfDepartment(doc.id) : Promise.resolve([] as ProgrammeCard[]), departmentFeed(profile.slug, { departmentId: doc?.id })])
     const have = new Set(stored.map((p) => p.slug))
     const fromProfile: ProgrammeCard[] = disciplinesOf(profile.slug)
       .filter((d) => !have.has(d.slug))
@@ -85,7 +86,7 @@ export async function ProgrammeRoute({ params }: { params: SlugParams }) {
   const profile = base && doc ? applyProgrammeContent(base, doc) : base
   if (!doc && !profile) notFound()
   if (profile) {
-    const feed = await departmentFeed(profile.department)
+    const feed = await departmentFeed(profile.department, { departmentId: rel(doc?.department)?.id ?? (typeof doc?.department === 'number' ? doc.department : null), programmeId: doc?.id })
     return <RichDisciplinePage doc={doc ?? stub(profile.slug)} profile={profile} feed={feed} />
   }
   return <ProgrammePage doc={doc!} />
@@ -94,7 +95,8 @@ export async function programmeMetadata({ params }: { params: SlugParams }): Pro
   const slug = decode((await params).slug ?? '')
   const doc = await getProgramme(slug, await preview())
   const own = profileForDiscipline(slug)
-  const title = (doc && str(doc.name)) ?? own?.name ?? (own ? `BS ${own.shortName}` : undefined)
+  const stored = doc ? str(doc.name) : null
+  const title = stored || own ? programmeDisplayName(stored, own) : undefined
   return title
     ? { title, description: (doc && str(doc.eligibility)?.slice(0, 160)) || own?.summary || undefined, alternates: { canonical: `${PROGRAMMES_PATH}/${encodeURIComponent(slug)}` } }
     : { title: 'Programme' }

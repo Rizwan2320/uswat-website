@@ -29,6 +29,27 @@
 /* Soft navy wash over the photographs only (inside the masked layer), so the white wave and the stats card sit on a calm base. */
 .shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--forest-deep) 10%, transparent), color-mix(in srgb, var(--forest-deep) 32%, transparent)); pointer-events: none; }
 
+.plain { position: absolute; inset: 0; background:
+  radial-gradient(110% 90% at 78% 18%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 62%),
+  linear-gradient(135deg, var(--forest), var(--forest-deep)); }
+/* A quiet or solemn day draws no gold: plain, calm and dark. */
+.plain.quiet { background: linear-gradient(135deg, color-mix(in srgb, var(--forest-deep) 70%, gray), color-mix(in srgb, var(--forest-deep) 88%, black)); }
+
+/* The words of a greeting slide: one card per greeting, stacked in one cell so only the active one shows. Beside the photo
+   on wide screens (second grid column); under the sub line on narrow ones. */
+.greetDesk { grid-column: 2; display: grid; justify-items: end; align-items: center; }
+.greetMob { display: none; margin-top: 14px; }
+.greet {
+  position: relative; grid-area: 1 / 1; max-width: 400px; padding: 18px 22px; border-radius: 14px; border-inline-start: 4px solid var(--gold);
+  background: color-mix(in srgb, var(--forest-deep) 74%, transparent); color: var(--ivory);
+  opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+.greet[data-active] { opacity: 1; visibility: visible; transition-delay: 0s; }
+.greetHead { margin: 0; font-family: var(--stack-serif); font-weight: 600; line-height: 1.2; font-size: clamp(1.25rem, 2.1vw, 1.7rem); color: var(--gold); }
+.greetMsg { margin: 8px 0 0; font-size: 0.98rem; line-height: 1.5; color: rgb(252 250 244 / 0.94); }
+.greet.quiet { border-inline-start-color: rgb(252 250 244 / 0.55); }
+.greet.quiet .greetHead { color: var(--ivory); }
+
 .grid { display: grid; grid-template-columns: minmax(0, 560px) 1fr; align-items: center; }
 .text { display: grid; align-content: center; }
 .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; color: var(--ivory); }
@@ -66,7 +87,12 @@
   .photos { inset-inline-start: 0; -webkit-mask-image: none; mask-image: none; }
   .shade { background: color-mix(in srgb, var(--forest-deep) 88%, transparent); }
   .grid { grid-template-columns: minmax(0, 1fr); }
+  .greetDesk { display: none; }
+  .greetMob { display: grid; }
+  .greetMob .greet { max-width: none; }
+  /* Ornaments hang above the card: leave room so they do not cross the sub line. */
+  .greetMob:has(.greet[data-art]) { margin-top: 58px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .photo, .ctas { transition: none; }
+  .photo, .ctas, .greet { transition: none; }
 }
