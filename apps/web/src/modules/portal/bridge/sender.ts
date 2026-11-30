@@ -3,6 +3,7 @@
  * step, never from a page render (FF-07). The address comes from the environment, never from a request. Plain http is
  * accepted for localhost only, so a mistaken setting cannot send a signed message over an open network.
  */
+import type { ArticleMessage } from './articleContract'
 import { BRIDGE_PATH, type BridgeMessage } from './contract'
 import { signRequest } from './signing'
 
@@ -27,7 +28,7 @@ export function readBridgeConfig(env: Record<string, string | undefined>): Bridg
   return { siteUrl: u.origin, secret }
 }
 
-export async function sendMessage(config: BridgeConfig, message: BridgeMessage, fetchImpl: typeof fetch = fetch, now: number = Date.now()): Promise<SendResult> {
+export async function sendMessage(config: BridgeConfig, message: BridgeMessage | ArticleMessage, fetchImpl: typeof fetch = fetch, now: number = Date.now()): Promise<SendResult> {
   const body = JSON.stringify(message)
   const ctl = new AbortController()
   const timer = setTimeout(() => ctl.abort(), SEND_TIMEOUT_MS)
