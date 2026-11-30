@@ -1,0 +1,117 @@
+[
+  {
+    "id": "a new article shows a checklist with four things missing and Send for review off",
+    "ok": true,
+    "note": "4 things are still missing."
+  },
+  {
+    "id": "the checklist counts down as fields are filled; text is still too short",
+    "ok": true,
+    "note": "1 thing is still missing."
+  },
+  {
+    "id": "toolbar and Ctrl+B / Ctrl+I write heading, list, quote, bold and italic markup",
+    "ok": true,
+    "note": "\"Intro paragraph about **soil** and *water*.\\n\\n## Heading line\\n\\n- item one\\n- item two\\n\\n> Quote line\\n\\nlinked words here\""
+  },
+  {
+    "id": "a link needs a safe address: javascript: is refused, https is added around the selection",
+    "ok": true,
+    "note": "refused=true"
+  },
+  {
+    "id": "the preview shows the heading, bold, italic, list, quote and a safe link",
+    "ok": true,
+    "note": "{\"h3\":[\"Heading line\"],\"strong\":[\"soil\"],\"em\":[\"water\"],\"li\":2,\"quote\":1,\"a\":[{\"href\":\"https://example.org/soil\",\"rel\":\"noopener noreferrer nofollow ugc\",\"text\":\"linked words\"}]}"
+  },
+  {
+    "id": "stats and outline follow the text",
+    "ok": true,
+    "note": "17 words"
+  },
+  {
+    "id": "raw HTML and a javascript: link show as typed text and run nothing",
+    "ok": true,
+    "note": "{}"
+  },
+  {
+    "id": "the checklist is ready and Send for review is on",
+    "ok": true,
+    "note": "Everything needed is here. You can send it for review."
+  },
+  {
+    "id": "autosave saves the draft by itself, and the address becomes the article’s",
+    "ok": true,
+    "note": "state=saved id=true"
+  },
+  {
+    "id": "after a reload the text, topic and title are back",
+    "ok": true,
+    "note": "restored"
+  },
+  {
+    "id": "leaving with unsaved changes asks first, and Keep editing stays on the page",
+    "ok": true,
+    "note": "confirm: You have changes that are not saved. Leave without saving?"
+  },
+  {
+    "id": "typing during a manual save is not lost, and no save collides with another",
+    "ok": true,
+    "note": "Soil and water in Swat, revised again rev 4"
+  },
+  {
+    "id": "a second window that saved first stops the first from overwriting it, and the typed text stays",
+    "ok": true,
+    "note": "stale message shown"
+  },
+  {
+    "id": "the reviewer reads it formatted, with the topic and the length",
+    "ok": true,
+    "note": "{\"h3\":[\"Why soil matters\"],\"strong\":1,\"em\":1,\"ul\":2,\"ol\":2,\"quote\":1,\"a\":1}"
+  },
+  {
+    "id": "the stand-in site receives a signed message with the block tree, topic and reading time",
+    "ok": true,
+    "note": "types=h2,p,ul,ol,quote,p topic=research min=1"
+  },
+  {
+    "id": "the link in the tree is the safe address, with no markup anywhere in the blocks",
+    "ok": true,
+    "note": "blocks checked"
+  },
+  {
+    "id": "approval froze the same tree in the database",
+    "ok": true,
+    "note": "6:1:research"
+  },
+  {
+    "id": "the submission was kept as a version",
+    "ok": true,
+    "note": "article_version"
+  },
+  {
+    "id": "an Urdu article previews right to left",
+    "ok": true,
+    "note": "dir=rtl"
+  },
+  {
+    "id": "and the text box is right to left too",
+    "ok": true,
+    "note": "textarea dir"
+  },
+  {
+    "id": "phone width: phone-editor-write does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "phone width: phone-editor-preview does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "no browser console errors or page errors during the run",
+    "ok": true,
+    "note": "none"
+  }
+]
