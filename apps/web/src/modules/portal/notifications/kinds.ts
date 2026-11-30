@@ -1,6 +1,6 @@
 /** Notification kinds (FP-43). Names only; the words people read live in copy.ts. */
 export const SECURITY_KINDS = ['passkey-added', 'passkey-removed', 'recovery-codes-issued', 'sign-in-recovery', 'sign-out-everywhere', 'delegation-given'] as const
-export const DIGEST_KINDS = ['profile-approved', 'profile-returned', 'account-confirmed', 'works-found', 'delegation-received', 'delegation-ended', 'delegate-activity', 'review-waiting'] as const
+export const DIGEST_KINDS = ['profile-approved', 'profile-returned', 'account-confirmed', 'works-found', 'delegation-received', 'delegation-ended', 'delegate-activity', 'review-waiting', 'article-approved', 'article-returned', 'article-waiting'] as const
 export type SecurityKind = (typeof SECURITY_KINDS)[number]
 export type DigestKind = (typeof DIGEST_KINDS)[number]
 export type NoticeKind = SecurityKind | DigestKind

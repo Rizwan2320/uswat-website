@@ -8,6 +8,7 @@ export const ai: DisciplineProfile = {
   department: 'dcst',
   status: 'draft',
   shortName: 'AI',
+  name: 'BS Artificial Intelligence',
   tagline: 'Machine learning, language, vision and robotics: building systems that learn.',
   summary:
     'Machine learning, language, vision and robotics: building systems that learn from data.',

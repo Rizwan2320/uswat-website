@@ -1,0 +1,19 @@
+/* Ornaments for special days. Still by default; they move only for visitors who have not asked for reduced motion. */
+.backdrop { position: absolute; inset-inline: 0; top: -44px; width: 100%; height: 96px; pointer-events: none; overflow: visible; }
+.pattern { position: absolute; inset: 0; opacity: 0.07; pointer-events: none; mask-image: radial-gradient(90% 90% at 75% 40%, black, transparent 80%); }
+
+@keyframes occ-swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes occ-twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.75); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes occ-flap { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes occ-bob { from { transform: translateY(0); } to { transform: translateY(5px); } }
+@keyframes occ-drift { 0% { transform: translate(0, -6px) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(14px, 56px) rotate(80deg); opacity: 0; } }
+@keyframes occ-glow { from { opacity: 0.7; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .swing { transform-origin: 0 0; animation: occ-swing 3.4s ease-in-out var(--d, 0s) infinite alternate; }
+  .twinkle { animation: occ-twinkle 3.2s ease-in-out var(--d, 0s) infinite; }
+  .flap { animation: occ-flap 2.6s ease-in-out var(--d, 0s) infinite alternate; }
+  .bob { animation: occ-bob 3.6s ease-in-out var(--d, 0s) infinite alternate; }
+  .drift { animation: occ-drift 7s linear var(--d, 0s) infinite; }
+  .glow { animation: occ-glow 1.8s ease-in-out infinite alternate; }
+}
