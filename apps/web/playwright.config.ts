@@ -30,7 +30,13 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testIgnore: /visual\.e2e\.spec\.ts/,
+      testIgnore: /(visual|public-a11y)\.e2e\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], channel: 'chromium' },
+    },
+    {
+      // Axe on the public pages (ADR-0033): needs a built site with the preview data seeded, so it is not part of the default run.
+      name: 'a11y',
+      testMatch: /public-a11y\.e2e\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], channel: 'chromium' },
     },
     {
