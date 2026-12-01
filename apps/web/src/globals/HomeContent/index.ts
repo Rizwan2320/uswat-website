@@ -5,6 +5,7 @@ import {
   ALUMNI_WORKS,
   alumniSlugValidate,
   dateUnlessSample,
+  opensBeforeDeadline,
   HOME_READ_ROLES,
   ICON_LABELS,
   HOME_PORTALS,
@@ -186,7 +187,7 @@ export const HomeContent: GlobalConfig = {
       type: 'group',
       admin: {
         description:
-          'The green bar under the statistics. It shows "Admissions Open" until the last date has passed, then "Closed" with the message below. Leave a field empty to keep the standard text.',
+          'The green bar under the statistics. It counts down by itself: "Opens soon" before the first day, "Admissions Open, closes in N days" until the last day has passed, then "Closed" with the message below. Leave a field empty to keep the standard text.',
       },
       fields: [
         {
@@ -195,6 +196,17 @@ export const HomeContent: GlobalConfig = {
           type: 'text',
           maxLength: 40,
           admin: { description: 'For example: Fall 2026.' },
+        },
+        {
+          name: 'opens',
+          label: 'First day to apply',
+          type: 'date',
+          validate: opensBeforeDeadline,
+          admin: {
+            date: { pickerAppearance: 'dayOnly' },
+            description:
+              'Optional. Before this day (Pakistan time) the bar says "Opens soon" with the number of days left. Leave empty if applications are already open.',
+          },
         },
         {
           name: 'deadline',

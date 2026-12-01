@@ -172,6 +172,17 @@ export const dateUnlessSample: DateFieldValidation = (value, options) => {
     : baseDate(value, options)
 }
 
+/** The first day to apply may be empty, but when both dates are set it cannot fall after the last day. */
+export const opensBeforeDeadline: DateFieldValidation = (value, options) => {
+  const base = baseDate(value, options)
+  if (base !== true) return base
+  const siblings = (options as { siblingData?: { deadline?: unknown } }).siblingData
+  if (blank(value) || blank(siblings?.deadline)) return true
+  const first = String(value).slice(0, 10)
+  const last = String(siblings?.deadline).slice(0, 10)
+  return first <= last ? true : 'The first day cannot be after the last day to apply.'
+}
+
 export interface Problem {
   code: 'HOME_MEDIA_MISSING' | 'HOME_MEDIA_ALT' | 'HOME_MEDIA_RIGHTS'
   message: string

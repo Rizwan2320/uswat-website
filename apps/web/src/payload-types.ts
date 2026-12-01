@@ -5059,13 +5059,17 @@ export interface HomeContent {
       }[]
     | null;
   /**
-   * The green bar under the statistics. It shows "Admissions Open" until the last date has passed, then "Closed" with the message below. Leave a field empty to keep the standard text.
+   * The green bar under the statistics. It counts down by itself: "Opens soon" before the first day, "Admissions Open, closes in N days" until the last day has passed, then "Closed" with the message below. Leave a field empty to keep the standard text.
    */
   admissions?: {
     /**
      * For example: Fall 2026.
      */
     session?: string | null;
+    /**
+     * Optional. Before this day (Pakistan time) the bar says "Opens soon" with the number of days left. Leave empty if applications are already open.
+     */
+    opens?: string | null;
     /**
      * The bar says Open until the end of this day (Pakistan time) and Closed after it. Empty means Closed.
      */
@@ -5545,6 +5549,7 @@ export interface HomeContentSelect<T extends boolean = true> {
     | T
     | {
         session?: T;
+        opens?: T;
         deadline?: T;
         applyUrl?: T;
         closedUrl?: T;

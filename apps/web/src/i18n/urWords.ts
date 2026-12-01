@@ -320,8 +320,11 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Opening shown on the page': 'صفحے پر دکھایا جانے والا ابتدائی حصہ',
   'Full message': 'مکمل پیغام',
   'Closing words': 'اختتامی کلمات',
-  'The green bar under the statistics. It shows "Admissions Open" until the last date has passed, then "Closed" with the message below. Leave a field empty to keep the standard text.':
-    'اعداد و شمار کے نیچے سبز پٹی۔ آخری تاریخ گزرنے تک "داخلے جاری ہیں" دکھاتی ہے، پھر نیچے دیے گئے پیغام کے ساتھ "بند"۔ معیاری متن رکھنے کے لیے خانہ خالی چھوڑ دیں۔',
+  'The green bar under the statistics. It counts down by itself: "Opens soon" before the first day, "Admissions Open, closes in N days" until the last day has passed, then "Closed" with the message below. Leave a field empty to keep the standard text.':
+    'اعداد و شمار کے نیچے سبز پٹی۔ یہ خود بخود گنتی کرتی ہے: پہلے دن سے پہلے "جلد شروع"، آخری دن گزرنے تک "داخلے جاری ہیں، اتنے دن باقی"، پھر نیچے دیے گئے پیغام کے ساتھ "بند"۔ معیاری متن رکھنے کے لیے خانہ خالی چھوڑ دیں۔',
+  'First day to apply': 'درخواست دینے کا پہلا دن',
+  'Optional. Before this day (Pakistan time) the bar says "Opens soon" with the number of days left. Leave empty if applications are already open.':
+    'اختیاری۔ اس دن (پاکستانی وقت) سے پہلے پٹی "جلد شروع" اور باقی دنوں کی تعداد دکھاتی ہے۔ اگر درخواستیں پہلے ہی کھلی ہیں تو خالی چھوڑ دیں۔',
   Intake: 'داخلہ سیشن',
   'For example: Fall 2026.': 'مثال کے طور پر: فال 2026۔',
   'Last day to apply': 'درخواست دینے کی آخری تاریخ',
