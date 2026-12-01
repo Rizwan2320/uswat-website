@@ -166,15 +166,28 @@ test('whole path: editor sends, approver sends back with a note, editor fixes an
   // Slice 3ao: archive straight after publishing (inside the five seconds that once undid it), then
   // restore. Each asks "are you sure" first, and the result is still there after a reload.
   await press(ap2, 'Archive', 'Archive it?')
+  // The box says "Archived." the moment the button is pressed (the screen shows the new stage while
+  // the save runs), so that text is not proof of anything. A reload straight after it cut in while the
+  // save was still on its way and showed the old stage on a slow machine (CI, 2026-12-01). Wait for the
+  // save to be answered, and for the box's own "it is off the website" sentence, which only a finished
+  // save writes.
+  const archiveSaved = ap2.waitForResponse(
+    (r) => r.request().method() === 'PATCH' && /\/api\/notices\//.test(r.url()) && r.ok(),
+  )
   await btn(ap2, 'Yes, archive it').click()
-  await expect(bar(ap2)).toContainText('Archived.', { timeout: 30_000 })
+  await archiveSaved
+  await expect(bar(ap2)).toContainText('It is off the website and kept on record', { timeout: 30_000 })
   await expect(btn(ap2, 'Restore')).toBeVisible()
   await expect(btn(ap2, 'Archive')).toHaveCount(0)
   await ap2.reload()
   await expect(bar(ap2)).toContainText('Archived', { timeout: 60_000 })
   await takeOverIfLocked(ap2)
   await press(ap2, 'Restore', 'Restore it?')
+  const restoreSaved = ap2.waitForResponse(
+    (r) => r.request().method() === 'PATCH' && /\/api\/notices\//.test(r.url()) && r.ok(),
+  )
   await btn(ap2, 'Yes, restore it').click()
+  await restoreSaved
   await expect(bar(ap2)).toContainText('Restored.', { timeout: 30_000 })
   await ap2.reload()
   await expect(bar(ap2)).toContainText('Published', { timeout: 60_000 })
