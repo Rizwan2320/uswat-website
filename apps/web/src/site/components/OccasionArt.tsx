@@ -103,7 +103,9 @@ export function Backdrop({ theme }: { theme: EffectiveTheme | null }) {
     >
       {theme === 'crescent' && (
         <>
-          <path d="M338 38a15 15 0 1 0 22 21 18 18 0 0 1-22-21Z" fill="var(--gold)" className={styles.twinkle} style={{ ['--d' as string]: '-0.6s' }} />
+          <g transform="translate(-80 -8)">
+            <path d="M338 38a15 15 0 1 0 22 21 18 18 0 0 1-22-21Z" fill="var(--gold)" className={styles.twinkle} style={{ ['--d' as string]: '-0.6s', transformOrigin: '349px 50px' }} />
+          </g>
           {lanterns.map((l) => (
             <g key={l.x} transform={`translate(${l.x} 0)`}>
               <g className={styles.swing} style={{ ['--d' as string]: `${l.delay}s` }}>

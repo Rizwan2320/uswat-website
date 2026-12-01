@@ -1,0 +1,36 @@
+/* The full-screen greeting. It covers the whole screen, fades in, stays a few seconds and fades out. */
+.dialog { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: var(--forest-deep); color: var(--ivory); overflow: hidden; opacity: 0; }
+.dialog::backdrop { background: var(--forest-deep); }
+.shown { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .dialog { transition: opacity 450ms ease; } }
+
+.stage { position: absolute; inset: 0; cursor: pointer; }
+.cover, .contain { object-position: center; }
+.cover { object-fit: cover; }
+.contain { object-fit: contain; }
+.blur { object-fit: cover; filter: blur(28px) brightness(0.55); transform: scale(1.12); }
+
+.plain { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; cursor: pointer;
+  background: radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--forest) 80%, var(--gold)), var(--forest-deep)); }
+.plain > svg:first-child { opacity: 0.18; }
+.art { position: absolute; top: 0; left: 50%; width: min(620px, 92vw); transform: translateX(-50%); pointer-events: none; }
+.art > svg { position: static; width: 100%; height: auto; aspect-ratio: 400 / 96; }
+.words { position: relative; max-width: 640px; text-align: center; padding-top: 160px; }
+.emblem { width: 56px; height: 56px; color: var(--gold); margin: 0 auto 14px; display: block; }
+.title { margin: 0 0 14px; font-family: var(--stack-serif); font-weight: 600; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.1; color: var(--gold); }
+.message { margin: 0; font-size: clamp(1.05rem, 2.4vw, 1.4rem); line-height: 1.55; }
+
+.skip { position: absolute; top: 16px; inset-inline-end: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--ivory) 55%, transparent); border-radius: 999px; font: inherit; font-size: 0.95rem; cursor: pointer;
+  color: var(--ivory); background: color-mix(in srgb, var(--forest-deep) 55%, transparent); backdrop-filter: blur(6px); }
+.skip:hover { background: color-mix(in srgb, var(--forest-deep) 80%, transparent); }
+.skip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.cta { position: absolute; z-index: 2; inset-inline: 0; bottom: 36px; margin-inline: auto; width: max-content; }
+
+/* A thin line at the foot shrinks over the time the greeting stays. It is left out for visitors who prefer less motion. */
+.bar { position: absolute; inset-inline: 0; bottom: 0; height: 4px; background: var(--gold); transform-origin: left center; transform: scaleX(1); }
+[dir='rtl'] .bar { transform-origin: right center; }
+@keyframes splash-count { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) { .bar { animation-name: splash-count; animation-timing-function: linear; animation-fill-mode: forwards; } }
+@media (prefers-reduced-motion: reduce) { .bar { display: none; } }
