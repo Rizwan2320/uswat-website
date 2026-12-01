@@ -35,7 +35,7 @@ export default function Directory({ entries }: { entries: ContactEntry[] }) {
   const groups = groupBySection(entries)
   return (
     <>
-      <PageHeader title="Contact directory" crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact' }, { label: 'Directory' }]} />
+      <PageHeader title="Contact directory" crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }, { label: 'Directory' }]} />
       <div className="container">
         <div className={styles.wrap}>
           {entries.some((e) => e.sample) ? <SampleNote /> : null}
