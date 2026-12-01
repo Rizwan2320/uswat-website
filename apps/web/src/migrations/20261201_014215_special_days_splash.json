@@ -14352,6 +14352,19 @@
           "notNull": false,
           "default": false
         },
+        "splash_image_id": {
+          "name": "splash_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "splash_seconds": {
+          "name": "splash_seconds",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 5
+        },
         "popup_title": {
           "name": "popup_title",
           "type": "varchar",
@@ -14363,6 +14376,13 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
+        },
+        "greeting_only": {
+          "name": "greeting_only",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "footer_line": {
           "name": "footer_line",
@@ -14429,6 +14449,21 @@
           "columns": [
             {
               "expression": "news_post_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "special_days_splash_image_idx": {
+          "name": "special_days_splash_image_idx",
+          "columns": [
+            {
+              "expression": "splash_image_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -14518,6 +14553,19 @@
           "tableTo": "posts",
           "columnsFrom": [
             "news_post_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "special_days_splash_image_id_media_id_fk": {
+          "name": "special_days_splash_image_id_media_id_fk",
+          "tableFrom": "special_days",
+          "tableTo": "media",
+          "columnsFrom": [
+            "splash_image_id"
           ],
           "columnsTo": [
             "id"
@@ -14678,6 +14726,19 @@
           "notNull": false,
           "default": false
         },
+        "version_splash_image_id": {
+          "name": "version_splash_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_splash_seconds": {
+          "name": "version_splash_seconds",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 5
+        },
         "version_popup_title": {
           "name": "version_popup_title",
           "type": "varchar",
@@ -14689,6 +14750,13 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
+        },
+        "version_greeting_only": {
+          "name": "version_greeting_only",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "version_footer_line": {
           "name": "version_footer_line",
@@ -14801,6 +14869,21 @@
           "columns": [
             {
               "expression": "version_news_post_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_splash_image_idx": {
+          "name": "_special_days_v_version_version_splash_image_idx",
+          "columns": [
+            {
+              "expression": "version_splash_image_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -14978,6 +15061,19 @@
           "tableTo": "posts",
           "columnsFrom": [
             "version_news_post_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_special_days_v_version_splash_image_id_media_id_fk": {
+          "name": "_special_days_v_version_splash_image_id_media_id_fk",
+          "tableFrom": "_special_days_v",
+          "tableTo": "media",
+          "columnsFrom": [
+            "version_splash_image_id"
           ],
           "columnsTo": [
             "id"
@@ -46870,300 +46966,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.campus_status": {
-      "name": "campus_status",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "situation": {
-          "name": "situation",
-          "type": "enum_campus_status_situation",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'open'"
-        },
-        "message": {
-          "name": "message",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "starts_at": {
-          "name": "starts_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "ends_at": {
-          "name": "ends_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "link_label": {
-          "name": "link_label",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "link_url": {
-          "name": "link_url",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "_status": {
-          "name": "_status",
-          "type": "enum_campus_status_status",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'draft'"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "campus_status__status_idx": {
-          "name": "campus_status__status_idx",
-          "columns": [
-            {
-              "expression": "_status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public._campus_status_v": {
-      "name": "_campus_status_v",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "version_situation": {
-          "name": "version_situation",
-          "type": "enum__campus_status_v_version_situation",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'open'"
-        },
-        "version_message": {
-          "name": "version_message",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_starts_at": {
-          "name": "version_starts_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_ends_at": {
-          "name": "version_ends_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_link_label": {
-          "name": "version_link_label",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_link_url": {
-          "name": "version_link_url",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version__status": {
-          "name": "version__status",
-          "type": "enum__campus_status_v_version_status",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'draft'"
-        },
-        "version_updated_at": {
-          "name": "version_updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_created_at": {
-          "name": "version_created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "snapshot": {
-          "name": "snapshot",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "published_locale": {
-          "name": "published_locale",
-          "type": "enum__campus_status_v_published_locale",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "latest": {
-          "name": "latest",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "_campus_status_v_version_version__status_idx": {
-          "name": "_campus_status_v_version_version__status_idx",
-          "columns": [
-            {
-              "expression": "version__status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_campus_status_v_created_at_idx": {
-          "name": "_campus_status_v_created_at_idx",
-          "columns": [
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_campus_status_v_updated_at_idx": {
-          "name": "_campus_status_v_updated_at_idx",
-          "columns": [
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_campus_status_v_snapshot_idx": {
-          "name": "_campus_status_v_snapshot_idx",
-          "columns": [
-            {
-              "expression": "snapshot",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_campus_status_v_published_locale_idx": {
-          "name": "_campus_status_v_published_locale_idx",
-          "columns": [
-            {
-              "expression": "published_locale",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_campus_status_v_latest_idx": {
-          "name": "_campus_status_v_latest_idx",
-          "columns": [
-            {
-              "expression": "latest",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.payload_jobs_stats": {
       "name": "payload_jobs_stats",
       "schema": "",
@@ -49957,54 +49759,6 @@
         "en",
         "ur"
       ]
-    },
-    "public.enum_campus_status_situation": {
-      "name": "enum_campus_status_situation",
-      "schema": "public",
-      "values": [
-        "open",
-        "closed",
-        "lateStart",
-        "online",
-        "exams",
-        "reduced"
-      ]
-    },
-    "public.enum_campus_status_status": {
-      "name": "enum_campus_status_status",
-      "schema": "public",
-      "values": [
-        "draft",
-        "published"
-      ]
-    },
-    "public.enum__campus_status_v_version_situation": {
-      "name": "enum__campus_status_v_version_situation",
-      "schema": "public",
-      "values": [
-        "open",
-        "closed",
-        "lateStart",
-        "online",
-        "exams",
-        "reduced"
-      ]
-    },
-    "public.enum__campus_status_v_version_status": {
-      "name": "enum__campus_status_v_version_status",
-      "schema": "public",
-      "values": [
-        "draft",
-        "published"
-      ]
-    },
-    "public.enum__campus_status_v_published_locale": {
-      "name": "enum__campus_status_v_published_locale",
-      "schema": "public",
-      "values": [
-        "en",
-        "ur"
-      ]
     }
   },
   "schemas": {},
@@ -50017,6 +49771,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "0bff2dc7-1ad1-4471-a0e6-e6fd3bbd5974",
+  "id": "da6229b0-9dd1-4c6e-b8ee-0d873b2c99c9",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

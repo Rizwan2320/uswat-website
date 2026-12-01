@@ -30,6 +30,7 @@ const readSpecialDays: Access = ({ req }) => {
 const yearly = (_: unknown, sibling: { repeats?: boolean }) => Boolean(sibling?.repeats)
 const oneOff = (_: unknown, sibling: { repeats?: boolean }) => !sibling?.repeats
 const customLogo = (_: unknown, sibling: { logoStyle?: string }) => sibling?.logoStyle === 'custom'
+const isSplash = (_: unknown, s: { level?: string; popupEnabled?: boolean }) => s?.level === 'major' && Boolean(s?.popupEnabled)
 const isMajor = (_: unknown, sibling: { level?: string }) => sibling?.level === 'major'
 
 const fields: Field[] = [
@@ -49,7 +50,7 @@ const fields: Field[] = [
     options: SPECIAL_LEVELS.map((value) => ({ value, label: SPECIAL_LEVEL_LABELS[value] })),
     admin: {
       description:
-        'Major: greeting slide first, a ribbon, an optional popup and a footer line. Standard: one greeting slide. Quiet: a calm message and a muted look with nothing festive; it wins if it overlaps another day.',
+        'Major: greeting slide first, a ribbon, an optional full-screen greeting and a footer line. Standard: one greeting slide. Quiet: a calm message and a muted look with nothing festive; it wins if it overlaps another day.',
     },
   },
   {
@@ -209,24 +210,58 @@ const fields: Field[] = [
   },
   {
     name: 'popupEnabled',
-    label: 'Show a short popup (Major days only)',
+    label: 'Full-screen greeting when the site opens (Major days only)',
     type: 'checkbox',
     defaultValue: false,
-    admin: { condition: isMajor, description: 'Shown once to each visitor on their first visit during the day, and easy to close.' },
+    admin: {
+      condition: isMajor,
+      description:
+        'A picture covers the whole screen for a few seconds, then fades away by itself. Shown once to each visitor on their first visit during the day; a Skip button is always there.',
+    },
+  },
+  {
+    name: 'splashImage',
+    label: 'Full-screen picture',
+    type: 'upload',
+    relationTo: 'media',
+    admin: {
+      condition: isSplash,
+      description:
+        'Design it with the greeting written on it, wide (16:9, for example 1920 by 1080), keeping the words near the centre. On a phone the picture is shown whole over a soft blurred copy of itself, so nothing is cut off. Leave empty to show the title and message below on a plain, decorated screen.',
+    },
+  },
+  {
+    name: 'splashSeconds',
+    label: 'Seconds on screen',
+    type: 'number',
+    defaultValue: SPECIAL_LIMITS.splashDefault,
+    min: SPECIAL_LIMITS.splashMin,
+    max: SPECIAL_LIMITS.splashMax,
+    admin: { condition: isSplash, step: 1, description: 'Between 3 and 10. Five is a good length.' },
   },
   {
     name: 'popupTitle',
-    label: 'Popup title',
+    label: 'Full-screen title (and the picture\'s description for screen readers)',
     type: 'text',
     maxLength: SPECIAL_LIMITS.popupTitle,
-    admin: { condition: (_: unknown, s: { level?: string; popupEnabled?: boolean }) => s?.level === 'major' && Boolean(s?.popupEnabled) },
+    admin: { condition: isSplash },
   },
   {
     name: 'popupMessage',
-    label: 'Popup message',
+    label: 'Full-screen message (used when there is no picture)',
     type: 'textarea',
     maxLength: SPECIAL_LIMITS.popupMessage,
-    admin: { condition: (_: unknown, s: { level?: string; popupEnabled?: boolean }) => s?.level === 'major' && Boolean(s?.popupEnabled) },
+    admin: { condition: isSplash },
+  },
+  {
+    name: 'greetingOnly',
+    label: 'Hide the normal slider pictures for the day',
+    type: 'checkbox',
+    defaultValue: false,
+    admin: {
+      description:
+        'Switch on to show only the greeting in the hero for the day (the normal slides come back by themselves when the day ends). Leave off to keep the normal slides after the greeting.',
+    },
   },
   {
     name: 'footerLine',

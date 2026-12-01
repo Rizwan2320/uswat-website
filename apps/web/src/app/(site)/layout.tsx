@@ -12,6 +12,7 @@ import '@fontsource-variable/playfair-display'
 import '../../design/tokens.css'
 import '../../design/site.css'
 
+import { effectiveTheme, splashSecondsOf } from '@/governance/specialDays'
 import { site } from '@/site/content/site'
 import Footer from '@/site/components/Footer'
 import Header from '@/site/components/Header'
@@ -19,7 +20,7 @@ import { I18nProvider, T } from '@/site/components/I18n'
 import CampusStatus from '@/site/components/CampusStatus'
 import EmergencyBanner from '@/site/components/EmergencyBanner'
 import OccasionMute from '@/site/components/OccasionMute'
-import OccasionPopup from '@/site/components/OccasionPopup'
+import OccasionSplash from '@/site/components/OccasionSplash'
 import OccasionRibbon from '@/site/components/OccasionRibbon'
 import { getSpecialTreatment } from '@/site/lib/content'
 import TopBar from '@/site/components/TopBar'
@@ -76,11 +77,14 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           <Footer />
           {muted ? <OccasionMute until={muted.until} /> : null}
           {popup ? (
-            <OccasionPopup
+            <OccasionSplash
               id={`${popup.day.id}:${popup.until}`}
+              image={popup.day.splash}
               title={popup.day.popupTitle ?? popup.day.headline ?? ''}
               message={popup.day.popupMessage ?? ''}
               cta={popup.day.cta}
+              theme={effectiveTheme('major', popup.day.theme)}
+              seconds={splashSecondsOf(popup.day)}
               until={popup.until}
             />
           ) : null}

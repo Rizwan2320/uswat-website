@@ -67,6 +67,7 @@ export const ur: Record<string, string> = {
   'Read more': 'مزید پڑھیں',
   Menu: 'مینو',
   Close: 'بند کریں',
+  Skip: 'چھوڑیں',
   Announcements: 'اعلانات',
   'Read the complete message on the university website': 'مکمل پیغام جامعہ کی ویب سائٹ پر پڑھیں',
 }

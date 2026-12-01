@@ -99,6 +99,7 @@ export type HomeDoc = {
   } | null
   admissions?: {
     session?: string | null
+    opens?: string | null
     deadline?: string | null
     applyUrl?: string | null
     closedUrl?: string | null
@@ -189,6 +190,8 @@ const ICONS: readonly Portal['icon'][] = ['book', 'badge', 'document', 'calendar
 
 export type AdmissionsData = {
   session: string
+  /** First moment applications are taken (start of the opening day, Pakistan time), or null when no opening date is set. */
+  opensISO: string | null
   deadlineISO: string
   applyUrl: string
   closedUrl: string
@@ -202,6 +205,7 @@ export type AdmissionsData = {
  * The admissions banner. Each field the editor filled replaces the sourced value; an empty field keeps it.
  * The last day is a calendar date; the banner stays open to the end of that day in Pakistan time. An editor
  * who clears the date does not keep the old one: the banner then shows Closed (an empty date means closed).
+ * An optional first day to apply makes the banner say "opens soon" with a day count until that day arrives.
  */
 export function toAdmissions(
   doc: HomeDoc | null | undefined,
@@ -213,8 +217,11 @@ export function toAdmissions(
       ? a.deadline.slice(0, 10)
       : null
   const groupUsed = !!a && Object.values(a).some((v) => v != null && v !== '')
+  const opens =
+    typeof a?.opens === 'string' && /^\d{4}-\d{2}-\d{2}/.test(a.opens) ? a.opens.slice(0, 10) : null
   return {
     session: filled(a?.session) ? a.session.trim() : fallback.session,
+    opensISO: opens ? `${opens}T00:00:00+05:00` : null,
     deadlineISO: day
       ? `${day}T23:59:59+05:00`
       : groupUsed

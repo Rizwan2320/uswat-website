@@ -5,7 +5,7 @@
  * A day is either yearly (a fixed date such as 14 August, repeated every year) or one-off (its own start and end, with a
  * "tentative" tick for moon-based days such as Eid). Dates are Pakistan time (UTC+5, no daylight saving).
  * Three levels decide what the site draws:
- *  - major:    greeting slide first in the hero, a ribbon under the top bar, an optional popup, a footer line;
+ *  - major:    greeting slide first in the hero, a ribbon under the top bar, an optional full-screen greeting (a picture for a few seconds), a footer line;
  *  - standard: one greeting slide, and a slim ribbon only if ribbon text is filled in;
  *  - quiet:    no festive parts: a calm ribbon and slide, a muted look, no popup, no footer line. A quiet day wins over any
  *              other day active at the same time, which then draws nothing.
@@ -15,7 +15,7 @@ export const SPECIAL_LEVELS = ['major', 'standard', 'quiet'] as const
 export type SpecialLevel = (typeof SPECIAL_LEVELS)[number]
 
 export const SPECIAL_LEVEL_LABELS: Record<SpecialLevel, string> = {
-  major: 'Major (greeting slide, ribbon, optional popup, footer line)',
+  major: 'Major (greeting slide, ribbon, optional full-screen greeting, footer line)',
   standard: 'Standard (one greeting slide, optional ribbon)',
   quiet: 'Quiet or solemn (calm message, muted look)',
 }
@@ -56,6 +56,9 @@ export const SPECIAL_LIMITS = {
   ribbon: 140,
   popupTitle: 80,
   popupMessage: 400,
+  splashMin: 3,
+  splashMax: 10,
+  splashDefault: 5,
   footerLine: 140,
   linkLabel: 40,
   lengthDays: 14,
@@ -83,6 +86,12 @@ export type SpecialDayData = {
   popupEnabled?: boolean | null
   popupTitle?: string | null
   popupMessage?: string | null
+  /** The full-screen greeting picture (an id or a populated record; the rules only ask whether one is chosen). */
+  splashImage?: unknown
+  /** How long the full-screen greeting stays, in seconds. */
+  splashSeconds?: number | null
+  /** Hide the normal hero slides for the day: the hero shows only the greeting. */
+  greetingOnly?: boolean | null
   footerLine?: string | null
   theme?: string | null
   logoStyle?: string | null
@@ -187,6 +196,13 @@ export const MAX_GREETING_SLIDES = 2
 
 const hasPicture = (v: unknown) => v != null && v !== '' && v !== false
 
+/** Seconds the full-screen greeting stays: the day's own number kept between 3 and 10, else 5. */
+export function splashSecondsOf(d: { splashSeconds?: number | null }): number {
+  const n = d.splashSeconds
+  if (typeof n !== 'number' || !Number.isFinite(n)) return SPECIAL_LIMITS.splashDefault
+  return Math.min(SPECIAL_LIMITS.splashMax, Math.max(SPECIAL_LIMITS.splashMin, Math.round(n)))
+}
+
 /** The first active day (in the order given) that changes the crest. A custom logo needs its picture, else it is a badge. */
 function logoOf<T extends SpecialDayView>(list: readonly ActiveDay<T>[]): Treatment<T>['logo'] {
   for (const a of list) {
@@ -228,7 +244,7 @@ export function treatmentFor<T extends SpecialDayView>(days: readonly T[], now: 
     filled(a.day.ribbonText) ? { day: a.day, level: a.level, text: a.day.ribbonText, until: a.window.end } : null
   const ribbon = majors.map(ribbonOf).find(Boolean) ?? standards.map(ribbonOf).find(Boolean) ?? null
 
-  const popupDay = majors.find((a) => a.day.popupEnabled && filled(a.day.popupMessage))
+  const popupDay = majors.find((a) => a.day.popupEnabled && (filled(a.day.popupMessage) || hasPicture(a.day.splashImage)))
   const footerDay = majors.find((a) => filled(a.day.footerLine))
 
   return {
@@ -308,9 +324,9 @@ export function specialDayPublishProblems(
   }
   if (data.popupEnabled) {
     if (data.level !== 'major') {
-      add('SPECIAL_POPUP_LEVEL', 'Only a Major day may have a popup. Switch the popup off, or make this a Major day.')
-    } else if (!filled(data.popupMessage)) {
-      add('SPECIAL_POPUP_INCOMPLETE', 'The popup is switched on but has no message.')
+      add('SPECIAL_POPUP_LEVEL', 'Only a Major day may have a full-screen greeting. Switch it off, or make this a Major day.')
+    } else if (!filled(data.popupMessage) && !hasPicture(data.splashImage)) {
+      add('SPECIAL_POPUP_INCOMPLETE', 'The full-screen greeting is switched on but has neither a picture nor a message.')
     }
   }
   if (filled(data.linkLabel) !== filled(data.linkUrl)) {
