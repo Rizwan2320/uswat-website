@@ -724,7 +724,6 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Related news post': 'متعلقہ خبر',
   'Optional. When there is no button link, the slide links to this news post.': 'اختیاری۔ بٹن کا لنک نہ ہو تو سلائیڈ اسی خبر سے جڑے گی۔',
   'Full-screen greeting when the site opens (Major days only)': 'سائٹ کھلتے ہی پوری اسکرین پر مبارک باد (صرف بڑے دن)',
-  'Shown once to each visitor on their first visit during the day, and easy to close.': 'ہر زائر کو دن کے دوران پہلی آمد پر ایک بار دکھایا جاتا ہے، اور بند کرنا آسان ہے۔',
   'Full-screen title (and the picture\'s description for screen readers)': 'پوری اسکرین کا عنوان (اور اسکرین ریڈر کے لیے تصویر کی تفصیل)',
   'Full-screen message (used when there is no picture)': 'پوری اسکرین کا پیغام (جب تصویر نہ ہو تب استعمال ہوتا ہے)',
   'Footer line (Major days only)': 'فٹر کی سطر (صرف بڑے دن)',
