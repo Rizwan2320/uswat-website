@@ -29,7 +29,7 @@ Most of these are entered in the CMS dashboard, not in code.
 - [ ] **B3. Add a `phones` field to Departments**, with a migration (a list of `{number}`, like the Offices collection). The department page already reads it. Schema and migrations are not mine to edit.
 - [ ] **B4. Apply the seeds and route-map rows** for the department and programme pages that the CMS dashboard now expects.
 - [ ] **B5. Unknown one-segment URL returns 500, not 404, when the database is down** (seen once; the CMS slug lookup throws). Decide if that matters.
-- [ ] **B6. Merge #215** (crawl, accessibility, keyboard, Lighthouse, stale e2e specs, page titles) **and #218** (visual baselines). #218 is machine-bound: the baselines depend on the machine's fonts, and CI does not run the visual project.
+- [ ] **B6. Merge #215** (crawl, accessibility, keyboard, Lighthouse, stale e2e specs, page titles) **and #218** (visual baselines). #218's baselines depend on the machine's fonts and, for the home and news pages, on the day the preview data was seeded (8 of 24 failed on data seeded one day later); CI does not run the visual project. The lead chooses how to make them stable (see the comment on #218).
 - [ ] **B7. Other lanes' hardening** (roles, rate limits, audit log, admin accessibility; portal authorisation, uploads, forms; headers, CSP, load, scans, threat model, gate G6). I proposed that split; the plan does not assign it.
 
 ## C. Not tested at all
