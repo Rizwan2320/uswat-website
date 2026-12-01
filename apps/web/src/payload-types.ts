@@ -2502,7 +2502,7 @@ export interface SpecialDay {
    */
   title: string;
   /**
-   * Major: greeting slide first, a ribbon, an optional popup and a footer line. Standard: one greeting slide. Quiet: a calm message and a muted look with nothing festive; it wins if it overlaps another day.
+   * Major: greeting slide first, a ribbon, an optional full-screen greeting and a footer line. Standard: one greeting slide. Quiet: a calm message and a muted look with nothing festive; it wins if it overlaps another day.
    */
   level: 'major' | 'standard' | 'quiet';
   /**
@@ -2568,11 +2568,23 @@ export interface SpecialDay {
    */
   newsPost?: (number | null) | Post;
   /**
-   * Shown once to each visitor on their first visit during the day, and easy to close.
+   * A picture covers the whole screen for a few seconds, then fades away by itself. Shown once to each visitor on their first visit during the day; a Skip button is always there.
    */
   popupEnabled?: boolean | null;
+  /**
+   * Design it with the greeting written on it, wide (16:9, for example 1920 by 1080), keeping the words near the centre. On a phone the picture is shown whole over a soft blurred copy of itself, so nothing is cut off. Leave empty to show the title and message below on a plain, decorated screen.
+   */
+  splashImage?: (number | null) | Media;
+  /**
+   * Between 3 and 10. Five is a good length.
+   */
+  splashSeconds?: number | null;
   popupTitle?: string | null;
   popupMessage?: string | null;
+  /**
+   * Switch on to show only the greeting in the hero for the day (the normal slides come back by themselves when the day ends). Leave off to keep the normal slides after the greeting.
+   */
+  greetingOnly?: boolean | null;
   /**
    * One short line at the bottom of every page during the day.
    */
@@ -4024,8 +4036,11 @@ export interface SpecialDaysSelect<T extends boolean = true> {
   linkUrl?: T;
   newsPost?: T;
   popupEnabled?: T;
+  splashImage?: T;
+  splashSeconds?: T;
   popupTitle?: T;
   popupMessage?: T;
+  greetingOnly?: T;
   footerLine?: T;
   updatedAt?: T;
   createdAt?: T;
