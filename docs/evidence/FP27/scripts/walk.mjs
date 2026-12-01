@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const { ORIGIN, PASSWORD, PDB, OUT, SHOTS, SITE_LOG, SITE_ORIGIN } = process.env
+const ready = (p) => p.locator('form.portal-article-form[data-ready=true]').waitFor()
 const results = []
 const rec = (id, ok, note) => { results.push({ id, ok, note }); console.log(`${ok ? 'PASS' : 'FAIL'} ${id}: ${note}`) }
 const sql = (q) => execFileSync('psql', [PDB, '-tAc', q]).toString().trim()
@@ -58,6 +59,7 @@ async function fillArticle(p, { title, summary, body, language = 'en', keywords 
 }
 async function writeAndSubmit(p, a) {
   await p.goto(ORIGIN + '/portal/articles/new')
+await ready(p)
   await fillArticle(p, a)
   await p.getByTestId('submit-article').click()
   await p.waitForURL('**/portal/articles?sent=1', { timeout: 60000 })
@@ -97,6 +99,7 @@ rec('a finished article is sent for review and the list says so', (await A.getBy
 await shot(A, 'author-sent')
 rec('the Physics reviewer was told one article is waiting; nobody else was', sql(`select count(*) from identity.notification n join identity."user" u on u.id=n."userId" where n.kind='article-waiting' and u.email='demo.head.physics@example.invalid'`) === '1' && sql(`select count(*) from identity.notification where kind='article-waiting'`) === '1', 'notice rows')
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 rec('a submitted article is locked and can be taken back', (await A.getByTestId('locked-note').count()) === 1 && (await A.getByTestId('save-draft').count()) === 0 && (await A.getByTestId('withdraw').count()) === 1, 'locked page')
 await shot(A, 'author-locked')
 await A.getByTestId('withdraw').click()
@@ -135,6 +138,7 @@ rec('returned with a note: nothing public, nothing queued for the site', sql(`se
 await A.goto(ORIGIN + '/portal/articles')
 rec('the author sees "Returned with a note" and reads it', (await A.getByTestId('article-state').first().innerText()) === 'Returned with a note', 'state')
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 rec('the note is shown on the article page', (await A.getByTestId('review-note').innerText()).includes('Please add a source'), 'note')
 await shot(A, 'author-returned')
 await A.locator('textarea[name=body]').fill(BODY1 + '\n\nSource: a sample field survey, 2026.')
@@ -156,6 +160,7 @@ rec('the author has a notice that it was approved', sql(`select count(*) from id
 
 // ---- editing a published article does not change what is public
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 rec('the page says a public version exists', (await A.getByTestId('published-note').count()) === 1, 'note')
 await A.locator('input[name=title]').fill('Soil and water in Swat, second edition')
 await A.getByTestId('save-draft').click()
@@ -165,6 +170,7 @@ rec('saving an edit keeps the public copy as approved', sql(`select title from i
 // ---- take it down
 freshen()
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 await A.getByTestId('unpublish').click()
 await A.getByTestId('confirm-box').waitFor()
 await shot(A, 'author-unpublish-confirm')

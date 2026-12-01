@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const { ORIGIN, PASSWORD, PDB, OUT, SHOTS, SITE_LOG } = process.env
+const ready = (p) => p.locator('form.portal-article-form[data-ready=true]').waitFor()
 const results = []
 const rec = (id, ok, note) => { results.push({ id, ok, note }); console.log(`${ok ? 'PASS' : 'FAIL'} ${id}: ${note}`) }
 const sql = (q) => execFileSync('psql', [PDB, '-tAc', q]).toString().trim()
@@ -68,6 +69,7 @@ const au = await person('203.0.113.191', 'author')
 const A = au.p
 await enrol(A, 'demo.faculty.physics@example.invalid')
 await A.goto(ORIGIN + '/portal/articles/new')
+await ready(A)
 rec('a new article shows a checklist with four things missing and Send for review off', (await A.getByTestId('checklist-status').innerText()).includes('4 things') && (await A.getByTestId('submit-article').isDisabled()), await A.getByTestId('checklist-status').innerText())
 await shot(A, 'editor-empty')
 await A.locator('input[name=title]').fill('Soil and water in Swat')
@@ -143,6 +145,7 @@ rec('typing during a manual save is not lost, and no save collides with another'
 const A2 = await au.ctx.newPage()
 A2.setDefaultNavigationTimeout(120000)
 await A2.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A2)
 await A2.locator('input[name=title]').fill('Changed in the other window')
 await waitSaved(A2)
 await A.locator('textarea[name=summary]').fill('Typed in the first window after the other one saved.')
@@ -154,6 +157,7 @@ await A2.close()
 // ---- an article sent through and approved: the block tree reaches the site
 const MARK = '## Why soil matters\n\nSoil holds **water** and *life*. Read the [report](https://example.org/report).\n\n- terraces\n- springs\n\n1. measure\n2. record\n\n> Water is the valley\'s memory.\n\n' + 'Sample sentence about the valley and its rivers, long enough for the checklist. '.repeat(4)
 await A.goto(ORIGIN + '/portal/articles/new')
+await ready(A)
 await A.locator('input[name=title]').fill('Why soil matters')
 await A.locator('textarea[name=summary]').fill('A sample summary about soil.')
 await A.getByLabel('Topic').selectOption('research')
@@ -182,6 +186,7 @@ rec('the submission was kept as a version', sql(`select count(*) from identity.a
 
 // ---- Urdu
 await A.goto(ORIGIN + '/portal/articles/new')
+await ready(A)
 await A.getByLabel('Language').selectOption('ur')
 await A.locator('input[name=title]').fill('سوات کی مٹی')
 await body(A).fill('## وادی\n\nمٹی اور **پانی** کے بارے میں نمونہ متن۔')
@@ -194,6 +199,7 @@ rec('and the text box is right to left too', (await body(A).getAttribute('dir'))
 // ---- phone width
 await A.setViewportSize({ width: 390, height: 844 })
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 await A.reload()
 await body(A).fill('## ' + 'x'.repeat(150) + '\n\n' + '[' + 'link' + '](https://example.org/' + 'z'.repeat(200) + ')\n\n' + 'y'.repeat(120) + ' ' + MARK)
 await A.getByTestId('tab-write').click()

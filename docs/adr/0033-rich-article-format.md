@@ -10,3 +10,10 @@
 - Reversal trigger: a parser bug that lets markup through; or the owner wants images (a new decision with the lead).
 - Owner: the owner (Rizwan). Review date: 2026-12-14.
 - Prediction: FP28-a to FP28-c in `docs/predictions.md`.
+
+## Addendum 2026-12-01: review tools (slice b)
+- **Comparison.** A pure function (`portal/articles/diff.ts`) compares two versions: blocks first, then words inside an edited block. It works on plain text from the block tree, never on markup, and has size caps (400 blocks, 1,000 words per word comparison, 24 blocks per changed gap) so a long or hostile article cannot make the server spend long; past a cap the block shows as removed and added. The reviewer sees the comparison with the public copy and with the version sent before (both only when they differ).
+- **Comments.** A request for changes may carry up to 10 comments, each `{block, text}` with text 1 to 300 characters. The store checks inside the decision transaction that every `block` exists in the text being decided; one that does not refuses the whole decision. Stored in `article_review.comments` (append-only with the row, migration 0023). Approving carries none. The author sees each under its block, on the version that was reviewed (kept as sent), not on the draft they are editing.
+- **History.** The author (and nobody else) reads every version sent, every decision with its comment count, and the comparison of a version with the one before it or of the current draft with the last one sent. Not built: restoring an old version into the editor, comments before a draft is sent, replies.
+- Three-in, two-out (rule 9): no dependency. It removes the reviewer's need to read two tabs side by side and the author's need to guess which paragraph a note means.
+- Prediction: FP28-d to FP28-f in `docs/predictions.md`.
