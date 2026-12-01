@@ -16,6 +16,7 @@ import { site } from '@/site/content/site'
 import Footer from '@/site/components/Footer'
 import Header from '@/site/components/Header'
 import { I18nProvider, T } from '@/site/components/I18n'
+import CampusStatus from '@/site/components/CampusStatus'
 import EmergencyBanner from '@/site/components/EmergencyBanner'
 import OccasionMute from '@/site/components/OccasionMute'
 import OccasionPopup from '@/site/components/OccasionPopup'
@@ -63,6 +64,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             <T k="Skip to content" />
           </a>
           <EmergencyBanner />
+          <CampusStatus />
           <div className="site-head">
             <TopBar />
             <OccasionRibbon />
