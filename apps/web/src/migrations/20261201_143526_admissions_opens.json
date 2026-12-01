@@ -14352,6 +14352,19 @@
           "notNull": false,
           "default": false
         },
+        "splash_image_id": {
+          "name": "splash_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "splash_seconds": {
+          "name": "splash_seconds",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 5
+        },
         "popup_title": {
           "name": "popup_title",
           "type": "varchar",
@@ -14363,6 +14376,13 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
+        },
+        "greeting_only": {
+          "name": "greeting_only",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "footer_line": {
           "name": "footer_line",
@@ -14429,6 +14449,21 @@
           "columns": [
             {
               "expression": "news_post_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "special_days_splash_image_idx": {
+          "name": "special_days_splash_image_idx",
+          "columns": [
+            {
+              "expression": "splash_image_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -14518,6 +14553,19 @@
           "tableTo": "posts",
           "columnsFrom": [
             "news_post_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "special_days_splash_image_id_media_id_fk": {
+          "name": "special_days_splash_image_id_media_id_fk",
+          "tableFrom": "special_days",
+          "tableTo": "media",
+          "columnsFrom": [
+            "splash_image_id"
           ],
           "columnsTo": [
             "id"
@@ -14678,6 +14726,19 @@
           "notNull": false,
           "default": false
         },
+        "version_splash_image_id": {
+          "name": "version_splash_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_splash_seconds": {
+          "name": "version_splash_seconds",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 5
+        },
         "version_popup_title": {
           "name": "version_popup_title",
           "type": "varchar",
@@ -14689,6 +14750,13 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
+        },
+        "version_greeting_only": {
+          "name": "version_greeting_only",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "version_footer_line": {
           "name": "version_footer_line",
@@ -14801,6 +14869,21 @@
           "columns": [
             {
               "expression": "version_news_post_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_splash_image_idx": {
+          "name": "_special_days_v_version_version_splash_image_idx",
+          "columns": [
+            {
+              "expression": "version_splash_image_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -14978,6 +15061,19 @@
           "tableTo": "posts",
           "columnsFrom": [
             "version_news_post_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_special_days_v_version_splash_image_id_media_id_fk": {
+          "name": "_special_days_v_version_splash_image_id_media_id_fk",
+          "tableFrom": "_special_days_v",
+          "tableTo": "media",
+          "columnsFrom": [
+            "version_splash_image_id"
           ],
           "columnsTo": [
             "id"
@@ -49687,6 +49783,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "7015ad24-2ec1-47b3-94aa-6816aaf1a8e2",
+  "id": "3dbe2c32-e542-470a-be26-b8e60c53651f",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
