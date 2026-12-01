@@ -155,8 +155,8 @@ test.describe('bad input never breaks the server', () => {
       expect(r.status, p).toBeLessThan(500)
     }
   })
-  test('a NUL byte in an address or a query string is a 400, on the site and on the API', async () => {
-    for (const p of ['/notices/%00', '/search?q=%00', '/api/notices?where%5Btitle%5D%5Bequals%5D=%00']) {
+  test('a NUL byte or a broken percent-escape in an address is a 400, on the site and on the API', async () => {
+    for (const p of ['/notices/%00', '/search?q=%00', '/api/notices?where%5Btitle%5D%5Bequals%5D=%00', '/about/%', '/news/%E0%A4%A']) {
       const r = await pub(p)
       expect(r.status, p).toBe(400)
     }

@@ -141,8 +141,9 @@ test.describe('every public page', () => {
     expect(res?.status()).toBe(404)
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.getByRole('link', { name: /home/i }).first()).toBeVisible()
-    const robots = await page.locator('meta[name="robots"]').getAttribute('content')
-    expect(robots ?? '').toMatch(/noindex/)
+    const robots = await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((e) => e.getAttribute('content') ?? ''))
+    expect(robots.join(' ')).toMatch(/noindex/)
+    expect(robots.join(' ')).not.toMatch(/(^|[\s,])index(?![a-z])/)
   })
 
   test('robots.txt and the sitemaps are served and well formed', async () => {

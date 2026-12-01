@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test'
 
 import { BASE, fx, pub, rest, signIn, tokenFor, uniq, within } from './support'
 
-type Seen = { page: number; list: boolean; feed: boolean; sitemap: boolean; search: boolean }
+type Seen = { page: number; list: boolean; feed: boolean; sitemap: boolean; search: boolean; home: boolean }
 
 test.describe.configure({ mode: 'serial' })
 
@@ -22,12 +22,13 @@ test.describe('a notice from draft to public to gone', () => {
   /** What a visitor with no login can see right now. */
   async function seen(): Promise<Seen> {
     const path = slug ? `/notices/${encodeURIComponent(slug)}` : '/notices/not-yet-a-slug'
-    const [one, list, feed, map, search] = await Promise.all([
+    const [one, list, feed, map, search, home] = await Promise.all([
       pub(path),
       pub('/notices'),
       pub('/notices/feed.xml'),
       pub('/content-sitemap.xml'),
       pub(`/search?q=${encodeURIComponent(word)}`),
+      pub('/'),
     ])
     return {
       page: one.status,
@@ -36,10 +37,14 @@ test.describe('a notice from draft to public to gone', () => {
       sitemap: !!slug && map.text.includes(encodeURIComponent(slug)),
       // The search page echoes the query, so look for a result link, not the words.
       search: !!slug && search.text.includes(`/notices/${encodeURIComponent(slug)}`),
+      // The home page is cached as a whole page; it must not keep linking to a notice that has gone.
+      home: !!slug && home.text.includes(`/notices/${encodeURIComponent(slug)}`),
     }
   }
-  const nowhere: Seen = { page: 404, list: false, feed: false, sitemap: false, search: false }
+  const nowhere: Seen = { page: 404, list: false, feed: false, sitemap: false, search: false, home: false }
 
+  // Opening the address while it is still a draft puts a 404 in the page cache. Publishing must replace it
+  // (journey finding F-3): the page, not only the lists, has to be refreshed.
   test('the editor writes a notice; nobody else can see it yet', async ({ page }) => {
     adminToken = await tokenFor(fx.admin)
     await signIn(page, fx.editor)
@@ -92,7 +97,7 @@ test.describe('a notice from draft to public to gone', () => {
         slug = (await rest('GET', `notices/${id}?depth=0`, { token: adminToken })).json.slug ?? ''
       }
       return seen()
-    }).toEqual({ page: 200, list: true, feed: true, sitemap: true, search: true })
+    }).toMatchObject({ page: 200, list: true, feed: true, sitemap: true, search: true })
     test.info().annotations.push({ type: 'public-refresh-ms', description: String(Date.now() - t0) })
   })
 
