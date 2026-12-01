@@ -1,3 +1,5 @@
+# 3az: also runs tests/e2e/journeys (draft to public to gone, public crawl, API contract, security) and
+# role-workflow, which was written but never listed here.
 # Runs the real-browser admin tests (editor, approver and every other role) against a production
 # build and a throwaway database. Added in P3 slice 3o after a browser pass found bugs (a blank
 # create page, drafts visible across offices) that no integration test could see.
@@ -67,7 +69,7 @@ jobs:
           CI: 'true'
         run: >
           pnpm exec cross-env NODE_OPTIONS="--no-deprecation --import=tsx/esm"
-          playwright test tests/e2e/editor-flows.e2e.spec.ts tests/e2e/role-views.e2e.spec.ts tests/e2e/urdu-admin.e2e.spec.ts tests/e2e/topbar.e2e.spec.ts tests/e2e/not-found.e2e.spec.ts tests/e2e/profile-pages.e2e.spec.ts tests/e2e/alumni.e2e.spec.ts
+          playwright test tests/e2e/editor-flows.e2e.spec.ts tests/e2e/role-views.e2e.spec.ts tests/e2e/urdu-admin.e2e.spec.ts tests/e2e/topbar.e2e.spec.ts tests/e2e/not-found.e2e.spec.ts tests/e2e/profile-pages.e2e.spec.ts tests/e2e/alumni.e2e.spec.ts tests/e2e/role-workflow.e2e.spec.ts tests/e2e/journeys
           --config=playwright.config.ts --project=chromium --reporter=list
       - name: Site log on failure
         if: failure()
