@@ -1479,3 +1479,6 @@ Branch `fp/portal-bridge`. Brief `docs/briefs/fp20-portal-public-bridge.md`, ADR
 Merged to main, CI green, fast-forward: #210 (shorter heroes, full programme names), #213 (the same sections on every department and programme page), #211 (faculty articles, FP-27; portal lane only, no content-schema change). Main had only docs conflicts, kept both sides. The portal's own database (identity tables, including the new `article` tables) is not on the production database yet, so #211 changes nothing live until the portal is switched on and `identity:migrate` is run there. Still open as drafts: #209 and #212 (admin redesign parts 1 to 3): they change how the admin looks and need the owner's look first.
 
 Later the same day (owner asked for the rest): #209 and #212 (admin redesign parts 1 to 3) merged to main after CI (ci and admin-e2e green), main brought in first with no conflicts. Not seen in a browser by the lead before merging; the owner asked to see it live. No open pull requests remain.
+
+## Launch checklist (2026-12-01, agent 4, branch `docs/launch-checklist`)
+Wrote `docs/handoff/launch-checklist.md`: what is still open before launch, split into the owner's content and decisions (including the six `TODO(content)` markers in the code), the lead's and CMS agent's code items, and what was never tested. Docs only; nothing run.
