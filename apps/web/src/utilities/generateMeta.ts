@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import type { Media, Page, Post, Config } from '../payload-types'
 
+import { site } from '../site/content/site'
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
 
@@ -26,9 +27,9 @@ export const generateMeta = async (args: {
 
   const ogImage = getImageURL(doc?.meta?.image)
 
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+  // the layout adds " | University of Swat" to a plain title; without a title the page is simply the site name
+  const pageTitle = doc?.meta?.title?.trim() || null
+  const title = pageTitle ? `${pageTitle} | ${site.name}` : site.name
 
   return {
     description: doc?.meta?.description,
@@ -44,6 +45,6 @@ export const generateMeta = async (args: {
       title,
       url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
     }),
-    title,
+    title: pageTitle ? pageTitle : { absolute: site.name },
   }
 }
