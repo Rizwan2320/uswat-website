@@ -256,3 +256,7 @@ button { font: inherit; }
   display: inline-block; margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; vertical-align: middle;
   background: var(--gold); color: var(--forest); font: 700 .65rem/1.6 var(--stack-sans); letter-spacing: .08em; text-transform: uppercase;
 }
+
+/* A Quiet or solemn special day (governance/specialDays.ts): no festive colour. Photographs in the page content are
+   softened; the crest, icons and text are left alone. The server sets the attribute; OccasionMute removes it at the end. */
+body[data-occasion='quiet'] main img { filter: saturate(0.3) brightness(0.94); }

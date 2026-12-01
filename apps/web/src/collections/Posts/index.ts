@@ -22,6 +22,7 @@ import { Banner } from '../../blocks/Banner/config'
 import { Code } from '../../blocks/Code/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { departmentLinkField, fillAcademicLinks, programmeLinkField } from '../academics/links'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
 
@@ -146,18 +147,10 @@ export const Posts: CollectionConfig<'posts'> = withGovernance(
           },
           {
             fields: [
-              {
-                name: 'department',
-                label: 'Department',
-                type: 'relationship',
-                relationTo: 'departments',
-                index: true,
-                admin: {
-                  position: 'sidebar',
-                  description:
-                    'Set this when the news belongs to one department, so it shows on that department’s page. Leave empty for university-wide news.',
-                },
-              },
+              departmentLinkField(
+                'Set this when the news belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide news.',
+              ),
+              programmeLinkField,
               legacyUrlField,
               {
                 name: 'relatedPosts',
@@ -297,6 +290,7 @@ export const Posts: CollectionConfig<'posts'> = withGovernance(
       plainSlugField(),
     ],
     hooks: {
+      beforeValidate: [fillAcademicLinks],
       afterChange: [revalidatePost],
       afterRead: [populateAuthors],
       afterDelete: [revalidateDelete],
@@ -326,6 +320,7 @@ export const Posts: CollectionConfig<'posts'> = withGovernance(
     'excerpt',
     'attachments',
     'department',
+    'programme',
     'legacyUrl',
   ],
 )

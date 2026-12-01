@@ -1,36 +1,72 @@
+// Who you are and what that means, at the top of every admin screen (slices 3ai, 3aw).
+// An icon, a bold line and one plain sentence on white, with a gold edge. Wraps cleanly on a phone.
 .role-banner {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  align-items: baseline;
-  padding: 0.5rem var(--gutter-h, 1.5rem);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: #1b3a2a;
-  background: #e8f1ec;
-  border-bottom: 1px solid #b9d3c4;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.8rem var(--gutter-h, 1.5rem);
+  background: #fff;
+  border-bottom: 1px solid var(--adm-line);
+  border-inline-start: 4px solid var(--adm-gold);
+  color: var(--adm-navy);
+  font-size: 0.9rem;
+  line-height: 1.45;
 
-  &__title {
+  &__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--adm-gold-wash);
+    color: var(--adm-navy);
+  }
+
+  &__text {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+    max-width: 100ch;
+  }
+
+  // The words a screen reader gets: the whole sentence. The eye gets the place and the role below.
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+  }
+
+  // The office, department or programme: the first thing read.
+  &__place {
+    font-family: var(--admin-serif);
+    font-size: 1.25rem;
     font-weight: 700;
+    line-height: 1.2;
   }
 
-  &--admin {
-    background: #e7eefb;
-    border-bottom-color: #b6c7ea;
-    color: #1a2f5c;
+  // The role as a small navy pill (ivory on navy 14:1).
+  &__role {
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: var(--adm-navy);
+    color: var(--adm-ivory);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
   }
 
-  &--coordinator,
-  &--editor,
-  &--contributor {
-    background: #fbf3df;
-    border-bottom-color: #e6d29b;
-    color: #4a3a0b;
-  }
-
-  &--auditor {
-    background: #eeeeee;
-    border-bottom-color: #cccccc;
-    color: #333333;
+  &__detail {
+    color: color-mix(in srgb, var(--adm-navy) 80%, var(--adm-ivory));
   }
 }

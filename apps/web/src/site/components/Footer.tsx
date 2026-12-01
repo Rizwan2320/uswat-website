@@ -1,4 +1,5 @@
-import { getFooter, getSite } from '../lib/content'
+import { getFooter, getSite, getSpecialTreatment } from '../lib/content'
+import BannerExpiry from './BannerExpiry'
 import { T } from './I18n'
 import { FacebookIcon, LinkedinIcon, MailIcon, PhoneIcon, PinIcon, TiktokIcon, YoutubeIcon } from './icons'
 import { Crest } from './Logo'
@@ -14,6 +15,7 @@ const social = { facebook: FacebookIcon, youtube: YoutubeIcon, linkedin: Linkedi
 export default async function Footer() {
   const site = await getSite()
   const f = await getFooter()
+  const { footer: occasion } = await getSpecialTreatment()
   const year = new Intl.DateTimeFormat('en-US', { year: 'numeric', timeZone: 'Asia/Karachi' }).format(new Date())
   return (
     <footer className={styles.footer}>
@@ -85,6 +87,11 @@ export default async function Footer() {
       </div>
 
       <div className={styles.rule} aria-hidden="true" />
+      {occasion ? (
+        <BannerExpiry until={new Date(occasion.until).toISOString()}>
+          <p className={`container ${styles.occasion}`}>{occasion.text}</p>
+        </BannerExpiry>
+      ) : null}
       <div className={`container ${styles.bottom}`}>
         <p>© {year} {site.name}. All rights reserved.</p>
         {/* TODO(route): Privacy and Terms pages do not exist yet; they are plain text until they do. */}

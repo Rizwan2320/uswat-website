@@ -9,7 +9,7 @@ import { pictures, scienceFaq } from './core'
    Forensic Science merged in December 2022), the vision and mission, the programmes listed, and 21 named staff with their titles.
    EVERYTHING ELSE (highlights, laboratories, research areas, careers, student life, questions and the study plans) is illustrative text for the template
    that nobody in the department has checked: `status: 'draft'`. Replace it, then set `reviewed`.
-   BS Forensic Sciences is listed on the page but has no programme page in the old site's address list, so it is not built here. */
+   BS Forensic Sciences is listed on the page but has no programme page in the old site's address list; its page (illustrative, draft) is in `../programmes-named-in-text.ts`. */
 
 const PAGE = 'https://uswat.edu.pk/department-of-biotechnology-genetics-forensic-and-microbiology/'
 export const SLUG = 'biotechnology-genetics-forensic-and-microbiology'
@@ -28,7 +28,7 @@ export const biotechnology: DepartmentProfile = {
   banner: officeBanner(SLUG, 'Department of Biotechnology, Genetics, Forensic and Microbiology. University of Swat.'),
   tile: officeHero(SLUG, 'Illustration for the Department of Biotechnology, Genetics, Forensic and Microbiology'),
   levelText: 'BS',
-  programmesLede: 'The department’s page lists BS degrees in Biotechnology, Microbiology, Genetics and Forensic Sciences, MPhil in Biotechnology and Microbiology, and PhD in both; the three BS programmes with pages are shown here.',
+  programmesLede: 'The department’s page lists BS degrees in Biotechnology, Microbiology, Genetics and Forensic Sciences, MPhil in Biotechnology and Microbiology, and PhD in both; the four BS programmes are shown here.',
   about: [
     'The 21st century is called an era of biotechnology and applied microbiology. The University of Swat set up the Department of Microbiology in 2011; over time it grew into the Department of Biotechnology, Genetics, Forensic and Microbiology, and the Department of Forensic Science joined it in December 2022.',
     'The department offers research-oriented BS, MPhil and PhD degrees in Biotechnology, Microbiology, Genetics and Forensic Science. Students who meet the admission criteria set by the HEC guidelines are admitted. Its teachers mostly hold doctorates, many with post-doctoral experience from well-regarded institutes.',
@@ -46,7 +46,7 @@ export const biotechnology: DepartmentProfile = {
     { icon: 'users', title: 'A doctorate-led faculty', text: 'The page notes that most teachers hold a doctorate, many with post-doctoral experience.' },
     { icon: 'cap', title: 'MPhil and PhD pathways', text: 'The department lists MPhil and PhD in Biotechnology and in Microbiology.' },
   ],
-  disciplines: [BT, GE, MB],
+  disciplines: [BT, GE, MB, 'bs-forensic-sciences'],
   labs: [
     {
       title: 'Microbiology laboratory',
@@ -108,7 +108,7 @@ export const biotechnology: DepartmentProfile = {
     verifiedAt: '2026-11-06',
     openPoints: [
       'The page lists the programmes twice (BS in four subjects, MPhil and PhD in two). It gives no entry requirement beyond “as per HEC guidelines”, and no seat numbers, fees or intake dates.',
-      'BS Forensic Sciences is listed, but it has no programme page in the old site’s address list, so it appears here in the text only.',
+      'BS Forensic Sciences is listed, but it has no programme page in the old site’s address list; its page here is new and illustrative (draft).',
       'The page calls the unit both a department and a “Centre”. Which faculty it belongs to is not on the page.',
       'Dr. Akhar Rasool is also named on the Department of Zoology page.',
       'The BS programme pages on the old site hold only links to scheme-of-studies files, so the study plans, outcomes and careers on the programme pages are illustrative.',

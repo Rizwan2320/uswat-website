@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { admissions } from '../content/admissions'
 import {
   DEPARTMENTS_PATH,
@@ -9,32 +11,35 @@ import {
 } from '../organisation/shape'
 
 import styles from './Academics.module.css'
+import { DEFAULT_STRIP_PHOTO, departmentHero } from './heroSpec'
 import {
-  BannerHeader,
   Band,
   CoordinatorCards,
   Cta,
   DeptFeed,
   DraftNote,
+  Empty,
   FaqList,
   HeadCard,
   HeadIntroCard,
-  Hero,
+  HeroBanner,
   IconCards,
   IconRows,
   Photo,
   PictureCard,
   Prose,
   SectionNav,
-  Stats,
   TitledCards,
 } from './blocks'
 import { ContactList, Sources } from '../offices/blocks'
 
 import AlumniShowcase from './Alumni'
+import { contactOf } from './cmsContent'
 import { alumniBySlugs, cardOfWork } from './alumni'
 import { art } from './profiles/art'
 import { disciplinesOf } from './profiles'
+import { PG_STATUS_LABEL, POSTGRADUATE, postgraduateOf } from './profiles/postgraduate'
+import { departmentNav } from './sectionSet'
 import type { DepartmentFeed } from './feed'
 import type { DepartmentProfile } from './types'
 
@@ -73,57 +78,60 @@ export default function RichDepartmentPage({
   const alumni = profile.alumniCards?.length
     ? profile.alumniCards
     : alumniBySlugs(profile.alumni ?? []).map(cardOfWork)
+  const postgraduate = postgraduateOf(profile.slug)
+  // degrees that have a programme page of their own are shown under Programmes, so this section points there instead of repeating them
+  const postgraduateLinked = (POSTGRADUATE[profile.slug] ?? []).filter((i) => i.programme)
   const ref = profile.reference
+  // phones and e-mails from the CMS record first, the profile's sourced ones as the fallback
+  const contact = contactOf(doc, ref)
+  const hasContact = Boolean(contact.phones.length || contact.emails.length)
 
   const stats = [
     { value: programmes.length, label: 'degree programmes' },
-    { value: profile.durationText ?? '4 years', label: profile.durationNote ?? 'eight semesters each' },
+    {
+      value: profile.durationText ?? '4 years',
+      label: profile.durationNote ?? 'eight semesters each',
+    },
     { value: profile.labs.length, label: 'laboratories' },
     { value: profile.research.length, label: 'research areas' },
   ]
-  const nav = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'programmes', label: 'Programmes' },
-    { id: 'labs', label: 'Laboratories' },
-    { id: 'research', label: 'Research' },
-    { id: 'careers', label: 'Careers' },
-    { id: 'student-life', label: 'Student life' },
-    { id: 'people', label: 'Faculty' },
-    ...(alumni.length ? [{ id: 'alumni', label: 'Alumni' }] : []),
-    { id: 'news', label: 'News and notices' },
-    { id: 'faq', label: 'Questions' },
-    ...(ref ? [{ id: 'contact', label: 'Contact' }, { id: 'sources', label: 'Sources' }] : []),
-  ]
+  const newsBand = (
+    <Band
+      id="news"
+      tint
+      kicker="Latest"
+      title="News, events and notices"
+      lede={`Announcements from ${profile.shortName}. Items tagged "${profile.shortName}" in the CMS appear here.`}
+    >
+      <DeptFeed feed={feed} />
+    </Band>
+  )
+  // the same sections on every department page (sectionSet.ts); Sources only where the profile has a source reference
+  const nav = departmentNav(Boolean(ref))
   return (
     <div className={styles.root}>
-      <BannerHeader
-        banner={profile.banner}
+      <HeroBanner
+        hero={departmentHero(profile)}
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Academics', href: '/academics' },
           { label: 'Departments', href: DEPARTMENTS_PATH },
           { label: profile.shortName },
         ]}
-        hideCrumbs
-        photos={profile.heroPhotos}
-      />
-      <Hero
-        art={profile.hero}
-        photo={profile.campusPhoto}
-        badge={profile.shortName}
         lead={profile.intro}
-        facts={[
-          ['Programmes', String(programmes.length)],
-          ['Level', profile.levelText ?? 'BS'],
-          ['Duration', profile.durationText ?? '4 years'],
-        ]}
         actions={[
           { label: 'Explore programmes', href: '#programmes' },
           { label: 'News and notices', href: '#news', ghost: true },
         ]}
+        stats={stats.map((st, i) => ({
+          ...st,
+          icon: (['cap', 'book', 'flask', 'search'] as const)[i % 4],
+        }))}
+        campus={profile.campusPhoto ?? DEFAULT_STRIP_PHOTO}
       />
-      <Stats items={stats} />
       <SectionNav items={nav} />
+
+      {newsBand}
 
       <Band id="overview" kicker="About" title={`About ${profile.shortName}`}>
         <div className={styles.split}>
@@ -136,7 +144,12 @@ export default function RichDepartmentPage({
               label={head.roleLabel}
             />
           ) : (
-            <Photo art={profile.tile ?? art('dcst', 'tile', 'Illustration of a computer chip with the letters DCST')} />
+            <Photo
+              art={
+                profile.tile ??
+                art('dcst', 'tile', 'Illustration of a computer chip with the letters DCST')
+              }
+            />
           )}
         </div>
         <div className={styles.vm}>
@@ -171,7 +184,11 @@ export default function RichDepartmentPage({
         {programmeCards.length ? (
           <ul
             className={styles.pics}
-            style={programmeCards.length === 4 ? ({ '--pic-min': '420px' } as React.CSSProperties) : undefined}
+            style={
+              programmeCards.length === 4
+                ? ({ '--pic-min': '420px' } as React.CSSProperties)
+                : undefined
+            }
           >
             {programmeCards.map(({ p, d }) => (
               <PictureCard
@@ -192,27 +209,64 @@ export default function RichDepartmentPage({
       </Band>
 
       <Band
+        id="postgraduate"
+        tint
+        kicker="Beyond the BS"
+        title="Postgraduate study"
+        lede={
+          postgraduate.length
+            ? 'Postgraduate degrees that the department’s page names. The page gives no course list, fee or intake date for them, so none is shown here; the admissions notices announce each intake.'
+            : undefined
+        }
+      >
+        {postgraduate.length ? (
+          <IconCards
+            items={postgraduate.map((i) => ({
+              icon: 'cap' as const,
+              title: i.name,
+              text: `${PG_STATUS_LABEL[i.status]}.${i.note ? ` ${i.note}` : ''}`,
+            }))}
+          />
+        ) : postgraduateLinked.length ? (
+          <Empty>
+            The department’s postgraduate degrees have programme pages of their own. They are listed
+            under Programmes above.
+          </Empty>
+        ) : (
+          <Empty>The department has not added postgraduate degrees to this page yet.</Empty>
+        )}
+      </Band>
+
+      <Band
         id="labs"
         tint
         kicker="Facilities"
         title="Laboratories and studios"
         lede="Every programme includes regular laboratory work."
       >
-        <ul className={styles.pics}>
-          {profile.labs.map((l) => (
-            <PictureCard
-              key={l.title}
-              art={{ ...l.art, alt: '' }}
-              title={l.title}
-              text={l.text}
-              tools={l.tools}
-            />
-          ))}
-        </ul>
+        {profile.labs.length ? (
+          <ul className={styles.pics}>
+            {profile.labs.map((l) => (
+              <PictureCard
+                key={l.title}
+                art={{ ...l.art, alt: '' }}
+                title={l.title}
+                text={l.text}
+                tools={l.tools}
+              />
+            ))}
+          </ul>
+        ) : (
+          <Empty>The department has not listed its laboratories yet.</Empty>
+        )}
       </Band>
 
       <Band id="research" kicker="Research" title="Research areas">
-        <TitledCards items={profile.research} />
+        {profile.research.length ? (
+          <TitledCards items={profile.research} />
+        ) : (
+          <Empty>The department has not listed its research areas yet.</Empty>
+        )}
       </Band>
 
       <Band
@@ -222,11 +276,19 @@ export default function RichDepartmentPage({
         title="Careers"
         lede="Where graduates of the department go to work."
       >
-        <IconRows items={profile.careers} />
+        {profile.careers.length ? (
+          <IconRows items={profile.careers} />
+        ) : (
+          <Empty>The department has not listed careers for its graduates yet.</Empty>
+        )}
       </Band>
 
       <Band id="student-life" kicker="Beyond the classroom" title="Student life">
-        <IconCards items={profile.studentLife} />
+        {profile.studentLife.length ? (
+          <IconCards items={profile.studentLife} />
+        ) : (
+          <Empty>The department has not added student life activities yet.</Empty>
+        )}
       </Band>
 
       <Band
@@ -234,7 +296,10 @@ export default function RichDepartmentPage({
         tint
         kicker="Faculty"
         title={profile.peopleTitle ?? 'Leadership and coordinators'}
-        lede={profile.peopleLede ?? 'Each programme has a coordinator who guides students through the study plan.'}
+        lede={
+          profile.peopleLede ??
+          'Each programme has a coordinator who guides students through the study plan.'
+        }
       >
         {head ? <HeadCard member={head} /> : null}
         {coordinators.length ? (
@@ -258,42 +323,51 @@ export default function RichDepartmentPage({
             />
           </>
         ) : null}
+        {!head && !coordinators.length && !members.length ? (
+          <Empty>
+            The department has not added its faculty to this page yet. The{' '}
+            <Link href="/people">people directory</Link> lists staff of the university.
+          </Empty>
+        ) : null}
       </Band>
 
       <AlumniShowcase
         items={alumni}
         lede={`Theses, projects and papers by graduates of the department's programmes.${alumni.some((a) => a.href) ? ' Select a card to read about the work.' : ''}`}
+        emptyText="The department has not added alumni work yet."
       />
 
-      <Band
-        id="news"
-        tint
-        kicker="Latest"
-        title="News, events and notices"
-        lede={`Announcements from ${profile.shortName}. Items tagged "${profile.shortName}" in the CMS appear here.`}
-      >
-        <DeptFeed feed={feed} />
+      <Band id="faq" kicker="Good to know" title="Questions">
+        {profile.faq.length ? (
+          <FaqList items={profile.faq} />
+        ) : (
+          <Empty>The department has not added answers to common questions yet.</Empty>
+        )}
       </Band>
 
-      <Band id="faq" kicker="Good to know" title="Questions">
-        <FaqList items={profile.faq} />
+      <Band id="contact" tint kicker="Contact" title={`Contact ${profile.shortName}`}>
+        {hasContact ? (
+          <ContactList phones={contact.phones} emails={contact.emails} />
+        ) : (
+          <Empty>
+            The department has not added contact details yet. The{' '}
+            <Link href="/contact/directory">contact directory</Link> lists the university’s offices
+            and numbers.
+          </Empty>
+        )}
       </Band>
 
       {ref ? (
-        <>
-          <Band id="contact" tint kicker="Contact" title={`Contact ${profile.shortName}`}>
-            <ContactList phones={ref.phones} emails={ref.emails} />
-          </Band>
-          <Band id="sources" kicker="Where this comes from" title="Sources">
-            {profile.status === 'draft' ? (
-              <p className={styles.note}>
-                Only the facts listed below come from the university’s own pages. The rest of this page, including the laboratories,
-                research areas, careers and study plans, is illustrative text that the faculty has not yet reviewed.
-              </p>
-            ) : null}
-            <Sources sources={ref.sources} verifiedAt={ref.verifiedAt} openPoints={ref.openPoints} />
-          </Band>
-        </>
+        <Band id="sources" kicker="Where this comes from" title="Sources">
+          {profile.status === 'draft' ? (
+            <p className={styles.note}>
+              Only the facts listed below come from the university’s own pages. The rest of this
+              page, including the laboratories, research areas, careers and study plans, is
+              illustrative text that the faculty has not yet reviewed.
+            </p>
+          ) : null}
+          <Sources sources={ref.sources} verifiedAt={ref.verifiedAt} openPoints={ref.openPoints} />
+        </Band>
       ) : null}
 
       <div className="container">

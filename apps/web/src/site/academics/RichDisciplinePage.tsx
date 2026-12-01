@@ -12,7 +12,6 @@ import styles from './Academics.module.css'
 import AlumniShowcase from './Alumni'
 import { alumniForProgramme, cardOfWork } from './alumni'
 import {
-  BannerHeader,
   Band,
   Chips,
   CoordinatorNote,
@@ -20,16 +19,19 @@ import {
   Curriculum,
   DeptFeed,
   DraftNote,
+  Empty,
   FaqList,
-  Hero,
+  HeroBanner,
   IconCards,
   IconRows,
   Photo,
   Prose,
   SectionNav,
-  Stats,
   TitledCards,
 } from './blocks'
+import { DEFAULT_STRIP_PHOTO, programmeHero } from './heroSpec'
+import { programmeDisplayName } from './programmeName'
+import { PROGRAMME_SECTIONS } from './sectionSet'
 import { coordinatorOf, departmentPath, profileForDepartment } from './profiles'
 import type { DepartmentFeed } from './feed'
 import type { DisciplineProfile } from './types'
@@ -60,7 +62,8 @@ export default function RichDisciplinePage({
   profile: DisciplineProfile
   feed: DepartmentFeed
 }) {
-  const name = str(doc.name) ?? profile.shortName
+  // the full name ("BS Computer Science"), never the abbreviation alone, even when the stored record only has "BS CS"
+  const name = programmeDisplayName(str(doc.name), profile)
   const dept = rel(doc.department)
   const campus = rel(doc.campus)
   const eligibility = str(doc.eligibility) ?? profile.eligibility ?? null
@@ -82,54 +85,56 @@ export default function RichDisciplinePage({
     ...(profile.centre ? ([['Centre', profile.centre]] as [string, string][]) : []),
     ...(campus && str(campus.name) ? ([['Campus', str(campus.name)!]] as [string, string][]) : []),
   ]
-  const nav = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'why', label: 'Why study it' },
-    { id: 'outcomes', label: 'What you learn' },
-    { id: 'curriculum', label: 'Curriculum' },
-    { id: 'tracks', label: 'Tracks' },
-    { id: 'careers', label: 'Careers' },
-    ...(alumni.length ? [{ id: 'alumni', label: 'Alumni' }] : []),
-    { id: 'admission', label: 'Admission' },
-    { id: 'faq', label: 'Questions' },
-    { id: 'news', label: 'News and notices' },
+  const crumbs = [
+    { label: 'Home', href: '/' },
+    { label: 'Academics', href: '/academics' },
+    ...(deptHref
+      ? [
+          {
+            label: (dept && str(dept.name)) || department?.shortName || 'Department',
+            href: deptHref,
+          },
+        ]
+      : dept && str(dept.slug)
+        ? [{ label: str(dept.name) ?? 'Department', href: departmentHref(str(dept.slug)!) }]
+        : [{ label: 'Departments', href: DEPARTMENTS_PATH }]),
+    { label: profile.shortName },
   ]
+  // the same sections on every programme page (sectionSet.ts)
+  const nav = PROGRAMME_SECTIONS
+  const newsBand = (
+    <Band
+      id="news"
+      tint
+      kicker="From the department"
+      title="News, events and notices"
+      lede="Announcements from the department that runs this programme."
+    >
+      <DeptFeed feed={feed} />
+    </Band>
+  )
   return (
     <div className={styles.root}>
-      <BannerHeader
-        banner={profile.banner}
-        crumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Academics', href: '/academics' },
-          ...(deptHref
-            ? [{ label: (dept && str(dept.name)) || department?.shortName || 'Department', href: deptHref }]
-            : dept && str(dept.slug)
-              ? [{ label: str(dept.name) ?? 'Department', href: departmentHref(str(dept.slug)!) }]
-              : [{ label: 'Departments', href: DEPARTMENTS_PATH }]),
-          { label: profile.shortName },
-        ]}
-        hideCrumbs
-        photos={department?.heroPhotos}
-      />
-      <Hero
-        art={profile.hero}
-        badge={profile.badge ?? `BS ${profile.shortName}`}
+      <HeroBanner
+        hero={programmeHero(name, profile.tagline, department)}
+        crumbs={crumbs}
         lead={profile.summary}
         facts={facts}
         actions={[
           { label: 'See the curriculum', href: '#curriculum' },
           { label: 'How to apply', href: '#admission', ghost: true },
         ]}
-      />
-      <Stats
-        items={[
-          { value: profile.years.length, label: 'years' },
-          { value: profile.years.length * 2, label: 'semesters' },
-          { value: courseCount, label: 'courses in the plan' },
-          { value: profile.tracks.length, label: 'elective tracks' },
+        stats={[
+          { value: profile.years.length, label: 'years', icon: 'cap' },
+          { value: profile.years.length * 2, label: 'semesters', icon: 'book' },
+          { value: courseCount, label: 'courses in the plan', icon: 'layers' },
+          { value: profile.tracks.length, label: 'elective tracks', icon: 'spark' },
         ]}
+        campus={department?.campusPhoto ?? DEFAULT_STRIP_PHOTO}
       />
       <SectionNav items={nav} />
+
+      {newsBand}
 
       <Band id="overview" kicker="About the programme" title={`About ${name}`}>
         <div className={styles.split}>
@@ -142,25 +147,33 @@ export default function RichDisciplinePage({
       </Band>
 
       <Band id="why" tint kicker="Why study it" title={`Why ${name}`}>
-        <IconCards items={profile.whyStudy} />
+        {profile.whyStudy.length ? (
+          <IconCards items={profile.whyStudy} />
+        ) : (
+          <Empty>The department has not added reasons to study this programme yet.</Empty>
+        )}
       </Band>
 
       <Band id="outcomes" kicker="Outcomes" title="What you will learn">
-        <div className={styles.split} style={{ alignItems: 'start' }}>
-          <ul className={`${styles.list} ${styles.outcomes}`}>
-            {profile.outcomes.map((o) => (
-              <li key={o}>{o}</li>
-            ))}
-          </ul>
-          <div className={styles.skills} style={{ gridTemplateColumns: '1fr' }}>
-            {profile.skills.map((g) => (
-              <div key={g.group} className={styles.skillGroup}>
-                <h3>{g.group}</h3>
-                <Chips items={g.items} />
-              </div>
-            ))}
+        {!profile.outcomes.length && !profile.skills.length ? (
+          <Empty>The department has not added learning outcomes yet.</Empty>
+        ) : (
+          <div className={styles.split} style={{ alignItems: 'start' }}>
+            <ul className={`${styles.list} ${styles.outcomes}`}>
+              {profile.outcomes.map((o) => (
+                <li key={o}>{o}</li>
+              ))}
+            </ul>
+            <div className={styles.skills} style={{ gridTemplateColumns: '1fr' }}>
+              {profile.skills.map((g) => (
+                <div key={g.group} className={styles.skillGroup}>
+                  <h3>{g.group}</h3>
+                  <Chips items={g.items} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </Band>
 
       <Band
@@ -173,24 +186,39 @@ export default function RichDisciplinePage({
           'The first year is shared with the other programmes of the department. Elective courses are chosen from the tracks below.'
         }
       >
-        <Curriculum years={profile.years} />
-        <p className={styles.note}>
-          Course lists are a plan, not a timetable. The department publishes the approved scheme of
-          studies for each intake.
-        </p>
+        {profile.years.length ? (
+          <>
+            <Curriculum years={profile.years} />
+            <p className={styles.note}>
+              Course lists are a plan, not a timetable. The department publishes the approved scheme
+              of studies for each intake.
+            </p>
+          </>
+        ) : (
+          <Empty>The department has not added the study plan yet.</Empty>
+        )}
       </Band>
 
       <Band id="tracks" kicker="Electives" title="Elective tracks">
-        <TitledCards items={profile.tracks} />
+        {profile.tracks.length ? (
+          <TitledCards items={profile.tracks} />
+        ) : (
+          <Empty>This programme has no elective tracks listed yet.</Empty>
+        )}
       </Band>
 
       <Band id="careers" tint kicker="After graduation" title="Careers and further study">
-        <IconRows items={profile.careers} />
+        {profile.careers.length ? (
+          <IconRows items={profile.careers} />
+        ) : (
+          <Empty>The department has not listed careers for graduates of this programme yet.</Empty>
+        )}
       </Band>
 
       <AlumniShowcase
         items={alumni}
         lede={`Theses, projects and papers by graduates of ${profile.badge ?? `BS ${profile.shortName}`}.${alumni.some((a) => a.href) ? ' Select a card to read about the work.' : ''}`}
+        emptyText="The department has not added alumni work for this programme yet."
       />
 
       <Band id="admission" tint kicker="Admission" title="Eligibility and how to apply">
@@ -206,17 +234,11 @@ export default function RichDisciplinePage({
       </Band>
 
       <Band id="faq" kicker="Good to know" title="Questions">
-        <FaqList items={profile.faq} />
-      </Band>
-
-      <Band
-        id="news"
-        tint
-        kicker="From the department"
-        title="News, events and notices"
-        lede="Announcements from the department that runs this programme."
-      >
-        <DeptFeed feed={feed} />
+        {profile.faq.length ? (
+          <FaqList items={profile.faq} />
+        ) : (
+          <Empty>The department has not added answers to common questions yet.</Empty>
+        )}
       </Band>
 
       <div className="container">

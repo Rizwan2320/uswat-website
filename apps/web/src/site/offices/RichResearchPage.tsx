@@ -1,5 +1,6 @@
 import styles from '../academics/Academics.module.css'
-import { Band, BannerHeader, Cta, Hero, PictureCard, SectionNav, SiteLink, Stats } from '../academics/blocks'
+import { Band, Cta, HeroBanner, PictureCard, SectionNav, SiteLink } from '../academics/blocks'
+import { DEFAULT_STRIP_PHOTO, pageHero } from '../academics/heroSpec'
 import AcademicIcon from '../academics/AcademicIcon'
 import { officeHref } from '../organisation/shape'
 
@@ -21,10 +22,9 @@ export default function RichResearchPage() {
   ]
   return (
     <div className={styles.root}>
-      <BannerHeader banner={RESEARCH.banner} crumbs={[{ label: 'Home', href: '/' }, { label: 'Research' }]} />
-      <Hero
-        art={RESEARCH.hero}
-        badge="Research"
+      <HeroBanner
+        hero={pageHero('Research')}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Research' }]}
         lead={RESEARCH.lead}
         facts={[
           ['Research offices', String(offices.length)],
@@ -34,8 +34,9 @@ export default function RichResearchPage() {
           { label: 'Research offices', href: '#offices' },
           { label: 'Administration', href: ADMINISTRATION_PATH, ghost: true },
         ]}
+        stats={RESEARCH.stats.map((st, i) => ({ ...st, icon: (['flask', 'book', 'search', 'globe'] as const)[i % 4] }))}
+        campus={DEFAULT_STRIP_PHOTO}
       />
-      <Stats items={RESEARCH.stats} />
       <SectionNav items={nav} />
 
       <Band id="offices" kicker="Offices" title="Research offices" lede="The offices that look after research at the university.">

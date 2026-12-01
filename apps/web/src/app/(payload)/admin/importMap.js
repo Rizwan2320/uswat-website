@@ -22,6 +22,7 @@ import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f
 import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { FolderTableCell as FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { FolderField as FolderField_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { default as default_cdf4f91719cd2476a0def2d765521116 } from '@/admin/AccountFor'
 import { default as default_8044617a42a40e490c44558ca91d3456 } from '@/admin/OfficePicker'
 import { UploadFeatureClient as UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
@@ -41,13 +42,16 @@ import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } f
 import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/RowLabel'
 import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/RowLabel'
 import { default as default_51cf3d439d0369f4cb0521b99f973237 } from '@/admin/ColourPicker'
-import { default as default_8e105f2def81ec410fec3c4976a2b7c3 } from '@/admin/RoleBanner'
 import { default as default_234f0394bb53ea743a1ddf5fe7c28c2d } from '@/admin/TopBar'
+import { default as default_8e105f2def81ec410fec3c4976a2b7c3 } from '@/admin/RoleBanner'
 import { default as default_422294b1f9a6acc018ae49097d1b1330 } from '@/admin/Brand/Icon'
 import { default as default_3535ed3c8405cbeda871de2c3064374b } from '@/admin/Brand/Logo'
+import { default as default_9df8db005dc3ad6fa75b30284796d99f } from '@/admin/NavFoot'
 import { default as default_4529283dca8362b5da6f08c8ffdcca47 } from '@/admin/EditorDashboard'
 import { default as default_863eb3608bebacc1a1477f963275ec98 } from '@/admin/OperationsPanel'
 import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
+import { default as default_ab16a64ffb1bfada44fd3b8eece83a7e } from '@/admin/NavBrand'
+import { default as default_af7edaee3ad8f52eb9559283ae21bb16 } from '@/admin/NavHome'
 import { default as default_94f95abf3956457e69d2af2b58116452 } from '@/admin/PageNav'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
@@ -78,6 +82,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BlocksFeatureClient": BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/next/rsc#FolderTableCell": FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/next/rsc#FolderField": FolderField_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@/admin/AccountFor#default": default_cdf4f91719cd2476a0def2d765521116,
   "@/admin/OfficePicker#default": default_8044617a42a40e490c44558ca91d3456,
   "@payloadcms/richtext-lexical/client#UploadFeatureClient": UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BlockquoteFeatureClient": BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
@@ -97,13 +102,16 @@ export const importMap = {
   "@/Header/RowLabel#RowLabel": RowLabel_ec255a65fa6fa8d1faeb09cf35284224,
   "@/Footer/RowLabel#RowLabel": RowLabel_1f6ff6ff633e3695d348f4f3c58f1466,
   "@/admin/ColourPicker#default": default_51cf3d439d0369f4cb0521b99f973237,
-  "@/admin/RoleBanner#default": default_8e105f2def81ec410fec3c4976a2b7c3,
   "@/admin/TopBar#default": default_234f0394bb53ea743a1ddf5fe7c28c2d,
+  "@/admin/RoleBanner#default": default_8e105f2def81ec410fec3c4976a2b7c3,
   "@/admin/Brand/Icon#default": default_422294b1f9a6acc018ae49097d1b1330,
   "@/admin/Brand/Logo#default": default_3535ed3c8405cbeda871de2c3064374b,
+  "@/admin/NavFoot#default": default_9df8db005dc3ad6fa75b30284796d99f,
   "@/admin/EditorDashboard#default": default_4529283dca8362b5da6f08c8ffdcca47,
   "@/admin/OperationsPanel#default": default_863eb3608bebacc1a1477f963275ec98,
   "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
+  "@/admin/NavBrand#default": default_ab16a64ffb1bfada44fd3b8eece83a7e,
+  "@/admin/NavHome#default": default_af7edaee3ad8f52eb9559283ae21bb16,
   "@/admin/PageNav#default": default_94f95abf3956457e69d2af2b58116452,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e

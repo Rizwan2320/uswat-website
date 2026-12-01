@@ -64,8 +64,10 @@ test('Urdu admin (3r): field labels, menu group and collection name are in Urdu,
   expect(labels).toContain('مختصر خلاصہ') // Short summary
   expect(labels).toContain('بنیادی متن') // Main text
   // Payload's side menu. Not `nav, .nav`: the first <nav> on the page is now the Back / Sign out bar (slice 3ap).
-  const nav = await page.locator('aside.nav').first().innerText()
-  expect(nav).toContain('نوٹسز') // Notices
+  // The menu opens the section you are in a moment after load (slice 3aw), so wait for it.
+  const menu = page.locator('aside.nav').first()
+  await expect(menu).toContainText('نوٹسز') // Notices
+  const nav = await menu.innerText()
   expect(nav).toContain('اعلانات') // Announcements
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1300)
   await page.screenshot({ path: '/tmp/p3r-notice-ur.png', fullPage: false })
@@ -77,7 +79,8 @@ test('English admin (3r): the same labels stay English', async ({ page }) => {
   expect(labels).toContain('Short summary')
   expect(labels).toContain('Main text')
   // Payload's side menu. Not `nav, .nav`: the first <nav> on the page is now the Back / Sign out bar (slice 3ap).
-  const nav = await page.locator('aside.nav').first().innerText()
-  expect(nav).toContain('Notices')
+  const menu = page.locator('aside.nav').first()
+  await expect(menu).toContainText('Notices')
+  const nav = await menu.innerText()
   expect(nav).not.toMatch(/[؀-ۿ]/)
 })

@@ -8,6 +8,7 @@ export const it: DisciplineProfile = {
   department: 'dcst',
   status: 'draft',
   shortName: 'IT',
+  name: 'BS Information Technology',
   tagline: 'Networks, servers, the cloud and the information systems that organisations run on.',
   summary:
     'Networks, servers, cloud and security: running the technology that organisations depend on.',

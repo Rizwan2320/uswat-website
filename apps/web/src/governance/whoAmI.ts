@@ -12,9 +12,13 @@ export interface Words {
 }
 
 export interface WhoAmI {
-  /** "You are the Platform Admin" */
+  /** Full sentence, for screen readers: "You are the head of Registrar office". */
   title: Words
-  /** What this person does, and what they do not. */
+  /** The role on its own, shown as a small label: "Head of office". */
+  role: Words
+  /** Where the role applies, shown large: "Registrar office", a department, programmes. Null when nowhere in particular. */
+  place: Words | null
+  /** One short sentence: what this person does, and what they do not. */
   detail: Words
   /** Drives the colour only. */
   kind: 'admin' | 'manager' | 'head' | 'coordinator' | 'editor' | 'contributor' | 'auditor'
@@ -23,6 +27,27 @@ export interface WhoAmI {
 const w = (en: string, ur: string): Words => ({ en, ur })
 
 const list = (names: string[]): string => names.join(', ')
+
+const VOWEL = /[aeiou]/i
+/**
+ * "registrar" -> "Registrar", "dcst" -> "DCST", "hr" -> "HR". Offices are stored as lower-case words; a short
+ * word with no vowel, or of three letters or fewer, is an abbreviation.
+ */
+export function officeLabel(office: string): string {
+  return office
+    .split(/[\s_-]+/)
+    .filter((x) => x !== '')
+    .map((x) =>
+      x.length <= 4 && (x.length <= 3 || !VOWEL.test(x)) ? x.toUpperCase() : x[0]!.toUpperCase() + x.slice(1),
+    )
+    .join(' ')
+}
+
+const officePlace = (offices: string[]): Words | null => {
+  if (offices.length === 0) return null
+  const names = list(offices.map(officeLabel))
+  return w(`${names} office`, `${names} دفتر`)
+}
 
 /**
  * @param programmeNames names of the programmes a coordinator looks after (looked up by the caller;
@@ -39,71 +64,85 @@ export function whoAmI(
     return {
       kind: 'auditor',
       title: w('You are signed in', 'آپ سائن ان ہیں'),
+      role: w('Signed in', 'سائن ان'),
+      place: null,
       detail: w('This account cannot change anything.', 'یہ اکاؤنٹ کچھ نہیں بدل سکتا۔'),
     }
   }
-  const offices = list(actor.offices)
   switch (actor.role) {
     case 'platformAdmin':
       return {
         kind: 'admin',
         title: w('You are the Platform Admin', 'آپ پلیٹ فارم ایڈمن ہیں'),
+        role: w('Platform Admin', 'پلیٹ فارم ایڈمن'),
+        place: w('Whole site', 'پوری سائٹ'),
         detail: w(
-          'You run the whole site. You write and publish the landing page and the other main pages yourself, you create departments, and you create the accounts of heads of department. No one reviews you; every step is kept in the audit log.',
-          'آپ پوری سائٹ چلاتے ہیں۔ ہوم پیج اور دوسرے مرکزی صفحات آپ خود لکھتے اور شائع کرتے ہیں، شعبے بناتے ہیں، اور شعبوں کے سربراہوں کے اکاؤنٹ بناتے ہیں۔ آپ کو کوئی نہیں جانچتا؛ ہر قدم آڈٹ لاگ میں رہتا ہے۔',
+          'Publish the main pages, create departments and heads\' accounts. No one reviews you; every step is logged.',
+          'مرکزی صفحات شائع کریں، شعبے اور سربراہوں کے اکاؤنٹ بنائیں۔ آپ کو کوئی نہیں جانچتا؛ ہر قدم لاگ ہوتا ہے۔',
         ),
       }
     case 'siteManager':
       return {
         kind: 'manager',
         title: w('You are a Site Manager', 'آپ سائٹ مینیجر ہیں'),
+        role: w('Site Manager', 'سائٹ مینیجر'),
+        place: w('Central web office', 'مرکزی ویب دفتر'),
         detail: w(
-          'You review and publish content across the whole site, except items marked High impact. You cannot approve your own work: another approver does.',
-          'آپ پوری سائٹ کا مواد جانچتے اور شائع کرتے ہیں، سوائے "بہت اہم" آئٹمز کے۔ اپنا کام خود منظور نہیں کر سکتے: دوسرا منظوری دہندہ کرتا ہے۔',
+          'Review and publish content across the site, except High impact items. Another approver approves your own work.',
+          'پوری سائٹ کا مواد جانچیں اور شائع کریں، سوائے "بہت اہم" آئٹمز کے۔ آپ کا اپنا کام دوسرا منظوری دہندہ منظور کرتا ہے۔',
         ),
       }
-    case 'approver':
+    case 'approver': {
+      const dep = departmentNames.length > 0
+      const place = dep ? w(list(departmentNames), list(departmentNames)) : officePlace(actor.offices)
       return {
         kind: 'head',
-        title: offices
-          ? w(
-              `You are the head of ${departmentNames.length > 0 ? list(departmentNames) : offices}`,
-              `آپ ${departmentNames.length > 0 ? list(departmentNames) : offices} کے سربراہ ہیں`,
-            )
+        title: place
+          ? w(`You are the head of ${place.en}`, `آپ ${place.ur} کے سربراہ ہیں`)
           : w('You are an Approver', 'آپ منظوری دہندہ ہیں'),
+        role: place
+          ? dep
+            ? w('Head of department', 'شعبے کے سربراہ')
+            : w('Head of office', 'دفتر کے سربراہ')
+          : w('Approver', 'منظوری دہندہ'),
+        place,
         detail: w(
-          'You review what your coordinators and editors send you, and you publish. Your own department page you edit and publish yourself, with no one else reviewing; programme pages are edited by their coordinators and reach you in your tray. You add programmes to your department and create accounts for your coordinators and editors. You cannot change main pages or other offices.',
-          'آپ اپنے کوآرڈینیٹرز اور ایڈیٹرز کا بھیجا ہوا جانچتے اور شائع کرتے ہیں۔ اپنے شعبے کا صفحہ اور اس کے پروگرام کے صفحات آپ خود شائع کرتے ہیں، کسی اور کی جانچ کے بغیر۔ اپنے شعبے میں نئے پروگرام اور اپنے کوآرڈینیٹرز اور ایڈیٹرز کے اکاؤنٹ آپ بناتے ہیں۔ مرکزی صفحات اور دوسرے دفاتر کو آپ نہیں بدل سکتے۔',
+          'Approve and publish what your team sends. Add programmes and create your coordinators\' and editors\' accounts.',
+          'اپنی ٹیم کا بھیجا ہوا منظور اور شائع کریں۔ پروگرام شامل کریں اور اپنے کوآرڈینیٹرز اور ایڈیٹرز کے اکاؤنٹ بنائیں۔',
         ),
       }
+    }
     case 'editor': {
       const n = actor.programmes?.length ?? 0
       if (n > 0) {
-        const names = programmeNames.length > 0 ? list(programmeNames) : `${n}`
+        const names = programmeNames.length > 0 ? list(programmeNames) : null
         return {
           kind: 'coordinator',
-          title: w(
-            programmeNames.length > 0
-              ? `You are the coordinator of ${names}`
-              : `You are a programme coordinator (${n} programme${n === 1 ? '' : 's'})`,
-            programmeNames.length > 0
-              ? `آپ ${names} کے کوآرڈینیٹر ہیں`
-              : `آپ پروگرام کوآرڈینیٹر ہیں (${n})`,
-          ),
+          title: names
+            ? w(`You are the coordinator of ${names}`, `آپ ${names} کے کوآرڈینیٹر ہیں`)
+            : w(
+                `You are a programme coordinator (${n} programme${n === 1 ? '' : 's'})`,
+                `آپ پروگرام کوآرڈینیٹر ہیں (${n})`,
+              ),
+          role: w('Programme coordinator', 'پروگرام کوآرڈینیٹر'),
+          place: names
+            ? w(names, names)
+            : w(`${n} programme${n === 1 ? '' : 's'}`, `${n} پروگرام`),
           detail: w(
-            'You write drafts for your own programme page only and send them to your head of department. When the head approves and verifies it, the Publish button appears here and you publish it.',
-            'آپ صرف اپنے پروگرام کے صفحے کے مسودے لکھتے ہیں اور شعبے کے سربراہ کو بھیجتے ہیں۔ جب سربراہ منظور اور تصدیق کر دے تو شائع کریں کا بٹن یہاں آ جاتا ہے اور آپ شائع کرتے ہیں۔',
+            'Write drafts for your programme page and send them to your head. Publish once your head approves and verifies.',
+            'اپنے پروگرام کے صفحے کے مسودے لکھیں اور سربراہ کو بھیجیں۔ سربراہ کے منظور اور تصدیق کرنے کے بعد آپ شائع کریں۔',
           ),
         }
       }
+      const place = officePlace(actor.offices)
       return {
         kind: 'editor',
-        title: offices
-          ? w(`You are an Editor of ${offices}`, `آپ ${offices} کے ایڈیٹر ہیں`)
-          : w('You are an Editor', 'آپ ایڈیٹر ہیں'),
+        title: place ? w(`You are an Editor of ${place.en}`, `آپ ${place.ur} کے ایڈیٹر ہیں`) : w('You are an Editor', 'آپ ایڈیٹر ہیں'),
+        role: w('Editor', 'ایڈیٹر'),
+        place,
         detail: w(
-          'You write drafts and send them to your head of office for approval. You cannot publish.',
-          'آپ مسودے لکھتے ہیں اور منظوری کے لیے دفتر کے سربراہ کو بھیجتے ہیں۔ آپ شائع نہیں کر سکتے۔',
+          'Write drafts and send them to your head of office for approval. You cannot publish.',
+          'مسودے لکھیں اور منظوری کے لیے دفتر کے سربراہ کو بھیجیں۔ آپ شائع نہیں کر سکتے۔',
         ),
       }
     }
@@ -111,18 +150,22 @@ export function whoAmI(
       return {
         kind: 'contributor',
         title: w('You are a Contributor', 'آپ معاون ہیں'),
+        role: w('Contributor', 'معاون'),
+        place: officePlace(actor.offices),
         detail: w(
-          'You write drafts only. An editor of your office sends them for review.',
-          'آپ صرف مسودے لکھتے ہیں۔ آپ کے دفتر کا ایڈیٹر انہیں جائزے کے لیے بھیجتا ہے۔',
+          'Write drafts only. An editor of your office sends them for review.',
+          'صرف مسودے لکھیں۔ آپ کے دفتر کا ایڈیٹر انہیں جائزے کے لیے بھیجتا ہے۔',
         ),
       }
     default:
       return {
         kind: 'auditor',
         title: w('You are an Auditor', 'آپ آڈیٹر ہیں'),
+        role: w('Auditor', 'آڈیٹر'),
+        place: w('Read only', 'صرف پڑھنے کے لیے'),
         detail: w(
-          'You can read everything, including the audit log, but you cannot change anything.',
-          'آپ آڈٹ لاگ سمیت سب کچھ پڑھ سکتے ہیں، لیکن کچھ بدل نہیں سکتے۔',
+          'Read everything, including the audit log. You cannot change anything.',
+          'آڈٹ لاگ سمیت سب کچھ پڑھیں۔ آپ کچھ بدل نہیں سکتے۔',
         ),
       }
   }

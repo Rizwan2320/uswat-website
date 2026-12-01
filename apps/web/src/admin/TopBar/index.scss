@@ -5,7 +5,7 @@
   gap: 0.75rem;
   padding: 0.375rem var(--gutter-h, 1.5rem);
   background: #ffffff;
-  border-bottom: 1px solid var(--theme-elevation-100, #e5e5e5);
+  border-bottom: 1px solid var(--adm-line);
   font-size: 0.875rem;
 
   &__right {
@@ -33,10 +33,10 @@
     gap: 0.375rem;
     min-height: 2.25rem;
     padding: 0 0.875rem;
-    border: 1px solid #1b3a2a;
+    border: 1px solid var(--adm-navy);
     border-radius: 4px;
     background: #ffffff;
-    color: #1b3a2a;
+    color: var(--adm-navy);
     font: inherit;
     font-weight: 600;
     line-height: 1;
@@ -44,21 +44,175 @@
     cursor: pointer;
 
     &:hover {
-      background: #e8f1ec;
+      background: var(--adm-gold-wash);
     }
 
     &:focus-visible {
-      outline: 2px solid #1b3a2a;
+      outline: 2px solid var(--adm-navy);
       outline-offset: 2px;
     }
   }
 
+  // Sign out is the one filled button: gold with navy text (9.9:1).
   &__out {
-    background: #1b3a2a;
-    color: #ffffff;
+    border-color: var(--adm-gold);
+    background: var(--adm-gold);
+    color: var(--adm-navy);
 
     &:hover {
-      background: #12291d;
+      background: var(--adm-gold-deep);
+      border-color: var(--adm-gold-deep);
     }
+  }
+}
+
+// The signed-in person as a round avatar and their name (slice 3aw), as in the owner's mockup.
+.top-bar {
+  &__who {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 18rem;
+    color: var(--adm-navy);
+  }
+
+  &__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--adm-navy);
+    color: var(--adm-ivory);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // The words "Signed in as" stay for screen readers; the avatar and name say it to the eye.
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+// Logo, and the redesigned Back button (slice 3ay).
+.top-bar {
+  &__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  // The crest and name are in the side menu on a wide screen; the top bar carries them when the menu is a drawer.
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--adm-navy);
+    text-decoration: none;
+
+    @media (min-width: 1025px) {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--adm-navy);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+  }
+
+  &__crest {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+  }
+
+  &__brand-text {
+    display: grid;
+    line-height: 1.15;
+
+    strong {
+      font-family: var(--admin-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    span {
+      font-size: 0.72rem;
+      color: color-mix(in srgb, var(--adm-navy) 80%, white);
+
+      @media (max-width: 640px) {
+        display: none;
+      }
+    }
+  }
+
+  // Back: a pill with a round navy chevron. Hover tints it gold; the chevron points the way the page reads.
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.2rem 1rem 0.2rem 0.3rem;
+    border: 1px solid color-mix(in srgb, var(--adm-navy) 28%, var(--adm-ivory));
+    border-radius: 999px;
+    background: #fff;
+    color: var(--adm-navy);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+
+    &:hover {
+      background: var(--adm-gold-wash);
+      border-color: var(--adm-navy);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--adm-navy);
+      outline-offset: 2px;
+    }
+  }
+
+  &__back-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--adm-navy);
+    color: var(--adm-ivory);
+  }
+}
+[dir='rtl'].top-bar .top-bar__back {
+  padding: 0.2rem 0.3rem 0.2rem 1rem;
+}
+[dir='rtl'].top-bar .top-bar__back-icon svg {
+  transform: scaleX(-1);
+}
+
+// The top bar already shows the crest when the menu is a drawer, so the breadcrumb's own crest (and the slash
+// after it) is left out there.
+@media (max-width: 1024px) {
+  .step-nav__home,
+  .step-nav__home + .step-nav__sep,
+  .step-nav__home + span {
+    display: none;
   }
 }

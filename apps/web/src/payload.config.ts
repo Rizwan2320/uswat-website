@@ -11,6 +11,7 @@ import { AffiliatedColleges } from './collections/AffiliatedColleges'
 import { ArticleTags } from './collections/ArticleTags'
 import { AuditLogs } from './collections/AuditLogs'
 import { Campuses } from './collections/Campuses'
+import { SpecialDays } from './collections/SpecialDays'
 import { Departments } from './collections/Departments'
 import { FacultyGroups } from './collections/FacultyGroups'
 import { Offices } from './collections/Offices'
@@ -53,11 +54,12 @@ const built = buildConfig({
       // The editor dashboard (CMS-09): my drafts, review queue, expiring soon, stale, needs alt.
       // Operations (3v): sweep status and work by office, for admin, site manager and auditor only.
       beforeDashboard: ['@/admin/EditorDashboard', '@/admin/OperationsPanel'],
-      // Your own page: one link at the top of the menu for a head and a coordinator (slice 3as).
-      beforeNavLinks: ['@/admin/PageNav'],
+      // The crest and name (slice 3aw), then your own page: one link at the top of the menu for a head and a coordinator (slice 3as).
+      beforeNavLinks: ['@/admin/NavBrand', '@/admin/NavHome', '@/admin/PageNav'],
+      afterNavLinks: ['@/admin/NavFoot'],
       // "You are...": who you are and what that means, on every screen (slice 3ai).
       // Back and Sign out, always visible (slice 3ap).
-      header: ['@/admin/RoleBanner', '@/admin/TopBar'],
+      header: ['@/admin/TopBar', '@/admin/RoleBanner'],
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -148,6 +150,7 @@ const built = buildConfig({
     ContactDirectory,
     MeritLists,
     Notices,
+    SpecialDays,
     Events,
     Jobs,
     Tenders,

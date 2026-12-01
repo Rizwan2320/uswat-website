@@ -43,30 +43,32 @@ describe('department and discipline profiles', () => {
   it('names pictures that exist and describes the informative ones', () => {
     const all: Art[] = []
     for (const p of departmentProfiles)
-      all.push(p.hero, p.banner, ...p.labs.map((l) => l.art), ...(p.heroPhotos ?? []), ...(p.campusPhoto ? [p.campusPhoto] : []))
+      all.push(p.hero, p.banner, ...p.labs.map((l) => l.art), ...(p.heroBanner ? [p.heroBanner.photo] : []), ...(p.campusPhoto ? [p.campusPhoto] : []))
     for (const d of disciplineProfiles) all.push(d.hero, d.banner, d.tile, d.figure)
     for (const src of arts(all)) expect(existsSync(pub(src)), src).toBe(true)
     for (const d of disciplineProfiles) expect(d.tile.alt.length, d.slug).toBeGreaterThan(10)
   })
 
-  it('gives the DCST hero five rotating photographs, decorative (empty alt), and a campus photograph for the hero card', () => {
+  it('gives the DCST hero one photograph (no slider), decorative, and a campus photograph for the statistics strip', () => {
     const dcst = departmentProfiles.find((p) => p.slug === 'dcst')!
-    expect(dcst.heroPhotos).toHaveLength(5)
-    for (const ph of dcst.heroPhotos ?? []) expect(ph.alt).toBe('')
+    expect(dcst.heroBanner?.photo.alt).toBe('')
     expect(dcst.campusPhoto?.alt.length).toBeGreaterThan(10)
   })
 
-  it('has a plan of two semesters a year (four years, five for the DPT) with no repeated course in a year', () => {
+  it('has a plan of two semesters a year (four years, five for the DPT, and the length of a diploma, master’s or PhD plan) with no repeated course in a year', () => {
+    // 2026-11-29: the one-year Geomatics diploma, the two-year MBA, EMBA and MS and the three-year PhD in Management Sciences.
+    const YEARS: Record<string, number> = { '1 year': 1, '2 years': 2, '3 years': 3, '5 years': 5 }
     for (const d of disciplineProfiles) {
+      const n = YEARS[d.duration ?? ''] ?? 4
       expect(
         d.years.map((y) => y.year),
         d.slug,
-      ).toEqual(d.duration === '5 years' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4])
+      ).toEqual(Array.from({ length: n }, (_, i) => i + 1))
       for (const y of d.years) {
         const names = y.semesters.flatMap((s) => s.courses)
         expect(y.semesters).toHaveLength(2)
         for (const s of y.semesters)
-          expect(s.courses.length, `${d.slug} ${s.name}`).toBeGreaterThanOrEqual(y.year === 5 ? 3 : 4)
+          expect(s.courses.length, `${d.slug} ${s.name}`).toBeGreaterThanOrEqual(n === 4 ? 4 : n === 5 ? 3 : 2) // a thesis semester has two lines, a postgraduate plan is shorter than a BS
         expect(new Set(names).size, `${d.slug} year ${y.year}`).toBe(names.length)
       }
     }
@@ -116,7 +118,9 @@ describe('department and discipline profiles', () => {
     for (const p of departmentProfiles) {
       // A department whose staff come from the university's page (`reference`) may have no head when the page names none (Agricultural Sciences and Forestry).
       const heads = p.team.filter((m) => m.role === 'head')
-      if (p.reference && heads.length === 0) expect(p.team.length, p.slug).toBeGreaterThan(0)
+      // A department the owner asked to be invented (Climate Change and Disaster Management, 2026-11-28) names no staff at all; its page says so.
+      if (p.reference && heads.length === 0 && p.team.length === 0) expect(p.status, p.slug).toBe('draft')
+      else if (p.reference && heads.length === 0) expect(p.team.length, p.slug).toBeGreaterThan(0)
       else {
         expect(heads, p.slug).toHaveLength(1)
         expect(p.team[0]?.role, 'the head comes first').toBe('head')

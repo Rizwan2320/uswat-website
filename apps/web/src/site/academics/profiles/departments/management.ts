@@ -28,7 +28,7 @@ export const management: DepartmentProfile = {
   tile: officeHero(ART, 'Illustration for the Department of Management and Commerce'),
   levelText: 'BBA to PhD',
   programmesLede:
-    'The page lists eleven degrees, from BBA (Hons) and four BS programmes to MBA, EMBA, MS and PhD; the BBA (Hons) is shown here.',
+    'The page lists eleven degrees, from BBA (Hons) and four BS programmes to MBA, EMBA, MS and PhD; each has a page here.',
   about: [
     'The Department of Management and Commerce sets out to steer the societal narrative in the right direction through outstanding teaching, relevant research and advisory support to local industry in the catchment area of District Swat. It aligns the expectations of industry and academia through practice-oriented degree programmes at bachelor’s, master’s and PhD levels.',
     'The BBA, MBA, MS and PhD programmes offer a complete set of expertise in human resource management, entrepreneurship, finance and marketing, with an emphasis on digitization in line with the university’s declaration of 2023 as a digital year. The department strives to create owner-managers and entrepreneurs with value-creation competencies, with internships, industry trips and market-oriented research projects.',
@@ -46,7 +46,7 @@ export const management: DepartmentProfile = {
     { icon: 'rocket', title: 'Entrepreneurs and owner-managers', text: 'The department aims to create people who build and run ventures.' },
     { icon: 'trophy', title: 'Societies and sports', text: 'A vibrant student body, with student-led co-curricular activities.' },
   ],
-  disciplines: [BBA],
+  disciplines: [BBA, 'bs-digital-marketing', 'bs-business-analytics', 'bs-accounting-and-finance', 'bs-islamic-banking-and-finance', 'mba', 'executive-mba', 'ms-management-sciences', 'phd-management-sciences'],
   labs: [
     {
       title: 'Computer and analytics laboratory',

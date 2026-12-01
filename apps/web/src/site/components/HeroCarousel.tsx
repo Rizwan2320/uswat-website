@@ -1,12 +1,14 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 
-import type { HeroContent, HeroSlide } from '../content/hero'
+import type { GreetingSlide, HeroContent, HeroSlide } from '../content/hero'
+import type { SiteImage } from '../content/types'
 import {
   ArrowRightIcon, BadgeIcon, BookIcon, CalendarIcon, CapIcon, DocumentIcon, DoubleChevronLeftIcon,
   DoubleChevronRightIcon, PauseIcon, PeopleIcon, PlayIcon,
 } from './icons'
+import { Backdrop, StarPattern } from './OccasionArt'
 import SafeImage from './SafeImage'
 import SiteLink from './SiteLink'
 import styles from './HeroCarousel.module.css'
@@ -18,11 +20,52 @@ const icons = { cap: CapIcon, document: DocumentIcon, book: BookIcon, calendar: 
    two buttons change together, one slide every 7 s. Autoplay pauses on keyboard focus inside, when the tab is hidden
    and under prefers-reduced-motion; there is a visible pause/play button, previous/next (the small round buttons from
    the mockup), labelled dots, arrow keys and swipe. Inactive slides are aria-hidden and their buttons are inert. */
-export default function HeroCarousel({ content, slides }: { content: HeroContent; slides: HeroSlide[] }) {
-  const count = slides.length
+type Cta = HeroSlide['primary']
+/* One entry of the slider: a normal slide (photo and two buttons) or a greeting for a special day (its own words, an
+   optional photo, at most one button, and a time after which it goes away). */
+type Item = { key: string; image: SiteImage | null; primary?: Cta; secondary?: Cta; greeting?: GreetingSlide }
+
+export default function HeroCarousel({
+  content,
+  slides,
+  greetings = [],
+}: {
+  content: HeroContent
+  slides: HeroSlide[]
+  greetings?: GreetingSlide[]
+}) {
+  const all: Item[] = useMemo(
+    () => [
+      ...greetings.map((g): Item => ({ key: `g${g.id}`, image: g.image, greeting: g })),
+      ...slides.map((s, i): Item => ({ key: s.image.src || `s${i}`, image: s.image, primary: s.primary, secondary: s.secondary })),
+    ],
+    [greetings, slides],
+  )
+  /* A greeting leaves at its end time without a reload. `cut` is null until the browser has looked at the clock, so the
+     first render matches the server (no mismatch); a timer then checks at once and again at the next end time. */
+  const [cut, setCut] = useState<number | null>(null)
+  useEffect(() => {
+    const ends = all.map((i) => i.greeting?.until).filter((u): u is number => typeof u === 'number')
+    if (ends.length === 0) return
+    let timer: ReturnType<typeof setTimeout>
+    const check = () => {
+      const now = Date.now()
+      setCut(now)
+      const later = ends.filter((u) => u > now)
+      if (later.length > 0) timer = setTimeout(check, Math.min(Math.min(...later) - now + 50, 2_000_000_000))
+    }
+    timer = setTimeout(check, 0)
+    return () => clearTimeout(timer)
+  }, [all])
+  const items = useMemo(
+    () => (cut === null ? all : all.filter((i) => !i.greeting || i.greeting.until > cut)),
+    [all, cut],
+  )
+  const count = items.length
   const multi = count > 1
 
-  const [index, setIndex] = useState(0)
+  const [rawIndex, setIndex] = useState(0)
+  const index = count > 0 ? rawIndex % count : 0
   const [playing, setPlaying] = useState(true) // user intent
   const [focusIn, setFocusIn] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -62,6 +105,7 @@ export default function HeroCarousel({ content, slides }: { content: HeroContent
   }
 
   const anyMissing = slides.some((s) => !s.image.src)
+  const greetingItems = items.filter((i) => i.greeting)
 
   return (
     <div
@@ -81,9 +125,9 @@ export default function HeroCarousel({ content, slides }: { content: HeroContent
 
       {/* Photographs fill the far side of the hero, start after the text column and fade into the navy (a long mask). */}
       <div className={styles.photos} aria-live={rotating ? 'off' : 'polite'}>
-        {slides.map((s, i) => (
+        {items.map((s, i) => (
           <div
-            key={s.image.src || i}
+            key={s.key}
             className={styles.photo}
             data-active={i === index ? '' : undefined}
             role="group"
@@ -91,15 +135,21 @@ export default function HeroCarousel({ content, slides }: { content: HeroContent
             aria-label={`${i + 1} of ${count}`}
             aria-hidden={i === index ? undefined : true}
           >
-            <SafeImage
-              src={s.image.src}
-              alt={s.image.alt}
-              fill
-              sizes="(max-width: 899px) 100vw, 62vw"
-              priority={i === 0}
-              className={styles.img}
-              style={s.image.focus ? { objectPosition: s.image.focus } : undefined}
-            />
+            {s.image ? (
+              <SafeImage
+                src={s.image.src}
+                alt={s.image.alt}
+                fill
+                sizes="(max-width: 899px) 100vw, 62vw"
+                priority={i === 0}
+                className={styles.img}
+                style={s.image.focus ? { objectPosition: s.image.focus } : undefined}
+              />
+            ) : (
+              <div className={`${styles.plain} ${s.greeting ? styles[s.greeting.level] : ''}`} aria-hidden="true">
+                {s.greeting && s.greeting.theme && s.greeting.theme !== 'calm' ? <StarPattern /> : null}
+              </div>
+            )}
           </div>
         ))}
         <div className={styles.shade} aria-hidden="true" />
@@ -120,19 +170,35 @@ export default function HeroCarousel({ content, slides }: { content: HeroContent
             ))}
           </h1>
           <p className={styles.sub}>{content.sub}</p>
+          {greetingItems.length > 0 ? (
+            <div className={styles.greetMob}>
+              {items.map((s, i) => (s.greeting ? <GreetingCard key={s.key} g={s.greeting} active={i === index} /> : null))}
+            </div>
+          ) : null}
 
           <div className={styles.ctaStack}>
-            {slides.map((s, i) => {
-              const P = icons[s.primary.icon ?? 'cap']
-              const S = icons[s.secondary.icon ?? 'document']
+            {items.map((s, i) => {
               const active = i === index
+              if (s.greeting) {
+                return (
+                  <div key={s.key} className={styles.ctas} data-active={active ? '' : undefined} inert={!active}>
+                    {s.greeting.cta ? (
+                      <SiteLink className="btn btn--gold" href={s.greeting.cta.href}>
+                        {s.greeting.cta.label} <ArrowRightIcon className="btn-arrow" />
+                      </SiteLink>
+                    ) : null}
+                  </div>
+                )
+              }
+              const P = icons[s.primary!.icon ?? 'cap']
+              const S = icons[s.secondary!.icon ?? 'document']
               return (
-                <div key={s.primary.label} className={styles.ctas} data-active={active ? '' : undefined} inert={!active}>
-                  <SiteLink className="btn btn--gold" href={s.primary.href}>
-                    <P /> {s.primary.label} <ArrowRightIcon className="btn-arrow" />
+                <div key={s.key} className={styles.ctas} data-active={active ? '' : undefined} inert={!active}>
+                  <SiteLink className="btn btn--gold" href={s.primary!.href}>
+                    <P /> {s.primary!.label} <ArrowRightIcon className="btn-arrow" />
                   </SiteLink>
-                  <SiteLink className="btn btn--outline-light" href={s.secondary.href}>
-                    <S /> {s.secondary.label} <ArrowRightIcon className="btn-arrow" />
+                  <SiteLink className="btn btn--outline-light" href={s.secondary!.href}>
+                    <S /> {s.secondary!.label} <ArrowRightIcon className="btn-arrow" />
                   </SiteLink>
                 </div>
               )
@@ -145,9 +211,9 @@ export default function HeroCarousel({ content, slides }: { content: HeroContent
                 <DoubleChevronLeftIcon className="flip" />
               </button>
               <div className={styles.dots}>
-                {slides.map((s, i) => (
+                {items.map((s, i) => (
                   <button
-                    key={s.image.src || i}
+                    key={s.key}
                     type="button"
                     className={styles.dotBtn}
                     aria-label={`Show slide ${i + 1} of ${count}`}
@@ -174,7 +240,24 @@ export default function HeroCarousel({ content, slides }: { content: HeroContent
             </div>
           ) : null}
         </div>
+        {greetingItems.length > 0 ? (
+          <div className={styles.greetDesk}>
+            {items.map((s, i) => (s.greeting ? <GreetingCard key={s.key} g={s.greeting} active={i === index} /> : null))}
+          </div>
+        ) : null}
       </div>
+    </div>
+  )
+}
+
+/* The words of a greeting slide: a headline and a short message. The same card is placed beside the photo on wide screens
+   and under the sub line on narrow ones; only one of the two is displayed (CSS), and inactive ones are hidden. */
+function GreetingCard({ g, active }: { g: GreetingSlide; active: boolean }) {
+  return (
+    <div className={`${styles.greet} ${styles[g.level]}`} data-art={g.theme && g.theme !== 'calm' ? '' : undefined} data-active={active ? '' : undefined} aria-hidden={active ? undefined : true}>
+      <Backdrop theme={g.theme} />
+      <p className={styles.greetHead}>{g.headline}</p>
+      <p className={styles.greetMsg}>{g.message}</p>
     </div>
   )
 }

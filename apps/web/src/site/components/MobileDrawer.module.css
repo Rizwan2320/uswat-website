@@ -13,7 +13,7 @@
 }
 .row { position: relative; }
 /* The page you are on: bold, with the same accent bar as the desktop menu, on the start side. */
-.current { font-weight: 700; background: color-mix(in srgb, var(--forest) 9%, transparent); }
+.current { font-weight: 700; }
 .current::before {
   content: ''; position: absolute; inset-inline-start: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 4px;
   background: var(--nav-accent, var(--maroon));

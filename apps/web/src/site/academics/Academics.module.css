@@ -150,6 +150,256 @@
   outline-offset: 3px;
 }
 
+/* ---- one-photograph hero (DepartmentProfile.heroBanner), laid out like the owner's mock-up of 2026-11-28: a dark hero with the title text on the
+   left and ONE photograph on the right fading into it, and a darker statistics card that hangs half over the hero and half over the page,
+   with a gold bar on its left edge and a sharp diagonal (gold stripe) between the numbers and a crisp campus photograph ---- */
+.hb {
+  position: relative;
+  color: var(--ivory);
+  padding-bottom: 36px;
+}
+.hbBand {
+  position: relative;
+  overflow: hidden;
+  /* 20% shorter than the first version (owner request 2026-11-30): minimum and bottom padding together were clamp(400px, 32vw, 480px) + 80px and are now
+     80% of that. The 76px padding is the room the statistics card hangs into (its top margin is -64px) plus 12px of clearance under the buttons. */
+  min-height: clamp(308px, calc(25.6vw - 12px), 372px);
+  padding-bottom: 76px;
+  background: linear-gradient(100deg, var(--forest-deep) 0%, var(--forest) 55%, var(--forest-deep) 100%);
+}
+/* gold wedges, as in the mock-up: one beside the photograph's lower edge, one at the bottom right */
+.hbBand::before,
+.hbBand::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  background: var(--gold);
+  transform: skewX(-38deg);
+  pointer-events: none;
+}
+.hbBand::before {
+  left: 47%;
+  bottom: 44px;
+  width: 7%;
+  height: 52px;
+  opacity: 0.95;
+}
+.hbBand::after {
+  right: -2%;
+  bottom: 0;
+  width: 8%;
+  height: 70px;
+}
+/* no statistics strip (listing pages, the message page): the band needs no room for the overlap */
+.hbNoStrip {
+  padding-bottom: 0;
+}
+.hbNoStrip .hbBand {
+  padding-bottom: 8px;
+  min-height: clamp(240px, 19.2vw, 304px);
+}
+.hbPhoto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.5) 22%, #000 55%);
+  mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.5) 22%, #000 55%);
+}
+.hbImg {
+  object-fit: cover;
+  object-position: 60% 40%;
+}
+.hbInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: inherit;
+  padding-block: clamp(28px, 4vw, 56px) 0;
+}
+.hbText {
+  display: grid;
+  gap: 12px;
+  width: min(58%, 700px);
+  justify-items: start;
+}
+.hbTitle {
+  margin: 0;
+  font-family: var(--stack-serif);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.hbPre {
+  display: block;
+  font-size: clamp(1.15rem, 2.1vw, 1.9rem);
+  font-weight: 600;
+}
+.hbMain,
+.hbAccent {
+  font-size: clamp(2rem, 3.9vw, 3.4rem);
+}
+.hbAccent {
+  color: var(--gold);
+}
+.hbLong .hbMain,
+.hbLong .hbAccent {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+/* a headline of a news item or notice can run to a hundred characters */
+.hbXL .hbMain,
+.hbXL .hbAccent {
+  font-size: clamp(1.4rem, 2.3vw, 2rem);
+  line-height: 1.2;
+}
+.hbLine {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+}
+.hbLead {
+  margin: 0;
+  max-width: 46ch;
+  line-height: 1.5;
+  color: rgb(252 250 244 / 0.92);
+}
+.hbFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hbFacts li {
+  padding: 4px 12px;
+  border: 1px solid rgb(252 250 244 / 0.4);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.hbFacts li span {
+  font-weight: 500;
+  color: var(--gold);
+}
+/* the statistics card: darker than the hero, half over it and half over the page */
+.hbStrip {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: stretch;
+  min-height: 128px;
+  margin-top: -64px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--forest-deep) 70%, black);
+  box-shadow:
+    inset 7px 0 0 var(--gold),
+    0 22px 40px -22px rgb(0 20 8 / 0.75);
+}
+.hbStats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(var(--hb-cols, 4), 1fr);
+  margin: 0;
+  padding: 0 0 0 7px;
+  list-style: none;
+}
+.hbStat {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 22px 10px 18px;
+  text-align: center;
+  font-family: var(--stack-sans);
+}
+.hbStat + .hbStat {
+  background: linear-gradient(to bottom, transparent 18%, rgb(252 250 244 / 0.2) 18%, rgb(252 250 244 / 0.2) 82%, transparent 82%) left / 1px 100% no-repeat;
+}
+.hbStatIcon {
+  color: var(--gold);
+  line-height: 0;
+}
+.hbStatValue {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.hbStatLabel {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ivory);
+}
+/* the campus photograph, cut on a diagonal with a gold stripe along the cut (the mock-up's right end of the card) */
+.hbCampus {
+  position: relative;
+  flex: 0 0 33%;
+}
+.hbCampusGold,
+.hbCampusPhoto {
+  position: absolute;
+  inset: 0;
+}
+.hbCampusGold {
+  background: var(--gold);
+  clip-path: polygon(22% 0, calc(22% + 16px) 0, 16px 100%, 0 100%);
+}
+.hbCampusPhoto {
+  clip-path: polygon(calc(22% + 16px) 0, 100% 0, 100% 100%, 16px 100%);
+}
+.hbCampusImg {
+  object-fit: cover;
+  object-position: center 62%;
+}
+@media (max-width: 860px) {
+  .hbBand {
+    min-height: 0;
+    padding-bottom: 72px;
+  }
+  /* on a phone the text sets the height, so only the padding and the gaps give way (the 20% cut is full on wide screens) */
+  .hbInner {
+    padding-top: 18px;
+  }
+  .hbBand::before,
+  .hbBand::after {
+    display: none;
+  }
+  /* the photograph sits behind the text, dimmed, so the white text keeps its contrast */
+  .hbPhoto {
+    width: 100%;
+    opacity: 0.35;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hbText {
+    width: 100%;
+    gap: 8px;
+  }
+  .hbStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hbStat + .hbStat {
+    background: none;
+  }
+  .hbStat:nth-child(even) {
+    background: linear-gradient(to bottom, transparent 18%, rgb(252 250 244 / 0.2) 18%, rgb(252 250 244 / 0.2) 82%, transparent 82%) left / 1px 100% no-repeat;
+  }
+  .hbStat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .hbStat:nth-child(n + 3) {
+    border-top: 1px solid rgb(252 250 244 / 0.14);
+  }
+  .hbCampus {
+    display: none;
+  }
+}
+
 /* ---- stats ---- */
 .stats {
   display: grid;
@@ -427,18 +677,21 @@
 }
 .picImg {
   position: relative;
-  aspect-ratio: 3 / 2;
+  /* was 3 / 2; shorter cards on department pages (owner request 2026-11-30) */
+  aspect-ratio: 2 / 1;
   background: var(--forest);
 }
 .picImg img {
   object-fit: cover;
+  /* the 2:1 crop takes more from the top, where the pictures have spare margin, so the bottom symbols stay whole */
+  object-position: center 66%;
 }
 .picBody {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 18px 20px 20px;
+  gap: 6px;
+  padding: 14px 18px 16px;
 }
 .picTitle {
   margin: 0;
@@ -872,6 +1125,21 @@
 .plainList li::marker {
   color: var(--gold);
 }
+.empty {
+  margin: 0;
+  max-width: 78ch;
+  padding: 16px 20px;
+  border: 1px solid var(--ivory-deep);
+  border-radius: var(--radius);
+  background: var(--ivory);
+  color: var(--text);
+  line-height: 1.55;
+}
+.empty a {
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: underline;
+}
 .note {
   margin: 14px 0 0;
   font-size: 0.92rem;
@@ -1192,44 +1460,6 @@
       box-shadow 0.2s ease,
       border-color 0.2s ease;
   }
-}
-
-/* the page of one piece of alumni work: an all-green hero that carries the headline of the work */
-.workHero {
-  padding: clamp(40px, 6vw, 72px) 0 clamp(36px, 5vw, 60px);
-  color: #fff;
-  background:
-    radial-gradient(60% 120% at 100% 0%, rgb(242 183 5 / 0.14) 0%, rgb(242 183 5 / 0) 60%),
-    linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
-}
-.workHeroKicker {
-  margin: 0 0 12px;
-  color: var(--gold);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.workHeroTitle {
-  max-width: 26ch;
-  margin: 0;
-  font-family: var(--stack-serif);
-  font-size: clamp(1.8rem, 4.4vw, 3.1rem);
-  font-weight: 700;
-  line-height: 1.18;
-}
-.workHeroTitle::after {
-  content: '';
-  display: block;
-  width: 56px;
-  height: 3px;
-  margin-top: 20px;
-  background: var(--gold);
-}
-.workHeroMeta {
-  margin: 16px 0 0;
-  color: rgb(255 255 255 / 0.9);
-  font-size: 1.05rem;
 }
 
 /* the page of one piece of alumni work */

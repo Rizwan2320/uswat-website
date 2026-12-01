@@ -484,3 +484,148 @@
 [data-theme='dark'] .rd {
   --rd-accent: var(--gold, #f2b705);
 }
+
+/*
+ * Which page this dashboard is for, and who holds which page (slice 3av).
+ */
+.for-heading,
+.accounts {
+  --rd-accent: var(--forest, #003b17);
+  --rd-line: var(--theme-elevation-150);
+  --rd-quiet: var(--theme-elevation-600);
+}
+
+.for-heading {
+  margin: 0 0 calc(var(--base) * 1.25);
+  padding: calc(var(--base) * 0.75) calc(var(--base) * 1);
+  border-inline-start: 6px solid var(--rd-accent);
+  background: var(--theme-elevation-50);
+
+  &__kind {
+    margin: 0 0 0.2rem;
+    color: var(--rd-quiet);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  &__name {
+    margin: 0;
+    font-family: var(--admin-serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--rd-accent);
+  }
+
+  &__note {
+    margin: 0.35rem 0 0;
+    color: var(--rd-quiet);
+  }
+}
+
+.accounts {
+  margin-block: calc(var(--base) * 1.5);
+
+  h2 {
+    margin: 0 0 calc(var(--base) / 4);
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: calc(var(--base) / 2);
+
+    th,
+    td {
+      padding: calc(var(--base) / 3) calc(var(--base) / 2);
+      border-bottom: 1px solid var(--rd-line);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    thead th {
+      color: var(--rd-quiet);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    tbody th {
+      font-weight: 600;
+    }
+
+    tr[data-has-head='no'] td:nth-child(2) {
+      background: var(--theme-warning-50, var(--theme-elevation-50));
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: calc(var(--base) / 2);
+    margin: calc(var(--base) / 2) 0 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      display: grid;
+      gap: 0.25rem;
+      padding: calc(var(--base) / 2);
+      border: 1px solid var(--rd-line);
+    }
+  }
+
+  &__programme {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__people {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.6rem;
+    }
+  }
+
+  &__none {
+    margin: 0;
+    color: var(--theme-error-700, #8a1c1c);
+    font-weight: 600;
+  }
+
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+@media (max-width: 720px) {
+  .accounts__table thead {
+    display: none;
+  }
+
+  .accounts__table,
+  .accounts__table tbody,
+  .accounts__table tr,
+  .accounts__table th,
+  .accounts__table td {
+    display: block;
+  }
+
+  .accounts__table tr {
+    padding-block: calc(var(--base) / 2);
+    border-bottom: 1px solid var(--rd-line);
+  }
+
+  .accounts__table th,
+  .accounts__table td {
+    border: 0;
+    padding-block: 0.15rem;
+  }
+}

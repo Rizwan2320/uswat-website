@@ -1,5 +1,6 @@
 import styles from '../academics/Academics.module.css'
-import { Band, BannerHeader, Cta, Hero, PictureCard, SectionNav, Stats } from '../academics/blocks'
+import { Band, Cta, HeroBanner, PictureCard, SectionNav } from '../academics/blocks'
+import { DEFAULT_STRIP_PHOTO, pageHero } from '../academics/heroSpec'
 import { officeHref } from '../organisation/shape'
 
 import { Sources } from './blocks'
@@ -14,29 +15,20 @@ export default function RichAdministrationPage() {
   const nav = [...groups.map((g) => ({ id: g.group.toLowerCase().replaceAll(' ', '-'), label: g.group })), { id: 'sources', label: 'Sources' }]
   return (
     <div className={styles.root}>
-      <BannerHeader
-        banner={ADMINISTRATION.banner}
+      <HeroBanner
+        hero={pageHero('Administration')}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Administration' }]}
-      />
-      <Hero
-        art={ADMINISTRATION.hero}
-        badge="Administration"
         lead={ADMINISTRATION.lead}
-        facts={[
-          ['Offices', String(total)],
-          ['Groups', String(groups.length)],
-        ]}
         actions={[
           { label: 'See the offices', href: `#${nav[0].id}` },
           { label: 'Research offices', href: RESEARCH_PATH, ghost: true },
         ]}
-      />
-      <Stats
-        items={[
-          { value: total, label: 'offices with a page' },
-          { value: groups.length, label: 'groups' },
-          { value: people, label: 'people named' },
+        stats={[
+          { value: total, label: 'offices with a page', icon: 'briefcase' },
+          { value: groups.length, label: 'groups', icon: 'layers' },
+          { value: people, label: 'people named', icon: 'users' },
         ]}
+        campus={DEFAULT_STRIP_PHOTO}
       />
       <SectionNav items={nav} />
 

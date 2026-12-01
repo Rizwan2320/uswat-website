@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 /** Slice 3u: the admin carries the university's identity and the site's type and colours. */
-test('sign-in page: crest, name, site fonts, forest button, tab title', async ({ page }) => {
+test('sign-in page: crest, name, site fonts, gold button, tab title', async ({ page }) => {
   await page.goto('http://localhost:3000/admin/login')
   await expect(page).toHaveTitle(/University of Swat CMS/)
   const logo = page.getByRole('img', { name: /University of Swat, website content management/ })
@@ -11,19 +11,24 @@ test('sign-in page: crest, name, site fonts, forest button, tab title', async ({
   const name = page.getByText('University of Swat', { exact: true }).first()
   expect(await name.evaluate((el) => getComputedStyle(el).fontFamily)).toContain('Playfair Display')
 
-  // The sign-in button is the site's forest green (a dark, green-led colour), not Payload's grey.
+  // The sign-in button is the owner's gold (#F2B705) with navy text (slice 3aw), not Payload's grey.
   const button = page.getByRole('button', { name: 'Login' })
-  // Computed colours come back as rgb(0 59 23) or, for a mixed colour, color(srgb 0.1 0.3 0.15).
-  const css = await button.evaluate((el) => getComputedStyle(el).backgroundColor)
-  const scale = css.startsWith('color(') ? 255 : 1
-  const [r, g, b] = css
-    .replace(/^color\(srgb/, '')
-    .match(/\d+(\.\d+)?/g)!
-    .slice(0, 3)
-    .map((n) => Number(n) * scale)
-  expect(g).toBeGreaterThan(r + 10)
-  expect(g).toBeGreaterThan(b + 10)
-  expect(g).toBeLessThan(110)
+  // Computed colours come back as rgb(242 183 5) or, for a mixed colour, color(srgb 0.95 0.72 0.02).
+  const channels = (css: string) => {
+    const scale = css.startsWith('color(') ? 255 : 1
+    return css
+      .replace(/^color\(srgb/, '')
+      .match(/\d+(\.\d+)?/g)!
+      .slice(0, 3)
+      .map((n) => Number(n) * scale)
+  }
+  const [r, g, b] = channels(await button.evaluate((el) => getComputedStyle(el).backgroundColor))
+  expect(r).toBeGreaterThan(220)
+  expect(g).toBeGreaterThan(150)
+  expect(g).toBeLessThan(210)
+  expect(b).toBeLessThan(60)
+  const [tr, tg, tb] = channels(await button.evaluate((el) => getComputedStyle(el).color))
+  expect(tr + tg + tb).toBeLessThan(250) // dark navy text
 
   // Body text uses the site's sans face.
   const body = await page.evaluate(() => getComputedStyle(document.body).fontFamily)

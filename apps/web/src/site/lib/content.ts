@@ -1,6 +1,11 @@
 import { homeEvents, homeFeeds, homeNews } from '../home/cms'
 import { toEmergencyBanner } from '../home/emergencyMap'
+import { cache } from 'react'
+
+import { treatmentFor } from '../../governance/specialDays'
 import { readEmergencyBanner } from '../home/emergencyContent'
+import { readSpecialDays } from '../home/specialDaysContent'
+import { toSpecialDays } from '../home/specialDaysMap'
 import { readHomeContent } from '../home/homeContent'
 import { toAdmissions, toApply, toFooter, toNav, navStyle, toHeroContent, toTopBar, toAlumni, toHeroSlides, toLeadership, toPortals, toStats } from '../home/homeMap'
 import { admissions } from '../content/admissions'
@@ -21,6 +26,13 @@ import { stats } from '../content/stats'
 export async function getSite() { return site }
 /** The emergency banner as it should be drawn right now, or null. The cache holds the document; the time check is made on each render. */
 export async function getEmergencyBanner() { return toEmergencyBanner(await readEmergencyBanner(), new Date()) }
+/**
+ * What the special days draw right now (ribbon, greeting slides, popup, footer line, muted look). The list of days is
+ * cached; which of them is active is decided from the clock on each render, once per request, so an ended day is never
+ * drawn by the server and a day that has started is drawn as soon as the page is rebuilt (at most five minutes, or at
+ * once when someone saves it).
+ */
+export const getSpecialTreatment = cache(async () => treatmentFor(toSpecialDays(await readSpecialDays()), new Date()))
 export async function getNav() { return toNav(await readHomeContent(), nav) }
 export async function getNavBar() {
   const doc = await readHomeContent()
