@@ -38,7 +38,12 @@ The four specs pass on a fresh database and a production build, three times in a
 | F-3 | content-lifecycle | After publish, an item page opened earlier as a draft kept answering 404 for up to 5 minutes (page cache). | `revalidatePath` for the item page, in `src/plugins/revalidateOnChange.ts`. |
 | F-4 | content-lifecycle, public-site | An unpublished or deleted item stayed linked from the home page for up to 5 minutes. | Same hook refreshes `/` and the section list page. |
 
+| F-5 | role-workflow (added to CI as a trial) | In the 'whole path' test the approver archives a page straight after publishing it; after a reload the status box still says Published for the whole 60 s wait, although the server ends up Archived (the next test, as the editor, sees Archived). Fails in CI on every run but one: 3 runs on the 3az branch, 2 on probe branches with parts of the 3az fixes reverted, and 1 of 2 runs on main's code alone; it passes locally, also in CI order. **Not caused by 3az, not fixed.** The failed test leaves the page archived, so the next test fails too. | Open. Suspect the archive/restore save in `src/admin/workflow/WorkflowBar.tsx` (3ao) racing an autosave on a slower machine; not confirmed. Spec left out of the CI list. |
+
 F-2 needs a second look by the owner of the public articles code: `people` and `organisation` routes read headers the same way (`await headers()`) and did answer 404 for unknown addresses on the same build, so they are not affected today, but they share the pattern.
 
 ## Result
-Four specs, 51 checks, three consecutive full runs green (about 51 s each), public refresh after publish about 0.8 s. Also: `role-workflow.e2e.spec.ts` (7 checks, passing) was written but never listed in the CI command; it is now. The Payload-template leftover `frontend.e2e.spec.ts` is removed (it expected the title "Payload Website Template").
+Four specs, 51 checks, three consecutive full runs green (about 51 s each), public refresh after publish about 0.8 s. Also: `role-workflow.e2e.spec.ts` (7 checks) was written but never listed in the CI command. Listing it showed it fails in CI (see F-5), so it is still not listed. The Payload-template leftover `frontend.e2e.spec.ts` is removed (it expected the title "Payload Website Template").
+
+## Watch item
+In one local run in CI order, the public-site desktop test failed once and passed on retry: a fixture page listed in the sitemap (`/e2e-page-...`) answered 404 the first time. Earlier specs publish and unpublish pages, so this may be the same stale-cache pattern as F-3 for the `pages` collection (the F-3 fix only covers news, notices, events, jobs and tenders). Not confirmed; CI did not show it in any of five runs.
