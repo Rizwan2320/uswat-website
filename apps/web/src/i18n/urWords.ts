@@ -744,6 +744,29 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'A special logo picture instead of the crest, for the day': 'اس دن کے لیے نشان کی جگہ خصوصی لوگو کی تصویر',
   'Special logo picture': 'خصوصی لوگو کی تصویر',
   'Square or round, on a transparent or plain background. Used instead of the crest while the day lasts.': 'چوکور یا گول، شفاف یا سادہ پس منظر پر۔ دن بھر نشان کی جگہ استعمال ہوتی ہے۔',
+  // Campus status
+  'Campus status': 'کیمپس کی صورتِ حال',
+  'Open as usual': 'معمول کے مطابق کھلا',
+  'Campus closed': 'کیمپس بند ہے',
+  'Late start': 'تاخیر سے آغاز',
+  'Classes online': 'کلاسیں آن لائن',
+  'Exams in progress': 'امتحانات جاری ہیں',
+  'Reduced services': 'محدود خدمات',
+  'Open as usual shows nothing. Any other choice shows a slim notice on every page once it is published. The status is always written as a word on the notice.':
+    '"معمول کے مطابق کھلا" کچھ نہیں دکھاتا۔ کوئی اور انتخاب شائع ہوتے ہی ہر صفحے پر ایک پتلی اطلاع دکھاتا ہے۔ صورتِ حال اطلاع پر ہمیشہ لفظوں میں لکھی ہوتی ہے۔',
+  Sentence: 'جملہ',
+  'Optional. One short sentence, for example the reason or what students should do. If you leave it empty, a plain sentence for the status is shown.':
+    'اختیاری۔ ایک مختصر جملہ، مثلاً وجہ یا طلبہ کیا کریں۔ خالی چھوڑیں تو صورتِ حال کا سادہ جملہ دکھایا جاتا ہے۔',
+  From: 'ابتدا',
+  'Optional. The notice appears at this time (Pakistan time). Leave empty to show it as soon as it is published.':
+    'اختیاری۔ اطلاع اس وقت (پاکستانی وقت) ظاہر ہوتی ہے۔ شائع ہوتے ہی دکھانے کے لیے خالی چھوڑیں۔',
+  Until: 'اختتام',
+  'Optional. The notice hides itself after this time without anyone publishing again, and says "Until …". Leave empty to keep it until you set the status back to Open as usual.':
+    'اختیاری۔ اطلاع اس وقت کے بعد خود ہٹ جاتی ہے، دوبارہ شائع کرنے کی ضرورت نہیں، اور "تک …" لکھتی ہے۔ صورتِ حال "معمول کے مطابق کھلا" پر واپس کرنے تک رکھنے کے لیے خالی چھوڑیں۔',
+  'Optional. For example: Read the notice.': 'اختیاری۔ مثلاً: نوٹس پڑھیں۔',
+  'Link address': 'لنک کا پتہ',
+  'A page on this site (/…) or an address (https://…). Needed if there is link text.':
+    'اس سائٹ کا صفحہ (/…) یا ویب پتہ (https://…)۔ لنک کا متن ہو تو ضروری ہے۔',
   // Emergency banner
   'Emergency banner': 'ہنگامی بینر',
   'Show the banner': 'بینر دکھائیں',
@@ -755,7 +778,6 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   Emergency: 'ہنگامی صورتِ حال',
   'Optional, in bold before the message. For example: Campus closed tomorrow.': 'اختیاری، پیغام سے پہلے موٹے حروف میں۔ مثال کے طور پر: کیمپس کل بند رہے گا۔',
   'Required to publish while the banner is on. Keep it to a sentence or two.': 'بینر آن ہو تو شائع کرنے کے لیے ضروری ہے۔ ایک یا دو جملے رکھیں۔',
-  'Optional. For example: Read the notice.': 'اختیاری۔ مثال کے طور پر: نوٹس پڑھیں۔',
   'Button link': 'بٹن کا لنک',
   'A page on this site (/…) or an address (https://…). Needed if there is button text.': 'اس سائٹ کا کوئی صفحہ (/…) یا کوئی پتہ (https://…)۔ بٹن کا متن ہو تو ضروری ہے۔',
   'Hide it after': 'اس کے بعد چھپا دیں',

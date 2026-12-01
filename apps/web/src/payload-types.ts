@@ -146,6 +146,7 @@ export interface Config {
     footer: Footer;
     'home-content': HomeContent;
     'emergency-banner': EmergencyBanner;
+    'campus-status': CampusStatus;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -153,6 +154,7 @@ export interface Config {
     footer: FooterSelect<false> | FooterSelect<true>;
     'home-content': HomeContentSelect<false> | HomeContentSelect<true>;
     'emergency-banner': EmergencyBannerSelect<false> | EmergencyBannerSelect<true>;
+    'campus-status': CampusStatusSelect<false> | CampusStatusSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en' | 'ur';
@@ -5441,6 +5443,42 @@ export interface EmergencyBanner {
   createdAt?: string | null;
 }
 /**
+ * A quick switch for what is happening on campus today: closed, late start, classes online, exams, reduced services. Choose the status, optionally add a sentence and an end time, and publish. To clear it, choose "Open as usual" and publish. For security alerts and urgent news use the Emergency banner. Only an approver, site manager or platform admin can publish.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-status".
+ */
+export interface CampusStatus {
+  id: number;
+  /**
+   * Open as usual shows nothing. Any other choice shows a slim notice on every page once it is published. The status is always written as a word on the notice.
+   */
+  situation?: ('open' | 'closed' | 'lateStart' | 'online' | 'exams' | 'reduced') | null;
+  /**
+   * Optional. One short sentence, for example the reason or what students should do. If you leave it empty, a plain sentence for the status is shown.
+   */
+  message?: string | null;
+  /**
+   * Optional. The notice appears at this time (Pakistan time). Leave empty to show it as soon as it is published.
+   */
+  startsAt?: string | null;
+  /**
+   * Optional. The notice hides itself after this time without anyone publishing again, and says "Until …". Leave empty to keep it until you set the status back to Open as usual.
+   */
+  endsAt?: string | null;
+  /**
+   * Optional. For example: Read the notice.
+   */
+  linkLabel?: string | null;
+  /**
+   * A page on this site (/…) or an address (https://…). Needed if there is link text.
+   */
+  linkUrl?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -5701,6 +5739,22 @@ export interface EmergencyBannerSelect<T extends boolean = true> {
   linkLabel?: T;
   linkUrl?: T;
   showUntil?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campus-status_select".
+ */
+export interface CampusStatusSelect<T extends boolean = true> {
+  situation?: T;
+  message?: T;
+  startsAt?: T;
+  endsAt?: T;
+  linkLabel?: T;
+  linkUrl?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

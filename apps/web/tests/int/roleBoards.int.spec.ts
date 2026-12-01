@@ -258,6 +258,14 @@ describe('the menu: a link to my own page, and Home page content kept for the we
     expect(globalHidden('emergency-banner', null)).toBe(true)
   })
 
+  it('the Campus status switch is in the menu of the same four roles as the Emergency banner, hidden from the rest', () => {
+    for (const role of ['platformAdmin', 'siteManager', 'approver', 'auditor'])
+      expect(globalHidden('campus-status', as_(role)), role).toBe(false)
+    for (const user of [as_('editor'), as_('editor', [5]), as_('contributor')])
+      expect(globalHidden('campus-status', user), `${user.role}`).toBe(true)
+    expect(globalHidden('campus-status', null)).toBe(true)
+  })
+
   it('gives a head a link to their department page and a coordinator a link to their programme, and nobody else a link', async () => {
     expect((await links(hod)).map((l) => `${l.collection}:${l.id}`)).toEqual([`departments:${dept.id}`])
     expect((await links(hod))[0]!.href).toBe(`/admin/collections/departments/${dept.id}`)

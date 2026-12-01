@@ -29,6 +29,7 @@ import * as migration_20261129_022751_home_alumni_pages from './20261129_022751_
 import * as migration_20261129_072208_news_links_to_department_programme from './20261129_072208_news_links_to_department_programme';
 import * as migration_20261129_111951_emergency_banner from './20261129_111951_emergency_banner';
 import * as migration_20261130_072957_special_days from './20261130_072957_special_days';
+import * as migration_20261201_092334_campus_status from './20261201_092334_campus_status';
 
 export const migrations = [
   {
@@ -184,6 +185,11 @@ export const migrations = [
   {
     up: migration_20261130_072957_special_days.up,
     down: migration_20261130_072957_special_days.down,
-    name: '20261130_072957_special_days'
+    name: '20261130_072957_special_days',
+  },
+  {
+    up: migration_20261201_092334_campus_status.up,
+    down: migration_20261201_092334_campus_status.down,
+    name: '20261201_092334_campus_status'
   },
 ];
