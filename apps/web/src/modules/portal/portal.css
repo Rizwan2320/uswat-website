@@ -396,3 +396,25 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .article-prose blockquote { margin: 0 0 1em; padding: 0.2em 1em; border-inline-start: 4px solid var(--gold, #f1b500); background: rgba(0, 0, 0, 0.03); }
 .article-prose blockquote p { margin: 0; }
 .article-prose a { text-decoration: underline; }
+
+/* FP-28 slice b: what changed, reviewer comments, history */
+.portal-linkbtn { background: none; border: 0; padding: 2px 0; font: inherit; color: var(--link, #0b5a52); text-decoration: underline; cursor: pointer; }
+.portal-linkbtn:disabled { color: #6b6b6b; cursor: not-allowed; text-decoration: none; }
+.portal-diff { max-width: 70ch; overflow-wrap: anywhere; }
+.portal-diff p { margin: 0 0 10px; white-space: pre-wrap; }
+.portal-diff .diff-same { color: #555; }
+.portal-diff ins.diff-add { background: #dff3e4; color: #0d4a1f; text-decoration: underline; }
+.portal-diff del.diff-del { background: #fbe0e0; color: #7a1414; text-decoration: line-through; }
+.portal-diff .diff-label { font-size: .85rem; color: #555; margin-inline-end: 6px; }
+.portal-diff-fields { margin-bottom: 14px; }
+.portal-diff-fields > div { margin-bottom: 8px; }
+.review-comments { margin: 4px 0 14px; max-width: 70ch; }
+.review-comment { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; border-inline-start: 3px solid #b88a00; background: #fff8e1; padding: 6px 10px; margin: 6px 0; }
+.review-comment-text { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.review-comment .portal-linkbtn { flex: 0 0 auto; white-space: nowrap; }
+.review-comment-add { font-size: .9rem; }
+.review-comment-form textarea { max-width: 100%; }
+.author-comment { border-inline-start: 3px solid #b88a00; background: #fff8e1; padding: 6px 10px; margin: 6px 0 14px; max-width: 70ch; overflow-wrap: anywhere; white-space: pre-wrap; }
+.author-comment strong { display: block; font-size: .85rem; }
+.portal-history-list { list-style: none; padding: 0; margin: 8px 0 20px; }
+.portal-history-list li { padding: 8px 0; border-bottom: 1px solid var(--ivory-deep, #e6e0d2); overflow-wrap: anywhere; }
