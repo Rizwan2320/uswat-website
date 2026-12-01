@@ -170,8 +170,29 @@ test('whole path: editor sends, approver sends back with a note, editor fixes an
   await expect(bar(ap2)).toContainText('Archived.', { timeout: 30_000 })
   await expect(btn(ap2, 'Restore')).toBeVisible()
   await expect(btn(ap2, 'Archive')).toHaveCount(0)
+  // DEBUG-3BA (temporary): log every notice request the page sends, then on failure dump what the server holds.
+  const t0 = Date.now()
+  ap2.on('response', async (r) => {
+    if (/\/api\/notices\//.test(r.url()) || (r.request().method() !== 'GET' && /\/api\//.test(r.url()))) {
+      let b = ''
+      try { b = (await r.text()).slice(0, 160).replace(/\s+/g, ' ') } catch {}
+      console.log(`DBG +${Date.now() - t0}ms ${r.request().method()} ${r.status()} ${r.url().replace(BASE, '').slice(0, 110)} ${r.request().method() !== 'GET' ? (r.request().postData() ?? '').slice(0, 140) : ''} => ${b}`)
+    }
+  })
+  console.log(`DBG +0ms reload`)
   await ap2.reload()
-  await expect(bar(ap2)).toContainText('Archived', { timeout: 60_000 })
+  try {
+    await expect(bar(ap2)).toContainText('Archived', { timeout: 60_000 })
+  } catch (e) {
+    const login = await fetch(`${BASE}/api/users/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: fx.admin, password: fx.password }) })
+    const token = ((await login.json()) as { token: string }).token
+    const get = async (q: string) => (await (await fetch(`${BASE}/api/notices/${fx.flowNotice.id}${q}`, { headers: { Authorization: `JWT ${token}` } })).text()).slice(0, 400)
+    console.log('DBG server draft=true :', await get('?draft=true&depth=0'))
+    console.log('DBG server draft=false:', await get('?depth=0'))
+    const v = await (await fetch(`${BASE}/api/notices/versions?where[parent][equals]=${fx.flowNotice.id}&sort=-createdAt&limit=6&depth=0`, { headers: { Authorization: `JWT ${token}` } })).json() as { docs: any[] }
+    for (const d of v.docs) console.log('DBG version', d.id, d.createdAt, d.updatedAt, d.version?._status, d.version?.governance?.status, 'autosave', d.autosave, 'latest', d.latest)
+    throw e
+  }
   await takeOverIfLocked(ap2)
   await press(ap2, 'Restore', 'Restore it?')
   await btn(ap2, 'Yes, restore it').click()
