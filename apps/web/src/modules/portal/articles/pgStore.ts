@@ -7,9 +7,16 @@ import type pg from 'pg'
 
 import { countWords, parseMarkup, readingMinutes, validateBlocks } from './markup'
 import { isArticleId, makeSlug } from './rules'
-import type { ArticleFields, ArticleRow, ArticleTopic, ArticleStore, DecideInput, DecideOutcome, Eligibility, QueueItem, SaveOutcome, SyncSource } from './types'
+import type { ArticleFields, ArticleHistory, ArticleRow, ArticleTopic, ArticleStore, Baseline, DecideInput, DecideOutcome, Decision, Eligibility, QueueItem, ReviewComment, SaveOutcome, SyncSource } from './types'
 
 const QUEUE_LIMIT = 200
+const HISTORY_LIMIT = 50
+
+/** Comments as stored: a JSON array of `{block, text}`. Anything else (it cannot happen, the database checks it) reads as none. */
+function readComments(raw: unknown): ReviewComment[] {
+  if (!Array.isArray(raw)) return []
+  return raw.flatMap((c) => (typeof c === 'object' && c !== null && Number.isInteger((c as ReviewComment).block) && typeof (c as ReviewComment).text === 'string' ? [{ block: (c as ReviewComment).block, text: (c as ReviewComment).text }] : []))
+}
 
 /** "No row = active", as everywhere else. */
 const ACTIVE = (userId: string) => `coalesce((select s."status" from "account_status" s where s."userId" = ${userId}), 'active') = 'active'`
@@ -77,6 +84,24 @@ export function createPgArticleStore(pool: pg.Pool): ArticleStore {
       if (!isArticleId(id)) return null
       const { rows } = await pool.query<RowDb>(`${SELECT_MINE} where a."authorId" = $1 and a."id" = $2`, [authorId, id])
       return rows[0] ? toRow(rows[0]) : null
+    },
+
+    async history(authorId, id): Promise<ArticleHistory | null> {
+      if (!isArticleId(id)) return null
+      // Ownership first, in the same statement path: another person's article answers null, so nothing is revealed.
+      if ((await pool.query(`select 1 from "article" where "id"=$1 and "authorId"=$2`, [id, authorId])).rowCount !== 1) return null
+      const v = await pool.query<{ rev: number; at: Date; title: string; summary: string; body: string; topic: ArticleTopic | null }>(
+        `select "rev","at","title","summary","body","topic" from "article_version" where "articleId"=$1 order by "rev" desc limit ${HISTORY_LIMIT}`,
+        [id],
+      )
+      const r = await pool.query<{ rev: number; decision: Decision; note: string | null; comments: unknown; at: Date; fallback: boolean }>(
+        `select "rev","decision","note","comments","at","fallback" from "article_review" where "articleId"=$1 order by "at" desc, "id" desc limit ${HISTORY_LIMIT}`,
+        [id],
+      )
+      return {
+        versions: v.rows.map((x) => ({ rev: x.rev, at: x.at.getTime(), title: x.title, summary: x.summary, body: x.body, topic: x.topic })),
+        reviews: r.rows.map((x) => ({ rev: x.rev, decision: x.decision, note: x.note, comments: readComments(x.comments), at: x.at.getTime(), fallback: x.fallback })),
+      }
     },
 
     async save(authorId, id, rev, f: ArticleFields, now): Promise<SaveOutcome> {
@@ -190,7 +215,24 @@ export function createPgArticleStore(pool: pg.Pool): ArticleStore {
         [userId, id],
       )
       const r = rows[0]
-      return r ? { ...toItem(r), summary: r.summary, body: r.body, topic: r.topic, keywords: r.keywords } : null
+      if (!r) return null
+      // For "what changed": the public copy if there is one, and the version sent before this one if there is one; only both when they differ.
+      const pub = await pool.query<{ approvedAt: Date; title: string; summary: string; body: string; topic: ArticleTopic | null }>(
+        `select "approvedAt","title","summary","body","topic" from "article_published" where "articleId"=$1`,
+        [id],
+      )
+      const prev = await pool.query<{ at: Date; title: string; summary: string; body: string; topic: ArticleTopic | null }>(
+        `select "at","title","summary","body","topic" from "article_version" where "articleId"=$1 and "rev" < $2 order by "rev" desc limit 1`,
+        [id, r.rev],
+      )
+      const baselines: Baseline[] = []
+      const p = pub.rows[0]
+      if (p) baselines.push({ kind: 'published', at: p.approvedAt.getTime(), title: p.title, summary: p.summary, body: p.body, topic: p.topic })
+      const q = prev.rows[0]
+      if (q && !(p && p.title === q.title && p.summary === q.summary && p.body === q.body && p.topic === q.topic)) {
+        baselines.push({ kind: 'previous', at: q.at.getTime(), title: q.title, summary: q.summary, body: q.body, topic: q.topic })
+      }
+      return { ...toItem(r), summary: r.summary, body: r.body, topic: r.topic, keywords: r.keywords, baselines }
     },
 
     async decide(userId, input: DecideInput, now): Promise<DecideOutcome> {
@@ -207,6 +249,8 @@ export function createPgArticleStore(pool: pg.Pool): ArticleStore {
         }
         const kind = await decideKindFor(c, userId, a.authorId)
         if (!kind) return 'forbidden'
+        // Every comment must point at a block that exists in the text being decided (the same tree the reviewer read).
+        if (input.comments.length > 0 && input.comments.some((k) => k.block >= parseMarkup(a.body).length)) return 'invalid'
         const at = new Date(now)
         const dept = (await c.query<{ department: string }>(`select "department" from "account_department" where "userId"=$1`, [a.authorId])).rows[0]?.department ?? ''
         if (input.decision === 'approved') {
@@ -230,7 +274,7 @@ export function createPgArticleStore(pool: pg.Pool): ArticleStore {
           )
         }
         await c.query(`update "article" set "status"='draft',"rev"="rev"+1,"updatedAt"=$2,"reviewNote"=$3 where "id"=$1`, [input.articleId, at, input.decision === 'changes-requested' ? input.note : null])
-        await c.query(`insert into "article_review" ("articleId","rev","reviewerId","decision","note","fallback","at") values ($1,$2,$3,$4,$5,$6,$7)`, [input.articleId, input.rev, userId, input.decision, input.decision === 'changes-requested' ? input.note : null, kind === 'registrar', at])
+        await c.query(`insert into "article_review" ("articleId","rev","reviewerId","decision","note","fallback","at","comments") values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb)`, [input.articleId, input.rev, userId, input.decision, input.decision === 'changes-requested' ? input.note : null, kind === 'registrar', at, JSON.stringify(input.decision === 'changes-requested' ? input.comments : [])])
         await c.query(`select identity.enqueue_notification($1, $2, 1, $3, $4)`, [a.authorId, input.decision === 'approved' ? 'article-approved' : 'article-returned', input.articleId, at])
         return 'ok'
       })

@@ -131,6 +131,7 @@ function fakeStore(over: Partial<ArticleStore> = {}) {
     eligibility: async () => ({ ok: true, department: 'Department of Botany' }),
     list: async () => [row],
     get: async (_a, id) => (id === ID ? row : null),
+    history: async (_a, id) => (id === ID ? { versions: [], reviews: [] } : null),
     save: async (...a) => { calls.push('save'); return { ok: true, id: a[1] ?? ID, rev: (a[2] ?? 0) + 1 } },
     submit: async () => { calls.push('submit'); return 'ok' },
     withdraw: async () => { calls.push('withdraw'); return 'ok' },

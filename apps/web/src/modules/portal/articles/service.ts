@@ -4,13 +4,14 @@
  * Anything that is not the caller's, or that a decider may not see, answers 'unavailable', so the answer reveals nothing.
  */
 import { checkComplete, cleanArticle, isArticleId, validateDecision, type DecisionErrors, type FieldErrors } from './rules'
-import type { ArticleRow, ArticleStore, Decision, Eligibility, QueueItem, ReviewDetail } from './types'
+import type { ArticleHistory, ArticleRow, ArticleStore, Decision, Eligibility, QueueItem, ReviewDetail } from './types'
 
 export type Session = { id: string; fresh: boolean }
 type Gate = { ok: false; error: 'session' | 'unavailable' }
 
 export type MineResult = { ok: true; eligibility: Eligibility; articles: ArticleRow[] } | Gate
 export type OneResult = { ok: true; eligibility: Eligibility; article: ArticleRow | null } | Gate
+export type HistoryResult = { ok: true; article: ArticleRow; history: ArticleHistory } | Gate
 export type SaveResult =
   | { ok: true; id: string; rev: number }
   | Gate
@@ -46,6 +47,14 @@ export function createAuthorService(deps: { store: ArticleStore; getActor: () =>
       if (!isArticleId(id)) return { ok: false, error: 'unavailable' }
       const article = await deps.store.get(me.id, id)
       return article ? { ok: true, eligibility, article } : { ok: false, error: 'unavailable' }
+    },
+    /** The versions sent and the decisions on them, for the author of the article only. */
+    async history(id: unknown): Promise<HistoryResult> {
+      const me = await deps.getActor()
+      if (!me) return { ok: false, error: 'session' }
+      if (!isArticleId(id)) return { ok: false, error: 'unavailable' }
+      const [article, history] = await Promise.all([deps.store.get(me.id, id), deps.store.history(me.id, id)])
+      return article && history ? { ok: true, article, history } : { ok: false, error: 'unavailable' }
     },
     async save(input: unknown): Promise<SaveResult> {
       const me = await deps.getActor()
@@ -135,6 +144,7 @@ export function createDeciderService(deps: { store: ArticleStore; getActor: () =
       const outcome = await deps.store.decide(w.me.id, v.value, now())
       if (outcome === 'forbidden') return { ok: false, error: 'unavailable' }
       if (outcome === 'stale') return { ok: false, error: 'stale' }
+      if (outcome === 'invalid') return { ok: false, error: 'invalid', errors: { comments: 'block' } }
       return { ok: true, decision: v.value.decision, articleId: v.value.articleId }
     },
   }

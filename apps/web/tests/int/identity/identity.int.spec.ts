@@ -4395,6 +4395,117 @@ describe.skipIf(!DB)('faculty articles (FP-27), PostgreSQL', () => {
     })
   })
 
+  describe('review tools: comments, history and the comparison (FP-28)', () => {
+    const PARAS = 'First paragraph about the valley and its rivers.\n\nSecond paragraph about soil and terraces.\n\nThird paragraph about springs. ' + 'Padding sentence for length. '.repeat(8).trim()
+    const edit = async (a: { id: string }, id: string, patch: Partial<ReturnType<typeof fields>>) => {
+      const cur = await articles().get(a.id, id)
+      const r = await authorSvc(a).save({ ...fields(patch), id, rev: cur!.rev })
+      if (!r.ok) throw new Error('save')
+      expect(await authorSvc(a).submit({ id, rev: r.rev })).toEqual({ ok: true })
+      return r.rev
+    }
+
+    it('comments are stored with the returned review, in order, and the author reads them with the version they were made on', async () => {
+      const a = await author('c1', 'Law')
+      const r = await account('c1-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      const comments = [{ block: 2, text: 'Name the springs.' }, { block: 0, text: 'Add a source for the rivers.' }]
+      expect(await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'See the comments.', comments })).toEqual({ ok: true, decision: 'changes-requested', articleId: s.id })
+      const h = (await authorSvc(a).history(s.id)) as { ok: true; history: { versions: { rev: number; body: string }[]; reviews: { decision: string; comments: unknown[]; rev: number }[] } }
+      expect(h.ok).toBe(true)
+      expect(h.history.reviews).toHaveLength(1)
+      expect(h.history.reviews[0]).toMatchObject({ decision: 'changes-requested', rev: s.rev, comments })
+      expect(h.history.versions.find((v) => v.rev === s.rev)!.body).toBe(PARAS)
+      expect(await one(`select 1 from "notification" where "userId" = $1 and "kind" = 'article-returned'`, [a.id])).toHaveLength(1)
+    })
+    it('a comment on a block that does not exist refuses the whole decision and changes nothing', async () => {
+      const a = await author('c2', 'Law')
+      const r = await account('c2-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      const res = await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'Fix.', comments: [{ block: 0, text: 'ok' }, { block: 3, text: 'no such block' }] })
+      expect(res).toMatchObject({ ok: false, error: 'invalid' })
+      expect((await articles().get(a.id, s.id))!.status).toBe('submitted')
+      expect(await one(`select 1 from "article_review" where "articleId" = $1`, [s.id])).toHaveLength(0)
+      expect(await one(`select 1 from "notification" where "userId" = $1 and "kind" = 'article-returned'`, [a.id])).toHaveLength(0)
+    })
+    it('approving with comments is refused and changes nothing', async () => {
+      const a = await author('c3', 'Law')
+      const r = await account('c3-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      expect(await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved', comments: [{ block: 0, text: 'x' }] })).toMatchObject({ ok: false, error: 'invalid' })
+      expect((await articles().get(a.id, s.id))!.status).toBe('submitted')
+      expect(await one(`select 1 from "article_published" where "articleId" = $1`, [s.id])).toHaveLength(0)
+    })
+    it('a person who may not decide cannot add comments either, and the reviewer of another department sees nothing', async () => {
+      const a = await author('c4', 'Law')
+      const outsider = await account('c4-o', { dept: 'Physics', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      expect(await deciderSvc(outsider).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'x', comments: [{ block: 0, text: 'x' }] })).toEqual({ ok: false, error: 'unavailable' })
+      expect(await one(`select 1 from "article_review" where "articleId" = $1`, [s.id])).toHaveLength(0)
+    })
+    it('history is the author’s own; anyone else gets nothing', async () => {
+      const a = await author('h1', 'Law')
+      const other = await author('h2', 'Law')
+      const s = await submitted(a, fields({ body: PARAS }))
+      expect(await authorSvc(other).history(s.id)).toEqual({ ok: false, error: 'unavailable' })
+      expect(await articles().history(other.id, s.id)).toBeNull()
+      expect(await authorSvc(null).history(s.id)).toEqual({ ok: false, error: 'session' })
+      expect(await authorSvc(a).history('not-an-id')).toEqual({ ok: false, error: 'unavailable' })
+    })
+    it('a first submission has nothing to compare with', async () => {
+      const a = await author('b1', 'Law')
+      const r = await account('b1-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      const o = await deciderSvc(r).open(s.id)
+      expect(o.ok && o.detail.baselines).toEqual([])
+    })
+    it('a re-sent draft is compared with the version sent before it', async () => {
+      const a = await author('b2', 'Law')
+      const r = await account('b2-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'Fix.' })
+      const rev2 = await edit(a, s.id, { body: PARAS.replace('springs', 'wells') })
+      const o = await deciderSvc(r).open(s.id)
+      expect(o.ok && o.detail.rev).toBe(rev2)
+      expect(o.ok && o.detail.baselines.map((b) => b.kind)).toEqual(['previous'])
+      expect(o.ok && o.detail.baselines[0]!.body).toBe(PARAS)
+    })
+    it('an edited published article is compared with the public copy, and with the version before only when that differs', async () => {
+      const a = await author('b3', 'Law')
+      const r = await account('b3-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'approved' })
+      // Sent again after approval: the version before equals the public copy, so only the public copy is offered.
+      const rev2 = await edit(a, s.id, { body: PARAS.replace('rivers', 'streams') })
+      let o = await deciderSvc(r).open(s.id)
+      expect(o.ok && o.detail.baselines.map((b) => b.kind)).toEqual(['published'])
+      expect(o.ok && o.detail.baselines[0]!.body).toBe(PARAS)
+      // Returned, changed again and re-sent: the public copy and the version before now differ, so both are offered.
+      await deciderSvc(r).decide({ articleId: s.id, rev: rev2, decision: 'changes-requested', note: 'Once more.' })
+      await edit(a, s.id, { body: PARAS.replace('rivers', 'streams').replace('terraces', 'fields') })
+      o = await deciderSvc(r).open(s.id)
+      expect(o.ok && o.detail.baselines.map((b) => b.kind)).toEqual(['published', 'previous'])
+      expect(o.ok && o.detail.baselines[1]!.body).toContain('streams')
+    })
+    it('the comparison is shown only to someone who may decide the article', async () => {
+      const a = await author('b4', 'Law')
+      const outsider = await account('b4-o', { dept: 'Physics', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      expect(await deciderSvc(outsider).open(s.id)).toEqual({ ok: false, error: 'unavailable' })
+    })
+    it('the history lists every version and decision, newest first', async () => {
+      const a = await author('h3', 'Law')
+      const r = await account('h3-r', { dept: 'Law', reviewer: true })
+      const s = await submitted(a, fields({ body: PARAS }))
+      await deciderSvc(r).decide({ articleId: s.id, rev: s.rev, decision: 'changes-requested', note: 'One.' })
+      const rev2 = await edit(a, s.id, { title: 'Second title' })
+      await deciderSvc(r).decide({ articleId: s.id, rev: rev2, decision: 'approved' })
+      const h = await articles().history(a.id, s.id)
+      expect(h!.versions.map((v) => v.title)).toEqual(['Second title', 'Soil and water'])
+      expect(h!.reviews.map((x) => x.decision)).toEqual(['approved', 'changes-requested'])
+    })
+  })
+
   describe('taking it down and sending it to the site', () => {
     it('unpublish is immediate, needs a fresh passkey, keeps the slug, and a later approval puts it back', async () => {
       const a = await author('up', 'Law')
