@@ -5,6 +5,7 @@ import {
   activeWindow,
   daysInMonth,
   effectiveTheme,
+  splashSecondsOf,
   nextWindow,
   NO_TREATMENT,
   specialDayPublishProblems,
@@ -225,5 +226,36 @@ describe('festive look and the crest', () => {
     expect(codes({ logoStyle: 'custom' })).toContain('SPECIAL_LOGO_IMAGE_MISSING')
     expect(codes({ logoStyle: 'custom', logoImage: 5 })).toEqual([])
     expect(codes({ logoStyle: 'badge' })).toEqual([])
+  })
+})
+
+describe('the full-screen greeting', () => {
+  const now = at('2027-08-14T06:00:00Z')
+  const day = (over: object): SpecialDayView => ({ ...aug14, headline: 'H', message: 'M', ribbonText: 'R', popupEnabled: true, ...over })
+  const ok = { ...aug14, headline: 'H', message: 'M', ribbonText: 'R', popupEnabled: true } as Parameters<typeof specialDayPublishProblems>[0]
+  const codes = (d: object) => specialDayPublishProblems({ ...ok, ...d }, at('2027-06-01T00:00:00Z')).map((p) => p.code)
+
+  it('shows for a picture alone, a message alone, but not for neither', () => {
+    expect(treatmentFor([day({ splashImage: { src: '/x.jpg' } })], now).popup).not.toBeNull()
+    expect(treatmentFor([day({ popupMessage: 'Hello' })], now).popup).not.toBeNull()
+    expect(treatmentFor([day({})], now).popup).toBeNull()
+  })
+  it('is off unless switched on, and never on a standard or quiet day', () => {
+    expect(treatmentFor([day({ popupEnabled: false, splashImage: { src: '/x.jpg' } })], now).popup).toBeNull()
+    expect(treatmentFor([day({ level: 'standard', splashImage: { src: '/x.jpg' } })], now).popup).toBeNull()
+    expect(treatmentFor([day({ level: 'quiet', splashImage: { src: '/x.jpg' } })], now).popup).toBeNull()
+  })
+  it('cannot be published with neither a picture nor a message, or on a day that is not major', () => {
+    expect(codes({})).toContain('SPECIAL_POPUP_INCOMPLETE')
+    expect(codes({ splashImage: 7 })).toEqual([])
+    expect(codes({ popupMessage: 'Hi' })).toEqual([])
+    expect(codes({ level: 'standard', splashImage: 7 })).toContain('SPECIAL_POPUP_LEVEL')
+  })
+  it('stays between 3 and 10 seconds, five when not set', () => {
+    expect(splashSecondsOf({})).toBe(5)
+    expect(splashSecondsOf({ splashSeconds: null })).toBe(5)
+    expect(splashSecondsOf({ splashSeconds: 1 })).toBe(3)
+    expect(splashSecondsOf({ splashSeconds: 99 })).toBe(10)
+    expect(splashSecondsOf({ splashSeconds: 7.4 })).toBe(7)
   })
 })

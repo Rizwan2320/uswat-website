@@ -20,6 +20,8 @@ export type GreetingSlide = {
   theme: EffectiveTheme | null
   /** One optional button. */
   cta: { label: string; href: string } | null
+  /** Show only the greeting in the hero while the day lasts (the normal slides are hidden, and come back at the end). */
+  only: boolean
   /** Milliseconds since 1970 after which the slide goes away without a reload. */
   until: number
 }

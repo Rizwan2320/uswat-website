@@ -57,10 +57,13 @@ export default function HeroCarousel({
     timer = setTimeout(check, 0)
     return () => clearTimeout(timer)
   }, [all])
-  const items = useMemo(
-    () => (cut === null ? all : all.filter((i) => !i.greeting || i.greeting.until > cut)),
-    [all, cut],
-  )
+  /* While a greeting that asks for it is showing, the normal slides are hidden; they come back when it ends. The first
+     render (cut still null) applies the same rule, so it matches the server. */
+  const items = useMemo(() => {
+    const live = cut === null ? all : all.filter((i) => !i.greeting || i.greeting.until > cut)
+    const only = live.some((i) => i.greeting?.only)
+    return only ? live.filter((i) => i.greeting) : live
+  }, [all, cut])
   const count = items.length
   const multi = count > 1
 

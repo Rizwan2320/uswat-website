@@ -17,6 +17,7 @@ export default async function Hero() {
     image: day.photo,
     theme: effectiveTheme(level, day.theme),
     cta: day.cta,
+    only: Boolean(day.greetingOnly),
     until,
   }))
   return (
