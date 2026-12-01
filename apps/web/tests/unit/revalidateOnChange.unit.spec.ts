@@ -6,6 +6,7 @@ import {
   affectsPublic,
   hasGovernance,
   revalidateGoverned,
+  pathsFor,
   tagsFor,
   typeName,
 } from '../../src/plugins/revalidateOnChange'
@@ -20,6 +21,21 @@ describe('tagsFor', () => {
   })
   it('skips the item tag when there is no id', () => {
     expect(tagsFor('events', undefined)).toEqual(['list:events', 'content-sitemap'])
+  })
+})
+
+describe('pathsFor (journey findings F-3 and F-4)', () => {
+  it('drops the home page, the section list and the item page for an article type', () => {
+    expect(pathsFor('notices', 'fee-notice')).toEqual(['/', '/notices', '/notices/fee-notice'])
+    expect(pathsFor('posts', 'new-lab')).toEqual(['/', '/news', '/news/new-lab'])
+  })
+  it('encodes the slug and skips the item page when there is none', () => {
+    expect(pathsFor('events', 'a b')).toEqual(['/', '/events', '/events/a%20b'])
+    expect(pathsFor('jobs', undefined)).toEqual(['/', '/jobs'])
+  })
+  it('does nothing for collections whose pages are not of this shape', () => {
+    expect(pathsFor('departments', 'x')).toEqual([])
+    expect(pathsFor('pages', 'x')).toEqual([])
   })
 })
 
