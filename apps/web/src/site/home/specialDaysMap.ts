@@ -8,6 +8,7 @@ export type SpecialDayDoc = SpecialDayData & {
   title?: string | null
   photo?: { url?: string | null; alt?: string | null; width?: number | null; height?: number | null } | number | null
   newsPost?: { slug?: string | null } | number | null
+  splashImage?: { url?: string | null; width?: number | null; height?: number | null } | number | null
   logoImage?: { url?: string | null; width?: number | null; height?: number | null } | number | null
 }
 
@@ -18,6 +19,8 @@ export type SiteSpecialDay = SpecialDayView & {
   cta: { label: string; href: string } | null
   /** The special logo picture, when one is chosen and usable (address and size). The crest is used otherwise. */
   logo: { src: string; width: number; height: number } | null
+  /** The full-screen greeting picture, when chosen and usable. */
+  splash: { src: string; width: number; height: number } | null
 }
 
 const filled = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
@@ -49,8 +52,13 @@ export function toSpecialDays(docs: readonly SpecialDayDoc[] | null | undefined)
       isObj(l) && filled(l.url) && typeof l.width === 'number' && typeof l.height === 'number'
         ? { src: l.url, width: l.width, height: l.height }
         : null
+    const sp = doc.splashImage
+    const splash =
+      isObj(sp) && filled(sp.url) && typeof sp.width === 'number' && typeof sp.height === 'number'
+        ? { src: sp.url, width: sp.width, height: sp.height }
+        : null
     // A custom logo with no usable picture falls back to the badge, never to a broken image.
-    out.push({ ...doc, photo, cta, logo, logoImage: logo, ...(doc.logoStyle === 'custom' && !logo ? { logoStyle: 'badge' } : {}) })
+    out.push({ ...doc, photo, cta, logo, logoImage: logo, splash, splashImage: splash, ...(doc.logoStyle === 'custom' && !logo ? { logoStyle: 'badge' } : {}) })
   }
   return out
 }
