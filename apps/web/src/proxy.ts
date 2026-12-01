@@ -16,18 +16,8 @@ import rules from '@/legacy/routeMap.generated.json'
  */
 export const hasNul = (rawUrl: string): boolean => /%00/i.test(rawUrl)
 
-/** A broken percent-escape in the path ("/about/%", "/news/%E0%A4%A") also ended as a 500 (journey finding F-1b). */
-export const hasBrokenEscape = (rawUrl: string): boolean => {
-  try {
-    decodeURIComponent(new URL(rawUrl).pathname)
-    return false
-  } catch {
-    return true
-  }
-}
-
 export function proxy(request: NextRequest) {
-  if (hasNul(request.url) || hasBrokenEscape(request.url)) {
+  if (hasNul(request.url)) {
     return new NextResponse('Bad request.\n', {
       status: 400,
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
