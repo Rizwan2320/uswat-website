@@ -15,7 +15,7 @@
  * A failed refresh never fails a save. `context.disableRevalidate` switches it off (importer, seeds,
  * tests), as for Pages and Posts.
  */
-import { revalidatePath, revalidateTag } from 'next/cache'
+import { revalidateTag } from 'next/cache'
 import type {
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
@@ -35,25 +35,6 @@ export const tagsFor = (slug: string, id: string | number | undefined): string[]
     `list:${type}`,
     ...(id === undefined || id === null ? [] : [`item:${type}:${id}`]),
     'content-sitemap',
-  ]
-}
-
-const ARTICLE_PATHS = new Set(['news', 'notices', 'events', 'jobs', 'tenders'])
-
-/**
- * The cached pages to drop for one record (journey findings F-3 and F-4, slice 3az). The tags above refresh the
- * lists and the sitemap, but a whole page is cached under its address for 5 minutes: the home page (which shows
- * the newest items), the section's list page, and the item's own page. Without this, an address opened before
- * publication kept answering 404 after the notice was published, and an unpublished or deleted notice stayed
- * linked from the home page. Only the five article types have pages of this shape.
- */
-export const pathsFor = (slug: string, itemSlug: unknown): string[] => {
-  const type = typeName(slug)
-  if (!ARTICLE_PATHS.has(type)) return []
-  return [
-    '/',
-    `/${type}`,
-    ...(typeof itemSlug === 'string' && itemSlug !== '' ? [`/${type}/${encodeURIComponent(itemSlug)}`] : []),
   ]
 }
 
@@ -77,11 +58,9 @@ export function refreshPublic(
   slug: string,
   id: string | number | undefined,
   log: { warn: (o: unknown, m: string) => void },
-  itemSlug?: unknown,
 ): void {
   try {
     for (const tag of tagsFor(slug, id)) revalidateTag(tag, 'max')
-    for (const path of pathsFor(slug, itemSlug)) revalidatePath(path)
   } catch (error) {
     // Outside a Next request (a script) there is nothing to refresh. Never fail the save for this.
     log.warn({ err: error, collection: slug }, 'Could not refresh the public site cache')
@@ -91,14 +70,14 @@ export function refreshPublic(
 export const revalidateOnChange =
   (slug: string): CollectionAfterChangeHook =>
   ({ doc, previousDoc, req: { payload, context } }) => {
-    if (!context.disableRevalidate && affectsPublic(doc, previousDoc)) refreshPublic(slug, doc?.id, payload.logger, doc?.slug)
+    if (!context.disableRevalidate && affectsPublic(doc, previousDoc)) refreshPublic(slug, doc?.id, payload.logger)
     return doc
   }
 
 export const revalidateOnDelete =
   (slug: string): CollectionAfterDeleteHook =>
   ({ doc, id, req: { payload, context } }) => {
-    if (!context.disableRevalidate && affectsPublic(doc, doc)) refreshPublic(slug, id ?? doc?.id, payload.logger, doc?.slug)
+    if (!context.disableRevalidate && affectsPublic(doc, doc)) refreshPublic(slug, id ?? doc?.id, payload.logger)
     return doc
   }
 
