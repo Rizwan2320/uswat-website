@@ -52,12 +52,15 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
   const chain = useRef<Promise<boolean>>(Promise.resolve(true))
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const halted = useRef(false)
+  /** The text as last saved (or as loaded): a change back to it is not a change, and a re-run of the effect on load saves nothing. */
+  const savedKey = useRef<string | null>(null)
   const selection = useRef({ start: 0, end: 0 })
 
   const fields = { title, summary, body, language, topic: topic === '' ? null : topic, keywords: splitKeywords(keywords) }
   const latest = useRef(fields)
   useLayoutEffect(() => {
     latest.current = fields
+    if (savedKey.current === null) savedKey.current = JSON.stringify(fields)
   })
 
   const blocks = useMemo(() => parseMarkup(body), [body])
@@ -97,6 +100,7 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
         idRef.current = r.id
         revRef.current = r.rev
         if (first) window.history.replaceState(null, '', `/portal/articles/${r.id}`)
+        savedKey.current = key
         if (JSON.stringify(latest.current) === key) setDirty(false)
         setSave('saved')
         setSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))
@@ -120,6 +124,10 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
       return
     }
     if (locked || halted.current) return
+    if (JSON.stringify(fields) === savedKey.current) {
+      setDirty(false)
+      return
+    }
     setDirty(true)
     if (idRef.current === null && title.trim() === '' && body.trim() === '' && summary.trim() === '') return
     if (timer.current) clearTimeout(timer.current)
@@ -225,7 +233,7 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
     save === 'saving' ? C.autosave.saving : save === 'error' ? C.autosave.error : save === 'stale' ? C.autosave.stale : dirty ? C.autosave.unsaved : savedAt ? C.autosave.saved(savedAt) : ''
 
   return (
-    <form className="portal-article-form" onSubmit={(e) => { e.preventDefault(); if (timer.current) clearTimeout(timer.current); void persist() }} noValidate>
+    <form className="portal-article-form" ref={(el) => { if (el) el.dataset.ready = 'true' }} onSubmit={(e) => { e.preventDefault(); if (timer.current) clearTimeout(timer.current); void persist() }} noValidate>
       {locked ? <div className="portal-notice" role="note" data-testid="locked-note">{C.lockedNote}</div> : null}
       {publishedNote ? <div className="portal-notice" role="note" data-testid="published-note">{C.publishedNote}</div> : null}
       {message ? <div className="portal-error" role="alert" data-testid="article-message">{message}</div> : null}
