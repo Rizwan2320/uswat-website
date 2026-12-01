@@ -21,6 +21,7 @@ export const fx = JSON.parse(readFileSync('/tmp/uswat-e2e/fixtures.json', 'utf8'
   notice: { id: number; title: string }
   flowNotice: { id: number; title: string }
   ownNotice: { id: number; title: string }
+  approverDraft: { id: number; title: string }
 }
 
 let n = 0

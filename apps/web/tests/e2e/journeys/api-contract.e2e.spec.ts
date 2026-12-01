@@ -37,7 +37,8 @@ test.describe('anonymous visitors', () => {
     const r = await rest('GET', 'notices?limit=100&depth=0')
     expect(r.status).toBe(200)
     const titles = (r.json.docs as Array<{ title: string }>).map((d) => d.title)
-    for (const t of [fx.notice.title, fx.flowNotice.title, fx.ownNotice.title]) expect(titles).not.toContain(t)
+    // (flowNotice is left out: role-workflow publishes it, and which spec runs first must not matter.)
+    for (const t of [fx.notice.title, fx.ownNotice.title, fx.approverDraft.title]) expect(titles).not.toContain(t)
     // Pages: the one live fixture page is there.
     const pages = await rest('GET', 'pages?limit=100&depth=0')
     expect((pages.json.docs as Array<{ title: string }>).map((d) => d.title)).toContain(fx.page.title)
@@ -84,7 +85,7 @@ test.describe('each role', () => {
   })
 
   test('an editor cannot publish, and cannot edit another office’s notice', async () => {
-    const pubTry = await rest('PATCH', `notices/${fx.flowNotice.id}`, { token: editor, body: { _status: 'published' } })
+    const pubTry = await rest('PATCH', `notices/${fx.notice.id}`, { token: editor, body: { _status: 'published' } })
     expect(pubTry.status).toBeGreaterThanOrEqual(400)
     const cross = await rest('PATCH', `notices/${fx.notice.id}?draft=true`, { token: finance, body: { title: 'not yours' } })
     expect(cross.status).toBeGreaterThanOrEqual(400)
