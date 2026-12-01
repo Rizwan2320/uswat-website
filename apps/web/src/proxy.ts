@@ -10,19 +10,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { resolveLegacy, type LegacyRules } from '@/legacy/routeMap'
 import rules from '@/legacy/routeMap.generated.json'
 
-/**
- * A NUL character (%00) in an address or query string reaches Postgres, which refuses it, and the visitor got a
- * 500 from every page and from the REST API (journey finding, slice 3az). No real address contains one.
- */
-export const hasNul = (rawUrl: string): boolean => /%00/i.test(rawUrl)
-
 export function proxy(request: NextRequest) {
-  if (hasNul(request.url)) {
-    return new NextResponse('Bad request.\n', {
-      status: 400,
-      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
-    })
-  }
   const { pathname, search } = request.nextUrl
   const hit = resolveLegacy(pathname, rules as LegacyRules)
   if (!hit) return NextResponse.next()
