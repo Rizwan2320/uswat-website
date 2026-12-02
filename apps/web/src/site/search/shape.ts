@@ -24,18 +24,41 @@ export function resultHref(relationTo: string, slug: string): string | null {
   return dir ? `/${dir}/${encodeURIComponent(slug)}` : `/${encodeURIComponent(slug)}`
 }
 
-export type SearchParams = { q: string; page: number }
-
-/** `?q=` and `?page=` from the address: trimmed and capped, a page outside 1 to 100 falls back to 1. */
-export function parseSearchParams(sp: { q?: string | string[]; page?: string | string[] }): SearchParams {
-  const raw = Array.isArray(sp.q) ? sp.q[0] : sp.q
-  const q = (raw ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_QUERY)
-  const p = Number(Array.isArray(sp.page) ? sp.page[0] : sp.page)
-  return { q, page: Number.isInteger(p) && p >= 1 && p <= MAX_PAGE ? p : 1 }
+/** The `?type=` filter values and the collection each one means. */
+export const TYPE_PARAMS: Record<string, string> = {
+  news: 'posts',
+  notices: 'notices',
+  events: 'events',
+  jobs: 'jobs',
+  tenders: 'tenders',
+  pages: 'pages',
 }
 
-export const searchHref = ({ q, page }: SearchParams) =>
-  `/search?q=${encodeURIComponent(q)}${page > 1 ? `&page=${page}` : ''}`
+/** Filter links in the order shown: the label is English chrome text (translated by the page). */
+export const FILTERS: { key: string; label: string }[] = [
+  { key: '', label: 'All' },
+  { key: 'news', label: 'News' },
+  { key: 'notices', label: 'Notices' },
+  { key: 'events', label: 'Events' },
+  { key: 'jobs', label: 'Jobs' },
+  { key: 'tenders', label: 'Tenders' },
+  { key: 'pages', label: 'Pages' },
+]
+
+export type SearchParams = { q: string; page: number; type?: string }
+
+/** `?q=` and `?page=` from the address: trimmed and capped, a page outside 1 to 100 falls back to 1. */
+export function parseSearchParams(sp: { q?: string | string[]; page?: string | string[]; type?: string | string[] }): SearchParams {
+  const raw = Array.isArray(sp.q) ? sp.q[0] : sp.q
+  const t = Array.isArray(sp.type) ? sp.type[0] : sp.type
+  const q = (raw ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_QUERY)
+  const p = Number(Array.isArray(sp.page) ? sp.page[0] : sp.page)
+  const type = t && Object.prototype.hasOwnProperty.call(TYPE_PARAMS, t) ? t : undefined
+  return { q, page: Number.isInteger(p) && p >= 1 && p <= MAX_PAGE ? p : 1, ...(type ? { type } : {}) }
+}
+
+export const searchHref = ({ q, page, type }: SearchParams) =>
+  `/search?q=${encodeURIComponent(q)}${type ? `&type=${type}` : ''}${page > 1 ? `&page=${page}` : ''}`
 
 export type Hit = { id: number | string; title: string; href: string; type: string | null; description: string | null }
 
@@ -51,3 +74,27 @@ export function toHit(d: Doc): Hit | null {
   if (!title || !href) return null
   return { id: d.id, title, href, type: typeLabel(relationTo), description: s(meta.description) }
 }
+
+/** A search record as a row for the matching code (`rank.ts`), or null when it has no title or public page. */
+export function toRow(d: Doc): import('./rank').Row | null {
+  const hit = toHit(d)
+  if (!hit) return null
+  const doc = d.doc as { relationTo?: unknown } | null | undefined
+  return {
+    id: hit.id,
+    type: typeof doc?.relationTo === 'string' ? doc.relationTo : '',
+    href: hit.href,
+    title: hit.title,
+    description: hit.description,
+    slug: s(d.slug) ?? '',
+  }
+}
+
+/** The row as a hit for the page. */
+export const rowToHit = (r: import('./rank').Row): Hit => ({
+  id: r.id,
+  title: r.title,
+  href: r.href,
+  type: typeLabel(r.type),
+  description: r.description,
+})

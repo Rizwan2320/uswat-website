@@ -33,6 +33,7 @@ beforeAll(async () => {
   approver = await makeUser(payload, 'approver', ['Registrar'])
   await make('notices', { title: `${tag} Fee Notice`, slug: `${tag}-fee`, excerpt: 'Sample excerpt', body: body('Sample') })
   await make('posts', { title: `${tag} news story`, slug: `${tag}-story`, content: body('Sample') })
+  await make('notices', { title: `${tag} داخلہ کا اعلان`, slug: `${tag}-ur`, excerpt: 'Sample excerpt', body: body('Sample') })
   await make('notices', { title: `${tag} draft notice`, slug: `${tag}-draft`, excerpt: 'Sample excerpt', body: body('Sample') }, true)
 }, 120_000)
 
@@ -54,5 +55,34 @@ describe('searchSite', () => {
   it('treats a percent sign as text, not a wildcard that matches everything', async () => {
     const found = await searchSite({ q: `%${tag}nope`, page: 1 })
     expect(found.total).toBe(0)
+  })
+  it('finds a record when every word is there in any order', async () => {
+    const found = await searchSite({ q: `notice fee ${tag}`, page: 1 })
+    expect(found.hits.map((h) => h.title)).toContain(`${tag} Fee Notice`)
+    expect(found.fuzzy).toBe(false)
+  })
+  it('finds Urdu text typed with Arabic letters, and puts the title match first', async () => {
+    const found = await searchSite({ q: `${tag} داخله`, page: 1 })
+    expect(found.hits.map((h) => h.title)).toEqual([`${tag} داخلہ کا اعلان`])
+  })
+  it('narrows by type and counts each type for the query', async () => {
+    const found = await searchSite({ q: tag, page: 1, type: 'news' })
+    expect(found.hits.map((h) => h.type)).toEqual(['News'])
+    expect(found.counts).toMatchObject({ news: 1, notices: 2, events: 0 })
+    expect(found.total).toBe(1)
+  })
+  it('forgives a small slip only when nothing matches exactly, and says so', async () => {
+    const found = await searchSite({ q: `${tag} notcie`, page: 1 })
+    expect(found.fuzzy).toBe(true)
+    expect(found.hits.map((h) => h.title)).toContain(`${tag} Fee Notice`)
+  })
+  it('offers quick links for a menu name, even with no record found', async () => {
+    const found = await searchSite({ q: 'merit lists', page: 1 })
+    expect(found.quick.map((l) => l.href)).toContain('/admissions/merit-lists')
+  })
+  it('has the cache-drop hook on the search collection for changes and deletes', () => {
+    const hooks = payload.config.collections.find((c) => c.slug === 'search')?.hooks
+    expect(hooks?.afterChange?.map((f) => f.name)).toContain('dropSearchIndex')
+    expect(hooks?.afterDelete?.map((f) => f.name)).toContain('dropSearchIndex')
   })
 })
