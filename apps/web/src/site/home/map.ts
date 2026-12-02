@@ -15,6 +15,7 @@ export const toFeedItem = (path: string, i: ListItem): FeedItem => ({
   title: i.title,
   href: articleHref(path, i.slug),
   ...(i.publishedAt ? { dateISO: i.publishedAt } : {}),
+  ...(i.pinned ? { pinned: true } : {}),
 })
 
 export const toNewsItem = (i: ListItem): NewsItem => ({

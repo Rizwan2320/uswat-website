@@ -746,6 +746,14 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'A special logo picture instead of the crest, for the day': 'اس دن کے لیے نشان کی جگہ خصوصی لوگو کی تصویر',
   'Special logo picture': 'خصوصی لوگو کی تصویر',
   'Square or round, on a transparent or plain background. Used instead of the crest while the day lasts.': 'چوکور یا گول، شفاف یا سادہ پس منظر پر۔ دن بھر نشان کی جگہ استعمال ہوتی ہے۔',
+  // Pinned notices
+  'Show at the top': 'سب سے اوپر دکھائیں',
+  'Show at the top of the list': 'فہرست میں سب سے اوپر دکھائیں',
+  'Holds this notice at the top of the Notices list and the home page notices box, marked Pinned. Up to three are shown (the newest). This is not the same as "Keep in current lists".':
+    'اس نوٹس کو نوٹس کی فہرست اور ہوم پیج کے نوٹس باکس میں سب سے اوپر "نمایاں" کے نشان کے ساتھ رکھتا ہے۔ زیادہ سے زیادہ تین دکھائے جاتے ہیں (سب سے نئے)۔ یہ "موجودہ فہرستوں میں رکھیں" سے مختلف ہے۔',
+  'Keep at the top until': 'اوپر رکھیں اس وقت تک',
+  'Optional (Pakistan time). After this time the notice goes back to its normal place by itself. Leave empty to keep it at the top until you untick the box.':
+    'اختیاری (پاکستانی وقت)۔ اس وقت کے بعد نوٹس خود اپنی عام جگہ پر چلا جاتا ہے۔ خانہ ہٹانے تک اوپر رکھنے کے لیے خالی چھوڑیں۔',
   // Campus status
   'Campus status': 'کیمپس کی صورتِ حال',
   'Open as usual': 'معمول کے مطابق کھلا',

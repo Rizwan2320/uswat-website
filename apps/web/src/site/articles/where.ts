@@ -22,6 +22,8 @@ export type ListItem = {
   closed: boolean
   /** The record holds invented data (its source is on sample.invalid): shown with a Sample label. */
   sample: boolean
+  /** Held at the top of the list by a pin that has not ended (notices only). */
+  pinned?: boolean
 }
 
 export type Listing = { items: ListItem[]; page: number; totalPages: number; totalDocs: number }
@@ -70,10 +72,11 @@ export const selectFor = (cfg: TypeConfig) =>
     publishedAt: true,
     ...(cfg.hasExcerpt ? { excerpt: true } : {}),
     ...(cfg.kind === 'event' ? { startsAt: true, venue: true } : {}),
+    ...(cfg.pin ? { pinToTop: true, pinUntil: true } : {}),
     governance: { status: true, expireAt: true, pinned: true, source: true },
   }) as never
 
-export function toItem(cfg: TypeConfig, doc: Doc, now: Date): ListItem {
+export function toItem(cfg: TypeConfig, doc: Doc, now: Date, pinned = false): ListItem {
   const gov = doc.governance as Gov
   return {
     id: doc.id,
@@ -86,5 +89,6 @@ export function toItem(cfg: TypeConfig, doc: Doc, now: Date): ListItem {
     closesAt: cfg.kind === 'deadline' || cfg.kind === 'event' ? s(gov?.expireAt) : null,
     closed: isClosed(gov, now),
     sample: isSample(doc),
+    ...(pinned ? { pinned: true } : {}),
   }
 }

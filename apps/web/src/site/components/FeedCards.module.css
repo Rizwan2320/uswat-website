@@ -24,3 +24,7 @@
 .date { white-space: nowrap; font-size: 0.8rem; font-weight: 600; color: var(--maroon); padding-top: 0.15em; }
 .empty { padding: 18px 8px; color: var(--text); }
 @media (max-width: 1023px) { .grid { grid-template-columns: 1fr; } }
+
+/* A pinned notice: the word Pinned with a small pin shape, so it never rests on colour alone. */
+.pinned { display: inline-block; margin-inline-end: 8px; padding: 0 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--forest); background: var(--ivory-deep); box-shadow: inset 0 0 0 1px var(--gold); vertical-align: 0.1em; }
+.pinned::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-end: 5px; border-radius: 50% 50% 50% 0; background: var(--gold); transform: rotate(-45deg); }

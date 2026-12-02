@@ -27,7 +27,7 @@ export type Portal = {
 /** Either a full date (`dateISO`, with the +05:00 offset) or only a month (`month: 'YYYY-MM'`) when the source gives no day. */
 export type Dated = { dateISO?: string; month?: string }
 
-export type FeedItem = Dated & Provenance & { id: string; title: string; href: string }
+export type FeedItem = Dated & Provenance & { id: string; title: string; href: string; /** Held at the top by a pin that has not ended. */ pinned?: boolean }
 export type Feed = {
   id: 'notices' | 'jobs' | 'tenders'
   title: string
