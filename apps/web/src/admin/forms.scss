@@ -120,8 +120,12 @@ html[data-theme='light'] {
 // The table is a white card: no grey stripes, a thin line between rows, navy headings.
 .table-wrap,
 .collection-list__tables {
+  // A list with many columns scrolls sideways inside the card, and the card is never taller than the screen, so
+  // its sideways scroll bar is always in view at the card's foot instead of far below a long list. The column
+  // headings stay at the top while rows scroll (slice 3bb; "overflow: hidden" here used to cut columns off).
   .table {
-    overflow: hidden;
+    overflow: auto;
+    max-height: calc(100vh - 12rem);
     background: #fff;
     border: 1px solid var(--adm-line);
     border-radius: var(--adm-radius);
@@ -134,6 +138,9 @@ html[data-theme='light'] {
   }
 
   thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     padding-block: 0.85rem;
     background: #fff;
     border-bottom: 2px solid var(--adm-line);

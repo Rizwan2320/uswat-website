@@ -211,10 +211,42 @@ $icon-folder: "%3Cpath d='M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 2
     display: none;
   }
 
-  // The menu button does nothing on a wide screen, so it is not shown.
+  // Payload's own menu button is not shown on a wide screen; the top bar has the menu button (slice 3bb).
   .template-default__nav-toggler-wrapper,
   .app-header__mobile-nav-toggler {
     display: none;
+  }
+
+  // The person chose to hide the menu (button in the top bar, saved in this browser): it slides away and the
+  // page uses the whole width. The attribute is put on the page before it is drawn (TopBar/rules.ts MENU_BOOT).
+  html[data-admin-menu='hidden'] {
+    .nav {
+      visibility: hidden;
+      transform: translateX(-100%);
+    }
+    .template-default,
+    .template-default--nav-hydrated {
+      padding-inline-start: 0;
+    }
+    .role-banner,
+    .top-bar {
+      margin-inline-start: 0;
+    }
+    // The crest and name leave with the menu, so the top bar carries them.
+    .top-bar__brand {
+      display: inline-flex;
+    }
+  }
+  html[dir='rtl'][data-admin-menu='hidden'] .nav {
+    transform: translateX(100%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav {
+      transition:
+        transform 0.2s ease,
+        visibility 0.2s;
+    }
   }
 }
 
@@ -282,8 +314,8 @@ $icon-folder: "%3Cpath d='M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 2
   grid-template-columns: minmax(0, 1fr);
 }
 
-// Payload's collection cards on the home screen: white, with a gold-edged plus button. Only the card and its
-// small action button are styled; the card's own click area and title are left as Payload draws them.
+// Payload's collection cards on the home screen: white. Only the card is styled; the card's own click area,
+// title and small + button are left as Payload draws them.
 .card {
   background: #fff;
   border: 1px solid var(--adm-line);
@@ -302,9 +334,7 @@ $icon-folder: "%3Cpath d='M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 2
     font-weight: 600;
   }
 
-  &__actions .btn {
-    border-color: var(--adm-gold);
-  }
+  // The small + button keeps Payload's own round look. A gold border made it a tall yellow pill (3bb).
 }
 .dashboard__label {
   color: var(--adm-navy);
