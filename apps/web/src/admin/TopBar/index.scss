@@ -1,4 +1,9 @@
 .top-bar {
+  // Stays at the top of the window while the page scrolls, so Back and Sign out are always in reach (slice 3bb).
+  // Below the dialogs (Payload's modals sit at 40 and above) and beside the side menu, which is fixed.
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -214,5 +219,35 @@
   .step-nav__home + .step-nav__sep,
   .step-nav__home + span {
     display: none;
+  }
+}
+
+// The menu button: on a wide screen it hides and shows the side menu. On a phone or a narrow tablet Payload's own
+// menu button is in the page header, so this one is not shown.
+.top-bar__menu {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--adm-navy) 28%, var(--adm-ivory));
+  border-radius: 50%;
+  background: #fff;
+  color: var(--adm-navy);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--adm-gold-wash);
+    border-color: var(--adm-navy);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--adm-navy);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1025px) {
+    display: grid;
   }
 }

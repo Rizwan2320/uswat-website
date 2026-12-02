@@ -30,6 +30,9 @@ import * as migration_20261129_072208_news_links_to_department_programme from '.
 import * as migration_20261129_111951_emergency_banner from './20261129_111951_emergency_banner';
 import * as migration_20261130_072957_special_days from './20261130_072957_special_days';
 import * as migration_20261201_014215_special_days_splash from './20261201_014215_special_days_splash';
+import * as migration_20261201_143526_admissions_opens from './20261201_143526_admissions_opens';
+import * as migration_20261201_144557_campus_status from './20261201_144557_campus_status';
+import * as migration_20261202_015513_pinned_notices from './20261202_015513_pinned_notices';
 
 export const migrations = [
   {
@@ -190,6 +193,21 @@ export const migrations = [
   {
     up: migration_20261201_014215_special_days_splash.up,
     down: migration_20261201_014215_special_days_splash.down,
-    name: '20261201_014215_special_days_splash'
+    name: '20261201_014215_special_days_splash',
+  },
+  {
+    up: migration_20261201_143526_admissions_opens.up,
+    down: migration_20261201_143526_admissions_opens.down,
+    name: '20261201_143526_admissions_opens',
+  },
+  {
+    up: migration_20261201_144557_campus_status.up,
+    down: migration_20261201_144557_campus_status.down,
+    name: '20261201_144557_campus_status',
+  },
+  {
+    up: migration_20261202_015513_pinned_notices.up,
+    down: migration_20261202_015513_pinned_notices.down,
+    name: '20261202_015513_pinned_notices'
   },
 ];

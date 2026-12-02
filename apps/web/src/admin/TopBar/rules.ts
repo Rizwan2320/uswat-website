@@ -12,7 +12,21 @@ export const TOP_BAR_COPY = {
   signOut: { en: 'Sign out', ur: 'لاگ آؤٹ' },
   signedInAs: { en: 'Signed in as', ur: 'سائن ان:' },
   bar: { en: 'Page tools', ur: 'صفحے کے اوزار' },
+  hideMenu: { en: 'Hide menu', ur: 'مینو چھپائیں' },
+  showMenu: { en: 'Show menu', ur: 'مینو دکھائیں' },
 } as const
+
+/** Where the person's choice to hide the side menu is kept, in this browser only. */
+export const MENU_KEY = 'uos-admin-menu'
+
+/** True when the saved choice is to keep the side menu hidden. Anything else (nothing saved, odd text) shows it. */
+export const menuHidden = (saved: string | null | undefined): boolean => saved === 'hidden'
+
+/**
+ * A line that runs before the page is drawn and puts the saved choice on the page, so a hidden menu does not
+ * flash open on every screen. It only reads and writes one attribute; nothing from the page reaches it.
+ */
+export const MENU_BOOT = `try{document.documentElement.dataset.adminMenu=localStorage.getItem('${MENU_KEY}')==='hidden'?'hidden':'shown'}catch(e){}`
 
 const trim = (p: string): string => (p.length > 1 ? p.replace(/\/+$/, '') : p)
 

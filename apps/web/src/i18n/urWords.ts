@@ -320,8 +320,11 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Opening shown on the page': 'صفحے پر دکھایا جانے والا ابتدائی حصہ',
   'Full message': 'مکمل پیغام',
   'Closing words': 'اختتامی کلمات',
-  'The green bar under the statistics. It shows "Admissions Open" until the last date has passed, then "Closed" with the message below. Leave a field empty to keep the standard text.':
-    'اعداد و شمار کے نیچے سبز پٹی۔ آخری تاریخ گزرنے تک "داخلے جاری ہیں" دکھاتی ہے، پھر نیچے دیے گئے پیغام کے ساتھ "بند"۔ معیاری متن رکھنے کے لیے خانہ خالی چھوڑ دیں۔',
+  'The green bar under the statistics. It counts down by itself: "Opens soon" before the first day, "Admissions Open, closes in N days" until the last day has passed, then "Closed" with the message below. Leave a field empty to keep the standard text.':
+    'اعداد و شمار کے نیچے سبز پٹی۔ یہ خود بخود گنتی کرتی ہے: پہلے دن سے پہلے "جلد شروع"، آخری دن گزرنے تک "داخلے جاری ہیں، اتنے دن باقی"، پھر نیچے دیے گئے پیغام کے ساتھ "بند"۔ معیاری متن رکھنے کے لیے خانہ خالی چھوڑ دیں۔',
+  'First day to apply': 'درخواست دینے کا پہلا دن',
+  'Optional. Before this day (Pakistan time) the bar says "Opens soon" with the number of days left. Leave empty if applications are already open.':
+    'اختیاری۔ اس دن (پاکستانی وقت) سے پہلے پٹی "جلد شروع" اور باقی دنوں کی تعداد دکھاتی ہے۔ اگر درخواستیں پہلے ہی کھلی ہیں تو خالی چھوڑ دیں۔',
   Intake: 'داخلہ سیشن',
   'For example: Fall 2026.': 'مثال کے طور پر: فال 2026۔',
   'Last day to apply': 'درخواست دینے کی آخری تاریخ',
@@ -743,6 +746,37 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'A special logo picture instead of the crest, for the day': 'اس دن کے لیے نشان کی جگہ خصوصی لوگو کی تصویر',
   'Special logo picture': 'خصوصی لوگو کی تصویر',
   'Square or round, on a transparent or plain background. Used instead of the crest while the day lasts.': 'چوکور یا گول، شفاف یا سادہ پس منظر پر۔ دن بھر نشان کی جگہ استعمال ہوتی ہے۔',
+  // Pinned notices
+  'Show at the top': 'سب سے اوپر دکھائیں',
+  'Show at the top of the list': 'فہرست میں سب سے اوپر دکھائیں',
+  'Holds this notice at the top of the Notices list and the home page notices box, marked Pinned. Up to three are shown (the newest). This is not the same as "Keep in current lists".':
+    'اس نوٹس کو نوٹس کی فہرست اور ہوم پیج کے نوٹس باکس میں سب سے اوپر "نمایاں" کے نشان کے ساتھ رکھتا ہے۔ زیادہ سے زیادہ تین دکھائے جاتے ہیں (سب سے نئے)۔ یہ "موجودہ فہرستوں میں رکھیں" سے مختلف ہے۔',
+  'Keep at the top until': 'اوپر رکھیں اس وقت تک',
+  'Optional (Pakistan time). After this time the notice goes back to its normal place by itself. Leave empty to keep it at the top until you untick the box.':
+    'اختیاری (پاکستانی وقت)۔ اس وقت کے بعد نوٹس خود اپنی عام جگہ پر چلا جاتا ہے۔ خانہ ہٹانے تک اوپر رکھنے کے لیے خالی چھوڑیں۔',
+  // Campus status
+  'Campus status': 'کیمپس کی صورتِ حال',
+  'Open as usual': 'معمول کے مطابق کھلا',
+  'Campus closed': 'کیمپس بند ہے',
+  'Late start': 'تاخیر سے آغاز',
+  'Classes online': 'کلاسیں آن لائن',
+  'Exams in progress': 'امتحانات جاری ہیں',
+  'Reduced services': 'محدود خدمات',
+  'Open as usual shows nothing. Any other choice shows a slim notice on every page once it is published. The status is always written as a word on the notice.':
+    '"معمول کے مطابق کھلا" کچھ نہیں دکھاتا۔ کوئی اور انتخاب شائع ہوتے ہی ہر صفحے پر ایک پتلی اطلاع دکھاتا ہے۔ صورتِ حال اطلاع پر ہمیشہ لفظوں میں لکھی ہوتی ہے۔',
+  Sentence: 'جملہ',
+  'Optional. One short sentence, for example the reason or what students should do. If you leave it empty, a plain sentence for the status is shown.':
+    'اختیاری۔ ایک مختصر جملہ، مثلاً وجہ یا طلبہ کیا کریں۔ خالی چھوڑیں تو صورتِ حال کا سادہ جملہ دکھایا جاتا ہے۔',
+  From: 'ابتدا',
+  'Optional. The notice appears at this time (Pakistan time). Leave empty to show it as soon as it is published.':
+    'اختیاری۔ اطلاع اس وقت (پاکستانی وقت) ظاہر ہوتی ہے۔ شائع ہوتے ہی دکھانے کے لیے خالی چھوڑیں۔',
+  Until: 'اختتام',
+  'Optional. The notice hides itself after this time without anyone publishing again, and says "Until …". Leave empty to keep it until you set the status back to Open as usual.':
+    'اختیاری۔ اطلاع اس وقت کے بعد خود ہٹ جاتی ہے، دوبارہ شائع کرنے کی ضرورت نہیں، اور "تک …" لکھتی ہے۔ صورتِ حال "معمول کے مطابق کھلا" پر واپس کرنے تک رکھنے کے لیے خالی چھوڑیں۔',
+  'Optional. For example: Read the notice.': 'اختیاری۔ مثلاً: نوٹس پڑھیں۔',
+  'Link address': 'لنک کا پتہ',
+  'A page on this site (/…) or an address (https://…). Needed if there is link text.':
+    'اس سائٹ کا صفحہ (/…) یا ویب پتہ (https://…)۔ لنک کا متن ہو تو ضروری ہے۔',
   'A picture covers the whole screen for a few seconds, then fades away by itself. Shown once to each visitor on their first visit during the day; a Skip button is always there.': 'ایک تصویر چند سیکنڈ کے لیے پوری اسکرین کو ڈھانپ لیتی ہے، پھر خود ہی مدھم ہو جاتی ہے۔ ہر زائر کو دن میں پہلی آمد پر ایک بار دکھائی جاتی ہے؛ چھوڑیں کا بٹن ہمیشہ موجود ہے۔',
   'Full-screen picture': 'پوری اسکرین کی تصویر',
   'Design it with the greeting written on it, wide (16:9, for example 1920 by 1080), keeping the words near the centre. On a phone the picture is shown whole over a soft blurred copy of itself, so nothing is cut off. Leave empty to show the title and message below on a plain, decorated screen.': 'اسے مبارک باد لکھ کر بنائیں، چوڑی شکل میں (16:9، مثلاً 1920×1080)، الفاظ مرکز کے قریب رکھیں۔ فون پر تصویر اپنی دھندلی نقل کے اوپر پوری دکھائی جاتی ہے تاکہ کچھ کٹے نہیں۔ خالی چھوڑیں تو نیچے کا عنوان اور پیغام سادہ سجی ہوئی اسکرین پر دکھایا جائے گا۔',
@@ -761,7 +795,6 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   Emergency: 'ہنگامی صورتِ حال',
   'Optional, in bold before the message. For example: Campus closed tomorrow.': 'اختیاری، پیغام سے پہلے موٹے حروف میں۔ مثال کے طور پر: کیمپس کل بند رہے گا۔',
   'Required to publish while the banner is on. Keep it to a sentence or two.': 'بینر آن ہو تو شائع کرنے کے لیے ضروری ہے۔ ایک یا دو جملے رکھیں۔',
-  'Optional. For example: Read the notice.': 'اختیاری۔ مثال کے طور پر: نوٹس پڑھیں۔',
   'Button link': 'بٹن کا لنک',
   'A page on this site (/…) or an address (https://…). Needed if there is button text.': 'اس سائٹ کا کوئی صفحہ (/…) یا کوئی پتہ (https://…)۔ بٹن کا متن ہو تو ضروری ہے۔',
   'Hide it after': 'اس کے بعد چھپا دیں',

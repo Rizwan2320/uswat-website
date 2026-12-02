@@ -39,7 +39,10 @@ export default async function FeedCards() {
                         <li key={it.id} className={`row ${styles.row}`}>
                           <a className={styles.link} href={it.href} rel="noopener noreferrer">
                             <span className={`dot ${styles.dot}`} aria-hidden="true" />
-                            <span className={`row-title ${styles.rowTitle}`}>{it.title}</span>
+                            <span className={`row-title ${styles.rowTitle}`}>
+                              {it.pinned ? <span className={styles.pinned}><T k="Pinned" /></span> : null}
+                              {it.title}
+                            </span>
                             {d ? <time className={styles.date} dateTime={d.dateTime}>{d.label}</time> : null}
                           </a>
                         </li>

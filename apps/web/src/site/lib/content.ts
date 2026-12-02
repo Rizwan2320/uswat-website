@@ -4,6 +4,8 @@ import { cache } from 'react'
 
 import { treatmentFor } from '../../governance/specialDays'
 import { readEmergencyBanner } from '../home/emergencyContent'
+import { toCampusStatus } from '../home/campusStatusMap'
+import { readCampusStatus } from '../home/campusStatusContent'
 import { readSpecialDays } from '../home/specialDaysContent'
 import { toSpecialDays } from '../home/specialDaysMap'
 import { readHomeContent } from '../home/homeContent'
@@ -25,6 +27,8 @@ import { stats } from '../content/stats'
    (home/cms.ts) and otherwise from the sourced files; slider photographs and statistics come from the published `home-content` global when it is complete (home/homeMap.ts); the rest still return the typed files. */
 export async function getSite() { return site }
 /** The emergency banner as it should be drawn right now, or null. The cache holds the document; the time check is made on each render. */
+/** The campus status strip as it should be drawn right now, or null. The cache holds the document; the time check is made on each render. */
+export async function getCampusStatus() { return toCampusStatus(await readCampusStatus(), new Date()) }
 export async function getEmergencyBanner() { return toEmergencyBanner(await readEmergencyBanner(), new Date()) }
 /**
  * What the special days draw right now (ribbon, greeting slides, popup, footer line, muted look). The list of days is

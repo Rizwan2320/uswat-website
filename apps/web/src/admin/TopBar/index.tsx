@@ -2,6 +2,7 @@ import type { ServerProps } from 'payload'
 import React from 'react'
 
 import { TopBarClient } from './TopBar.client'
+import { MENU_BOOT } from './rules'
 
 import './index.scss'
 
@@ -10,5 +11,11 @@ export default function TopBar({ user }: ServerProps) {
   if (!user) return null
   const u = user as { name?: unknown; email?: unknown }
   const who = typeof u.name === 'string' && u.name.trim() ? u.name.trim() : String(u.email ?? '')
-  return <TopBarClient who={who} />
+  return (
+    <>
+      {/* Runs before the page is drawn: puts the saved show/hide choice for the side menu on the page. */}
+      <script dangerouslySetInnerHTML={{ __html: MENU_BOOT }} />
+      <TopBarClient who={who} />
+    </>
+  )
 }
