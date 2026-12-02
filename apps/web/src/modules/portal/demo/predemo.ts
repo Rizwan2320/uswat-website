@@ -25,7 +25,7 @@ const refusesUnsigned: Rule = (r) => {
 export const PROBES: readonly Probe[] = [
   { id: 'sign-in', label: 'Sign-in page opens', path: '/portal/sign-in', hard: true, rule: (r) => (r.status === 200 && /sign in/i.test(r.body) ? null : `status ${r.status}${r.status === 200 ? ', no "Sign in" text' : ''}`) },
   { id: 'banner', label: 'Sample banner is on the page', path: '/portal/sign-in', hard: true, rule: (r) => (r.body.includes('Sample portal for demonstration') ? null : 'the "Sample portal for demonstration" banner is missing') },
-  { id: 'session', label: 'Sign-in service answers (also wakes the database)', path: '/portal-api/auth/get-session', hard: true, rule: (r) => (r.status === 200 ? null : `status ${r.status}`) },
+  { id: 'health', label: 'Portal is on and reaches its database', path: '/portal-api/health', hard: true, rule: (r) => (r.status === 200 && /"ok"\s*:\s*true/.test(r.body) ? null : `status ${r.status}${r.status === 404 ? ' (the portal is switched off on this address)' : r.status === 503 ? ' (the database did not answer)' : ''}`) },
   { id: 'home-unsigned', label: 'Portal home sends a visitor to sign-in', path: '/portal', hard: true, rule: refusesUnsigned },
   { id: 'articles-unsigned', label: 'Articles page sends a visitor to sign-in', path: '/portal/articles', hard: true, rule: refusesUnsigned },
   { id: 'review-unsigned', label: 'Article review page refuses a visitor', path: '/portal/articles/review', hard: true, rule: refusesUnsigned },
@@ -38,7 +38,7 @@ export const PROBES: readonly Probe[] = [
 
 export const SLOW_MS = 2500
 
-/** Runs every probe, then asks the session endpoint three more times to see how fast the database answers once awake. */
+/** Runs every probe, then asks the health endpoint three more times to see how fast the database answers once awake. */
 export async function runChecks(origin: string, doFetch: FetchLike, clock: () => number = Date.now): Promise<Outcome[]> {
   const base = origin.replace(/\/+$/, '')
   const get = async (path: string): Promise<Reply | Failure> => {
@@ -71,7 +71,7 @@ export async function runChecks(origin: string, doFetch: FetchLike, clock: () =>
   }
   const times: number[] = []
   for (let i = 0; i < 3; i++) {
-    const r = await get('/portal-api/auth/get-session')
+    const r = await get('/portal-api/health')
     if ('error' in r || r.status !== 200) {
       out.push({ id: 'speed', label: 'Database answers quickly once awake', level: 'fail', detail: 'error' in r ? r.error : `status ${r.status}`, ms: r.ms })
       return out
