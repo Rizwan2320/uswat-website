@@ -6,10 +6,13 @@ import { safeHref } from '@/utilities/safeHref'
 import { T } from '../components/I18n'
 import PageHeader from '../components/kit/PageHeader'
 import Prose from '../components/kit/Prose'
+import EventActions from '../events/EventActions'
 import { SampleNote } from '../organisation/SamplePill'
 import { isSample } from '../organisation/shape'
 
 import styles from './Articles.module.css'
+import { getServerSideURL } from '@/utilities/getURL'
+
 import { TYPES, type ArticleType } from './config'
 import { formatDate, formatDateTime, isClosed } from './format'
 import { heroFigure } from './hero'
@@ -72,6 +75,22 @@ export default function ArticlePage({ type, doc, now, others }: { type: ArticleT
                 <li key={f}>{f}</li>
               ))}
             </ul>
+          ) : null}
+          {cfg.kind === 'event' && text(doc.startsAt) && text(doc.slug) ? (
+            <EventActions
+              event={{
+                uid: `event-${String(doc.id)}@${new URL(getServerSideURL()).hostname}`,
+                title,
+                startISO: text(doc.startsAt)!,
+                endISO: text(gov?.expireAt),
+                venue: text(doc.venue),
+                description: text(doc.excerpt),
+                url: `${getServerSideURL().replace(/\/+$/, '')}/events/${encodeURIComponent(text(doc.slug)!)}`,
+              }}
+              endISO={text(gov?.expireAt)}
+              slug={text(doc.slug)!}
+              now={now}
+            />
           ) : null}
           {closed ? <p className={styles.notice}>{cfg.closedText}</p> : null}
           {stub ? (
