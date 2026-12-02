@@ -426,6 +426,20 @@
     &:hover {
       background: var(--forest-soft, #0b5a27);
     }
+
+    // A step that must come first (a draft department): a plain link, not a button that looks ready to press.
+    &--quiet {
+      padding: 0.4rem 0;
+      background: none;
+      color: var(--rd-quiet, #5b6470);
+      font-weight: 600;
+      text-decoration: underline;
+
+      &:hover {
+        background: none;
+        color: var(--rd-accent, #0b2545);
+      }
+    }
   }
 
   /* ------------------------------------------------------------- editor: a desk of columns */
