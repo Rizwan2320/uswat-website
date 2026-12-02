@@ -137,8 +137,13 @@ describe('a head’s board of coordinators (slice 3av)', () => {
     expect(theirs).toEqual([otherProg.id])
   })
 
-  it('is for a head only', async () => {
-    for (const u of [admin, siteManager, contributor])
+  it('gives a person with no right to it an empty list', async () => {
+    for (const u of [siteManager, contributor])
       expect(await loadCoordinatorRoster(payload, asUser(u)), u.role as string).toEqual([])
+  })
+
+  it('gives the platform admin every programme, not only their own', async () => {
+    const ids = (await loadCoordinatorRoster(payload, asUser(admin))).map((r) => r.programmeId)
+    expect(ids).toEqual(expect.arrayContaining([se.id, ai.id, otherProg.id]))
   })
 })

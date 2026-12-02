@@ -274,8 +274,8 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
 
   // --- Users and roles
   Role: 'کردار',
-  'The first account ever created becomes platform admin. A head of an office may set Editor or Contributor for their own team.':
-    'سب سے پہلا بننے والا اکاؤنٹ خود بخود پلیٹ فارم ایڈمن بن جاتا ہے۔ دفتر کا سربراہ اپنی ٹیم کے لیے ایڈیٹر یا کنٹری بیوٹر مقرر کر سکتا ہے۔',
+  'The first account ever created becomes platform admin. A head of a department or office may set Programme coordinator or Contributor for their own team.':
+    'سب سے پہلا بننے والا اکاؤنٹ خود بخود پلیٹ فارم ایڈمن بن جاتا ہے۔ شعبے یا دفتر کا سربراہ اپنی ٹیم کے لیے پروگرام کوآرڈینیٹر یا کنٹری بیوٹر مقرر کر سکتا ہے۔',
   'Platform Admin (IT Directorate)': 'پلیٹ فارم ایڈمن (آئی ٹی ڈائریکٹوریٹ)',
   'Site Manager (central web office)': 'سائٹ مینیجر (مرکزی ویب دفتر)',
   'Head of department or office': 'شعبے یا دفتر کا سربراہ',
