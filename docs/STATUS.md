@@ -1492,8 +1492,15 @@ Owner asked to replace the popup with a picture over the whole screen for about 
 ## Greeting, countdown and campus status merged and live (2026-12-01/02)
 PRs #224 (full-screen greeting + hide slider pictures), #227 (admissions countdown), #228 (campus status) merged into main after CI; production deploy of 202b1ca is READY and Neon shows migrations 20261201_014215_special_days_splash, 20261201_143526_admissions_opens, 20261201_144557_campus_status applied. Lessons: regenerate a migration after another one lands on main (the schema snapshot chains); Urdu coverage test counts a key with no matching admin string as dead. Seen on production: "Quaid-e-Azam Day" (Major, sample text) is Published with no dates, so it shows every day; owner to set dates or unpublish. Open PRs from other lanes (not mine, not merged): #215, #216, #217, #218, #220, #225, and #226 (a throwaway probe, do not merge).
 
-## Pinned notices that expire (2026-12-02, branch `feat/pinned-notices`, local only, item 3 of 9)
+## Pinned notices that expire (2026-12-02, merged as PR #229, item 3 of 9)
 Notices get "Show at the top of the list" and "Keep at the top until" (Pakistan time, optional). Pinned notices (newest three) come first on the Notices list page 1 and the home notices box with a "Pinned" label, then drop back to date order by themselves (within the 5-minute list cache). Separate from the existing reviewer-only "Keep in current lists". Tested locally (unit 6, integration 7 new, full unit and integration suites, Home baselines, production build); screenshots sent; NOT pushed or merged until the owner approves. Needs migration `20261202_015513_pinned_notices` on production when merged (two columns on notices and its versions table).
 
-## Event countdown and Add to calendar (2026-12-02, branch `feat/event-countdown`, local only, item 4 of 9)
+## Event countdown and Add to calendar (2026-12-02, merged as PR #232, item 4 of 9)
 Event pages show a countdown line (Starts in N days / tomorrow / today / in N minutes / Happening now / This event has ended) that updates in the browser every 30 s, and two buttons while the event has not ended: Add to Google Calendar and Download calendar file (.ics, route `/events/{slug}/calendar.ics`, published events only, 404 otherwise). No new field, no migration. Tested locally (unit 15 + integration 5 new, full suites, file read back by a standard parser, Home baselines, production build); screenshots sent; NOT pushed or merged until the owner approves. Not checked in real calendar apps. Home page events card is unchanged.
+
+## Merges on owner's request (2026-12-02)
+- Merged to `main` in this order: #232 event countdown (cd457c6), #230 admin side menu and wide lists (p3 lane, 7eaa272), #216 end-to-end journeys (p3 lane, f2d5dea). Each had CI (`ci`, `admin-e2e`) green on the exact commit before it moved; where main had moved I merged main into the branch first and re-ran CI. No migration in any of the three.
+- "CMS agent" was read as the `p3/*` lane. Not merged: #226 (probe, marked do not merge) and the other lanes' open PRs (#215, #217, #218, #220, #225, #231).
+- Vercel `uswat-website` build for f2d5dea: success (commit status). Not run: a browser check of the live event page, the new admin menu button on production, or Urdu/RTL of the countdown; this sandbox cannot reach the site.
+- #216 notes: F-1c (NUL in a login body gives 500) is open, marked `test.fail`; F-5 `role-workflow` is back in the CI list (it passed there on the final commit).
+- Next: item 5 site-wide search EN/UR, after the owner's go.
