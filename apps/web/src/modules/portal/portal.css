@@ -418,3 +418,10 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .author-comment strong { display: block; font-size: .85rem; }
 .portal-history-list { list-style: none; padding: 0; margin: 8px 0 20px; }
 .portal-history-list li { padding: 8px 0; border-bottom: 1px solid var(--ivory-deep); overflow-wrap: anywhere; }
+
+/* FP-30: the chair's access review. One answer per person; the legend is for screen readers, the labels are the visible choice. */
+.review-answer { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.review-answer legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.review-answer label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.review-answer input[type="radio"] { width: 20px; height: 20px; accent-color: var(--forest); }
+[data-testid="review-person"] textarea { width: 100%; max-width: 560px; }

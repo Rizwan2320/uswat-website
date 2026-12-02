@@ -5,6 +5,8 @@ import { getIdentityPool } from '@/modules/identity/db'
 import { COPY } from '@/modules/portal/copy'
 import { canConfirmAccounts } from '@/modules/portal/activation/wiring'
 import { articleDeciderKind } from '@/modules/portal/articles/wiring'
+import { reviewDueQuarter } from '@/modules/portal/accessReview/wiring'
+import { quarterLabel } from '@/modules/portal/accessReview/quarter'
 import { isDepartmentHead } from '@/modules/portal/departments/wiring'
 import { createSampleProfileStore } from '@/modules/portal/profile/sampleStore'
 import { isVerifierAccount } from '@/modules/portal/registrar/wiring'
@@ -23,6 +25,7 @@ export default async function PortalHome() {
   const reviewer = userId ? await isReviewerAccount(userId) : false
   const confirms = userId ? await canConfirmAccounts(userId) : false
   const deptHead = userId ? await isDepartmentHead(userId) : false
+  const reviewDue = deptHead && userId ? await reviewDueQuarter(userId) : null
   const registrar = userId ? await isVerifierAccount(userId) : false
   const articleDecider = userId ? (await articleDeciderKind(userId)) !== null : false
   const config = readPortalConfig(process.env)
@@ -49,7 +52,7 @@ export default async function PortalHome() {
   ]
   const duties: Tile[] = [
     ...(confirms ? [{ href: '/portal/activate', label: COPY.home.activateLink, hint: T.activate, icon: 'activate' } as Tile] : []),
-    ...(deptHead ? [{ href: '/portal/department', label: COPY.home.departmentLink, hint: T.department, icon: 'registrar' } as Tile] : []),
+    ...(deptHead ? [{ href: '/portal/department', label: COPY.home.departmentLink, hint: T.department, icon: 'registrar' } as Tile, { href: '/portal/department/review', label: COPY.home.accessReviewLink, hint: reviewDue ? COPY.home.accessReviewDue(quarterLabel(reviewDue)) : T.accessReview, icon: 'review' } as Tile] : []),
     ...(reviewer ? [{ href: '/portal/review', label: COPY.home.reviewLink, hint: T.review, icon: 'review' } as Tile] : []),
     ...(articleDecider ? [{ href: '/portal/articles/review', label: COPY.home.articleReviewLink, hint: T.articleReview, icon: 'articles' } as Tile] : []),
     ...(registrar ? [{ href: '/portal/registrar', label: COPY.home.registrarLink, hint: T.registrar, icon: 'registrar' } as Tile] : []),

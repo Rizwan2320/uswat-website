@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 
+import { dateLabel, quarterLabel } from '@/modules/portal/accessReview/quarter'
+import { registrarReviewService } from '@/modules/portal/accessReview/wiring'
 import { COPY } from '@/modules/portal/copy'
 import { departmentsService } from '@/modules/portal/departments/wiring'
 import { requirePortalPage } from '@/modules/portal/server'
@@ -10,6 +12,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: COPY.departments.title }
 
 const C = COPY.departments
+const A = COPY.accessReview.registrar
 
 export default async function DepartmentsPage() {
   const { email } = await requirePortalPage('/portal/registrar')
@@ -19,6 +22,9 @@ export default async function DepartmentsPage() {
     if (r.error === 'session') redirect('/portal/sign-in?reason=expired')
     notFound()
   }
+  // A failure to read the reviews leaves the column saying nothing rather than breaking the page.
+  const reviews = await registrarReviewService('/portal/registrar').status().catch(() => null)
+  const done = reviews && reviews.ok ? reviews.done : null
   return (
     <Shell email={email} wide>
       <p><Link className="portal-link" href="/portal/registrar">{C.back}</Link></p>
@@ -28,7 +34,7 @@ export default async function DepartmentsPage() {
       <div className="portal-table-wrap">
         <table className="portal-table" data-testid="departments-table">
           <thead>
-            <tr><th scope="col">{C.colDepartment}</th><th scope="col">{C.colHeads}</th><th scope="col">{C.colReviewers}</th><th scope="col">{C.colActive}</th><th scope="col">{C.colWaiting}</th><th scope="col"><span className="portal-sr-only">{C.open}</span></th></tr>
+            <tr><th scope="col">{C.colDepartment}</th><th scope="col">{C.colHeads}</th><th scope="col">{C.colReviewers}</th><th scope="col">{C.colActive}</th><th scope="col">{C.colWaiting}</th>{done ? <th scope="col">{A.col}{reviews && reviews.ok ? ` (${quarterLabel(reviews.quarter)})` : ''}</th> : null}<th scope="col"><span className="portal-sr-only">{C.open}</span></th></tr>
           </thead>
           <tbody>
             {r.departments.map((d) => (
@@ -40,6 +46,7 @@ export default async function DepartmentsPage() {
                 <td>{d.reviewers}</td>
                 <td>{d.active}</td>
                 <td>{d.waiting}</td>
+                {done ? (() => { const x = done.get(d.name.toLowerCase()); return <td data-testid="department-review" data-done={x ? 'yes' : 'no'}>{x ? A.doneBy(dateLabel(x.at), x.headName) : <span className="hint">{A.notDone}</span>}</td> })() : null}
                 <td><Link className="portal-link" href={`/portal/registrar/departments/${d.key}`} aria-label={`${C.open}: ${d.name}`}>{C.open}</Link></td>
               </tr>
             ))}
