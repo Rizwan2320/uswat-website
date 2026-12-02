@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache'
 import { getPayload, type Payload } from 'payload'
 
 import { currentWhere } from '@/governance/lifecycle'
+import { MAX_PINNED, pinnedWhere } from '@/governance/pinning'
 import { previewReadOptions } from '@/governance/preview'
 
 import { LISTING_REVALIDATE_SECONDS, PER_PAGE, PREBUILD_COUNT, TYPES, type ArticleType } from './config'
@@ -25,6 +26,24 @@ async function listUncached(type: ArticleType, p: ListingParams): Promise<Listin
   const cfg = TYPES[type]
   const now = new Date()
   const payload = await payloadInstance()
+  const base = listingWhere(cfg, p, now)
+  // Pinned notices (current list, no year filter): read first, kept out of the normal list so none appears twice.
+  const canPin = Boolean(cfg.pin) && p.view === 'current' && !p.year
+  const pins = canPin
+    ? ((
+        await payload.find({
+          collection: cfg.collection,
+          draft: false,
+          overrideAccess: false,
+          depth: 0,
+          limit: MAX_PINNED,
+          pagination: false,
+          sort: ['-publishedAt', '-id'],
+          where: { and: [base, pinnedWhere(now)] },
+          select: selectFor(cfg),
+        })
+      ).docs as unknown as Doc[])
+    : []
   const res = await payload.find({
     collection: cfg.collection,
     draft: false,
@@ -33,11 +52,12 @@ async function listUncached(type: ArticleType, p: ListingParams): Promise<Listin
     limit: PER_PAGE,
     page: p.page,
     sort: sortFor(cfg, p.view),
-    where: listingWhere(cfg, p, now),
+    where: pins.length ? { and: [base, { id: { not_in: pins.map((d) => d.id) } }] } : base,
     select: selectFor(cfg),
   })
+  const pinned = p.page === 1 ? pins.map((d) => toItem(cfg, d, now, true)) : []
   return {
-    items: (res.docs as unknown as Doc[]).map((d) => toItem(cfg, d, now)),
+    items: [...pinned, ...(res.docs as unknown as Doc[]).map((d) => toItem(cfg, d, now))],
     page: res.page ?? p.page,
     totalPages: res.totalPages ?? 1,
     totalDocs: res.totalDocs ?? 0,

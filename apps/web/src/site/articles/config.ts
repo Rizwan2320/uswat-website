@@ -22,6 +22,8 @@ export type TypeConfig = {
   current: CurrentListingOptions
   /** What the page says once the record is out of current lists. */
   closedText: string
+  /** Notices only: items can be pinned to the top of current lists (governance/pinning.ts). */
+  pin?: boolean
 }
 
 export const TYPES: Record<ArticleType, TypeConfig> = {
@@ -48,6 +50,7 @@ export const TYPES: Record<ArticleType, TypeConfig> = {
     kind: 'article',
     current: NOTICE_LISTING,
     closedText: 'This notice has been archived.',
+    pin: true,
   },
   events: {
     path: 'events',

@@ -100,6 +100,11 @@ export default function ListingPage({
                     ))}
                   </p>
                   {it.excerpt ? <p className={styles.excerpt}>{it.excerpt}</p> : null}
+                  {it.pinned ? (
+                    <span className={styles.pinned}>
+                      <T k="Pinned" />
+                    </span>
+                  ) : null}
                   {it.sample ? <SamplePill /> : null}
                   {it.closed && params.view === 'current' ? (
                     <span className={styles.pill}>

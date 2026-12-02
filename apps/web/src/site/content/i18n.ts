@@ -25,6 +25,7 @@ export const ur: Record<string, string> = {
   Notice: 'نوٹس',
   Warning: 'انتباہ',
   Emergency: 'ہنگامی صورتِ حال',
+  Pinned: 'نمایاں',
   'Campus closed': 'کیمپس بند ہے',
   'Late start': 'تاخیر سے آغاز',
   'Classes online': 'کلاسیں آن لائن',
