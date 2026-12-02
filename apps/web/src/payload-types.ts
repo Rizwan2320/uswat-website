@@ -2438,6 +2438,14 @@ export interface Notice {
    * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
    */
   programme?: (number | null) | Programme;
+  /**
+   * Holds this notice at the top of the Notices list and the home page notices box, marked Pinned. Up to three are shown (the newest). This is not the same as "Keep in current lists".
+   */
+  pinToTop?: boolean | null;
+  /**
+   * Optional (Pakistan time). After this time the notice goes back to its normal place by itself. Leave empty to keep it at the top until you untick the box.
+   */
+  pinUntil?: string | null;
   governance?: {
     /**
      * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
@@ -3988,6 +3996,8 @@ export interface NoticesSelect<T extends boolean = true> {
       };
   department?: T;
   programme?: T;
+  pinToTop?: T;
+  pinUntil?: T;
   governance?:
     | T
     | {
