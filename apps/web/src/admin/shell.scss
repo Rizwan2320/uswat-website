@@ -282,8 +282,8 @@ $icon-folder: "%3Cpath d='M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 2
   grid-template-columns: minmax(0, 1fr);
 }
 
-// Payload's collection cards on the home screen: white, with a gold-edged plus button. Only the card and its
-// small action button are styled; the card's own click area and title are left as Payload draws them.
+// Payload's collection cards on the home screen: white. Only the card is styled; the card's own click area,
+// title and small + button are left as Payload draws them.
 .card {
   background: #fff;
   border: 1px solid var(--adm-line);
@@ -302,9 +302,7 @@ $icon-folder: "%3Cpath d='M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 2
     font-weight: 600;
   }
 
-  &__actions .btn {
-    border-color: var(--adm-gold);
-  }
+  // The small + button keeps Payload's own round look. A gold border made it a tall yellow pill (3bb).
 }
 .dashboard__label {
   color: var(--adm-navy);
