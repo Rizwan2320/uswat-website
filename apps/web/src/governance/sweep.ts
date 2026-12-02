@@ -269,7 +269,7 @@ async function archiveOrMark(
     )
     // The write above skips collection hooks, so the public lists must be told here, or an archived
     // item would stay in a cached list until the time bound ran out (slice 3w).
-    if (!context.disableRevalidate) refreshPublic(collection, doc.id, payload.logger)
+    if (!context.disableRevalidate) refreshPublic(collection, doc.id, payload.logger, (doc as { slug?: unknown }).slug)
     if (action === 'archive') out.archived++
     else out.markedStale++
   } catch (e) {

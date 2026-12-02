@@ -22,6 +22,18 @@ const decode = (slug: string) => {
   }
 }
 
+/**
+ * What getArticle needs from the request. The request headers are read only when draft mode is on (they carry
+ * the login that decides who may preview a draft). Reading them for every visitor made the page dynamic, and
+ * a page that is generated on first visit (any address not prebuilt: every record published after the last
+ * build) failed with DYNAMIC_SERVER_USAGE, so it answered 500 instead of the page or a 404 (journey finding
+ * F-2, slice 3az).
+ */
+async function readArgs(): Promise<{ draftModeOn: boolean; headers: Headers }> {
+  const draftModeOn = (await draftMode()).isEnabled
+  return { draftModeOn, headers: draftModeOn ? await headers() : new Headers() }
+}
+
 export const listingPage = (type: ArticleType) =>
   async function Listing({ searchParams }: { searchParams: SearchParams }) {
     const params = parseListingParams(await searchParams, new Date().getUTCFullYear())
@@ -46,7 +58,7 @@ export const listingMetadata = (type: ArticleType) =>
 export const articlePage = (type: ArticleType) =>
   async function Article({ params }: { params: SlugParams }) {
     const slug = decode((await params).slug ?? '')
-    const doc = await getArticle(type, slug, { draftModeOn: (await draftMode()).isEnabled, headers: await headers() })
+    const doc = await getArticle(type, slug, await readArgs())
     if (!doc) notFound()
     const others = await otherArticles(type, doc.id)
     return <ArticlePage type={type} doc={doc} now={new Date()} others={others} />
@@ -55,7 +67,7 @@ export const articlePage = (type: ArticleType) =>
 export const articleMetadata = (type: ArticleType) =>
   async function generateMetadata({ params }: { params: SlugParams }): Promise<Metadata> {
     const slug = decode((await params).slug ?? '')
-    const doc = await getArticle(type, slug, { draftModeOn: (await draftMode()).isEnabled, headers: await headers() })
+    const doc = await getArticle(type, slug, await readArgs())
     if (!doc) return { title: TYPES[type].label }
     const excerpt = typeof doc.excerpt === 'string' ? doc.excerpt.slice(0, 160) : undefined
     return {
