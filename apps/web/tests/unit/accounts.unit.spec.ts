@@ -96,7 +96,7 @@ describe('what an account opens (slice 3av)', () => {
   })
 
   it('an Editor without programmes, a Contributor and the rest open no page', () => {
-    expect(describeAccount({ role: 'editor', offices: ['department of physics'], programmes: [] }, depts, progs).title).toBe('Editor of department of physics')
+    expect(describeAccount({ role: 'editor', offices: ['department of physics'], programmes: [] }, depts, progs).title).toBe('Programme coordinator of department of physics')
     expect(describeAccount({ role: 'contributor' }, depts, progs)).toEqual({ kind: 'other', title: 'Contributor', opens: [], problems: [] })
     expect(describeAccount({ role: 'auditor' }, depts, progs).opens).toEqual([])
   })

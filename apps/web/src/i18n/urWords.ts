@@ -278,8 +278,8 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
     'سب سے پہلا بننے والا اکاؤنٹ خود بخود پلیٹ فارم ایڈمن بن جاتا ہے۔ دفتر کا سربراہ اپنی ٹیم کے لیے ایڈیٹر یا کنٹری بیوٹر مقرر کر سکتا ہے۔',
   'Platform Admin (IT Directorate)': 'پلیٹ فارم ایڈمن (آئی ٹی ڈائریکٹوریٹ)',
   'Site Manager (central web office)': 'سائٹ مینیجر (مرکزی ویب دفتر)',
-  'Approver (head of an office)': 'منظور کنندہ (دفتر کا سربراہ)',
-  'Editor (department staff)': 'مدیر (شعبے کا عملہ)',
+  'Head of department or office': 'شعبے یا دفتر کا سربراہ',
+  'Programme coordinator': 'پروگرام کوآرڈینیٹر',
   'Contributor (any staff, drafts only)': 'معاون (کوئی بھی عملہ، صرف مسودے)',
   'Auditor (read only)': 'آڈیٹر (صرف پڑھنے کے لیے)',
   "Offices this person works for (matched against a record's owner office). Stored lower-case. A head of an office can add or take away only their own offices.":
