@@ -1603,3 +1603,11 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Not run: production build locally (CI); native Urdu review of about 30 new draft strings.
 - Needs the owner: the real merit formula (parts, weights, which marks count) and the real fee schedule with source documents. A staff-editable version (an admin global) is possible once real data exists; needs a migration.
 
+## WhatsApp "Ask admissions" button (2026-12-03, branch `feat/whatsapp-admissions`, item 8 of 9, awaiting owner review)
+- Brief: `docs/briefs/whatsapp-admissions.md`. New global **Admissions contact** (Admin): number, first message, reply hours, source, date confirmed. A round button at the bottom corner of every page opens WhatsApp with that number and message, in a new tab (a plain link, no script). Nothing is drawn until a number is published **with a source**; clearing the number takes the button down. Publishing needs approver, site manager or platform admin; an editor can only save drafts.
+- Number rules: accepts +92…, 0092…, 92… and local 03XX…; a +92 number must have exactly ten digits after the code; a local landline such as 0946… is refused (it would be read as a mobile and dial a stranger). Publishing also needs a source and a confirmation date that is not in the future.
+- Needs migration `20261203_092806_admissions_contact` on production when merged (two tables and three enum types; nothing existing changes).
+- Tests: `tests/unit/admissionsContact.unit.spec.ts` (17), `tests/int/governance.admissionscontact.int.spec.ts` (15), rows added to the access matrix and role boards; whole unit suite 1742 passed, tsc and lint clean. Screenshots on a scratch database with a Sample number (English, Urdu, 390 px phone, no number, no hours): no console errors, no sideways scroll, button always inside the screen, hidden when printing.
+- Not run: production build locally (CI builds it), the live site, a real number (none exists yet: **the owner must supply the admissions WhatsApp number and a source**), a native Urdu reader's review of the new Urdu strings.
+- Known limits: one number for the whole site (no per-department numbers); the reply hours and first message are typed by staff in one language; the cached contact refreshes within a minute or on publish.
+- Next: item 9 Scholarships page.

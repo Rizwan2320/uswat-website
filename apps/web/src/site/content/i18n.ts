@@ -107,6 +107,8 @@ export const ur: Record<string, string> = {
   'Sample numbers. The university has not yet supplied its merit formula or its fee schedule, so the weights and fees here are placeholders. Do not use them to plan an application.': 'نمونہ اعداد۔ جامعہ نے ابھی اپنا میرٹ فارمولا اور فیس کا نظام فراہم نہیں کیا، اس لیے یہاں کے وزن اور فیسیں صرف نمونہ ہیں۔ انہیں داخلے کی منصوبہ بندی کے لیے استعمال نہ کریں۔',
   "These calculators work in your browser; nothing you type is sent or saved. They are not an offer of admission: the university's own merit list decides.": 'یہ کیلکولیٹر آپ کے براؤزر میں چلتے ہیں؛ آپ جو لکھتے ہیں وہ بھیجا یا محفوظ نہیں کیا جاتا۔ یہ داخلے کی پیشکش نہیں: فیصلہ جامعہ کی اپنی میرٹ فہرست کرتی ہے۔',
   Sample: 'نمونہ',
+  'Ask admissions': 'داخلوں سے پوچھیں',
+  '(WhatsApp, opens in a new tab)': '(واٹس ایپ، نئے ٹیب میں کھلتا ہے)',
   Notices: 'نوٹسز',
   Jobs: 'ملازمتیں',
   Tenders: 'ٹینڈرز',

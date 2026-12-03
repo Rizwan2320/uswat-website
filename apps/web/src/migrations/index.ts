@@ -33,6 +33,7 @@ import * as migration_20261201_014215_special_days_splash from './20261201_01421
 import * as migration_20261201_143526_admissions_opens from './20261201_143526_admissions_opens';
 import * as migration_20261201_144557_campus_status from './20261201_144557_campus_status';
 import * as migration_20261202_015513_pinned_notices from './20261202_015513_pinned_notices';
+import * as migration_20261203_092806_admissions_contact from './20261203_092806_admissions_contact';
 
 export const migrations = [
   {
@@ -208,6 +209,11 @@ export const migrations = [
   {
     up: migration_20261202_015513_pinned_notices.up,
     down: migration_20261202_015513_pinned_notices.down,
-    name: '20261202_015513_pinned_notices'
+    name: '20261202_015513_pinned_notices',
+  },
+  {
+    up: migration_20261203_092806_admissions_contact.up,
+    down: migration_20261203_092806_admissions_contact.down,
+    name: '20261203_092806_admissions_contact'
   },
 ];
