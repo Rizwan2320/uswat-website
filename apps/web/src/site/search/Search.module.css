@@ -29,3 +29,4 @@
 .quickLink:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .mark { color: inherit; background: rgb(242 183 5 / 0.35); border-radius: 2px; }
 .note { margin: 0 0 14px; color: var(--text); font-style: italic; }
+.flag { margin-inline-start: 8px; padding: 1px 8px; color: var(--forest); background: rgb(242 183 5 / 0.25); border-radius: 999px; }
