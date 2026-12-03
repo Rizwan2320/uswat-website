@@ -44,7 +44,7 @@ export default function SearchPage({ params, found }: { params: SearchParams; fo
             </button>
           </form>
 
-          {params.q ? (
+          {params.q && Object.values(found.counts).some((n) => n > 0) ? (
             <nav className={styles.filters} aria-label="Filter by type">
               {FILTERS.map((f) => {
                 const n = f.key === '' ? Object.values(found.counts).reduce((a, b) => a + b, 0) : (found.counts[f.key] ?? 0)

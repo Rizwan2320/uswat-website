@@ -1504,3 +1504,11 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Vercel `uswat-website` build for f2d5dea: success (commit status). Not run: a browser check of the live event page, the new admin menu button on production, or Urdu/RTL of the countdown; this sandbox cannot reach the site.
 - #216 notes: F-1c (NUL in a login body gives 500) is open, marked `test.fail`; F-5 `role-workflow` is back in the CI list (it passed there on the final commit).
 - Next: item 5 site-wide search EN/UR, after the owner's go.
+
+## Site-wide search, English and Urdu (2026-12-03, branch `feat/site-search`, item 5 of 9, awaiting owner review)
+- Brief: `docs/briefs/site-search.md`. No migration. Matching is now done in code on one cached list of published records (tag `search-index`, 5 minutes, dropped by a hook on the `search` collection when a record changes): every word in any order, title before summary, Urdu letter folding (Arabic ي ك ه against Urdu ی ک ہ), vowel marks and joiners ignored, digits folded, small typos only when nothing matches exactly (with a note), type filter links with counts, matched words marked, "Quick links" from the site menu.
+- Tests: `tests/unit/searchRank.unit.spec.ts`, `searchDropIndex.unit.spec.ts`, extended `tests/int/searchSite.int.spec.ts`. Local: unit 1613 passed; search integration 10 passed. Screenshots taken on a scratch database with Sample records (English, Urdu, phone, typo note, filter, quick links, empty): no console errors, no sideways scroll.
+- Not run: production build locally (CI builds it), the journey checks locally, a speed measurement at 5 000 records, a native Urdu reader's review of the new words (drafts), real data on production.
+- Known limits: records are found by title, summary and address only, not by body text; people, offices and programmes are not in the index; Urdu search finds only Urdu text that editors have entered; the page title word "Search" in the banner stays English in Urdu mode (the banner component does not translate titles; the breadcrumb does).
+- Letter folding treats the two heh forms (ہ and ھ) as the same letter, so "کھانا" and "کہانا" match each other; chosen because Arabic keyboards type one heh for both.
+
