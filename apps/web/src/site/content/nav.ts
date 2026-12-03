@@ -33,6 +33,7 @@ export const nav: NavItem[] = [
       { label: 'KPEF Scholarship Scheme 2025-26', href: `${U}/2026/11/kpef-merit-cum-inaffordability-scholarship-scheme-2025-26/`, external: true, icon: 'trophy' },
       { label: 'Student Loan Schemes', href: `${U}/2026/10/students-loan-shemes/`, external: true, icon: 'wallet' },
       { label: 'Merit Lists', href: '/admissions/merit-lists', icon: 'trophy' },
+      { label: 'Merit and Fee Calculators', href: '/admissions/calculators', icon: 'clipboard' },
       { label: 'Downloads', href: '/downloads', icon: 'download' },
     ],
   },
