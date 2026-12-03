@@ -22,9 +22,12 @@ export const downloads: OfficeProfile = {
     { value: 21, label: 'further rules, policies and acts' },
     { value: 16, label: 'system manuals' },
   ],
+  searchableLists: true,
   itemLists: [
     {
       title: 'Statutes, Syndicate decisions and fee notifications',
+      short: 'Statutes and decisions',
+      href: PAGE,
       items: [
         "Statutes Changes Notification",
         "University Statutes 2025",
@@ -68,6 +71,8 @@ export const downloads: OfficeProfile = {
     },
     {
       title: 'Forms, slips and other downloads',
+      short: 'Forms and slips',
+      href: PAGE,
       items: [
         "PROVINCIAL ZAKAT ADMINISTRATION SCHOLARSHIP FORM EDUCATIONAL STIPENDS (Schools/College, Universities etc.)",
         "Credit Transfer Form",
@@ -108,6 +113,8 @@ export const downloads: OfficeProfile = {
     },
     {
       title: 'Further rules, policies and acts',
+      short: 'Rules, policies and acts',
+      href: RULES,
       items: [
         "University of Swat Statutes 2025 (Downloadable and Searchable)",
         "University of Swat Statutes 2025",
@@ -135,6 +142,8 @@ export const downloads: OfficeProfile = {
     },
     {
       title: 'Manuals for the campus management system',
+      short: 'Manuals',
+      href: MANUALS,
       items: [
         "Repeat improvement manual (Updated)",
         "Semester Coordinators Manual (UPDATED)",
