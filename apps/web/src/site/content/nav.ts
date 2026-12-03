@@ -30,6 +30,7 @@ export const nav: NavItem[] = [
       { label: 'Admissions Overview', href: '/admissions', icon: 'cap' },
       { label: 'Admission Portal', href: 'https://cms1.uswat.edu.pk/admission/program/list', external: true, icon: 'clipboard' },
       { label: 'Undergraduate Fall 2026 (Phase II)', href: `${U}/2026/10/undergraduate-admissions-fall-2026-phase-ii/`, external: true, icon: 'cap' },
+      { label: 'Scholarships and Aid', href: '/admissions/scholarships', icon: 'wallet' },
       { label: 'KPEF Scholarship Scheme 2025-26', href: `${U}/2026/11/kpef-merit-cum-inaffordability-scholarship-scheme-2025-26/`, external: true, icon: 'trophy' },
       { label: 'Student Loan Schemes', href: `${U}/2026/10/students-loan-shemes/`, external: true, icon: 'wallet' },
       { label: 'Merit Lists', href: '/admissions/merit-lists', icon: 'trophy' },
