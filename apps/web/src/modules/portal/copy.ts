@@ -1053,6 +1053,8 @@ export const COPY = {
     resend: 'Send to the website again',
     working: 'Working…',
     lockedNote: 'This article is with your department for review. Take it back if you want to change it.',
+    loading: 'Getting the editor ready…',
+    noScript: 'The editor needs JavaScript to write and save. Turn it on in your browser, then reload this page.',
     needFresh: 'Confirm it is you before you take an article off the website. Your last confirmation was more than 10 minutes ago.',
     needFreshLink: 'Confirm it is you',
     back: 'Back to your articles',

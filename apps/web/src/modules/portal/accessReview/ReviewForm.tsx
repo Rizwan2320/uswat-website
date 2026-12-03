@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 
 import { COPY } from '../copy'
+import { useHydrated } from '../useHydrated'
 import { submitAccessReview } from './actions'
 import { NOTE_MAX, type Decision } from './types'
 
@@ -14,6 +15,7 @@ export type PersonView = { id: string; name: string; state: string; roles: strin
 /** One answer per person, then send. The server checks everything again; this only shows what is missing. */
 export default function ReviewForm({ people, fresh }: { people: PersonView[]; fresh: boolean }) {
   const router = useRouter()
+  const hydrated = useHydrated() // answers typed or chosen before the page is ready would not be known to the form's state
   const [answers, setAnswers] = useState<Record<string, { decision: Decision | null; note: string }>>({})
   const [error, setError] = useState<string | null>(null)
   const [pending, start] = useTransition()
@@ -37,7 +39,7 @@ export default function ReviewForm({ people, fresh }: { people: PersonView[]; fr
   }
   return (
     <form
-      ref={(el) => { if (el) el.dataset.ready = 'true' }}
+      data-ready={hydrated ? 'true' : undefined}
       onSubmit={(e) => { e.preventDefault(); if (unanswered === 0 && fresh) send() }}
       data-testid="review-form"
     >
@@ -55,7 +57,7 @@ export default function ReviewForm({ people, fresh }: { people: PersonView[]; fr
                   <dt>{C.colPasskeys}</dt><dd>{p.passkeys}</dd>
                   <dt>{C.colLastSignIn}</dt><dd>{p.lastSignIn}</dd>
                 </dl>
-                <fieldset className="review-answer">
+                <fieldset className="review-answer" disabled={!hydrated}>
                   <legend>{C.answerFor} {p.name}</legend>
                   <label><input type="radio" name={`answer-${p.id}`} checked={a.decision === 'keep'} onChange={() => set(p.id, { decision: 'keep' })} data-testid="answer-keep" /> {C.keep}</label>
                   <label><input type="radio" name={`answer-${p.id}`} checked={a.decision === 'flag'} onChange={() => set(p.id, { decision: 'flag' })} data-testid="answer-flag" /> {C.flag}</label>
@@ -75,7 +77,7 @@ export default function ReviewForm({ people, fresh }: { people: PersonView[]; fr
       {fresh ? null : <div className="portal-notice" role="note" data-testid="needs-fresh">{C.needFresh} <Link className="portal-link" href="/portal/security">{C.needFreshLink}</Link></div>}
       {unanswered > 0 ? <p className="hint" data-testid="review-remaining" aria-live="polite">{C.remaining(unanswered)}</p> : null}
       <div className="portal-actions">
-        <button type="submit" className="portal-btn" disabled={pending || unanswered > 0 || !fresh} data-testid="submit-review">{pending ? C.working : C.submit}</button>
+        <button type="submit" className="portal-btn" disabled={!hydrated || pending || unanswered > 0 || !fresh} data-testid="submit-review">{pending ? C.working : C.submit}</button>
       </div>
       {error ? <div className="portal-error" role="alert" data-testid="review-error">{error}</div> : null}
     </form>
