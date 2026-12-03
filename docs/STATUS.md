@@ -1584,3 +1584,10 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Known limits: records are found by title, summary and address only, not by body text; people, offices and programmes are not in the index; Urdu search finds only Urdu text that editors have entered; the page title word "Search" in the banner stays English in Urdu mode (the banner component does not translate titles; the breadcrumb does).
 - Letter folding treats the two heh forms (ہ and ھ) as the same letter, so "کھانا" and "کہانا" match each other; chosen because Arabic keyboards type one heh for both.
 
+## Combined merge of the open lane PRs (2026-12-03)
+- Owner approved search (#235, merged a54a4e3) and "all other PRs". The rest were merged as one: #215, #217, #218, #220, #225, #231, #233, #234, through the combined PR #236 so CI ran once on the whole set (`ci`, `admin-e2e`, `public-a11y` all green on the exact commit), then main was fast-forwarded to cb6301f. #231 and #217 were stacked inside #234. #231 and #234 were closed by hand with a comment because GitHub did not flip them to merged; their commits are in main.
+- One code conflict: #215 edited `tests/e2e/frontend.e2e.spec.ts`, which main deleted on purpose (#216). Left deleted; #215's update to it is therefore not in main. Other conflicts were only in STATUS and predictions (both sides kept).
+- Not merged: #226 (probe, marked do not merge; not open).
+- No migration in any of these. Not run: a look at the live site after the deploy; the new portal pages (article editor, access review, demo kit) were not browsed by me; owner-side items for the portal (shared secret, data) are unchanged.
+- Next: item 6 Downloads centre, after the owner's go.
+
