@@ -1591,3 +1591,9 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - No migration in any of these. Not run: a look at the live site after the deploy; the new portal pages (article editor, access review, demo kit) were not browsed by me; owner-side items for the portal (shared secret, data) are unchanged.
 - Next: item 6 Downloads centre, after the owner's go.
 
+## Downloads centre (2026-12-03, branch `feat/downloads-centre`, item 6 of 9, awaiting owner review)
+- Brief: `docs/briefs/downloads-centre.md`. No migration. `/downloads` keeps its 110 real titles and sources; it now has a search box (every word, any order, Urdu letter variants), group buttons with counts, a PDF or Word tag only where the title says so, and one link per group to the university page the titles came from. The server draws the full list, so it works without JavaScript.
+- Tests: `tests/unit/downloadsFilter.unit.spec.ts` (14). Full unit run 1739 passed. Browser run on a scratch site: no console errors, no sideways scroll at 390 px, English, Urdu and phone screenshots.
+- Not run: production build locally (CI), a native Urdu reader's review of the six new words (drafts).
+- Not built (needs the owner): hosting the files here or a staff-editable list with real file addresses. The Merit lists collection shows the pattern (link text plus a web address); it needs the PDFs or their addresses and a migration.
+

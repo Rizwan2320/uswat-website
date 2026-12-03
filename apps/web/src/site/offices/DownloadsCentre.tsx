@@ -64,7 +64,7 @@ export default function DownloadsCentre({ lists }: { lists: DownloadList[] }) {
           <section key={g.list.title} className={styles.group} aria-label={g.list.title}>
             <div className={styles.head}>
               <h3 className={styles.title}>{g.list.title}</h3>
-              <span className={styles.of}>
+              <span className={styles.of} dir="ltr">
                 {g.items.length === g.total ? g.total : `${g.items.length} / ${g.total}`}
               </span>
             </div>
