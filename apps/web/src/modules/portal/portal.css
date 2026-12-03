@@ -424,4 +424,4 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .review-answer legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .review-answer label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
 .review-answer input[type="radio"] { width: 20px; height: 20px; accent-color: var(--forest); }
-[data-testid="review-person"] textarea { width: 100%; max-width: 560px; }
+[data-testid="review-person"] textarea { box-sizing: border-box; width: 100%; max-width: 560px; }
