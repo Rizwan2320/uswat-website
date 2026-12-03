@@ -17,6 +17,7 @@ import { site } from '@/site/content/site'
 import Footer from '@/site/components/Footer'
 import Header from '@/site/components/Header'
 import { I18nProvider, T } from '@/site/components/I18n'
+import AskAdmissions from '@/site/components/AskAdmissions'
 import CampusStatus from '@/site/components/CampusStatus'
 import EmergencyBanner from '@/site/components/EmergencyBanner'
 import OccasionMute from '@/site/components/OccasionMute'
@@ -75,6 +76,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             {children}
           </main>
           <Footer />
+          <AskAdmissions />
           {muted ? <OccasionMute until={muted.until} /> : null}
           {popup ? (
             <OccasionSplash

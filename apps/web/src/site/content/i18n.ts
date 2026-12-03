@@ -69,6 +69,8 @@ export const ur: Record<string, string> = {
   'No results found.': 'کوئی نتیجہ نہیں ملا۔',
   'Type a word to search news, notices, events, jobs, tenders and pages.': 'خبریں، نوٹسز، تقریبات، ملازمتیں، ٹینڈرز اور صفحات تلاش کرنے کے لیے کوئی لفظ لکھیں۔',
   'Nothing matched exactly, so these are close spellings.': 'ہو بہو کوئی نتیجہ نہیں ملا، اس لیے ملتے جلتے ہجے والے نتائج دکھائے گئے ہیں۔',
+  'Ask admissions': 'داخلوں سے پوچھیں',
+  '(WhatsApp, opens in a new tab)': '(واٹس ایپ، نئے ٹیب میں کھلتا ہے)',
   Notices: 'نوٹسز',
   Jobs: 'ملازمتیں',
   Tenders: 'ٹینڈرز',
