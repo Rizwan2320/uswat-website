@@ -101,6 +101,19 @@ export const PAGE_GROUP: Record<PageCollection, string> = {
   tenders: 'Tenders',
 }
 
+/** One page of each type, said in the singular, for a list of chosen pages. */
+export const PAGE_KIND: Record<PageCollection, string> = {
+  departments: 'Department',
+  programmes: 'Programme',
+  offices: 'Office',
+  pages: 'Site page',
+  posts: 'Post',
+  notices: 'Notice',
+  events: 'Event',
+  jobs: 'Job',
+  tenders: 'Tender',
+}
+
 export interface PageRow {
   collection: PageCollection
   id: string | number

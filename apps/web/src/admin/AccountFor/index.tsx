@@ -41,6 +41,10 @@ const COPY = {
     en: 'This account opens no department or programme page.',
     ur: 'یہ اکاؤنٹ کوئی شعبہ یا پروگرام کا صفحہ نہیں کھولتا۔',
   },
+  opensChosen: {
+    en: 'A contributor opens only the pages chosen below.',
+    ur: 'معاون صرف نیچے چنے گئے صفحات کھولتا ہے۔',
+  },
   loading: { en: 'Reading departments and programmes…', ur: 'شعبے اور پروگرام پڑھے جا رہے ہیں…' },
   failed: {
     en: 'The list of departments could not be read. You can still save the account.',
@@ -298,6 +302,8 @@ export default function AccountFor() {
                   </React.Fragment>
                 ))}
               </>
+            ) : fields?.role?.value === 'contributor' ? (
+              t('opensChosen')
             ) : (
               t('opensNothing')
             )}

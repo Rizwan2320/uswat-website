@@ -6,7 +6,7 @@ import React, { useEffect, useId, useMemo, useState } from 'react'
 
 import {
   PAGE_COLLECTIONS,
-  PAGE_GROUP,
+  PAGE_KIND,
   PAGE_TITLE_FIELD,
   pageKey,
   pageKeysOf,
@@ -113,7 +113,7 @@ export default function PagePicker({ path }: { path: string }) {
                   {row ? (
                     <>
                       <strong>{row.title || `#${row.id}`}</strong>{' '}
-                      <span className="page-picker__kind">({PAGE_GROUP[row.collection]})</span>
+                      <span className="page-picker__kind">({PAGE_KIND[row.collection]})</span>
                     </>
                   ) : state === 'ready' ? (
                     <>
