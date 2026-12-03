@@ -5,6 +5,7 @@ import { DEFAULT_STRIP_PHOTO, pageHero } from '../academics/heroSpec'
 import { str, type Doc } from '../organisation/shape'
 
 import { ContactList, Milestones, PeopleCards, Sources } from './blocks'
+import DownloadsCentre from './DownloadsCentre'
 import { ADMINISTRATION_PATH, RESEARCH_PATH } from './landings'
 import type { OfficeProfile } from './types'
 
@@ -96,7 +97,8 @@ export default function RichOfficePage({ doc, profile, feed }: { doc: Doc; profi
 
       {profile.itemLists?.length ? (
         <Band id="lists" kicker="Listed" title={profile.itemLists.length === 1 ? profile.itemLists[0].title : 'What the page lists'}>
-          {profile.itemLists.map((l) => (
+          {profile.searchableLists ? <DownloadsCentre lists={profile.itemLists} /> : null}
+          {!profile.searchableLists && profile.itemLists.map((l) => (
             <div key={l.title} className={styles.listGroup}>
               {profile.itemLists!.length > 1 ? <h3 className={styles.cardTitle}>{l.title}</h3> : null}
               <ul className={styles.plainList}>

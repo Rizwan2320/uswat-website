@@ -30,7 +30,9 @@ export type OfficeProfile = {
   /** A department or office statement shown as a card (vision, mission). Words as the source writes them. */
   statements?: { title: string; paragraphs: string[] }[]
   /** Plain lists with a heading (programmes, objectives, documents the university's page names). The items are titles, not links. */
-  itemLists?: { title: string; items: string[]; note?: string }[]
+  itemLists?: { title: string; items: string[]; note?: string; short?: string; href?: string }[]
+  /** Draw the item lists as a searchable centre (downloads page) instead of plain bullet lists. */
+  searchableLists?: boolean
   group: OfficeGroup
   name: string
   /** Shown in the hero badge and the breadcrumb. */
