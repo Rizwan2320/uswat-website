@@ -21,7 +21,7 @@ Judges assess design and every feature, and an accessibility finding in front of
 - Fixing too much at once: one commit per kind of finding, each with its test.
 
 ## Tests and gate
-A permanent guard: a Playwright-free unit test for what can be checked without a browser (every form control has a label, every `img` has `alt`, headings do not skip a level in the page templates' static markup is not feasible; so the guard is the walk script plus a short unit test for any helper I add). Gate: the walk reports zero axe violations of impact serious or critical on every portal page at both widths, every remaining finding is listed with its reason, tsc, eslint, unit and integration tests pass, build passes.
+The check itself is a browser walk (`docs/evidence/FP31/scripts/a11y-walk.mjs`), which is not part of CI. What can be held without a browser is held by unit tests: the Sample banner is a labelled region (rendered layout), and gold is never the focus colour on a light background (stylesheet scan). Gate: zero axe violations on every portal page at both widths, no page needing sideways scroll at 320 px, no focus ring under 3 to 1, every remaining finding listed with its reason, tsc, eslint, unit tests and build pass.
 
 ## Not in scope
 Urdu right-to-left layout of the portal (it is English only), the public site, Payload's admin screens, PDF output of the CV, a screen reader.
