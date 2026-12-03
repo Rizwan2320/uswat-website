@@ -1,5 +1,6 @@
 /** Pure rules for faculty articles: what a field may hold, the slug, and the review decision. */
-import { DECISIONS, LANGUAGES, LIMITS, type ArticleFields, type ArticleLanguage, type DecideInput, type Decision } from './types'
+import { parseMarkupDetailed } from './markup'
+import { COMMENT_LIMITS, DECISIONS, LANGUAGES, LIMITS, TOPICS, type ReviewComment, type ArticleFields, type ArticleLanguage, type ArticleTopic, type DecideInput, type Decision } from './types'
 
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 /** Control characters (tab included, newline excepted) and the bidi-override and isolate characters. */
@@ -10,9 +11,9 @@ export const isArticleId = (v: unknown): v is string => typeof v === 'string' &&
 const size = (s: string) => [...s].length
 
 export type FieldCode = 'required' | 'tooShort' | 'tooLong' | 'control' | 'invalid' | 'tooMany'
-export type FieldErrors = Partial<Record<'title' | 'summary' | 'body' | 'language' | 'keywords' | 'keys' | 'rev' | 'id', FieldCode>>
+export type FieldErrors = Partial<Record<'title' | 'summary' | 'body' | 'language' | 'topic' | 'keywords' | 'keys' | 'rev' | 'id', FieldCode>>
 
-const KEYS = ['id', 'rev', 'title', 'summary', 'body', 'language', 'keywords'] as const
+const KEYS = ['id', 'rev', 'title', 'summary', 'body', 'language', 'topic', 'keywords'] as const
 
 export type Cleaned = { id: string | null; rev: number | null; fields: ArticleFields }
 export type CleanResult = { ok: true; value: Cleaned } | { ok: false; errors: FieldErrors }
@@ -57,7 +58,7 @@ export function cleanArticle(input: unknown): CleanResult {
     else {
       body = o.body.replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
       if (CONTROL.test(body)) errors.body = 'control'
-      else if (size(body) > LIMITS.bodyMax) errors.body = 'tooLong'
+      else if (size(body) > LIMITS.bodyMax || parseMarkupDetailed(body).truncated) errors.body = 'tooLong'
     }
   }
 
@@ -65,6 +66,12 @@ export function cleanArticle(input: unknown): CleanResult {
   if (o.language !== undefined) {
     if ((LANGUAGES as readonly unknown[]).includes(o.language)) language = o.language as ArticleLanguage
     else errors.language = 'invalid'
+  }
+
+  let topic: ArticleTopic | null = null
+  if (o.topic !== undefined && o.topic !== null && o.topic !== '') {
+    if ((TOPICS as readonly unknown[]).includes(o.topic)) topic = o.topic as ArticleTopic
+    else errors.topic = 'invalid'
   }
 
   const keywords: string[] = []
@@ -84,7 +91,7 @@ export function cleanArticle(input: unknown): CleanResult {
   }
 
   if (Object.keys(errors).length > 0) return { ok: false, errors }
-  return { ok: true, value: { id, rev, fields: { title, summary, body, language, keywords } } }
+  return { ok: true, value: { id, rev, fields: { title, summary, body, language, topic, keywords } } }
 }
 
 /** Sending for review needs a finished article. */
@@ -94,6 +101,7 @@ export function checkComplete(f: ArticleFields): FieldErrors {
   if (f.summary === '') e.summary = 'required'
   if (f.body === '') e.body = 'required'
   else if (size(f.body) < LIMITS.bodyMin) e.body = 'tooShort'
+  if (f.topic === null) e.topic = 'required'
   return e
 }
 
@@ -115,12 +123,36 @@ export function makeSlug(title: string, id: string): string {
   return `${base || 'article'}-${id.replace(/-/g, '').slice(0, 8)}`
 }
 
-export type DecisionErrors = Partial<Record<'articleId' | 'rev' | 'decision' | 'note' | 'keys', string>>
+export type DecisionErrors = Partial<Record<'articleId' | 'rev' | 'decision' | 'note' | 'comments' | 'keys', string>>
 export type ValidatedDecision = { ok: true; value: DecideInput } | { ok: false; errors: DecisionErrors }
 
-const DKEYS = ['articleId', 'rev', 'decision', 'note'] as const
+const DKEYS = ['articleId', 'rev', 'decision', 'note', 'comments'] as const
 
-/** As the profile review: exactly these keys; a note is required to ask for changes and must be absent to approve. */
+/**
+ * Comments on blocks: a list of at most 10, each exactly `{ block, text }` with a whole-number block and a one-line-to-few-lines text of
+ * 1 to 300 characters. Whether the block exists is checked by the store against the revision being decided.
+ */
+export function validateComments(v: unknown): { ok: true; value: ReviewComment[] } | { ok: false; code: 'invalid' | 'tooMany' | 'required' | 'long' | 'control' } {
+  if (v === undefined || v === null) return { ok: true, value: [] }
+  if (!Array.isArray(v)) return { ok: false, code: 'invalid' }
+  if (v.length > COMMENT_LIMITS.count) return { ok: false, code: 'tooMany' }
+  const out: ReviewComment[] = []
+  for (const c of v) {
+    if (typeof c !== 'object' || c === null || Array.isArray(c)) return { ok: false, code: 'invalid' }
+    const o = c as Record<string, unknown>
+    if (Object.keys(o).some((k) => k !== 'block' && k !== 'text')) return { ok: false, code: 'invalid' }
+    if (typeof o.block !== 'number' || !Number.isSafeInteger(o.block) || o.block < 0 || o.block > COMMENT_LIMITS.block) return { ok: false, code: 'invalid' }
+    if (typeof o.text !== 'string') return { ok: false, code: 'invalid' }
+    const t = o.text.replace(/\r\n?/g, '\n').trim()
+    if (t === '') return { ok: false, code: 'required' }
+    if (CONTROL.test(t)) return { ok: false, code: 'control' }
+    if (size(t) > COMMENT_LIMITS.text) return { ok: false, code: 'long' }
+    out.push({ block: o.block, text: t })
+  }
+  return { ok: true, value: out }
+}
+
+/** As the profile review: exactly these keys; a note is required to ask for changes and must be absent to approve; comments only go with a request for changes. */
 export function validateDecision(input: unknown): ValidatedDecision {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) return { ok: false, errors: { keys: 'not an object' } }
   const o = input as Record<string, unknown>
@@ -138,10 +170,13 @@ export function validateDecision(input: unknown): ValidatedDecision {
     else if (size(t) > LIMITS.note) errors.note = 'long'
     else note = t === '' ? null : t
   }
+  const cs = validateComments(o.comments)
+  if (!cs.ok) errors.comments = cs.code
   if (!errors.decision) {
     if (decision === 'changes-requested' && note === null && !errors.note) errors.note = 'required'
     if (decision === 'approved' && note !== null) errors.note = 'unexpected'
+    if (decision === 'approved' && cs.ok && cs.value.length > 0) errors.comments = 'unexpected'
   }
   if (Object.keys(errors).length > 0) return { ok: false, errors }
-  return { ok: true, value: { articleId: o.articleId as string, rev: o.rev as number, decision, note } }
+  return { ok: true, value: { articleId: o.articleId as string, rev: o.rev as number, decision, note, comments: cs.ok ? cs.value : [] } }
 }

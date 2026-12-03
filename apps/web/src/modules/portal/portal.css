@@ -350,8 +350,78 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .pub-public .portal-btn { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* Articles (FP-27). The reading view keeps the author's paragraphs; long words and links wrap instead of widening the page. */
-.portal-article-body { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch; line-height: 1.7; background: #fff; border: 1px solid var(--ivory-deep); border-radius: var(--radius); padding: 14px 18px; margin: 10px 0; }
+.portal-article-body { overflow-wrap: anywhere; max-width: 70ch; line-height: 1.7; background: #fff; border: 1px solid var(--ivory-deep); border-radius: var(--radius); padding: 14px 18px; margin: 10px 0; }
 .portal-article-form .portal-article-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
 .portal-article-form .portal-field textarea, .portal-article-form .portal-field input, .portal-article-form .portal-field select { box-sizing: border-box; width: 100%; max-width: 70ch; }
 .portal-article-actions { margin-top: 18px; }
 .portal-article-title { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+
+/* Article editor and reading view (FP-28). */
+.portal-article-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 18px; max-width: 70ch; }
+.portal-editor-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 70ch; }
+.portal-tabs { display: inline-flex; border: 1px solid var(--ivory-deep); border-radius: 999px; overflow: hidden; background: #fff; }
+.portal-tabs button { font: inherit; padding: 6px 16px; border: 0; background: transparent; color: inherit; cursor: pointer; min-height: 36px; }
+.portal-tabs button[aria-selected='true'] { background: var(--forest); color: #fff; }
+.portal-tabs button:focus-visible, .portal-toolbar button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.portal-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; max-width: 70ch; }
+.portal-toolbar button { font: inherit; padding: 6px 12px; min-height: 36px; border: 1px solid var(--ivory-deep); border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
+.portal-toolbar button:hover { background: var(--ivory-deep); }
+.portal-linkform { display: grid; gap: 6px; max-width: 70ch; padding: 12px; margin: 0 0 8px; border: 1px solid var(--ivory-deep); border-radius: var(--radius); background: #fff; }
+.portal-article-form textarea[name='body'] { min-height: 22rem; line-height: 1.6; resize: vertical; }
+.portal-preview { max-width: 70ch; min-height: 22rem; padding: 14px 18px; border: 1px solid var(--ivory-deep); border-radius: var(--radius); background: #fff; overflow-wrap: anywhere; }
+.portal-preview-title { margin-top: 0; }
+.portal-stats { margin: 6px 0; }
+.portal-help, .portal-outline { max-width: 70ch; margin: 8px 0; }
+.portal-help summary, .portal-outline summary { cursor: pointer; }
+.portal-help table { border-collapse: collapse; margin: 8px 0; }
+.portal-help th, .portal-help td { text-align: start; padding: 4px 14px 4px 0; vertical-align: top; }
+.portal-help code { overflow-wrap: anywhere; }
+.portal-outline li.sub { margin-inline-start: 1.2rem; list-style-type: circle; }
+.portal-outline li { overflow-wrap: anywhere; min-width: 0; }
+.portal-checklist { max-width: 70ch; margin: 18px 0; padding: 12px 16px; border: 1px solid var(--ivory-deep); border-radius: var(--radius); background: #fff; }
+.portal-checklist h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.portal-checklist ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.portal-checklist li[data-done='true'] { color: var(--forest-soft); }
+.portal-checklist[data-ready='true'] { border-color: var(--forest-soft); }
+.portal-savestate { font-size: 0.9rem; opacity: 0.85; }
+.portal-savestate[data-state='error'], .portal-savestate[data-state='stale'] { color: var(--maroon); opacity: 1; }
+/* The reading view: also used by the public site, which may copy these rules. */
+.article-prose { line-height: 1.75; overflow-wrap: anywhere; }
+.article-prose > :first-child { margin-top: 0; }
+.article-prose > :last-child { margin-bottom: 0; }
+.article-prose p, .article-prose ul, .article-prose ol { margin: 0 0 1em; }
+.article-prose h2, .article-prose h3, .article-prose h4, .article-prose h5 { line-height: 1.3; margin: 1.4em 0 0.5em; }
+.article-prose ul, .article-prose ol { padding-inline-start: 1.5rem; }
+.article-prose li { margin: 0.25em 0; }
+.article-prose blockquote { margin: 0 0 1em; padding: 0.2em 1em; border-inline-start: 4px solid var(--gold); background: rgba(0, 0, 0, 0.03); }
+.article-prose blockquote p { margin: 0; }
+.article-prose a { text-decoration: underline; }
+
+/* FP-28 slice b: what changed, reviewer comments, history */
+.portal-linkbtn { background: none; border: 0; padding: 2px 0; font: inherit; color: var(--forest-soft); text-decoration: underline; cursor: pointer; }
+.portal-linkbtn:disabled { color: rgb(0 59 23 / 0.6); cursor: not-allowed; text-decoration: none; }
+.portal-diff { max-width: 70ch; overflow-wrap: anywhere; }
+.portal-diff p { margin: 0 0 10px; white-space: pre-wrap; }
+.portal-diff .diff-same { color: var(--text); }
+.portal-diff ins.diff-add { background: rgb(11 90 39 / 0.14); color: var(--forest); text-decoration: underline; }
+.portal-diff del.diff-del { background: rgb(122 31 38 / 0.12); color: var(--maroon-deep); text-decoration: line-through; }
+.portal-diff .diff-label { font-size: .85rem; color: var(--text); margin-inline-end: 6px; }
+.portal-diff-fields { margin-bottom: 14px; }
+.portal-diff-fields > div { margin-bottom: 8px; }
+.review-comments { margin: 4px 0 14px; max-width: 70ch; }
+.review-comment { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; border-inline-start: 3px solid var(--gold); background: rgb(242 183 5 / 0.14); padding: 6px 10px; margin: 6px 0; }
+.review-comment-text { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.review-comment .portal-linkbtn { flex: 0 0 auto; white-space: nowrap; }
+.review-comment-add { font-size: .9rem; }
+.review-comment-form textarea { max-width: 100%; }
+.author-comment { border-inline-start: 3px solid var(--gold); background: rgb(242 183 5 / 0.14); padding: 6px 10px; margin: 6px 0 14px; max-width: 70ch; overflow-wrap: anywhere; white-space: pre-wrap; }
+.author-comment strong { display: block; font-size: .85rem; }
+.portal-history-list { list-style: none; padding: 0; margin: 8px 0 20px; }
+.portal-history-list li { padding: 8px 0; border-bottom: 1px solid var(--ivory-deep); overflow-wrap: anywhere; }
+
+/* FP-30: the chair's access review. One answer per person; the legend is for screen readers, the labels are the visible choice. */
+.review-answer { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.review-answer legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.review-answer label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.review-answer input[type="radio"] { width: 20px; height: 20px; accent-color: var(--forest); }
+[data-testid="review-person"] textarea { box-sizing: border-box; width: 100%; max-width: 560px; }

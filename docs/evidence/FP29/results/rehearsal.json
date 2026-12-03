@@ -1,0 +1,122 @@
+[
+  {
+    "id": "scene 0: all five judge accounts sign in with the judge password and add a passkey",
+    "ok": true,
+    "note": "five accounts enrolled in 6 s"
+  },
+  {
+    "id": "scene 1: the home page says it is a Sample portal and names the person",
+    "ok": true,
+    "note": "home"
+  },
+  {
+    "id": "scene 1: the article list has the three examples (waiting, draft, published)",
+    "ok": true,
+    "note": "[\"published\",\"submitted\",\"draft\"]"
+  },
+  {
+    "id": "scene 2: the draft shows what is still missing and Send for review is off",
+    "ok": true,
+    "note": "3 things are still missing."
+  },
+  {
+    "id": "scene 2: the toolbar and Ctrl+B write the markup",
+    "ok": true,
+    "note": "markup"
+  },
+  {
+    "id": "scene 2: the preview shows a heading, a list and bold text",
+    "ok": true,
+    "note": "preview"
+  },
+  {
+    "id": "scene 2: the draft saves itself",
+    "ok": true,
+    "note": "Saved 07:07 AM"
+  },
+  {
+    "id": "scene 2: the checklist is complete and Send for review is on",
+    "ok": true,
+    "note": "Everything needed is here. You can send it for review."
+  },
+  {
+    "id": "scene 2: sending shows the notice and the article is waiting",
+    "ok": true,
+    "note": "sent"
+  },
+  {
+    "id": "scene 3: the queue lists the two waiting articles",
+    "ok": true,
+    "note": "rows 2"
+  },
+  {
+    "id": "scene 3: a first version says there is nothing to compare it with",
+    "ok": true,
+    "note": "first"
+  },
+  {
+    "id": "scene 3: a comment is placed under its paragraph and counted",
+    "ok": true,
+    "note": "1 of 10 comments used"
+  },
+  {
+    "id": "scene 3: asking for changes stores the comment and the note",
+    "ok": true,
+    "note": "stored"
+  },
+  {
+    "id": "scene 3: approving sends a signed message the public site accepts",
+    "ok": true,
+    "note": "site received 1; verified=true"
+  },
+  {
+    "id": "scene 4: the author sees the reviewer’s note and the two comments under their paragraphs",
+    "ok": true,
+    "note": "comments"
+  },
+  {
+    "id": "scene 4: the history page lists the versions and the decision",
+    "ok": true,
+    "note": "history"
+  },
+  {
+    "id": "scene 4: the head of Botany sees what changed since the version that was returned",
+    "ok": true,
+    "note": "added marks 2"
+  },
+  {
+    "id": "scene 5: the departments page lists departments with their heads",
+    "ok": true,
+    "note": "rows 27"
+  },
+  {
+    "id": "scene 5: the invitation is shown once, with a link, and no email is sent from the demonstration",
+    "ok": true,
+    "note": "Dear Dr New Member (Sample), The Registrar's office has invited you to the facu"
+  },
+  {
+    "id": "scene 6: the security page lists recent sign-in events",
+    "ok": true,
+    "note": "security"
+  },
+  {
+    "id": "scene 6: a visitor who is not signed in is sent to sign-in",
+    "ok": true,
+    "note": "/portal/sign-in"
+  },
+  {
+    "id": "scene 6: and cannot open an article by its address",
+    "ok": true,
+    "note": "/portal/sign-in"
+  },
+  {
+    "id": "no browser console errors or page errors during the run",
+    "ok": true,
+    "note": "none"
+  },
+  {
+    "id": "scene seconds (machine time, not a person)",
+    "ok": true,
+    "note": "{\"0\":6,\"1\":1,\"2\":3,\"3\":1,\"4\":4,\"5\":3,\"6\":0}"
+  }
+]

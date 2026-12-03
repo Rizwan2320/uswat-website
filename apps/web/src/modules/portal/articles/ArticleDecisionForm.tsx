@@ -5,12 +5,12 @@ import { useId, useState, useTransition } from 'react'
 
 import { COPY } from '../copy'
 import { decideArticle } from './actions'
-import { LIMITS } from './types'
+import { LIMITS, type ReviewComment } from './types'
 
 const C = COPY.articleReview
 
 /** Approve, or ask for changes with a note. The server decides everything; this only collects the choice and shows the answer. */
-export default function ArticleDecisionForm({ articleId, rev, fresh }: { articleId: string; rev: number; fresh: boolean }) {
+export default function ArticleDecisionForm({ articleId, rev, fresh, comments = [] }: { articleId: string; rev: number; fresh: boolean; comments?: ReviewComment[] }) {
   const uid = useId()
   const router = useRouter()
   const [note, setNote] = useState('')
@@ -25,9 +25,10 @@ export default function ArticleDecisionForm({ articleId, rev, fresh }: { article
     setNoteError(null)
     start(async () => {
       try {
-        const r = await decideArticle(decision === 'approved' ? { articleId, rev, decision } : { articleId, rev, decision, note })
+        const r = await decideArticle(decision === 'approved' ? { articleId, rev, decision } : { articleId, rev, decision, note, comments })
         if (r.ok) return router.push(`/portal/articles/review?decided=${decision === 'approved' ? 'approved' : 'changes'}`)
         if (r.error === 'invalid' && r.errors.note) setNoteError(C.noteErrors[r.errors.note] ?? C.noteErrors.invalid)
+        else if (r.error === 'invalid' && r.errors.comments) setError(C.comments.errors[r.errors.comments] ?? C.errors.invalid)
         else setError(C.errors[r.error] ?? C.errors.generic)
         if (r.error === 'stale' || r.error === 'unavailable') setStale(true)
       } catch {
@@ -44,6 +45,7 @@ export default function ArticleDecisionForm({ articleId, rev, fresh }: { article
           {C.needFresh} <Link className="portal-link" href="/portal/security">{C.needFreshLink}</Link>
         </div>
       )}
+      {comments.length > 0 ? <p className="hint" data-testid="comments-on-approve">{C.comments.onApprove}</p> : null}
       {error ? <div className="portal-error" role="alert" data-testid="decision-error">{error}{stale ? <> <Link className="portal-link" href="/portal/articles/review">{C.reload}</Link></> : null}</div> : null}
       <div className="portal-actions">
         <button type="button" className="portal-btn" disabled={!fresh || pending || stale} onClick={() => send('approved')} data-testid="approve">{pending ? C.working : C.approve}</button>

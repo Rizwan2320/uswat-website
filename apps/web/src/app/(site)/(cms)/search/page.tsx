@@ -4,7 +4,7 @@ import { searchSite } from '@/site/search/queries'
 import SearchPage from '@/site/search/SearchPage'
 import { parseSearchParams } from '@/site/search/shape'
 
-type Args = { searchParams: Promise<{ q?: string | string[]; page?: string | string[] }> }
+type Args = { searchParams: Promise<{ q?: string | string[]; page?: string | string[]; type?: string | string[] }> }
 
 export default async function Page({ searchParams }: Args) {
   const params = parseSearchParams(await searchParams)

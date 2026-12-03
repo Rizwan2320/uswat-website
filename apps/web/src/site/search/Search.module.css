@@ -16,3 +16,16 @@
 .desc { margin: 0; color: var(--text); unicode-bidi: plaintext; }
 .empty { padding: 20px 4px; color: var(--text); }
 @media (max-width: 480px) { .form { flex-direction: column; } }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; font-size: 0.9rem; font-weight: 600; color: var(--forest); text-decoration: none; background: #fff; border: 1px solid rgb(0 59 23 / 0.25); border-radius: 999px; }
+.chip:hover { border-color: var(--forest); }
+.chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.chipOn { color: #fff; background: var(--forest); border-color: var(--forest); }
+.n { font-weight: 400; opacity: 0.8; }
+.quick { margin: 0 0 24px; padding: 14px 18px; background: rgb(242 183 5 / 0.12); border: 1px solid rgb(242 183 5 / 0.45); border-radius: var(--radius); }
+.quickTitle { margin: 0 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--maroon); }
+.quickList { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+.quickLink { font-weight: 600; color: var(--forest); text-underline-offset: 3px; }
+.quickLink:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.mark { color: inherit; background: rgb(242 183 5 / 0.35); border-radius: 2px; }
+.note { margin: 0 0 14px; color: var(--text); font-style: italic; }

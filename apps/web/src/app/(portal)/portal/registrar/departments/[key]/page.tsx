@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 
+import { dateLabel, quarterLabel } from '@/modules/portal/accessReview/quarter'
+import { registrarReviewService } from '@/modules/portal/accessReview/wiring'
 import { COPY } from '@/modules/portal/copy'
 import RoleButtons from '@/modules/portal/departments/RoleButtons'
 import { departmentsService } from '@/modules/portal/departments/wiring'
@@ -11,6 +13,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: COPY.departments.title }
 
 const C = COPY.departments
+const A = COPY.accessReview.registrar
 
 export default async function DepartmentPage({ params }: { params: Promise<{ key: string }> }) {
   const { key } = await params
@@ -20,6 +23,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ key
     if (r.error === 'session') redirect('/portal/sign-in?reason=expired')
     notFound()
   }
+  const rev = await registrarReviewService('/portal/registrar').flagged(r.department.name).catch(() => null)
   return (
     <Shell email={email} wide>
       <p><Link className="portal-link" href="/portal/registrar/departments">{C.backToList}</Link></p>
@@ -27,6 +31,32 @@ export default async function DepartmentPage({ params }: { params: Promise<{ key
       {fresh ? null : (
         <div className="portal-notice" role="note" data-testid="needs-fresh">{C.needFresh} <Link className="portal-link" href="/portal/security">{C.needFreshLink}</Link></div>
       )}
+      {rev && rev.ok ? (
+        <section aria-labelledby="review-h" data-testid="review-section">
+          <h2 id="review-h">{COPY.accessReview.title}</h2>
+          {rev.done ? (
+            <>
+              <p data-testid="review-status">{A.reviewed(quarterLabel(rev.quarter), dateLabel(rev.done.at), rev.done.headName, rev.done.people)}</p>
+              <h3>{A.flaggedTitle}</h3>
+              {rev.flagged.length === 0 ? <p data-testid="flagged-none">{A.flaggedNone}</p> : (
+                <>
+                  <p className="hint">{A.flaggedHint}</p>
+                  <ul className="portal-rows" data-testid="flagged-people">
+                    {rev.flagged.map((f) => (
+                      <li key={f.name + f.note} data-testid="flagged-person">
+                        <p className="portal-row-name">{f.name}</p>
+                        <p data-testid="flagged-note">{f.note}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          ) : (
+            <p data-testid="review-status">{A.notReviewed(quarterLabel(rev.quarter))}</p>
+          )}
+        </section>
+      ) : null}
       <h2>{C.people}</h2>
       {r.people.length === 0 ? (
         <p data-testid="department-empty">{C.peopleNone}</p>

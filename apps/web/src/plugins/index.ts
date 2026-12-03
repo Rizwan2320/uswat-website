@@ -14,6 +14,7 @@ import { searchFields } from '@/search/fieldOverrides'
 import { beforeSyncWithSearch } from '@/search/beforeSync'
 import { mediaStoragePlugin } from './mediaStorage'
 import { revalidateGoverned } from './revalidateOnChange'
+import { dropSearchIndex } from '@/search/dropIndex'
 
 import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -107,6 +108,8 @@ export const plugins: Plugin[] = [
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
       admin: { hidden: hiddenFromEditors },
+      // The site keeps the list of searchable records for a few minutes; any change to it drops that copy.
+      hooks: { afterChange: [dropSearchIndex], afterDelete: [dropSearchIndex] },
       fields: ({ defaultFields }) => {
         return [...defaultFields, ...searchFields]
       },

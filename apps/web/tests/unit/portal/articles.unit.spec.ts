@@ -3,12 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { buildArticleMessage, isArticleBody, parseArticleMessage } from '@/modules/portal/bridge/articleContract'
 import { createAuthorService, createDeciderService } from '@/modules/portal/articles/service'
 import { syncArticle } from '@/modules/portal/articles/sync'
+import { parseMarkup } from '@/modules/portal/articles/markup'
 import { checkComplete, cleanArticle, makeSlug, splitKeywords, validateDecision } from '@/modules/portal/articles/rules'
 import { LIMITS, type ArticleRow, type ArticleStore, type SyncSource } from '@/modules/portal/articles/types'
 
 const ID = '8c1f2a4e-5b6d-4e7f-8a9b-0c1d2e3f4a5b'
 const BODY = 'Sample paragraph about soil and water. '.repeat(10).trim()
-const good = { title: 'Soil and water in Swat', summary: 'A short sample summary.', body: BODY, language: 'en', keywords: ['soil', 'water'] }
+const good = { title: 'Soil and water in Swat', summary: 'A short sample summary.', body: BODY, language: 'en' as const, topic: 'research' as const, keywords: ['soil', 'water'] }
 
 describe('article field rules', () => {
   it('accepts a finished article and trims and tidies it', () => {
@@ -20,7 +21,7 @@ describe('article field rules', () => {
   it('lets a draft be unfinished but not sent for review', () => {
     const r = cleanArticle({ title: 'Only a title' })
     expect(r.ok).toBe(true)
-    expect(checkComplete(r.ok ? r.value.fields : { title: '', summary: '', body: '', language: 'en', keywords: [] })).toEqual({ summary: 'required', body: 'required' })
+    expect(checkComplete(r.ok ? r.value.fields : { title: '', summary: '', body: '', language: 'en', topic: null, keywords: [] })).toEqual({ summary: 'required', body: 'required', topic: 'required' })
   })
   it('checks the body at its limits', () => {
     expect(checkComplete({ ...good, language: 'en', body: 'x'.repeat(LIMITS.bodyMin - 1) }).body).toBe('tooShort')
@@ -87,8 +88,8 @@ describe('decision rules', () => {
 
 const src = (over: Partial<SyncSource> = {}): SyncSource => ({
   action: 'publish', portalId: ID, slug: 'soil-water-8c1f2a4e', subject: 'nadia-sample',
-  fields: { title: good.title, summary: good.summary, body: BODY, language: 'en', keywords: ['soil', 'water'] },
-  department: 'Department of Botany', approvedAt: new Date('2026-11-30T05:00:00Z'), ...over,
+  fields: { title: good.title, summary: good.summary, body: BODY, language: 'en', topic: 'research', keywords: ['soil', 'water'] },
+  department: 'Department of Botany', approvedAt: new Date('2026-11-30T05:00:00Z'), blocks: parseMarkup(BODY), readingMinutes: 1, ...over,
 })
 
 describe('article message', () => {
@@ -124,12 +125,13 @@ describe('article message', () => {
 
 /** A small in-memory store: enough to test what the services decide, not the SQL. */
 function fakeStore(over: Partial<ArticleStore> = {}) {
-  const row: ArticleRow = { id: ID, status: 'draft', rev: 3, title: good.title, summary: good.summary, body: BODY, language: 'en', keywords: ['soil'], reviewNote: null, updatedAt: 0, published: null }
+  const row: ArticleRow = { id: ID, status: 'draft', rev: 3, title: good.title, summary: good.summary, body: BODY, language: 'en', topic: 'research', keywords: ['soil'], reviewNote: null, updatedAt: 0, published: null }
   const calls: string[] = []
   const store: ArticleStore = {
     eligibility: async () => ({ ok: true, department: 'Department of Botany' }),
     list: async () => [row],
     get: async (_a, id) => (id === ID ? row : null),
+    history: async (_a, id) => (id === ID ? { versions: [], reviews: [] } : null),
     save: async (...a) => { calls.push('save'); return { ok: true, id: a[1] ?? ID, rev: (a[2] ?? 0) + 1 } },
     submit: async () => { calls.push('submit'); return 'ok' },
     withdraw: async () => { calls.push('withdraw'); return 'ok' },
@@ -240,5 +242,43 @@ describe('article sync', () => {
     const r = await syncArticle({ store: f.store, config, send: async () => ({ ok: false, reason: 'network' }) }, ID)
     expect(r).toEqual({ status: 'failed', reason: 'network' })
     expect(f.calls).toEqual(['sync-fail:site not reachable'])
+  })
+})
+
+describe('topic, markup and the richer message (FP-28)', () => {
+  it('accepts a topic from the list, treats empty as none, refuses another', () => {
+    const ok = cleanArticle({ ...good, topic: 'teaching' })
+    expect(ok.ok && ok.value.fields.topic).toBe('teaching')
+    const none = cleanArticle({ ...good, topic: '' })
+    expect(none.ok && none.value.fields.topic).toBeNull()
+    const bad = cleanArticle({ ...good, topic: 'gossip' })
+    expect(!bad.ok && bad.errors.topic).toBe('invalid')
+  })
+  it('needs a topic before review', () => {
+    expect(checkComplete({ ...good, topic: null }).topic).toBe('required')
+    expect(checkComplete({ ...good }).topic).toBeUndefined()
+  })
+  it('refuses a body with more blocks than the format allows', () => {
+    const r = cleanArticle({ ...good, body: Array.from({ length: 1005 }, (_, i) => `p${i}`).join('\n\n') })
+    expect(!r.ok && r.errors.body).toBe('tooLong')
+  })
+  it('the message carries the block tree, topic and reading time and the parser keeps them', () => {
+    const m = buildArticleMessage(src({ blocks: parseMarkup('## H\n\nSome **bold** text.'), readingMinutes: 3 }))!
+    expect(m.topic).toBe('research')
+    expect(m.readingMinutes).toBe(3)
+    expect(m.blocks.map((b) => b.type)).toEqual(['h2', 'p'])
+    expect(parseArticleMessage(JSON.parse(JSON.stringify(m)))).toEqual(m)
+  })
+  it('the parser refuses a message with a bad tree, topic or reading time', () => {
+    const m = buildArticleMessage(src())!
+    expect(parseArticleMessage({ ...m, blocks: [{ type: 'html', c: [] }] })).toBeNull()
+    expect(parseArticleMessage({ ...m, blocks: [{ type: 'p', c: [{ t: 'link', href: 'javascript:alert(1)', v: 'x' }] }] })).toBeNull()
+    expect(parseArticleMessage({ ...m, blocks: '<p>x</p>' })).toBeNull()
+    expect(parseArticleMessage({ ...m, topic: 'gossip' })).toBeNull()
+    expect(parseArticleMessage({ ...m, readingMinutes: 0 })).toBeNull()
+    expect(parseArticleMessage({ ...m, readingMinutes: 1.5 })).toBeNull()
+    const { blocks: _b, ...without } = m
+    expect(parseArticleMessage(without)).toBeNull()
+    expect(parseArticleMessage({ ...m, topic: null })).toEqual({ ...m, topic: null })
   })
 })

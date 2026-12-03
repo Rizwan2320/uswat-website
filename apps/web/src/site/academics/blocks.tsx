@@ -125,7 +125,7 @@ export function HeroBanner({
       ) : null}
       <div className={styles.hbBand}>
         <div className={styles.hbPhoto} aria-hidden="true">
-          <SafeImage src={hero.photo.src} alt="" fill sizes="(max-width: 860px) 100vw, 62vw" priority className={styles.hbImg} />
+          <SafeImage src={hero.photo.src} alt="" fill sizes="(max-width: 860px) 100vw, 62vw" priority fetchPriority="high" className={styles.hbImg} />
         </div>
         <div className={`container ${styles.hbInner}`}>
           <div className={styles.hbText}>
