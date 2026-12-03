@@ -1,0 +1,93 @@
+# Axe accessibility check of the public pages (ADR-0033, prediction A4-z40).
+# Builds the site against a throwaway database with the preview data seeded, then runs one Playwright spec
+# (tests/e2e/public-a11y.e2e.spec.ts): 25 pages and the 404 page at 1366 and 390 px, zero violations allowed.
+# Runs only when a change can affect a public page, so admin-only pull requests do not pay for it.
+# Order matters: seed BEFORE the build. Pages are pre-rendered at build time and revalidated every minute, so a
+# build made on an empty database would serve empty department and programme pages for the first minute.
+# Everything is made fresh on the runner; the secrets and passwords below are test-only values.
+name: public-a11y
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/src/site/**'
+      - 'apps/web/src/app/(site)/**'
+      - 'apps/web/src/utilities/**'
+      - 'apps/web/scripts/seed-*.ts'
+      - 'scripts/import/**'
+      - 'apps/web/tests/e2e/public-a11y.e2e.spec.ts'
+      - 'apps/web/playwright.config.ts'
+      - '.github/workflows/public-a11y.yml'
+      - 'pnpm-lock.yaml'
+  pull_request:
+    paths:
+      - 'apps/web/src/site/**'
+      - 'apps/web/src/app/(site)/**'
+      - 'apps/web/src/utilities/**'
+      - 'apps/web/scripts/seed-*.ts'
+      - 'scripts/import/**'
+      - 'apps/web/tests/e2e/public-a11y.e2e.spec.ts'
+      - 'apps/web/playwright.config.ts'
+      - '.github/workflows/public-a11y.yml'
+      - 'pnpm-lock.yaml'
+
+concurrency:
+  group: public-a11y-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: uswat
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uswat"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/uswat
+      PAYLOAD_SECRET: ci-only-secret-0123456789
+      CRON_SECRET: ci-only-cron-0123456789
+      PREVIEW_SECRET: ci-only-preview-0123456789
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install the browser
+        working-directory: apps/web
+        run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm db:migrate
+      - name: Seed the preview data (before the build)
+        working-directory: apps/web
+        env:
+          SEED_PASSWORD_OWNER: ci-only-owner-pw-0123
+          SEED_PASSWORD_EDITOR: ci-only-editor-pw-0123
+          SEED_PASSWORD_APPROVER: ci-only-approver-pw-0123
+        run: pnpm seed:preview
+      - run: pnpm build
+      - name: Start the site
+        run: |
+          nohup pnpm start > /tmp/next.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fs -o /dev/null http://localhost:3000/ && exit 0
+            sleep 2
+          done
+          echo "site did not start"; cat /tmp/next.log; exit 1
+      - name: Axe on the public pages
+        working-directory: apps/web
+        env:
+          CI: 'true'
+        run: pnpm test:a11y
+      - name: Site log on failure
+        if: failure()
+        run: tail -n 80 /tmp/next.log || true
