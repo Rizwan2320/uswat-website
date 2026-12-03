@@ -1578,7 +1578,7 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - #216 notes: F-1c (NUL in a login body gives 500) is open, marked `test.fail`; F-5 `role-workflow` is back in the CI list (it passed there on the final commit).
 - Next: item 5 site-wide search EN/UR, after the owner's go.
 
-## Site-wide search, English and Urdu (2026-12-03, branch `feat/site-search`, item 5 of 9, awaiting owner review)
+## Site-wide search, English and Urdu (2026-12-03, branch `feat/site-search`, item 5 of 9, merged 2026-12-04)
 - Brief: `docs/briefs/site-search.md`. No migration. Matching is now done in code on one cached list of published records (tag `search-index`, 5 minutes, dropped by a hook on the `search` collection when a record changes): every word in any order, title before summary, Urdu letter folding (Arabic ي ك ه against Urdu ی ک ہ), vowel marks and joiners ignored, digits folded, small typos only when nothing matches exactly (with a note), type filter links with counts, matched words marked, "Quick links" from the site menu.
 - Tests: `tests/unit/searchRank.unit.spec.ts`, `searchDropIndex.unit.spec.ts`, extended `tests/int/searchSite.int.spec.ts`. Local: unit 1613 passed; search integration 10 passed. Screenshots taken on a scratch database with Sample records (English, Urdu, phone, typo note, filter, quick links, empty): no console errors, no sideways scroll.
 - Not run: production build locally (CI builds it), the journey checks locally, a speed measurement at 5 000 records, a native Urdu reader's review of the new words (drafts), real data on production.
@@ -1592,3 +1592,40 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - No migration in any of these. Not run: a look at the live site after the deploy; the new portal pages (article editor, access review, demo kit) were not browsed by me; owner-side items for the portal (shared secret, data) are unchanged.
 - Next: item 6 Downloads centre, after the owner's go.
 
+## Downloads centre (2026-12-03, branch `feat/downloads-centre`, item 6 of 9, merged 2026-12-04)
+- Brief: `docs/briefs/downloads-centre.md`. No migration. `/downloads` keeps its 110 real titles and sources; it now has a search box (every word, any order, Urdu letter variants), group buttons with counts, a PDF or Word tag only where the title says so, and one link per group to the university page the titles came from. The server draws the full list, so it works without JavaScript.
+- Tests: `tests/unit/downloadsFilter.unit.spec.ts` (14). Full unit run 1739 passed. Browser run on a scratch site: no console errors, no sideways scroll at 390 px, English, Urdu and phone screenshots.
+- Not run: production build locally (CI), a native Urdu reader's review of the six new words (drafts).
+- Not built (needs the owner): hosting the files here or a staff-editable list with real file addresses. The Merit lists collection shows the pattern (link text plus a web address); it needs the PDFs or their addresses and a migration.
+## Merit and fee calculators (2026-12-03, branch `feat/calculators`, item 7 of 9, merged 2026-12-04)
+- Brief: `docs/briefs/calculators.md`. New page `/admissions/calculators` (in the Admissions menu and the sitemap). No migration.
+- The repo holds no real merit formula or fee table (the university's own pages are empty), so the weights (10/40/50) and the two fee rows are **Sample placeholders**, labelled Sample on the page, in a banner and next to every result. Numbers live in `src/site/calculators/config.ts`; the label goes only when `verified` is true with an https `source` and a `verifiedAt` date (a test enforces it).
+- Tests: `tests/unit/calculators.unit.spec.ts` (18). Full unit run 1743 passed. Browser run on a scratch site: correct aggregate (66.00% for 90/80/50), error states, Urdu digits accepted, no console errors, no sideways scroll at 390 px; English, Urdu and phone screenshots.
+- Not run: production build locally (CI); native Urdu review of about 30 new draft strings.
+- Needs the owner: the real merit formula (parts, weights, which marks count) and the real fee schedule with source documents. A staff-editable version (an admin global) is possible once real data exists; needs a migration.
+
+## WhatsApp "Ask admissions" button (2026-12-03, branch `feat/whatsapp-admissions`, item 8 of 9, merged 2026-12-04)
+- Brief: `docs/briefs/whatsapp-admissions.md`. New global **Admissions contact** (Admin): number, first message, reply hours, source, date confirmed. A round button at the bottom corner of every page opens WhatsApp with that number and message, in a new tab (a plain link, no script). Nothing is drawn until a number is published **with a source**; clearing the number takes the button down. Publishing needs approver, site manager or platform admin; an editor can only save drafts.
+- Number rules: accepts +92…, 0092…, 92… and local 03XX…; a +92 number must have exactly ten digits after the code; a local landline such as 0946… is refused (it would be read as a mobile and dial a stranger). Publishing also needs a source and a confirmation date that is not in the future.
+- Needs migration `20261203_092806_admissions_contact` on production when merged (two tables and three enum types; nothing existing changes).
+- Tests: `tests/unit/admissionsContact.unit.spec.ts` (17), `tests/int/governance.admissionscontact.int.spec.ts` (15), rows added to the access matrix and role boards; whole unit suite 1742 passed, tsc and lint clean. Screenshots on a scratch database with a Sample number (English, Urdu, 390 px phone, no number, no hours): no console errors, no sideways scroll, button always inside the screen, hidden when printing.
+- Not run: production build locally (CI builds it), the live site, a real number (none exists yet: **the owner must supply the admissions WhatsApp number and a source**), a native Urdu reader's review of the new Urdu strings.
+- Known limits: one number for the whole site (no per-department numbers); the reply hours and first message are typed by staff in one language; the cached contact refreshes within a minute or on publish.
+- Next: item 9 Scholarships page.
+## Scholarships and financial aid page (2026-12-04, branch `feat/scholarships`, item 9 of 9, merged 2026-12-04)
+- Brief: `docs/briefs/scholarships.md`. New page `/admissions/scholarships` (Admissions menu, sitemap, search quick links): the two current notices (KPEF Scheme 2025-26, Student Loan Schemes) as outside links, the ten schemes the Financial Aid Office lists in its own words, the office's one stated rule, the nine scholarship or stipend forms from the Downloads data, and the office's staff and page. No migration, no dependency, no script on the page.
+- It says plainly what the university has not published (amounts, eligibility, deadlines, how to apply) and shows none of them. No "am I eligible" tool: there is nothing sourced to build it on.
+- A small label (Scholarship, Loan, Fee reimbursement) appears only where a scheme's own name says so.
+- Names, forms and staff are read from `profiles/financial-aid.ts` and `profiles/downloads.ts`; a correction there reaches this page.
+- Tests: `tests/unit/scholarships.unit.spec.ts` (13); full unit suite 1738 passed; tsc and lint clean. Screenshots on a scratch site: English, Urdu, 390 px phone; no console errors, no sideways scroll.
+- Not run: production build locally (CI builds it), live site, native Urdu review of 17 new strings.
+- Owner action: give the real amounts, eligibility rules, deadlines and application steps with a source (Financial Aid Office), and say whether the forms should be hosted here. Until then this page stays a list.
+- All nine owner items are now built. Open PRs awaiting approval: #238 downloads, #239 calculators, #241 WhatsApp button, and this one. Nothing merges until the owner approves.
+
+## Items 6 to 9 merged (2026-12-04)
+- Owner approved all four ("go for prs and merge them"). Combined PR #245 (#238 downloads, #239 calculators, #241 WhatsApp button, #244 scholarships) passed CI (check, browser, axe) and went to `main` as a fast-forward at `e4d5a55d`; all five PRs show merged.
+- Checked on the combination before CI: tsc, lint, unit 1787 passed, integration (access matrix, role boards, contact, search) 45 passed on a fresh migrated database. A one-line conflict in `LIST_PAGES` had left two declarations; fixed by hand.
+- Migration `20261203_092806_admissions_contact` is applied by the Vercel build (ADR-0005). Production deploy of `e4d5a55d` was still building when this was written: **not yet confirmed live**, and not seen on the live site.
+- What visitors see now: Downloads centre with search and filters; `/admissions/calculators` with **Sample** numbers and a banner; `/admissions/scholarships`; no WhatsApp button until a number with a source is published.
+- Owner actions still open: admissions WhatsApp number and source; real merit formula and fee schedule; Financial Aid Office amounts, eligibility, deadlines, steps; Downloads file hosting; earlier items (Students figure, real address, Urdu for admin-entered text, shared secret in both Vercel projects, Resend key, data pack, 33 redirects, go-live items).
+- Offered, not built: staff-editable downloads with real file addresses; CMS-editable calculator numbers; departments and body text in search; check whether expired items leave search.

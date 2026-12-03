@@ -6,6 +6,8 @@ import { treatmentFor } from '../../governance/specialDays'
 import { readEmergencyBanner } from '../home/emergencyContent'
 import { toCampusStatus } from '../home/campusStatusMap'
 import { readCampusStatus } from '../home/campusStatusContent'
+import { toAdmissionsContact } from '../home/admissionsContactMap'
+import { readAdmissionsContact } from '../home/admissionsContactContent'
 import { readSpecialDays } from '../home/specialDaysContent'
 import { toSpecialDays } from '../home/specialDaysMap'
 import { readHomeContent } from '../home/homeContent'
@@ -29,6 +31,8 @@ export async function getSite() { return site }
 /** The emergency banner as it should be drawn right now, or null. The cache holds the document; the time check is made on each render. */
 /** The campus status strip as it should be drawn right now, or null. The cache holds the document; the time check is made on each render. */
 export async function getCampusStatus() { return toCampusStatus(await readCampusStatus(), new Date()) }
+/** The "Ask admissions" WhatsApp button, or null when no confirmed number is published. */
+export async function getAdmissionsContact() { return toAdmissionsContact(await readAdmissionsContact()) }
 export async function getEmergencyBanner() { return toEmergencyBanner(await readEmergencyBanner(), new Date()) }
 /**
  * What the special days draw right now (ribbon, greeting slides, popup, footer line, muted look). The list of days is

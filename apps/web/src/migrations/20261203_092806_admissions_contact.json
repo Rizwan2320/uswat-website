@@ -7056,56 +7056,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "departments_id": {
-          "name": "departments_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "programmes_id": {
           "name": "programmes_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "offices_id": {
-          "name": "offices_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "pages_id": {
-          "name": "pages_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "posts_id": {
-          "name": "posts_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "notices_id": {
-          "name": "notices_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "events_id": {
-          "name": "events_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "jobs_id": {
-          "name": "jobs_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "tenders_id": {
-          "name": "tenders_id",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
@@ -7157,131 +7109,11 @@
           "method": "btree",
           "with": {}
         },
-        "users_rels_departments_id_idx": {
-          "name": "users_rels_departments_id_idx",
-          "columns": [
-            {
-              "expression": "departments_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "users_rels_programmes_id_idx": {
           "name": "users_rels_programmes_id_idx",
           "columns": [
             {
               "expression": "programmes_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "users_rels_offices_id_idx": {
-          "name": "users_rels_offices_id_idx",
-          "columns": [
-            {
-              "expression": "offices_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "users_rels_pages_id_idx": {
-          "name": "users_rels_pages_id_idx",
-          "columns": [
-            {
-              "expression": "pages_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "users_rels_posts_id_idx": {
-          "name": "users_rels_posts_id_idx",
-          "columns": [
-            {
-              "expression": "posts_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "users_rels_notices_id_idx": {
-          "name": "users_rels_notices_id_idx",
-          "columns": [
-            {
-              "expression": "notices_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "users_rels_events_id_idx": {
-          "name": "users_rels_events_id_idx",
-          "columns": [
-            {
-              "expression": "events_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "users_rels_jobs_id_idx": {
-          "name": "users_rels_jobs_id_idx",
-          "columns": [
-            {
-              "expression": "jobs_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "users_rels_tenders_id_idx": {
-          "name": "users_rels_tenders_id_idx",
-          "columns": [
-            {
-              "expression": "tenders_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -7307,116 +7139,12 @@
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
-        "users_rels_departments_fk": {
-          "name": "users_rels_departments_fk",
-          "tableFrom": "users_rels",
-          "tableTo": "departments",
-          "columnsFrom": [
-            "departments_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
         "users_rels_programmes_fk": {
           "name": "users_rels_programmes_fk",
           "tableFrom": "users_rels",
           "tableTo": "programmes",
           "columnsFrom": [
             "programmes_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "users_rels_offices_fk": {
-          "name": "users_rels_offices_fk",
-          "tableFrom": "users_rels",
-          "tableTo": "offices",
-          "columnsFrom": [
-            "offices_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "users_rels_pages_fk": {
-          "name": "users_rels_pages_fk",
-          "tableFrom": "users_rels",
-          "tableTo": "pages",
-          "columnsFrom": [
-            "pages_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "users_rels_posts_fk": {
-          "name": "users_rels_posts_fk",
-          "tableFrom": "users_rels",
-          "tableTo": "posts",
-          "columnsFrom": [
-            "posts_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "users_rels_notices_fk": {
-          "name": "users_rels_notices_fk",
-          "tableFrom": "users_rels",
-          "tableTo": "notices",
-          "columnsFrom": [
-            "notices_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "users_rels_events_fk": {
-          "name": "users_rels_events_fk",
-          "tableFrom": "users_rels",
-          "tableTo": "events",
-          "columnsFrom": [
-            "events_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "users_rels_jobs_fk": {
-          "name": "users_rels_jobs_fk",
-          "tableFrom": "users_rels",
-          "tableTo": "jobs",
-          "columnsFrom": [
-            "jobs_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "users_rels_tenders_fk": {
-          "name": "users_rels_tenders_fk",
-          "tableFrom": "users_rels",
-          "tableTo": "tenders",
-          "columnsFrom": [
-            "tenders_id"
           ],
           "columnsTo": [
             "id"
@@ -47570,6 +47298,286 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.admissions_contact": {
+      "name": "admissions_contact",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "whatsapp_number": {
+          "name": "whatsapp_number",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "greeting": {
+          "name": "greeting",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'Assalam o Alaikum, I have a question about admissions at the University of Swat.'"
+        },
+        "hours": {
+          "name": "hours",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source": {
+          "name": "source",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_at": {
+          "name": "verified_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "_status": {
+          "name": "_status",
+          "type": "enum_admissions_contact_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'draft'"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "admissions_contact__status_idx": {
+          "name": "admissions_contact__status_idx",
+          "columns": [
+            {
+              "expression": "_status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public._admissions_contact_v": {
+      "name": "_admissions_contact_v",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "version_whatsapp_number": {
+          "name": "version_whatsapp_number",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_greeting": {
+          "name": "version_greeting",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'Assalam o Alaikum, I have a question about admissions at the University of Swat.'"
+        },
+        "version_hours": {
+          "name": "version_hours",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_source": {
+          "name": "version_source",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_verified_at": {
+          "name": "version_verified_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version__status": {
+          "name": "version__status",
+          "type": "enum__admissions_contact_v_version_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'draft'"
+        },
+        "version_updated_at": {
+          "name": "version_updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_created_at": {
+          "name": "version_created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_locale": {
+          "name": "published_locale",
+          "type": "enum__admissions_contact_v_published_locale",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latest": {
+          "name": "latest",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "_admissions_contact_v_version_version__status_idx": {
+          "name": "_admissions_contact_v_version_version__status_idx",
+          "columns": [
+            {
+              "expression": "version__status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_admissions_contact_v_created_at_idx": {
+          "name": "_admissions_contact_v_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_admissions_contact_v_updated_at_idx": {
+          "name": "_admissions_contact_v_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_admissions_contact_v_snapshot_idx": {
+          "name": "_admissions_contact_v_snapshot_idx",
+          "columns": [
+            {
+              "expression": "snapshot",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_admissions_contact_v_published_locale_idx": {
+          "name": "_admissions_contact_v_published_locale_idx",
+          "columns": [
+            {
+              "expression": "published_locale",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_admissions_contact_v_latest_idx": {
+          "name": "_admissions_contact_v_latest_idx",
+          "columns": [
+            {
+              "expression": "latest",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.payload_jobs_stats": {
       "name": "payload_jobs_stats",
       "schema": "",
@@ -50411,6 +50419,30 @@
         "en",
         "ur"
       ]
+    },
+    "public.enum_admissions_contact_status": {
+      "name": "enum_admissions_contact_status",
+      "schema": "public",
+      "values": [
+        "draft",
+        "published"
+      ]
+    },
+    "public.enum__admissions_contact_v_version_status": {
+      "name": "enum__admissions_contact_v_version_status",
+      "schema": "public",
+      "values": [
+        "draft",
+        "published"
+      ]
+    },
+    "public.enum__admissions_contact_v_published_locale": {
+      "name": "enum__admissions_contact_v_published_locale",
+      "schema": "public",
+      "values": [
+        "en",
+        "ur"
+      ]
     }
   },
   "schemas": {},
@@ -50423,6 +50455,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "c13d1877-dedc-42a9-89f2-e76acef8ae1b",
+  "id": "72236764-2db8-48fb-ad8d-a5f85f69ff77",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

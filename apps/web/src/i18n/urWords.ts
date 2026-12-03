@@ -784,6 +784,22 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Between 3 and 10. Five is a good length.': '3 سے 10 کے درمیان۔ پانچ مناسب مدت ہے۔',
   'Hide the normal slider pictures for the day': 'اس دن عام سلائیڈر تصاویر چھپائیں',
   'Switch on to show only the greeting in the hero for the day (the normal slides come back by themselves when the day ends). Leave off to keep the normal slides after the greeting.': 'آن کریں تو اس دن ہیرو میں صرف مبارک باد دکھائی جائے گی (دن ختم ہونے پر عام سلائیڈیں خود لوٹ آتی ہیں)۔ بند رکھیں تو مبارک باد کے بعد عام سلائیڈیں برقرار رہتی ہیں۔',
+  // Admissions contact
+  'Admissions contact': 'داخلوں سے رابطہ',
+  'WhatsApp number': 'واٹس ایپ نمبر',
+  'With its country code, for example +92 300 1234567, or a local mobile number, 0300 1234567. Leave empty to show no button. Use a number that people can really reach on WhatsApp.':
+    'ملک کے کوڈ کے ساتھ، مثلاً +92 300 1234567، یا مقامی موبائل نمبر، 0300 1234567۔ بٹن نہ دکھانے کے لیے خالی چھوڑیں۔ ایسا نمبر لکھیں جس پر لوگ واقعی واٹس ایپ پر رابطہ کر سکیں۔',
+  'First message': 'پہلا پیغام',
+  'The message that is ready to send when the visitor opens WhatsApp. They can change it before sending.':
+    'وہ پیغام جو واٹس ایپ کھلنے پر بھیجنے کے لیے تیار ہوتا ہے۔ زائر بھیجنے سے پہلے اسے بدل سکتا ہے۔',
+  'When you reply': 'جواب کب دیا جاتا ہے',
+  "Optional. For example: We reply on working days, 9 am to 4 pm. Shown as the button's hint.":
+    'اختیاری۔ مثلاً: ہم کام کے دنوں میں صبح 9 سے شام 4 بجے تک جواب دیتے ہیں۔ بٹن کے نیچے اشارے کے طور پر دکھایا جاتا ہے۔',
+  'Where the number was confirmed': 'نمبر کی تصدیق کہاں سے ہوئی',
+  'Required to publish a number. For example: Confirmed by the Admissions office, letter of 3 December 2026.':
+    'نمبر شائع کرنے کے لیے لازمی۔ مثلاً: داخلہ دفتر نے تصدیق کی، 3 دسمبر 2026 کا خط۔',
+  'Confirmed on': 'تصدیق کی تاریخ',
+  'Required to publish a number. The day the number was confirmed.': 'نمبر شائع کرنے کے لیے لازمی۔ وہ دن جب نمبر کی تصدیق ہوئی۔',
   // Emergency banner
   'Emergency banner': 'ہنگامی بینر',
   'Show the banner': 'بینر دکھائیں',
