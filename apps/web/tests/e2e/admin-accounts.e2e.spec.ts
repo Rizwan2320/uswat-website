@@ -129,8 +129,12 @@ test('the new head signs in and sees the coordinators of their own programme', a
   await expect(board).toContainText(PROG)
   // a head may give only the roles of their own team
   await page.goto(`${BASE}/admin/collections/users/create`)
-  await page.locator('#field-role').click()
   const menu = page.locator('.rs__menu')
+  // The first click can land before the page has finished loading, so click again until the list opens.
+  await expect(async () => {
+    await page.locator('#field-role').click()
+    await expect(menu).toBeVisible({ timeout: 2_000 })
+  }).toPass({ timeout: 20_000 })
   await expect(menu).toContainText('Programme coordinator')
   await expect(menu).toContainText('Contributor')
   await expect(menu).not.toContainText('Platform Admin')
