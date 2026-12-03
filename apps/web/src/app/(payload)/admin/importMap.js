@@ -24,6 +24,7 @@ import { FolderTableCell as FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 import { FolderField as FolderField_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { default as default_cdf4f91719cd2476a0def2d765521116 } from '@/admin/AccountFor'
 import { default as default_46bf13c63fa405478e119500dd62d9b5 } from '@/admin/RoleField'
+import { default as default_3a7689a765a9ad94afe1017dcb5756e1 } from '@/admin/PagePicker'
 import { default as default_8044617a42a40e490c44558ca91d3456 } from '@/admin/OfficePicker'
 import { UploadFeatureClient as UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
@@ -53,6 +54,7 @@ import { default as default_863eb3608bebacc1a1477f963275ec98 } from '@/admin/Ope
 import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
 import { default as default_ab16a64ffb1bfada44fd3b8eece83a7e } from '@/admin/NavBrand'
 import { default as default_af7edaee3ad8f52eb9559283ae21bb16 } from '@/admin/NavHome'
+import { default as default_274c4f02a935a37c7842ee22cf8a446f } from '@/admin/AccountsNav'
 import { default as default_94f95abf3956457e69d2af2b58116452 } from '@/admin/PageNav'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
@@ -85,6 +87,7 @@ export const importMap = {
   "@payloadcms/next/rsc#FolderField": FolderField_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@/admin/AccountFor#default": default_cdf4f91719cd2476a0def2d765521116,
   "@/admin/RoleField#default": default_46bf13c63fa405478e119500dd62d9b5,
+  "@/admin/PagePicker#default": default_3a7689a765a9ad94afe1017dcb5756e1,
   "@/admin/OfficePicker#default": default_8044617a42a40e490c44558ca91d3456,
   "@payloadcms/richtext-lexical/client#UploadFeatureClient": UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BlockquoteFeatureClient": BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
@@ -114,6 +117,7 @@ export const importMap = {
   "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
   "@/admin/NavBrand#default": default_ab16a64ffb1bfada44fd3b8eece83a7e,
   "@/admin/NavHome#default": default_af7edaee3ad8f52eb9559283ae21bb16,
+  "@/admin/AccountsNav#default": default_274c4f02a935a37c7842ee22cf8a446f,
   "@/admin/PageNav#default": default_94f95abf3956457e69d2af2b58116452,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
