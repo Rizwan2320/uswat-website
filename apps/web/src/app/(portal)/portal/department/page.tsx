@@ -1,5 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 
+import Link from 'next/link'
+
 import { COPY } from '@/modules/portal/copy'
 import { myDepartmentService } from '@/modules/portal/departments/wiring'
 import { requirePortalPage } from '@/modules/portal/server'
@@ -21,6 +23,7 @@ export default async function MyDepartmentPage() {
     <Shell email={email} wide>
       <h1>{r.name} {r.sample ? <span className="portal-sample">{C.sampleBadge}</span> : null}</h1>
       <p>{C.mineIntro}</p>
+      <p><Link className="portal-link" href="/portal/department/review" data-testid="review-link">{COPY.accessReview.link}</Link></p>
       {r.people.length === 0 ? (
         <p data-testid="department-empty">{C.peopleNone}</p>
       ) : (

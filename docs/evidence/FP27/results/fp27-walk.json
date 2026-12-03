@@ -10,9 +10,9 @@
     "note": "list"
   },
   {
-    "id": "too-short article saves as a draft but is not sent, and says why",
+    "id": "too-short article is saved as a draft but cannot be sent, and says why",
     "ok": true,
-    "note": "This is too short. Write at least 200 characters. · url has id true"
+    "note": "○ At least 200 characters of text\n(missing) · url has id true"
   },
   {
     "id": "a finished article is sent for review and the list says so",
@@ -82,7 +82,7 @@
   {
     "id": "the stand-in site received one signed publish message with the right slug, author and department",
     "ok": true,
-    "note": "{\"n\":1,\"verified\":true,\"action\":\"publish\",\"slug\":\"soil-and-water-in-swat-a6169598\",\"subject\":\"dr-faculty-physics\",\"department\":\"Physics\"}"
+    "note": "{\"n\":1,\"verified\":true,\"action\":\"publish\",\"slug\":\"soil-and-water-in-swat-20591f96\",\"subject\":\"dr-faculty-physics\",\"department\":\"Physics\"}"
   },
   {
     "id": "the author sees Published and \"On the website\"",
@@ -147,7 +147,7 @@
   {
     "id": "its address is ASCII, starting \"article-\"",
     "ok": true,
-    "note": "article-e8426e8a"
+    "note": "article-7120d90d"
   },
   {
     "id": "phone width: phone-author-list does not scroll sideways",

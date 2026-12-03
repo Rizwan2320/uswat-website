@@ -1,0 +1,117 @@
+[
+  {
+    "id": "a first version says there is nothing to compare it with",
+    "ok": true,
+    "note": "first"
+  },
+  {
+    "id": "each paragraph has a Comment button and the counter starts at none",
+    "ok": true,
+    "note": "0 of 10 comments used"
+  },
+  {
+    "id": "an empty comment is refused with the reason",
+    "ok": true,
+    "note": "required"
+  },
+  {
+    "id": "the comment box stops at 300 characters",
+    "ok": true,
+    "note": "kept 300 of 427 typed"
+  },
+  {
+    "id": "two comments are shown under their own paragraphs and counted",
+    "ok": true,
+    "note": "2 of 10 comments used"
+  },
+  {
+    "id": "a comment can be taken back before sending",
+    "ok": true,
+    "note": "removed"
+  },
+  {
+    "id": "ten comments is the limit: the counter says so and every Comment button is off",
+    "ok": true,
+    "note": "You have used all 10 comments."
+  },
+  {
+    "id": "asking for changes stores exactly the two comments, with their paragraph numbers",
+    "ok": true,
+    "note": "[{\"text\":\"Which terraces? Name two of them.\",\"block\":1},{\"text\":\"Give the year of the survey. QQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  {
+    "id": "the author sees each comment directly under the paragraph it is about",
+    "ok": true,
+    "note": "P:First paragr | P:Second parag | C:Comment from your reviewer:Which terraces? Name two of them. | P:Third paragr | P:Fourth parag | C:Comment from your reviewer:Give the year of the survey. QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  {
+    "id": "and the reviewer’s note is shown too",
+    "ok": true,
+    "note": "note"
+  },
+  {
+    "id": "a re-sent draft is compared with the version sent before",
+    "ok": true,
+    "note": "against=previous"
+  },
+  {
+    "id": "the change view shows the changed words, the title and the topic, and keeps the other paragraphs as context",
+    "ok": true,
+    "note": "{\"ins\":[\"Terraces of Swat valley\",\"Research\",\"sand.\"],\"del\":[\"Terraces of Swat\",\"Environment and the valley\",\"clay.\"],\"fields\":[\"diff-field-title\",\"diff-field-topic\"],\"same\":3,\"srOnly\":6}"
+  },
+  {
+    "id": "an edit of a published article is compared with the public copy, and a brand-new paragraph shows as added",
+    "ok": true,
+    "note": "{\"added\":[\"New block, added: A brand new closing paragraph added after publication, with its own sentence.\"],\"mods\":0} | versions 1:398:First paragraph about the valley and its ; 4:398:First paragraph about the valley and its ; 7:477:First paragraph about the valley and its"
+  },
+  {
+    "id": "when the public copy and the previous version differ, both are offered and the link switches between them",
+    "ok": true,
+    "note": "published -> previous"
+  },
+  {
+    "id": "the history lists the versions sent and the decisions, with comment counts",
+    "ok": true,
+    "note": "versions=4 reviews=3"
+  },
+  {
+    "id": "the newest version is compared with the one before it",
+    "ok": true,
+    "note": "{\"ins\":1,\"del\":1,\"text\":\"What changed\\n\\nThis version compared with the one before it\\n\\nFirst paragraph about the valley and its rivers, written for the sample.\\n\\nSecond paragraph about the soil of the terraces, which is rich in sand.\\n\\nThird paragraph about the springs that feed the lower fields every year.\\n\\nFourth paragraph about what the farmers measured in the last survey season. Extra sentence to give the article enough length for the checklist, repeated a little for the sample.\\n\\nNew block, added:\\nA shorter closing paragraph.\\n\\nRemoved block, removed:\\nA brand new closing paragraph added after publication, with its own sentence.\\n\\nRead this version\",\"html\":[\"INS:New block, added: A shorter closing paragraph.\",\"DEL:Removed block, removed: A brand new closing paragraph added after publication, with its ow\"]} | versions 1:398:r the checklist, repeated a little for the sample. ; 4:398:r the checklist, repeated a little for the sample. ; 7:477:ph added after publication, with its own sentence. ; 10:428:ttle for the sample.||A shorter closing paragraph."
+  },
+  {
+    "id": "the first version says nothing came before it",
+    "ok": true,
+    "note": "first"
+  },
+  {
+    "id": "another author gets not found for someone else’s history",
+    "ok": true,
+    "note": "status 404"
+  },
+  {
+    "id": "and a bad id is not found",
+    "ok": true,
+    "note": "status 404"
+  },
+  {
+    "id": "the author’s history can compare the current draft with the last version sent",
+    "ok": true,
+    "note": "draft"
+  },
+  {
+    "id": "phone width: phone-history does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "phone width: phone-review-comment does not scroll sideways",
+    "ok": true,
+    "note": "390 <= 390"
+  },
+  {
+    "id": "no browser console errors or page errors during the run",
+    "ok": true,
+    "note": "none"
+  }
+]

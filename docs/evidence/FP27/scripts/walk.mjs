@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const { ORIGIN, PASSWORD, PDB, OUT, SHOTS, SITE_LOG, SITE_ORIGIN } = process.env
+const ready = (p) => p.locator('form.portal-article-form[data-ready=true]').waitFor()
 const results = []
 const rec = (id, ok, note) => { results.push({ id, ok, note }); console.log(`${ok ? 'PASS' : 'FAIL'} ${id}: ${note}`) }
 const sql = (q) => execFileSync('psql', [PDB, '-tAc', q]).toString().trim()
@@ -16,7 +17,7 @@ const browser = await chromium.launch()
 const problems = []
 const BODY1 = 'Sample text about the soil and water of the Swat valley. '.repeat(5).trim()
 const BODY2 = 'Sample text about glaciers and rivers in the north of the valley. '.repeat(6).trim()
-const shot = (p, name) => p.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true })
+const shot = (p, name) => p.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true, caret: 'initial' })
 const uuid = (u) => u.match(/articles\/([0-9a-f-]{36})/)?.[1]
 const siteLines = () => (fs.existsSync(SITE_LOG) ? fs.readFileSync(SITE_LOG, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [])
 async function waitSite(n, ms = 20000) {
@@ -48,8 +49,9 @@ async function enrol(p, email) {
   await p.getByRole('button', { name: 'Continue to the portal' }).click()
   await p.waitForURL('**/portal', { timeout: 30000 })
 }
-async function fillArticle(p, { title, summary, body, language = 'en', keywords = 'soil, water' }) {
+async function fillArticle(p, { title, summary, body, language = 'en', keywords = 'soil, water', topic = 'research' }) {
   await p.getByLabel('Language').selectOption(language)
+  await p.getByLabel('Topic').selectOption(topic)
   await p.locator('input[name=title]').fill(title)
   await p.locator('textarea[name=summary]').fill(summary)
   await p.locator('textarea[name=body]').fill(body)
@@ -57,6 +59,7 @@ async function fillArticle(p, { title, summary, body, language = 'en', keywords 
 }
 async function writeAndSubmit(p, a) {
   await p.goto(ORIGIN + '/portal/articles/new')
+await ready(p)
   await fillArticle(p, a)
   await p.getByTestId('submit-article').click()
   await p.waitForURL('**/portal/articles?sent=1', { timeout: 60000 })
@@ -82,11 +85,12 @@ rec('empty list says so and offers a new article', (await A.getByTestId('article
 await A.getByTestId('new-article').click()
 await A.waitForURL('**/portal/articles/new')
 await fillArticle(A, { title: 'Soil and water in Swat', summary: 'A sample summary about the valley.', body: 'Too short.' })
-await A.getByTestId('submit-article').click()
-await A.getByTestId('error-body').waitFor()
-const shortMsg = await A.getByTestId('error-body').innerText()
+// FP-28: the editor keeps Send for review off until the checklist is ready, and saves the draft by itself
+const sendOff = await A.getByTestId('submit-article').isDisabled()
+const shortMsg = await A.getByTestId('check-body').innerText()
+await A.getByTestId('save-state').filter({ hasText: /^Saved\s/ }).waitFor({ timeout: 20000 })
 const id1 = uuid(A.url())
-rec('too-short article saves as a draft but is not sent, and says why', /at least 200/.test(shortMsg) && !!id1 && sql(`select status from identity.article where id='${id1}'`) === 'draft', `${shortMsg} · url has id ${!!id1}`)
+rec('too-short article is saved as a draft but cannot be sent, and says why', sendOff && /200/.test(shortMsg) && !!id1 && sql(`select status from identity.article where id='${id1}'`) === 'draft', `${shortMsg} · url has id ${!!id1}`)
 await shot(A, 'author-too-short')
 await A.locator('textarea[name=body]').fill(BODY1)
 await A.getByTestId('submit-article').click()
@@ -95,6 +99,7 @@ rec('a finished article is sent for review and the list says so', (await A.getBy
 await shot(A, 'author-sent')
 rec('the Physics reviewer was told one article is waiting; nobody else was', sql(`select count(*) from identity.notification n join identity."user" u on u.id=n."userId" where n.kind='article-waiting' and u.email='demo.head.physics@example.invalid'`) === '1' && sql(`select count(*) from identity.notification where kind='article-waiting'`) === '1', 'notice rows')
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 rec('a submitted article is locked and can be taken back', (await A.getByTestId('locked-note').count()) === 1 && (await A.getByTestId('save-draft').count()) === 0 && (await A.getByTestId('withdraw').count()) === 1, 'locked page')
 await shot(A, 'author-locked')
 await A.getByTestId('withdraw').click()
@@ -133,6 +138,7 @@ rec('returned with a note: nothing public, nothing queued for the site', sql(`se
 await A.goto(ORIGIN + '/portal/articles')
 rec('the author sees "Returned with a note" and reads it', (await A.getByTestId('article-state').first().innerText()) === 'Returned with a note', 'state')
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 rec('the note is shown on the article page', (await A.getByTestId('review-note').innerText()).includes('Please add a source'), 'note')
 await shot(A, 'author-returned')
 await A.locator('textarea[name=body]').fill(BODY1 + '\n\nSource: a sample field survey, 2026.')
@@ -154,15 +160,17 @@ rec('the author has a notice that it was approved', sql(`select count(*) from id
 
 // ---- editing a published article does not change what is public
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 rec('the page says a public version exists', (await A.getByTestId('published-note').count()) === 1, 'note')
 await A.locator('input[name=title]').fill('Soil and water in Swat, second edition')
 await A.getByTestId('save-draft').click()
-await A.getByTestId('article-message').waitFor()
+await A.getByTestId('save-state').filter({ hasText: /^Saved\s/ }).waitFor({ timeout: 20000 })
 rec('saving an edit keeps the public copy as approved', sql(`select title from identity.article_published where "articleId"='${id1}'`) === 'Soil and water in Swat' && sql(`select title from identity.article where id='${id1}'`) === 'Soil and water in Swat, second edition', 'copy vs draft')
 
 // ---- take it down
 freshen()
 await A.goto(ORIGIN + `/portal/articles/${id1}`)
+await ready(A)
 await A.getByTestId('unpublish').click()
 await A.getByTestId('confirm-box').waitFor()
 await shot(A, 'author-unpublish-confirm')
