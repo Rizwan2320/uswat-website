@@ -1,0 +1,28 @@
+.wrap { max-width: 1000px; margin: 0 auto; padding: 8px 0 56px; }
+.banner { margin: 0 0 24px; padding: 14px 18px; font-weight: 600; color: var(--forest); background: rgb(242 183 5 / 0.16); border: 1px solid rgb(242 183 5 / 0.6); border-radius: var(--radius); }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); align-items: start; }
+.card { padding: 22px; background: #fff; border: 1px solid rgb(0 59 23 / 0.15); border-radius: var(--radius); }
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 6px; }
+.h { margin: 0; font-size: 1.35rem; color: var(--forest); }
+.lead { margin: 0 0 16px; color: var(--text); }
+.parts { display: grid; gap: 14px; }
+.part { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; margin: 0; padding: 12px 14px 14px; border: 1px solid rgb(0 59 23 / 0.15); border-radius: var(--radius); }
+.legend { padding: 0 6px; font-weight: 700; color: var(--forest); }
+.weight { font-weight: 400; color: var(--text); opacity: 0.8; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.input { width: 100%; min-height: 44px; padding: 0 12px; font: inherit; color: var(--text); background: #fff; border: 1px solid rgb(0 59 23 / 0.3); border-radius: 8px; }
+.input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.invalid { border-color: var(--maroon); }
+.error { font-size: 0.82rem; color: var(--maroon); }
+.result { margin: 18px 0 0; padding: 14px 16px; background: rgb(0 59 23 / 0.05); border-radius: var(--radius); }
+.big { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1.15rem; color: var(--forest); }
+.sub { margin: 4px 0 0; }
+.lines { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.92rem; }
+.hint { margin: 0; color: var(--text); }
+.dl { display: grid; gap: 4px; margin: 0 0 12px; }
+.dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed rgb(0 59 23 / 0.2); }
+.dl dt { color: var(--text); }
+.dl dd { margin: 0; font-weight: 600; }
+.fine { margin: 24px 0 0; font-size: 0.92rem; color: var(--text); }
+@media (max-width: 480px) { .part { grid-template-columns: 1fr; } }

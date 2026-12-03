@@ -1596,4 +1596,10 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Tests: `tests/unit/downloadsFilter.unit.spec.ts` (14). Full unit run 1739 passed. Browser run on a scratch site: no console errors, no sideways scroll at 390 px, English, Urdu and phone screenshots.
 - Not run: production build locally (CI), a native Urdu reader's review of the six new words (drafts).
 - Not built (needs the owner): hosting the files here or a staff-editable list with real file addresses. The Merit lists collection shows the pattern (link text plus a web address); it needs the PDFs or their addresses and a migration.
+## Merit and fee calculators (2026-12-03, branch `feat/calculators`, item 7 of 9, awaiting owner review)
+- Brief: `docs/briefs/calculators.md`. New page `/admissions/calculators` (in the Admissions menu and the sitemap). No migration.
+- The repo holds no real merit formula or fee table (the university's own pages are empty), so the weights (10/40/50) and the two fee rows are **Sample placeholders**, labelled Sample on the page, in a banner and next to every result. Numbers live in `src/site/calculators/config.ts`; the label goes only when `verified` is true with an https `source` and a `verifiedAt` date (a test enforces it).
+- Tests: `tests/unit/calculators.unit.spec.ts` (18). Full unit run 1743 passed. Browser run on a scratch site: correct aggregate (66.00% for 90/80/50), error states, Urdu digits accepted, no console errors, no sideways scroll at 390 px; English, Urdu and phone screenshots.
+- Not run: production build locally (CI); native Urdu review of about 30 new draft strings.
+- Needs the owner: the real merit formula (parts, weights, which marks count) and the real fee schedule with source documents. A staff-editable version (an admin global) is possible once real data exists; needs a migration.
 
