@@ -147,6 +147,7 @@ export interface Config {
     'home-content': HomeContent;
     'emergency-banner': EmergencyBanner;
     'campus-status': CampusStatus;
+    'admissions-contact': AdmissionsContact;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -155,6 +156,7 @@ export interface Config {
     'home-content': HomeContentSelect<false> | HomeContentSelect<true>;
     'emergency-banner': EmergencyBannerSelect<false> | EmergencyBannerSelect<true>;
     'campus-status': CampusStatusSelect<false> | CampusStatusSelect<true>;
+    'admissions-contact': AdmissionsContactSelect<false> | AdmissionsContactSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en' | 'ur';
@@ -5508,6 +5510,38 @@ export interface CampusStatus {
   createdAt?: string | null;
 }
 /**
+ * The WhatsApp number behind the "Ask admissions" button that appears on every page. Enter the number the Admissions office confirmed, say where it was confirmed, and publish. To switch the button off, clear the number and publish. Only an approver, site manager or platform admin can publish.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-contact".
+ */
+export interface AdmissionsContact {
+  id: number;
+  /**
+   * With its country code, for example +92 300 1234567, or a local mobile number, 0300 1234567. Leave empty to show no button. Use a number that people can really reach on WhatsApp.
+   */
+  whatsappNumber?: string | null;
+  /**
+   * The message that is ready to send when the visitor opens WhatsApp. They can change it before sending.
+   */
+  greeting?: string | null;
+  /**
+   * Optional. For example: We reply on working days, 9 am to 4 pm. Shown as the button's hint.
+   */
+  hours?: string | null;
+  /**
+   * Required to publish a number. For example: Confirmed by the Admissions office, letter of 3 December 2026.
+   */
+  source?: string | null;
+  /**
+   * Required to publish a number. The day the number was confirmed.
+   */
+  verifiedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -5785,6 +5819,21 @@ export interface CampusStatusSelect<T extends boolean = true> {
   endsAt?: T;
   linkLabel?: T;
   linkUrl?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admissions-contact_select".
+ */
+export interface AdmissionsContactSelect<T extends boolean = true> {
+  whatsappNumber?: T;
+  greeting?: T;
+  hours?: T;
+  source?: T;
+  verifiedAt?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
