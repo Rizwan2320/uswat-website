@@ -1,0 +1,3362 @@
+[
+  {
+    "role": "visitor",
+    "route": "/portal",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/sign-in",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/enrol",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/recover",
+    "status": 200,
+    "final": "/portal/recover",
+    "h1": "Sign in with a recovery code",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with the code"
+      ],
+      "links": [
+        "University website",
+        "Back to the normal sign-in"
+      ],
+      "fields": [
+        "email",
+        "password",
+        "code",
+        "shared"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/pending",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/activate",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/profile",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/publications",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/courses",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/cv",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/delegation",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/notifications",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/security",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/review",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/department",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/department/review",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/articles",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/articles/review",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/articles/:article",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/articles/:article/history",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/articles/review/:article",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/registrar",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/registrar/invite",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/registrar/departments",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/registrar/departments/:dept",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/registrar/:user",
+    "status": 200,
+    "final": "/portal/sign-in",
+    "h1": "Sign in",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Sign in with a passkey",
+        "Sign in with password"
+      ],
+      "links": [
+        "University website",
+        "Lost your device? Sign in with a recover"
+      ],
+      "fields": [
+        "shared",
+        "email",
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/claim/not-a-real-token",
+    "status": 200,
+    "final": "/portal/claim/not-a-real-token",
+    "h1": "This link does not work",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "claim-unavailable"
+      ],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal-api/health",
+    "status": 200,
+    "final": "/portal-api/health",
+    "h1": null,
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "visitor",
+    "route": "/portal/nothing-here",
+    "status": 404,
+    "final": "/portal/nothing-here",
+    "h1": "University of Swat\nPage not found",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [
+        "Home",
+        "Go to the home page"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/sign-in",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/enrol",
+    "status": 200,
+    "final": "/portal/enrol",
+    "h1": "Secure your account",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Add a passkey",
+        "Show the setup key"
+      ],
+      "links": [],
+      "fields": [
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/recover",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/pending",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/activate",
+    "status": 404,
+    "final": "/portal/activate",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/profile",
+    "status": 200,
+    "final": "/portal/profile",
+    "h1": "Your profile SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "profile-status",
+        "public-preview",
+        "published-none"
+      ],
+      "buttons": [
+        "Save draft",
+        "Save and send for review"
+      ],
+      "links": [],
+      "fields": [
+        "bioEn",
+        "bioUr",
+        "interests",
+        "officeLocation",
+        "officeHours",
+        "orcid",
+        "scholarUrl",
+        "cvLink",
+        "emailVis",
+        "photoVis"
+      ]
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/publications",
+    "status": 200,
+    "final": "/portal/publications",
+    "h1": "Your publications SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "pub-public-page",
+        "pub-public-status",
+        "pub-add",
+        "pub-way-doi",
+        "pub-way-manual",
+        "pub-way-file",
+        "pub-way-orcid",
+        "pub-section-pending",
+        "pub-section-claimed",
+        "pub-featured-count",
+        "pub-section-duplicate",
+        "pub-section-rejected"
+      ],
+      "buttons": [
+        "Update my public page",
+        "Paste a DOI",
+        "Type it in",
+        "Import a file",
+        "Find by ORCID iD",
+        "Look up"
+      ],
+      "links": [
+        "Open my public page",
+        "Go to your profile"
+      ],
+      "fields": [
+        "doi"
+      ]
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/courses",
+    "status": 200,
+    "final": "/portal/courses",
+    "h1": "Courses you teach SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "course-list"
+      ],
+      "buttons": [
+        "Add course"
+      ],
+      "links": [],
+      "fields": [
+        "code",
+        "title",
+        "_R_75fiv5vivb_-season",
+        "_R_75fiv5vivb_-year",
+        "programme"
+      ]
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/cv",
+    "status": 200,
+    "final": "/portal/cv",
+    "h1": "Dr Author of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "cv-document"
+      ],
+      "buttons": [
+        "Print or save as PDF"
+      ],
+      "links": [
+        "University layout",
+        "HEC-style layout",
+        "Download for Word"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/delegation",
+    "status": 200,
+    "final": "/portal/delegation",
+    "h1": "Delegation SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "grant-form",
+        "section-profile",
+        "section-publications",
+        "section-courses",
+        "grant",
+        "given-empty",
+        "received-empty",
+        "activity-empty"
+      ],
+      "buttons": [
+        "Give access"
+      ],
+      "links": [],
+      "fields": [
+        "delegateEmail",
+        "checkbox",
+        "checkbox",
+        "checkbox",
+        "days"
+      ]
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/notifications",
+    "status": 200,
+    "final": "/portal/notifications",
+    "h1": "Notices SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "no-mail",
+        "cadence-form",
+        "cadence-daily",
+        "cadence-weekly",
+        "cadence-off",
+        "cadence-save",
+        "waiting-list",
+        "log-list"
+      ],
+      "buttons": [
+        "Save"
+      ],
+      "links": [],
+      "fields": [
+        "cadence",
+        "cadence",
+        "cadence"
+      ]
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/security",
+    "status": 200,
+    "final": "/portal/security",
+    "h1": "Sign-in security",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "security-events"
+      ],
+      "buttons": [
+        "Add another passkey",
+        "Make new recovery codes",
+        "Sign this device out",
+        "Sign out every other device",
+        "Sign out everywhere",
+        "This wasn’t me"
+      ],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/review",
+    "status": 404,
+    "final": "/portal/review",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/department",
+    "status": 404,
+    "final": "/portal/department",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/department/review",
+    "status": 404,
+    "final": "/portal/department/review",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/articles",
+    "status": 200,
+    "final": "/portal/articles",
+    "h1": "Your articles SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "new-article",
+        "articles",
+        "article-row",
+        "article-state",
+        "article-sync",
+        "resend"
+      ],
+      "buttons": [
+        "Send to the website again"
+      ],
+      "links": [
+        "Write a new article",
+        "Sample: a first draft about spring water",
+        "Sample: Rainfall and terrace soils in th",
+        "Sample: Why Swat’s terraces matter"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/articles/review",
+    "status": 404,
+    "final": "/portal/articles/review",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/articles/:article",
+    "status": 200,
+    "final": "/portal/articles/:article",
+    "h1": "Edit article SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "history-link",
+        "locked-note",
+        "tab-write",
+        "tab-preview",
+        "tb-bold",
+        "tb-italic",
+        "tb-h2",
+        "tb-h3",
+        "tb-ul",
+        "tb-ol",
+        "tb-quote",
+        "tb-link",
+        "stats",
+        "stat-words",
+        "stat-minutes",
+        "outline",
+        "save-state",
+        "withdraw"
+      ],
+      "buttons": [
+        "Write",
+        "Preview",
+        "Bold",
+        "Italic",
+        "Heading",
+        "Subheading",
+        "Bullets",
+        "Numbers",
+        "Quote",
+        "Link",
+        "Take it back to edit"
+      ],
+      "links": [
+        "Version history",
+        "Back to your articles"
+      ],
+      "fields": [
+        "_R_7inpfiv5vivb_-language",
+        "topic",
+        "title",
+        "summary",
+        "body",
+        "keywords"
+      ]
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/articles/:article/history",
+    "status": 200,
+    "final": "/portal/articles/:article/history",
+    "h1": "Sample: Rainfall and terrace soils in the Swat valley",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "versions",
+        "version-1",
+        "history-compare",
+        "history-first",
+        "reviews-none"
+      ],
+      "buttons": [],
+      "links": [
+        "Back to the article"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/articles/review/:article",
+    "status": 404,
+    "final": "/portal/articles/review/:article",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/registrar",
+    "status": 404,
+    "final": "/portal/registrar",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/registrar/invite",
+    "status": 404,
+    "final": "/portal/registrar/invite",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/registrar/departments",
+    "status": 404,
+    "final": "/portal/registrar/departments",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/registrar/departments/:dept",
+    "status": 404,
+    "final": "/portal/registrar/departments/dcst",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/registrar/:user",
+    "status": 404,
+    "final": "/portal/registrar/:user",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/claim/not-a-real-token",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal-api/health",
+    "status": 200,
+    "final": "/portal-api/health",
+    "h1": null,
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "faculty",
+    "route": "/portal/nothing-here",
+    "status": 404,
+    "final": "/portal/nothing-here",
+    "h1": "University of Swat\nPage not found",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [
+        "Home",
+        "Go to the home page"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Head of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "See your department’s people\nThe people ",
+        "Quarterly access review\nYour access revi",
+        "Review your department’s profile changes",
+        "Review your department’s articles\nArticl"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/sign-in",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Head of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "See your department’s people\nThe people ",
+        "Quarterly access review\nYour access revi",
+        "Review your department’s profile changes",
+        "Review your department’s articles\nArticl"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/enrol",
+    "status": 200,
+    "final": "/portal/enrol",
+    "h1": "Secure your account",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Add a passkey",
+        "Show the setup key"
+      ],
+      "links": [],
+      "fields": [
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/recover",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Head of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "See your department’s people\nThe people ",
+        "Quarterly access review\nYour access revi",
+        "Review your department’s profile changes",
+        "Review your department’s articles\nArticl"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/pending",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Head of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "See your department’s people\nThe people ",
+        "Quarterly access review\nYour access revi",
+        "Review your department’s profile changes",
+        "Review your department’s articles\nArticl"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/activate",
+    "status": 200,
+    "final": "/portal/activate",
+    "h1": "Confirm new faculty accounts SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "activate-empty"
+      ],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/profile",
+    "status": 200,
+    "final": "/portal/profile",
+    "h1": "Your profile SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "profile-status",
+        "public-preview",
+        "published-none"
+      ],
+      "buttons": [
+        "Save draft",
+        "Save and publish"
+      ],
+      "links": [],
+      "fields": [
+        "bioEn",
+        "bioUr",
+        "interests",
+        "officeLocation",
+        "officeHours",
+        "orcid",
+        "scholarUrl",
+        "cvLink",
+        "emailVis",
+        "photoVis"
+      ]
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/publications",
+    "status": 200,
+    "final": "/portal/publications",
+    "h1": "Your publications SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "pub-public-page",
+        "pub-public-status",
+        "pub-add",
+        "pub-way-doi",
+        "pub-way-manual",
+        "pub-way-file",
+        "pub-way-orcid",
+        "pub-section-pending",
+        "pub-section-claimed",
+        "pub-featured-count",
+        "pub-section-duplicate",
+        "pub-section-rejected"
+      ],
+      "buttons": [
+        "Update my public page",
+        "Paste a DOI",
+        "Type it in",
+        "Import a file",
+        "Find by ORCID iD",
+        "Look up"
+      ],
+      "links": [
+        "Go to your profile"
+      ],
+      "fields": [
+        "doi"
+      ]
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/courses",
+    "status": 200,
+    "final": "/portal/courses",
+    "h1": "Courses you teach SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "course-list"
+      ],
+      "buttons": [
+        "Add course"
+      ],
+      "links": [],
+      "fields": [
+        "code",
+        "title",
+        "_R_75fiv5vivb_-season",
+        "_R_75fiv5vivb_-year",
+        "programme"
+      ]
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/cv",
+    "status": 200,
+    "final": "/portal/cv",
+    "h1": "Dr Head of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "cv-document"
+      ],
+      "buttons": [
+        "Print or save as PDF"
+      ],
+      "links": [
+        "University layout",
+        "HEC-style layout",
+        "Download for Word"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/delegation",
+    "status": 200,
+    "final": "/portal/delegation",
+    "h1": "Delegation SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "grant-form",
+        "section-profile",
+        "section-publications",
+        "section-courses",
+        "grant",
+        "given-empty",
+        "received-empty",
+        "activity-empty"
+      ],
+      "buttons": [
+        "Give access"
+      ],
+      "links": [],
+      "fields": [
+        "delegateEmail",
+        "checkbox",
+        "checkbox",
+        "checkbox",
+        "days"
+      ]
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/notifications",
+    "status": 200,
+    "final": "/portal/notifications",
+    "h1": "Notices SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "no-mail",
+        "cadence-form",
+        "cadence-daily",
+        "cadence-weekly",
+        "cadence-off",
+        "cadence-save",
+        "waiting-list",
+        "log-list"
+      ],
+      "buttons": [
+        "Save"
+      ],
+      "links": [],
+      "fields": [
+        "cadence",
+        "cadence",
+        "cadence"
+      ]
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/security",
+    "status": 200,
+    "final": "/portal/security",
+    "h1": "Sign-in security",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "security-events"
+      ],
+      "buttons": [
+        "Add another passkey",
+        "Make new recovery codes",
+        "Sign this device out",
+        "Sign out every other device",
+        "Sign out everywhere",
+        "This wasn’t me"
+      ],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/review",
+    "status": 200,
+    "final": "/portal/review",
+    "h1": "Profile changes to review SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "queue-empty"
+      ],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/department",
+    "status": 200,
+    "final": "/portal/department",
+    "h1": "Physics",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "review-link",
+        "department-people",
+        "department-person",
+        "person-state",
+        "person-roles"
+      ],
+      "buttons": [],
+      "links": [
+        "Do the quarterly access review"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/department/review",
+    "status": 200,
+    "final": "/portal/department/review",
+    "h1": "Quarterly access review SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "review-quarter",
+        "review-own",
+        "review-form",
+        "review-people",
+        "review-person",
+        "answer-keep",
+        "answer-flag",
+        "review-remaining",
+        "submit-review"
+      ],
+      "buttons": [
+        "Send the review"
+      ],
+      "links": [
+        "Back to your department"
+      ],
+      "fields": [
+        "answer-G2L2L2YDIV51wVHcoWDWbTeXEse2rSZw",
+        "answer-G2L2L2YDIV51wVHcoWDWbTeXEse2rSZw"
+      ]
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/articles",
+    "status": 200,
+    "final": "/portal/articles",
+    "h1": "Your articles SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "cannot-write",
+        "articles-empty"
+      ],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/articles/review",
+    "status": 200,
+    "final": "/portal/articles/review",
+    "h1": "Articles to review SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "queue",
+        "queue-row"
+      ],
+      "buttons": [],
+      "links": [
+        "Read"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/articles/:article",
+    "status": 404,
+    "final": "/portal/articles/:article",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/articles/:article/history",
+    "status": 404,
+    "final": "/portal/articles/:article/history",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/articles/review/:article",
+    "status": 200,
+    "final": "/portal/articles/review/:article",
+    "h1": "Sample: Rainfall and terrace soils in the Swat valley",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "article-summary",
+        "changes",
+        "changes-first",
+        "comments-hint",
+        "comments-counter",
+        "article-body",
+        "slot-0",
+        "comment-add-0",
+        "slot-1",
+        "comment-add-1",
+        "slot-2",
+        "comment-add-2",
+        "slot-3",
+        "comment-add-3",
+        "slot-4",
+        "comment-add-4",
+        "slot-5",
+        "comment-add-5",
+        "slot-6",
+        "comment-add-6",
+        "approve",
+        "ask-changes"
+      ],
+      "buttons": [
+        "Comment",
+        "Comment",
+        "Comment",
+        "Comment",
+        "Comment",
+        "Comment",
+        "Comment",
+        "Approve and publish",
+        "Ask for changes"
+      ],
+      "links": [
+        "sample report",
+        "Back to the list"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/registrar",
+    "status": 404,
+    "final": "/portal/registrar",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/registrar/invite",
+    "status": 404,
+    "final": "/portal/registrar/invite",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/registrar/departments",
+    "status": 404,
+    "final": "/portal/registrar/departments",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/registrar/departments/:dept",
+    "status": 404,
+    "final": "/portal/registrar/departments/dcst",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/registrar/:user",
+    "status": 404,
+    "final": "/portal/registrar/:user",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/claim/not-a-real-token",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Head of Physics (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "See your department’s people\nThe people ",
+        "Quarterly access review\nYour access revi",
+        "Review your department’s profile changes",
+        "Review your department’s articles\nArticl"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal-api/health",
+    "status": 200,
+    "final": "/portal-api/health",
+    "h1": null,
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "head",
+    "route": "/portal/nothing-here",
+    "status": 404,
+    "final": "/portal/nothing-here",
+    "h1": "University of Swat\nPage not found",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [
+        "Home",
+        "Go to the home page"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Botany (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/sign-in",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Botany (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/enrol",
+    "status": 200,
+    "final": "/portal/enrol",
+    "h1": "Secure your account",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Add a passkey",
+        "Show the setup key"
+      ],
+      "links": [],
+      "fields": [
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/recover",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Botany (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/pending",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Botany (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/activate",
+    "status": 404,
+    "final": "/portal/activate",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/profile",
+    "status": 200,
+    "final": "/portal/profile",
+    "h1": "Your profile SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "profile-status",
+        "public-preview",
+        "published-none"
+      ],
+      "buttons": [
+        "Save draft",
+        "Save and send for review"
+      ],
+      "links": [],
+      "fields": [
+        "bioEn",
+        "bioUr",
+        "interests",
+        "officeLocation",
+        "officeHours",
+        "orcid",
+        "scholarUrl",
+        "cvLink",
+        "emailVis",
+        "photoVis"
+      ]
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/publications",
+    "status": 200,
+    "final": "/portal/publications",
+    "h1": "Your publications SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "pub-public-page",
+        "pub-public-status",
+        "pub-add",
+        "pub-way-doi",
+        "pub-way-manual",
+        "pub-way-file",
+        "pub-way-orcid",
+        "pub-section-pending",
+        "pub-section-claimed",
+        "pub-featured-count",
+        "pub-section-duplicate",
+        "pub-section-rejected"
+      ],
+      "buttons": [
+        "Update my public page",
+        "Paste a DOI",
+        "Type it in",
+        "Import a file",
+        "Find by ORCID iD",
+        "Look up"
+      ],
+      "links": [
+        "Open my public page",
+        "Go to your profile"
+      ],
+      "fields": [
+        "doi"
+      ]
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/courses",
+    "status": 200,
+    "final": "/portal/courses",
+    "h1": "Courses you teach SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "course-list"
+      ],
+      "buttons": [
+        "Add course"
+      ],
+      "links": [],
+      "fields": [
+        "code",
+        "title",
+        "_R_75fiv5vivb_-season",
+        "_R_75fiv5vivb_-year",
+        "programme"
+      ]
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/cv",
+    "status": 200,
+    "final": "/portal/cv",
+    "h1": "Dr Author of Botany (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "cv-document"
+      ],
+      "buttons": [
+        "Print or save as PDF"
+      ],
+      "links": [
+        "University layout",
+        "HEC-style layout",
+        "Download for Word"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/delegation",
+    "status": 200,
+    "final": "/portal/delegation",
+    "h1": "Delegation SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "grant-form",
+        "section-profile",
+        "section-publications",
+        "section-courses",
+        "grant",
+        "given-empty",
+        "received-empty",
+        "activity-empty"
+      ],
+      "buttons": [
+        "Give access"
+      ],
+      "links": [],
+      "fields": [
+        "delegateEmail",
+        "checkbox",
+        "checkbox",
+        "checkbox",
+        "days"
+      ]
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/notifications",
+    "status": 200,
+    "final": "/portal/notifications",
+    "h1": "Notices SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "no-mail",
+        "cadence-form",
+        "cadence-daily",
+        "cadence-weekly",
+        "cadence-off",
+        "cadence-save",
+        "waiting-list",
+        "log-list"
+      ],
+      "buttons": [
+        "Save"
+      ],
+      "links": [],
+      "fields": [
+        "cadence",
+        "cadence",
+        "cadence"
+      ]
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/security",
+    "status": 200,
+    "final": "/portal/security",
+    "h1": "Sign-in security",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "security-events"
+      ],
+      "buttons": [
+        "Add another passkey",
+        "Make new recovery codes",
+        "Sign this device out",
+        "Sign out every other device",
+        "Sign out everywhere",
+        "This wasn’t me"
+      ],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/review",
+    "status": 404,
+    "final": "/portal/review",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/department",
+    "status": 404,
+    "final": "/portal/department",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/department/review",
+    "status": 404,
+    "final": "/portal/department/review",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/articles",
+    "status": 200,
+    "final": "/portal/articles",
+    "h1": "Your articles SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "new-article",
+        "articles",
+        "article-row",
+        "article-state"
+      ],
+      "buttons": [],
+      "links": [
+        "Write a new article",
+        "Sample: Wild plants along the river path"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/articles/review",
+    "status": 404,
+    "final": "/portal/articles/review",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/articles/:article",
+    "status": 404,
+    "final": "/portal/articles/:article",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/articles/:article/history",
+    "status": 404,
+    "final": "/portal/articles/:article/history",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/articles/review/:article",
+    "status": 404,
+    "final": "/portal/articles/review/:article",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/registrar",
+    "status": 404,
+    "final": "/portal/registrar",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/registrar/invite",
+    "status": 404,
+    "final": "/portal/registrar/invite",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/registrar/departments",
+    "status": 404,
+    "final": "/portal/registrar/departments",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/registrar/departments/:dept",
+    "status": 404,
+    "final": "/portal/registrar/departments/dcst",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/registrar/:user",
+    "status": 404,
+    "final": "/portal/registrar/:user",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/claim/not-a-real-token",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Dr Author of Botany (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal-api/health",
+    "status": 200,
+    "final": "/portal-api/health",
+    "h1": null,
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "botanyFaculty",
+    "route": "/portal/nothing-here",
+    "status": 404,
+    "final": "/portal/nothing-here",
+    "h1": "University of Swat\nPage not found",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [
+        "Home",
+        "Go to the home page"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Registrar (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "Review your department’s articles\nArticl",
+        "Registrar’s office: set designations and"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/sign-in",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Registrar (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "Review your department’s articles\nArticl",
+        "Registrar’s office: set designations and"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/enrol",
+    "status": 200,
+    "final": "/portal/enrol",
+    "h1": "Secure your account",
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [
+        "Add a passkey",
+        "Show the setup key"
+      ],
+      "links": [],
+      "fields": [
+        "password"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/recover",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Registrar (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "Review your department’s articles\nArticl",
+        "Registrar’s office: set designations and"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/pending",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Registrar (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "Review your department’s articles\nArticl",
+        "Registrar’s office: set designations and"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/activate",
+    "status": 200,
+    "final": "/portal/activate",
+    "h1": "Confirm new faculty accounts SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "activate-empty"
+      ],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/profile",
+    "status": 200,
+    "final": "/portal/profile",
+    "h1": "Your profile SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "profile-status",
+        "public-preview",
+        "published-none"
+      ],
+      "buttons": [
+        "Save draft",
+        "Save and publish"
+      ],
+      "links": [],
+      "fields": [
+        "bioEn",
+        "bioUr",
+        "interests",
+        "officeLocation",
+        "officeHours",
+        "orcid",
+        "scholarUrl",
+        "cvLink",
+        "emailVis",
+        "photoVis"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/publications",
+    "status": 200,
+    "final": "/portal/publications",
+    "h1": "Your publications SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "pub-public-page",
+        "pub-public-status",
+        "pub-add",
+        "pub-way-doi",
+        "pub-way-manual",
+        "pub-way-file",
+        "pub-way-orcid",
+        "pub-section-pending",
+        "pub-section-claimed",
+        "pub-featured-count",
+        "pub-section-duplicate",
+        "pub-section-rejected"
+      ],
+      "buttons": [
+        "Update my public page",
+        "Paste a DOI",
+        "Type it in",
+        "Import a file",
+        "Find by ORCID iD",
+        "Look up"
+      ],
+      "links": [
+        "Go to your profile"
+      ],
+      "fields": [
+        "doi"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/courses",
+    "status": 200,
+    "final": "/portal/courses",
+    "h1": "Courses you teach SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "course-list"
+      ],
+      "buttons": [
+        "Add course"
+      ],
+      "links": [],
+      "fields": [
+        "code",
+        "title",
+        "_R_75fiv5vivb_-season",
+        "_R_75fiv5vivb_-year",
+        "programme"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/cv",
+    "status": 200,
+    "final": "/portal/cv",
+    "h1": "Registrar (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "cv-document"
+      ],
+      "buttons": [
+        "Print or save as PDF"
+      ],
+      "links": [
+        "University layout",
+        "HEC-style layout",
+        "Download for Word"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/delegation",
+    "status": 200,
+    "final": "/portal/delegation",
+    "h1": "Delegation SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "grant-form",
+        "section-profile",
+        "section-publications",
+        "section-courses",
+        "grant",
+        "given-empty",
+        "received-empty",
+        "activity-empty"
+      ],
+      "buttons": [
+        "Give access"
+      ],
+      "links": [],
+      "fields": [
+        "delegateEmail",
+        "checkbox",
+        "checkbox",
+        "checkbox",
+        "days"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/notifications",
+    "status": 200,
+    "final": "/portal/notifications",
+    "h1": "Notices SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "no-mail",
+        "cadence-form",
+        "cadence-daily",
+        "cadence-weekly",
+        "cadence-off",
+        "cadence-save",
+        "waiting-empty",
+        "log-list"
+      ],
+      "buttons": [
+        "Save"
+      ],
+      "links": [],
+      "fields": [
+        "cadence",
+        "cadence",
+        "cadence"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/security",
+    "status": 200,
+    "final": "/portal/security",
+    "h1": "Sign-in security",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "security-events"
+      ],
+      "buttons": [
+        "Add another passkey",
+        "Make new recovery codes",
+        "Sign this device out",
+        "Sign out every other device",
+        "Sign out everywhere",
+        "This wasn’t me"
+      ],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/review",
+    "status": 404,
+    "final": "/portal/review",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/department",
+    "status": 404,
+    "final": "/portal/department",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/department/review",
+    "status": 404,
+    "final": "/portal/department/review",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/articles",
+    "status": 200,
+    "final": "/portal/articles",
+    "h1": "Your articles SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "cannot-write",
+        "articles-empty"
+      ],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/articles/review",
+    "status": 200,
+    "final": "/portal/articles/review",
+    "h1": "Articles to review SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "queue-empty"
+      ],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/articles/:article",
+    "status": 404,
+    "final": "/portal/articles/:article",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/articles/:article/history",
+    "status": 404,
+    "final": "/portal/articles/:article/history",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/articles/review/:article",
+    "status": 404,
+    "final": "/portal/articles/review/:article",
+    "h1": "404",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/registrar",
+    "status": 200,
+    "final": "/portal/registrar",
+    "h1": "Registrar’s office SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "registrar-invite-link",
+        "registrar-departments-link",
+        "registrar-search"
+      ],
+      "buttons": [
+        "Search"
+      ],
+      "links": [
+        "Invite someone",
+        "Departments, heads and reviewers"
+      ],
+      "fields": [
+        "q"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/registrar/invite",
+    "status": 200,
+    "final": "/portal/registrar/invite",
+    "h1": "Invite someone SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "invite-form",
+        "invite-name",
+        "invite-email",
+        "invite-department",
+        "invite-recordRef",
+        "invite-submit",
+        "invites-none"
+      ],
+      "buttons": [
+        "Create the invitation"
+      ],
+      "links": [
+        "Back to the search"
+      ],
+      "fields": [
+        "name",
+        "email",
+        "department",
+        "recordRef"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/registrar/departments",
+    "status": 200,
+    "final": "/portal/registrar/departments",
+    "h1": "Departments SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "departments-table",
+        "department-row",
+        "department-heads",
+        "department-nohead",
+        "department-review"
+      ],
+      "buttons": [],
+      "links": [
+        "Back to the Registrar’s office",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/registrar/departments/:dept",
+    "status": 200,
+    "final": "/portal/registrar/departments/dcst",
+    "h1": "DCST",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "review-section",
+        "review-status",
+        "department-empty"
+      ],
+      "buttons": [],
+      "links": [
+        "Back to the departments"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/registrar/:user",
+    "status": 200,
+    "final": "/portal/registrar/:user",
+    "h1": "Dr Author of Physics (Sample) SAMPLE",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "registrar-form",
+        "department",
+        "registrar-save",
+        "leave-form",
+        "leave-outcome-former",
+        "leave-outcome-emeritus",
+        "leave-source",
+        "leave-confirm",
+        "leave-submit",
+        "history-none"
+      ],
+      "buttons": [
+        "Save these details",
+        "Mark as left"
+      ],
+      "links": [
+        "Back to the search"
+      ],
+      "fields": [
+        "designationEn",
+        "designationUr",
+        "nameUr",
+        "department",
+        "source",
+        "_R_6inpfiv5vivb_-outcome",
+        "_R_6inpfiv5vivb_-outcome",
+        "_R_6inpfiv5vivb_-source",
+        "checkbox"
+      ]
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/claim/not-a-real-token",
+    "status": 200,
+    "final": "/portal",
+    "h1": "Registrar (Sample)",
+    "errors": [],
+    "controls": {
+      "testids": [
+        "home-state",
+        "home-next"
+      ],
+      "buttons": [],
+      "links": [
+        "Start your profile\nAdd a short biography",
+        "Edit your profile\nYour public details, y",
+        "Review your publications\nClaim the works",
+        "List the courses you teach\nThe courses y",
+        "Make your CV\nA printable CV built from t",
+        "Write an article\nWrite an article for th",
+        "Let a colleague help with your profile\nL",
+        "Choose how often you get a summary of ch",
+        "Manage your sign-in security\nPasskeys, r",
+        "Confirm new faculty accounts in your dep",
+        "Review your department’s articles\nArticl",
+        "Registrar’s office: set designations and"
+      ],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal-api/health",
+    "status": 200,
+    "final": "/portal-api/health",
+    "h1": null,
+    "errors": [],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [],
+      "fields": []
+    }
+  },
+  {
+    "role": "registrar",
+    "route": "/portal/nothing-here",
+    "status": 404,
+    "final": "/portal/nothing-here",
+    "h1": "University of Swat\nPage not found",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "controls": {
+      "testids": [],
+      "buttons": [],
+      "links": [
+        "Home",
+        "Go to the home page"
+      ],
+      "fields": []
+    }
+  }
+]
