@@ -1596,7 +1596,7 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - It says plainly what the university has not published (amounts, eligibility, deadlines, how to apply) and shows none of them. No "am I eligible" tool: there is nothing sourced to build it on.
 - A small label (Scholarship, Loan, Fee reimbursement) appears only where a scheme's own name says so.
 - Names, forms and staff are read from `profiles/financial-aid.ts` and `profiles/downloads.ts`; a correction there reaches this page.
-- Tests: `tests/unit/scholarships.unit.spec.ts` (16); full unit suite 1738 passed; tsc and lint clean. Screenshots on a scratch site: English, Urdu, 390 px phone; no console errors, no sideways scroll.
+- Tests: `tests/unit/scholarships.unit.spec.ts` (13); full unit suite 1738 passed; tsc and lint clean. Screenshots on a scratch site: English, Urdu, 390 px phone; no console errors, no sideways scroll.
 - Not run: production build locally (CI builds it), live site, native Urdu review of 17 new strings.
 - Owner action: give the real amounts, eligibility rules, deadlines and application steps with a source (Financial Aid Office), and say whether the forms should be hosted here. Until then this page stays a list.
 - All nine owner items are now built. Open PRs awaiting approval: #238 downloads, #239 calculators, #241 WhatsApp button, and this one. Nothing merges until the owner approves.
