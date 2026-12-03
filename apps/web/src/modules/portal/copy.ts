@@ -6,6 +6,7 @@
 export const COPY = {
   siteName: 'University of Swat faculty portal',
   sampleBanner: 'Sample portal for demonstration. It is not the university’s system and holds no real records.',
+  sampleBannerLabel: 'Notice about this sample portal',
   skipLink: 'Skip to the main content',
   signOut: 'Sign out',
   nav: { department: 'My department', home: 'Home', profile: 'Profile', publications: 'Publications', courses: 'Courses', cv: 'CV', delegation: 'Delegation', notifications: 'Notices', security: 'Security', review: 'Review', activate: 'Activate', registrar: 'Registrar', articles: 'Articles', articleReview: 'Review articles' },
