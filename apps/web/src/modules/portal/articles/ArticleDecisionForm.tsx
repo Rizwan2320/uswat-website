@@ -54,7 +54,7 @@ export default function ArticleDecisionForm({ articleId, rev, fresh, comments = 
       {asking ? (
         <form className="portal-field" onSubmit={(e) => { e.preventDefault(); send('changes-requested') }} noValidate style={{ marginTop: 16 }}>
           <label htmlFor={`${uid}-note`}>{C.noteLabel}</label>
-          <textarea id={`${uid}-note`} name="note" rows={4} maxLength={LIMITS.note} value={note} onChange={(e) => setNote(e.target.value)} aria-describedby={`${uid}-hint${noteError ? ` ${uid}-err` : ''}`} aria-invalid={noteError ? true : undefined} />
+          <textarea id={`${uid}-note`} name="note" dir="auto" rows={4} maxLength={LIMITS.note} value={note} onChange={(e) => setNote(e.target.value)} aria-describedby={`${uid}-hint${noteError ? ` ${uid}-err` : ''}`} aria-invalid={noteError ? true : undefined} />
           <span id={`${uid}-hint`} className="hint">{C.noteHint}</span>
           {noteError ? <span id={`${uid}-err`} className="field-error" data-testid="note-error">{noteError}</span> : null}
           <div className="portal-actions">
