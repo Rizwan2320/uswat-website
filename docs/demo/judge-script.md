@@ -2,17 +2,17 @@
 
 Everything in the portal is **Sample**: invented people, invented articles, `@example.invalid` addresses. A banner on every page says so ("Sample portal for demonstration. It is not the university's system and holds no real records."). Say this first, once.
 
-Status of this script: every scene below was followed in a real browser against a database made by `portal-judge-seed.ts`, with a virtual passkey, a local build and a stand-in public site (`docs/evidence/FP29/results-fp29.md`, 23 of 23 checks). The **12 minutes is an estimate from the number of steps; no person has timed it**. Rehearse it once with a stopwatch and adjust.
+Status of this script: scenes 0 to 6 were followed in a real browser against a database made by `portal-judge-seed.ts`, with a virtual passkey, a local build and a stand-in public site (`docs/evidence/FP29/results-fp29.md`, 23 of 23 checks); scene 4b was followed in a separate browser run (`docs/evidence/FP30/results-fp30.md`, 24 of 24 checks). The **12 minutes is an estimate from the number of steps; no person has timed it**. Rehearse it once with a stopwatch and adjust.
 
 ## The accounts
 
 | Role | Email | Used in scene |
 |---|---|---|
 | Faculty, Physics | `judge.faculty.physics@example.invalid` | 1, 2, 6 |
-| Head of department, Physics | `judge.head.physics@example.invalid` | 3 |
+| Head of department, Physics | `judge.head.physics@example.invalid` | 3, 4b |
 | Faculty, Botany | `judge.faculty.botany@example.invalid` | 4 |
 | Head of department, Botany | `judge.head.botany@example.invalid` | 4 |
-| Registrar | `judge.registrar@example.invalid` | 5 |
+| Registrar | `judge.registrar@example.invalid` | 4b, 5 |
 
 **The password is not in this repository.** The owner chose it when the accounts were made (`PORTAL_JUDGE_PASSWORD`); keep it in a password manager, not in a slide or a chat.
 
@@ -72,9 +72,19 @@ Sign in as the Botany head and open the review queue and the article: **What cha
 
 Say: "The head does not have to re-read the whole article. They see the difference."
 
+### 4b. Optional: the quarterly access review (2 minutes) – Head, Physics, then Registrar
+
+Use it if there is time; it shows a control a security judge will ask about. It needs the Physics head to have a fresh passkey proof (see above).
+- Signed in as the Physics head, open **Duties > My department**, then **Do the quarterly access review** (or the **Quarterly access review** tile on the home page). The home page already says "Your access review for Q4 2026 is not done yet." until it is done.
+- One person is listed (the Physics author), with account state, roles, delegations, passkeys and last sign-in. The head is not on the list: nobody answers for their own access.
+- Choose **Ask the Registrar to look**, write a reason ("Please check this person still needs access."), press **Send the review**. The page then says who did it and when. It cannot be sent twice in the same quarter.
+- Sign in as the Registrar. **Duties > Registrar**, then **Departments, heads and reviewers**, has an **Access review** column: Physics is done, the others say "Not done". Open Physics: the flagged person and the reason are listed.
+
+Say: "A review changes nobody's access. The head says what they know; the Registrar acts. Each person's access is changed in one place only."
+
 ### 5. The Registrar's office (2 minutes) – Registrar
 
-Sign in as the Registrar. Open **Duties > Departments**: 27 departments, who heads each, how many people, how many waiting. Two have a head; the rest say "No active head", and for those the Registrar confirms new accounts.
+Sign in as the Registrar. Open **Duties > Registrar**, then **Departments, heads and reviewers**: 27 departments, who heads each, how many people, how many waiting. Two have a head; the rest say "No active head", and for those the Registrar confirms new accounts.
 - Open **Invite someone**. Fill name, email, public page address (`sample-person-02`) and department Physics, press **Create the invitation**.
 - The invitation text appears **once**, with a single-use link that lasts 72 hours. No email is sent from the demonstration; say so.
 
@@ -99,6 +109,7 @@ Only if the lead has deployed the public Articles pages **and** the owner has se
 | "Confirm it is you with your passkey first" | The 10-minute proof has run out | Security page, "Confirm with my passkey", go back |
 | Passkey prompt does not appear | The passkey was made on another device or browser profile | Use the email and password ("Sign in with password"), then add a passkey on this device (it takes one minute) |
 | "Too many attempts" | Sign-in limit protects the accounts | Wait a few minutes; do not try other accounts to get round it |
+| "Confirm it is you" shows on the review page and Send is off | Same 10-minute proof | Security page, confirm, come back |
 | The queue is empty | Scene 2 was skipped, or the seed was not run | Run scene 2, or ask the owner to run the seed again (safe to repeat) |
 | The author's list says "The website did not accept it yet" after an approval | The public site did not answer | Say it will be sent again; the article is still approved. Move on |
 
