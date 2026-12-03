@@ -145,7 +145,7 @@ export function describeAccount(
   const label: Record<string, string> = {
     platformAdmin: 'Platform Admin',
     siteManager: 'Site Manager',
-    editor: 'Editor',
+    editor: 'Programme coordinator',
     contributor: 'Contributor',
     auditor: 'Auditor',
   }

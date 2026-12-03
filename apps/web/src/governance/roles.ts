@@ -16,8 +16,8 @@ export type Role = (typeof ROLES)[number]
 export const ROLE_LABELS: Record<Role, string> = {
   platformAdmin: 'Platform Admin (IT Directorate)',
   siteManager: 'Site Manager (central web office)',
-  approver: 'Approver (head of an office)',
-  editor: 'Editor (department staff)',
+  approver: 'Head of department or office',
+  editor: 'Programme coordinator',
   contributor: 'Contributor (any staff, drafts only)',
   auditor: 'Auditor (read only)',
 }

@@ -121,20 +121,23 @@ export async function loadHeadRoster(payload: Payload, user: UserLike): Promise<
   }
 }
 
-/** A head of department: each programme of their department with its coordinator(s). */
+/** A head of department: each programme of their department with its coordinator(s). The platform admin: every programme. */
 export async function loadCoordinatorRoster(
   payload: Payload,
   user: UserLike,
 ): Promise<CoordinatorRow[]> {
   const actor = actorFromUser(user as never)
-  if (actor.kind !== 'user' || actor.role !== 'approver' || actor.offices.length === 0) return []
+  if (actor.kind !== 'user') return []
+  const isAdmin = actor.role === 'platformAdmin'
+  if (!isAdmin && (actor.role !== 'approver' || actor.offices.length === 0)) return []
   const admin = payload.config.routes?.admin ?? '/admin'
   const as = { user: { ...user, collection: 'users' } as never, overrideAccess: false }
-  const mine: Where = { 'governance.ownerOffice': { in: actor.offices } }
+  // A head sees the programmes of their own department; the platform admin sees every programme (slice 3bc).
+  const mine: Where | undefined = isAdmin ? undefined : { 'governance.ownerOffice': { in: actor.offices } }
   try {
     const [departments, programmes] = await Promise.all([
-      payload.find({ collection: 'departments', where: mine, draft: true, depth: 0, limit: 100, pagination: false, select: { name: true }, ...as }),
-      payload.find({ collection: 'programmes', where: mine, draft: true, depth: 0, limit: 500, pagination: false, select: { name: true, department: true }, ...as }),
+      payload.find({ collection: 'departments', ...(mine ? { where: mine } : {}), draft: true, depth: 0, limit: 500, pagination: false, select: { name: true }, ...as }),
+      payload.find({ collection: 'programmes', ...(mine ? { where: mine } : {}), draft: true, depth: 0, limit: 2000, pagination: false, select: { name: true, department: true }, ...as }),
     ])
     const deptName = new Map(
       (departments.docs as unknown as Doc[]).map((d) => [String(d.id), text(d.name)]),

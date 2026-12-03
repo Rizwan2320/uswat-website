@@ -42,6 +42,7 @@ export function DashboardView({
         <ControlRoom queues={queues} readOnly={false} />
       ) : null}
       {desk === 'control' ? <HeadsBoard rows={heads} /> : null}
+      {desk === 'control' ? <CoordinatorsBoard rows={coordinators} all /> : null}
       {desk === 'readonly' && queues.length > 0 ? <ControlRoom queues={queues} readOnly /> : null}
       {desk === 'head' ? <HeadDesk queues={queues} board={board} /> : null}
       {desk === 'head' ? <CoordinatorsBoard rows={coordinators} /> : null}

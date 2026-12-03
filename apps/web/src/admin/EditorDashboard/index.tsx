@@ -14,7 +14,7 @@ export default async function EditorDashboard({ payload, user }: ServerProps) {
     desk === 'coordinator' ? Promise.resolve([]) : loadDashboard(payload, user as never),
     loadBoard(payload, user as never),
     desk === 'control' ? loadHeadRoster(payload, user as never) : Promise.resolve([]),
-    desk === 'head' ? loadCoordinatorRoster(payload, user as never) : Promise.resolve([]),
+    desk === 'head' || desk === 'control' ? loadCoordinatorRoster(payload, user as never) : Promise.resolve([]),
   ])
   const name =
     typeof (user as { name?: unknown }).name === 'string' ? (user as { name: string }).name : null

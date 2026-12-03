@@ -67,7 +67,7 @@ export function HeadsBoard({ rows }: { rows: HeadRow[] }): React.ReactElement | 
       <p className="rd__help">
         {without === 0
           ? 'Every department has a head. Each head signs in to their own department page.'
-          : `${without} of ${rows.length} departments have no head yet. Press Create head account: the form opens already set for that department. Publish the department first.`}
+          : `${without} of ${rows.length} departments have no head yet. Press Create head account: the form opens already set for that department. A department still in draft shows "Name and publish it first" instead.`}
       </p>
       <table className="accounts__table">
         <thead>
@@ -103,9 +103,17 @@ export function HeadsBoard({ rows }: { rows: HeadRow[] }): React.ReactElement | 
               </td>
               <td>{`${r.programmes} ${r.programmes === 1 ? 'programme' : 'programmes'}, ${r.coordinators} ${r.coordinators === 1 ? 'coordinator' : 'coordinators'}`}</td>
               <td>
-                <a className="rd__action" href={r.createHref}>
-                  {r.heads.length === 0 ? 'Create head account' : 'Add another head'}
-                </a>
+                {r.published ? (
+                  <a className="rd__action" href={r.createHref}>
+                    {r.heads.length === 0 ? 'Create head account' : 'Add another head'}
+                  </a>
+                ) : (
+                  // A draft has no page a head could open, and a blank one shares its office with the other blank
+                  // drafts, so a head made for it would open them all. Publish it, with its name, first.
+                  <a className="rd__action rd__action--quiet" href={r.href}>
+                    Name and publish it first
+                  </a>
+                )}
               </td>
             </tr>
           ))}
@@ -116,14 +124,25 @@ export function HeadsBoard({ rows }: { rows: HeadRow[] }): React.ReactElement | 
 }
 
 /** A head: each programme of their department with its coordinator, or none yet. */
-export function CoordinatorsBoard({ rows }: { rows: CoordinatorRow[] }): React.ReactElement {
+export function CoordinatorsBoard({
+  rows,
+  all = false,
+}: {
+  rows: CoordinatorRow[]
+  /** The platform admin's view: every programme of every department, not one department's. */
+  all?: boolean
+}): React.ReactElement {
   return (
     <section className="accounts accounts--coordinators" aria-labelledby="accounts-coordinators">
-      <h2 id="accounts-coordinators">Coordinators of your programmes</h2>
+      <h2 id="accounts-coordinators">
+        {all ? 'Programme coordinators' : 'Coordinators of your programmes'}{' '}
+        {all ? <span className="rd__count">{rows.length}</span> : null}
+      </h2>
       {rows.length === 0 ? (
         <p className="rd__empty">
-          Your department has no programme yet. Add one under Programmes, then create its coordinator
-          here.
+          {all
+            ? 'There is no programme yet. Add one under Programmes, then create its coordinator here.'
+            : 'Your department has no programme yet. Add one under Programmes, then create its coordinator here.'}
         </p>
       ) : (
         <ul className="accounts__list">
@@ -131,6 +150,7 @@ export function CoordinatorsBoard({ rows }: { rows: CoordinatorRow[] }): React.R
             <li key={String(r.programmeId)} data-has-coordinator={r.coordinators.length > 0 ? 'yes' : 'no'}>
               <p className="accounts__programme">
                 <a href={r.href}>{r.name}</a>
+                {all && r.departmentName ? <span className="rd__meta"> {r.departmentName}</span> : null}
               </p>
               {r.coordinators.length === 0 ? (
                 <p className="accounts__none">No coordinator yet</p>

@@ -99,12 +99,12 @@ export function whoAmI(
         kind: 'head',
         title: place
           ? w(`You are the head of ${place.en}`, `آپ ${place.ur} کے سربراہ ہیں`)
-          : w('You are an Approver', 'آپ منظوری دہندہ ہیں'),
+          : w('You are a head, but no office is set on your account', 'آپ سربراہ ہیں، مگر آپ کے اکاؤنٹ پر کوئی دفتر مقرر نہیں'),
         role: place
           ? dep
             ? w('Head of department', 'شعبے کے سربراہ')
             : w('Head of office', 'دفتر کے سربراہ')
-          : w('Approver', 'منظوری دہندہ'),
+          : w('Head of department or office', 'شعبے یا دفتر کا سربراہ'),
         place,
         detail: w(
           'Approve and publish what your team sends. Add programmes and create your coordinators\' and editors\' accounts.',

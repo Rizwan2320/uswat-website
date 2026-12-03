@@ -1028,7 +1028,7 @@ export interface User {
   id: number;
   name?: string | null;
   /**
-   * The first account ever created becomes platform admin. A head of an office may set Editor or Contributor for their own team.
+   * The first account ever created becomes platform admin. A head of a department or office may set Programme coordinator or Contributor for their own team.
    */
   role?: ('platformAdmin' | 'siteManager' | 'approver' | 'editor' | 'contributor' | 'auditor') | null;
   /**
