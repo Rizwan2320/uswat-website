@@ -3,6 +3,8 @@
  * Pure module: no Payload imports, so the policy built on it is unit-tested without a database.
  */
 
+import { pageKeysOf } from './assignedPages'
+
 export const ROLES = [
   'platformAdmin',
   'siteManager',
@@ -63,7 +65,7 @@ export type Id = string | number
  * - `anonymous`: a REST or GraphQL request with no user. Never allowed to write.
  */
 export type Actor =
-  | { kind: 'user'; id: Id; role: Role; offices: string[]; programmes?: string[] }
+  | { kind: 'user'; id: Id; role: Role; offices: string[]; programmes?: string[]; pages?: string[] }
   | { kind: 'system' }
   | { kind: 'anonymous' }
 
@@ -82,6 +84,8 @@ interface UserLike {
   offices?: unknown
   /** The programmes a coordinator looks after: ids, or populated records. */
   programmes?: unknown
+  /** The pages a contributor was given (slice 3bd): `{ relationTo, value }` rows. */
+  pages?: unknown
 }
 
 const idOfRef = (v: unknown): string | null => {
@@ -107,6 +111,7 @@ export function actorFromUser(user: UserLike): Actor {
     role: isRole(user.role) ? user.role : 'contributor',
     offices,
     programmes,
+    pages: pageKeysOf(user.pages),
   }
 }
 

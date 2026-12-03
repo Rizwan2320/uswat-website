@@ -9,6 +9,7 @@
 
 import type { Access, PayloadRequest, Where } from 'payload'
 
+import { assignedIds } from './assignedPages'
 import { actorFromRequest, type Actor } from './roles'
 
 const prefixed = (prefix: string, path: string) => `${prefix}${path}`
@@ -38,8 +39,14 @@ export function scopeFilter(actor: Actor, prefix = '', slug?: string, versions =
       return actor.offices.length === 0
         ? false
         : { [prefixed(prefix, 'governance.ownerOffice')]: { in: actor.offices } }
-    case 'contributor':
-      return { [prefixed(prefix, 'governance.createdBy')]: { equals: actor.id } }
+    case 'contributor': {
+      // What they created, and the pages a platform admin gave them (slice 3bd). An id means something different in
+      // each collection, so the assigned ones are matched only when the collection is known.
+      const mine: Where = { [prefixed(prefix, 'governance.createdBy')]: { equals: actor.id } }
+      const given = slug ? assignedIds(actor.pages, slug) : []
+      if (given.length === 0) return mine
+      return { or: [mine, { [versions ? 'parent' : 'id']: { in: given.map(asId) } }] }
+    }
   }
 }
 

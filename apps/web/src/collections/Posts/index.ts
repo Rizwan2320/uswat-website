@@ -12,8 +12,8 @@ import {
 import {
   governedCreate,
   governedDelete,
-  governedRead,
-  governedReadVersions,
+  governedReadFor,
+  governedReadVersionsFor,
   governedUpdate,
 } from '../../governance/access'
 import { safeHrefValidate, withGovernance } from '../../governance/fields'
@@ -41,8 +41,8 @@ export const Posts: CollectionConfig<'posts'> = withGovernance(
     access: {
       create: governedCreate,
       delete: governedDelete,
-      read: governedRead,
-      readVersions: governedReadVersions,
+      read: governedReadFor('posts'),
+      readVersions: governedReadVersionsFor('posts'),
       update: governedUpdate,
     },
     // This config controls what's populated by default when a post is referenced
