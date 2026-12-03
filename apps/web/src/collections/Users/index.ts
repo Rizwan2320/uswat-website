@@ -136,7 +136,7 @@ export const Users: CollectionConfig = {
     }) as Access,
   },
   admin: {
-    defaultColumns: ['name', 'email', 'role', 'offices', 'programmes'],
+    defaultColumns: ['name', 'email', 'role', 'offices', 'programmes', 'pages'],
     useAsTitle: 'name',
     group: 'Administration',
     // Everyone can still reach their own account from the avatar at the top right.

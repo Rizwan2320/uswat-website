@@ -12,6 +12,20 @@ export const ACCOUNT_LINKS = [
   { kind: 'contributor', label: 'Contributor', hint: 'Chooses the pages they edit as drafts' },
 ] as const
 
+/**
+ * The accounts that already exist, one link per kind. Each opens the Users list filtered to that role, so the Role
+ * column and the page it opens read in the same words as the create links. (Payload's own "group by" would head each
+ * group with the raw role key, `approver`, which means nothing to the owner.)
+ */
+export const EXISTING_LINKS = [
+  { kind: 'head', label: 'Heads of department or office', role: 'approver' },
+  { kind: 'coordinator', label: 'Programme coordinators', role: 'editor' },
+  { kind: 'contributor', label: 'Contributors', role: 'contributor' },
+] as const
+
+export const existingAccountsHref = (adminRoute: string, role: string): string =>
+  `${adminRoute}/collections/users?where[or][0][and][0][role][equals]=${encodeURIComponent(role)}`
+
 /** Presentational and synchronous, so it can be rendered in a test. */
 export function AccountsNavView({ adminRoute }: { adminRoute: string }): React.ReactElement {
   return (
@@ -24,6 +38,20 @@ export function AccountsNavView({ adminRoute }: { adminRoute: string }): React.R
             <a className="nav__link accounts-nav__link" href={newAccountHref(adminRoute, l.kind)} data-account={l.kind}>
               <span className="nav__link-label">{l.label}</span>
               <span className="accounts-nav__hint">{l.hint}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="accounts-nav__lead accounts-nav__existing-lead">Accounts already created:</p>
+      <ul className="accounts-nav__list">
+        {EXISTING_LINKS.map((l) => (
+          <li key={l.kind}>
+            <a
+              className="nav__link accounts-nav__link"
+              href={existingAccountsHref(adminRoute, l.role)}
+              data-account-list={l.kind}
+            >
+              <span className="nav__link-label">{l.label}</span>
             </a>
           </li>
         ))}

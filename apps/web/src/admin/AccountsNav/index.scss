@@ -41,4 +41,11 @@
     font-size: 0.78rem;
     font-weight: 400;
   }
+
+  /* The list links come after the three ways to create, set apart by a rule. */
+  .accounts-nav__existing-lead {
+    margin-block-start: 0.6rem;
+    padding-block-start: 0.6rem;
+    border-block-start: 1px solid var(--adm-on-navy-quiet);
+  }
 }

@@ -194,3 +194,24 @@ test('the contributor sees and edits only the page they were given', async ({ pa
   })
   expect(write.status).toBeGreaterThanOrEqual(400)
 })
+
+test('"Accounts already created" opens each kind of account, in the same words as the create links', async ({ page }) => {
+  await signIn(page, fx.admin, fx.password)
+  const nav = page.locator('aside.nav .accounts-nav')
+  await expect(nav).toContainText('Accounts already created')
+  const open = async (kind: string) => {
+    await nav.locator(`a[data-account-list=${kind}]`).click()
+    await page.waitForURL(/\/collections\/users\?.*role/)
+  }
+  await open('head')
+  await expect(page.getByText(email('head')).first()).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByText(email('coord'))).toHaveCount(0)
+  await expect(page.locator('.collection-list, .template-default__wrap').first()).toContainText('Head of department or office')
+  await page.screenshot({ path: '/tmp/uswat-e2e/shots/3bd-accounts-heads.png', fullPage: true })
+  await open('coordinator')
+  await expect(page.getByText(email('coord')).first()).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByText(email('head'))).toHaveCount(0)
+  await open('contributor')
+  await expect(page.getByText(email('contrib')).first()).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByText(email('coord'))).toHaveCount(0)
+})
