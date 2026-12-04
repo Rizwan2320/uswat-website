@@ -252,7 +252,7 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 /* The grant form: email and days side by side, the three parts in one row. */
 [data-testid='grant-form'] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; align-items: start; max-width: 900px; }
 [data-testid='grant-form'] > * { min-width: 0; }
-[data-testid='grant-form'] > .portal-notice, [data-testid='grant-form'] > .portal-error, [data-testid='grant-form'] > .portal-actions, [data-testid='grant-form'] > fieldset { grid-column: 1 / -1; }
+[data-testid='grant-form'] > h2, [data-testid='grant-form'] > .portal-notice, [data-testid='grant-form'] > .portal-error, [data-testid='grant-form'] > .portal-actions, [data-testid='grant-form'] > fieldset { grid-column: 1 / -1; }
 .portal-check-list { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 @media (max-width: 700px) { [data-testid='grant-form'] { grid-template-columns: minmax(0, 1fr); } }
 
