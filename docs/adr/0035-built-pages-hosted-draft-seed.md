@@ -10,5 +10,5 @@
 - Cost of reversal: delete the two variables; remove the drafts by their slugs (they are drafts, nothing links to them except account assignments made afterwards).
 - Reversal trigger: any record in the pilot database that is not a draft after the run; a build failing because of the step.
 - Owner: lead. Decision by the owner: given 2026-12-04, for this one run.
-- Review date: after the run.
+- Review date: after the run. Run done 2026-12-04 (see prediction SEED-BUILT-b): 107 drafts created, nothing published. Both variables set inert afterwards (`SEED_BUILT_PAGES=off`, host cleared); Vercel's tools cannot delete a variable, so the owner can delete them in the dashboard. The guard and the build step stay in the code; with the switch off they do nothing.
 - Prediction: SEED-BUILT-b.
