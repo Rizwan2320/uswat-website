@@ -261,3 +261,16 @@ describe('pages a head of department may give (slice 3bf)', () => {
     expect(rowsOfOffices(rows, [])).toEqual([])
   })
 })
+
+describe('real names before Sample ones in the page picker (slice 3bh)', () => {
+  const row = (collection: 'departments' | 'notices', id: number, title: string) => ({ collection, id, title })
+  it('leaves Sample pages out of a kind that has a real page, and keeps them in a kind that has none', () => {
+    const rows = [
+      row('departments', 1, 'Sample Department of Physics'),
+      row('departments', 2, 'Physics'),
+      row('notices', 3, 'Sample notice one'),
+      row('notices', 4, 'Sample notice two'),
+    ]
+    expect(pageOptions(rows, []).map((o) => o.title)).toEqual(['Physics', 'Sample notice one', 'Sample notice two'])
+  })
+})
