@@ -1648,10 +1648,19 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Owner actions still open: admissions WhatsApp number and source; real merit formula and fee schedule; Financial Aid Office amounts, eligibility, deadlines, steps; Downloads file hosting; earlier items (Students figure, real address, Urdu for admin-entered text, shared secret in both Vercel projects, Resend key, data pack, 33 redirects, go-live items).
 - Offered, not built: staff-editable downloads with real file addresses; CMS-editable calculator numbers; departments and body text in search; check whether expired items leave search.
 
-## Wider site search (2026-12-04, branch `feat/search-wider`, awaiting owner review)
+## Wider site search (2026-12-04, branch `feat/search-wider`, merged 2026-12-04)
 - Brief: `docs/briefs/search-wider.md`. Search now also finds **people** (current, published, with the same name, designation and department the People page shows; nothing private), **departments**, **programmes**, **offices** and the site's built-in pages (Downloads, Open Day and so on). New filters: People, Academics, Offices; Pages also covers built-in pages.
 - **Finding fixed:** the lifecycle sweep archives expired jobs, tenders and events with a direct database update, so they stayed in search unmarked. They still appear (their pages are alive) but now show Closed, Ended or Archived and rank a little below live results of equal relevance.
 - **Speed:** a search over 5 600 records took about 230 ms, mostly re-folding text on every request; it now takes about 9 ms (37 ms with the spelling-slip pass). The same fix helps the old search.
 - No migration, no dependency. Tests: unit 1802 passed (14 new in `searchWider.unit.spec.ts`, two older ones adjusted); integration 17 passed on a fresh migrated database (7 new on people, departments, programmes, offices, closed jobs). Screenshots on a scratch site with Sample records: English, Urdu, 390 px phone, no console errors, no sideways scroll.
 - Not run: the live site, native Urdu review of 11 new words.
 - **Still not searched:** words inside the body of a page, notice or news item. Needs a body-text field on the search record (a migration) and a different cache, because the platform's data cache refuses entries over 2 MB. Proposed as its own change.
+
+## Combined merge of #246, #240, #242, #237, #243 (2026-12-04)
+- Owner approved ("merge this and other prs"). Combined PR #247 passed CI (check, browser, axe) and went to `main` as a fast-forward at `39b1c886`. #240, #242, #246 and #247 show merged; #237 and #243 were closed by hand with a comment (their commits are in main).
+- Merged: wider search (#246); Accounts menu and the new contributor page assignment, with migration `20261203_194100_accounts_pages` (#240); the built-pages draft seed script (#242, nothing runs on merge); faculty portal accessibility (#237) and forms-locked-until-ready with Urdu fixes (#243).
+- Checked on the combination before CI: tsc, lint (0 errors), unit 1835 passed, integration 60 passed on a fresh database with every migration, and `migrate:create` reported no schema changes.
+- Two migrations are now pending on production, applied by the Vercel build (ADR-0005): `20261203_092806_admissions_contact` if not yet applied, and `20261203_194100_accounts_pages`. **Production deploy not yet confirmed.**
+- **Needs the owner's yes (from #240):** the 8 Sample departments on Neon `main` share one owner office, so a head made for one opens all eight.
+- **Not run by anyone:** `pnpm seed:built-pages` against the pilot database (the lead runs it; it refuses non-local addresses by design). Dropdown lists stay short until it is run.
+- Still not searched: words inside the body of a page, notice or news item (needs a migration and a different cache).
