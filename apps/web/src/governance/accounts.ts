@@ -10,6 +10,7 @@
  * choose the right values and see the result before they save.
  */
 
+import { dropSamples } from './sampleRecords'
 import { normalizeOffice } from './roles'
 
 export type Id = string | number
@@ -71,7 +72,11 @@ const list = (names: string[]): string => names.join(', ')
 
 /** What a new head of this department's account holds. */
 export function headAccount(dept: Pick<DepartmentRef, 'office'>) {
-  return { role: 'approver' as const, offices: [normalizeOffice(dept.office)], programmes: [] as Id[] }
+  return {
+    role: 'approver' as const,
+    offices: [normalizeOffice(dept.office)],
+    programmes: [] as Id[],
+  }
 }
 
 /** What a new coordinator of this programme's account holds. The office is the department's. */
@@ -163,8 +168,7 @@ export function describeAccount(
  * shows a dropdown of every page to choose from; those are the three links of the Accounts menu section.
  */
 export type ForParam =
-  | { kind: 'head' | 'coordinator'; id: string | null }
-  | { kind: 'contributor'; id: null }
+  { kind: 'head' | 'coordinator'; id: string | null } | { kind: 'contributor'; id: null }
 
 export function parseFor(value: unknown): ForParam | null {
   if (typeof value !== 'string') return null
@@ -175,12 +179,19 @@ export function parseFor(value: unknown): ForParam | null {
 }
 
 /** The address of the new-account form, prefilled for a head of a department or a coordinator of a programme. */
-export function createAccountHref(adminRoute: string, kind: 'head' | 'coordinator', id: Id): string {
+export function createAccountHref(
+  adminRoute: string,
+  kind: 'head' | 'coordinator',
+  id: Id,
+): string {
   return `${adminRoute}/collections/users/create?for=${kind}:${encodeURIComponent(String(id))}`
 }
 
 /** The address of the blank new-account form for one kind, as the Accounts menu links to it. */
-export function newAccountHref(adminRoute: string, kind: 'head' | 'coordinator' | 'contributor'): string {
+export function newAccountHref(
+  adminRoute: string,
+  kind: 'head' | 'coordinator' | 'contributor',
+): string {
   return `${adminRoute}/collections/users/create?for=${kind}`
 }
 
@@ -208,30 +219,38 @@ const named = (n: string) => n.trim() !== '' && !/^#\d+$/.test(n.trim())
  */
 export function headChoices(departments: DepartmentRef[], offices: OfficeRef[]): Choice[] {
   const byName = (a: Choice, b: Choice) => a.label.localeCompare(b.label)
-  const d = departments
-    .filter((x) => named(x.name))
+  const d = dropSamples(
+    departments.filter((x) => named(x.name)),
+    (x) => x.name,
+  )
     .map((x) => ({
       value: `departments:${x.id}`,
       label: x.published ? x.name : `${x.name} (draft)`,
       group: 'Departments',
     }))
     .sort(byName)
-  const o = offices
-    .filter((x) => named(x.name))
+  const o = dropSamples(
+    offices.filter((x) => named(x.name)),
+    (x) => x.name,
+  )
     .map((x) => ({ value: `offices:${x.id}`, label: x.name, group: 'Offices' }))
     .sort(byName)
   return [...d, ...o]
 }
 
 /** Every named programme, grouped by its department (a programme with no department goes last). */
-export function coordinatorChoices(programmes: ProgrammeRef[], departments: DepartmentRef[]): Choice[] {
+export function coordinatorChoices(
+  programmes: ProgrammeRef[],
+  departments: DepartmentRef[],
+): Choice[] {
   const deptName = (id: Id | null) => {
     const d = id === null ? undefined : departments.find((x) => String(x.id) === String(id))
     return d && named(d.name) ? d.name : 'Other programmes'
   }
-  const rows = programmes
-    .filter((p) => named(p.name))
-    .map((p) => ({ value: String(p.id), label: p.name, group: deptName(p.departmentId) }))
+  const rows = dropSamples(
+    programmes.filter((p) => named(p.name)),
+    (p) => p.name,
+  ).map((p) => ({ value: String(p.id), label: p.name, group: deptName(p.departmentId) }))
   const last = 'Other programmes'
   return rows.sort((a, b) =>
     a.group === b.group
@@ -265,7 +284,10 @@ export function headFromChoice(
  * owner office, so a department's head gets that department's programmes and no others. `null` means no limit
  * (a platform admin). The server refuses the rest (`TEAM_PROGRAMME_FORBIDDEN`); this only keeps the list honest.
  */
-export function programmesOfOffices(programmes: ProgrammeRef[], scope: readonly string[] | null): ProgrammeRef[] {
+export function programmesOfOffices(
+  programmes: ProgrammeRef[],
+  scope: readonly string[] | null,
+): ProgrammeRef[] {
   if (scope === null) return programmes
   const mine = new Set(scope.map(normalizeOffice))
   return programmes.filter((p) => mine.has(normalizeOffice(p.office)))

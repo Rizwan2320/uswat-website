@@ -9,6 +9,8 @@
  * `{ relationTo, value }` where `value` is an id or a populated record; both are read, anything else is dropped.
  */
 
+import { dropSamples } from './sampleRecords'
+
 /** The page types a contributor can be given. Globals (home page content, header, footer) are not records, so they cannot be. */
 export const PAGE_COLLECTIONS = [
   'departments',
@@ -66,7 +68,9 @@ export function isAssigned(
 }
 
 /** The `pages` value to store, from keys. */
-export function pagesValue(keys: readonly string[]): { relationTo: PageCollection; value: string }[] {
+export function pagesValue(
+  keys: readonly string[],
+): { relationTo: PageCollection; value: string }[] {
   return keys.flatMap((k) => {
     const i = k.indexOf(':')
     const c = k.slice(0, i)
@@ -135,20 +139,36 @@ export interface PageOption {
 export function pageOptions(rows: readonly PageRow[], chosen: readonly string[]): PageOption[] {
   const taken = new Set(chosen)
   const order = (c: PageCollection) => PAGE_COLLECTIONS.indexOf(c)
-  return rows
-    .filter((r) => r.title.trim() !== '' && !taken.has(pageKey(r.collection, r.id)))
+  // Real names first and alone, per kind of page: a kind with a real record leaves its Sample ones out.
+  const named = rows.filter((r) => r.title.trim() !== '')
+  const kept = PAGE_COLLECTIONS.flatMap((c) =>
+    dropSamples(
+      named.filter((r) => r.collection === c),
+      (r) => r.title,
+    ),
+  )
+  return kept
+    .filter((r) => !taken.has(pageKey(r.collection, r.id)))
     .sort((a, b) =>
-      a.collection === b.collection ? a.title.localeCompare(b.title) : order(a.collection) - order(b.collection),
+      a.collection === b.collection
+        ? a.title.localeCompare(b.title)
+        : order(a.collection) - order(b.collection),
     )
-    .map((r) => ({ key: pageKey(r.collection, r.id), title: r.title, group: PAGE_GROUP[r.collection] }))
+    .map((r) => ({
+      key: pageKey(r.collection, r.id),
+      title: r.title,
+      group: PAGE_GROUP[r.collection],
+    }))
 }
 
 export const withPage = (keys: readonly string[], add: string): string[] =>
   keys.includes(add) ? [...keys] : [...keys, add]
 
-export const withoutPage = (keys: readonly string[], drop: string): string[] => keys.filter((k) => k !== drop)
+export const withoutPage = (keys: readonly string[], drop: string): string[] =>
+  keys.filter((k) => k !== drop)
 
-const officeWord = (v: unknown): string => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').toLowerCase() : '')
+const officeWord = (v: unknown): string =>
+  typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').toLowerCase() : ''
 
 /**
  * Slice 3bf: a head of department may give a contributor only pages of their own offices. Returns the pages in `after`
@@ -168,7 +188,10 @@ export function addedPagesOutsideScope(
 }
 
 /** The rows a head may choose from: those whose owner office is one of theirs. Without a scope, every row. */
-export function rowsOfOffices(rows: readonly PageRow[], scope: readonly string[] | null): PageRow[] {
+export function rowsOfOffices(
+  rows: readonly PageRow[],
+  scope: readonly string[] | null,
+): PageRow[] {
   if (scope === null) return [...rows]
   const mine = new Set(scope.map(officeWord))
   return rows.filter((r) => mine.has(officeWord(r.office)))

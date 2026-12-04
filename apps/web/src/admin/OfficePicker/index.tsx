@@ -5,14 +5,8 @@ import { useAuth, useConfig, useField, useTranslation } from '@payloadcms/ui'
 import React, { useEffect, useId, useState } from 'react'
 
 import { normalizeOffice } from '../../governance/roles'
-import {
-  chips,
-  options,
-  PICKER_COPY,
-  withOffice,
-  withoutOffice,
-  type KnownOffice,
-} from './rules'
+import { dropSamples } from '../../governance/sampleRecords'
+import { chips, options, PICKER_COPY, withOffice, withoutOffice, type KnownOffice } from './rules'
 
 import './index.scss'
 
@@ -84,7 +78,12 @@ export default function OfficePicker({ path }: { path: string }) {
   const who = { role: me?.role ?? 'contributor', offices: me?.offices ?? [] }
   const isAdmin = who.role === 'platformAdmin'
   const known = [...departments, ...others]
-  const choices = options(departments, current, who)
+  // Real department names first and alone (slice 3bh); the chips above still name any Sample office already held.
+  const choices = options(
+    dropSamples(departments, (d) => d.name),
+    current,
+    who,
+  )
 
   return (
     <div className="office-picker" dir={ur ? 'rtl' : 'ltr'} lang={ur ? 'ur' : 'en'}>
@@ -98,7 +97,10 @@ export default function OfficePicker({ path }: { path: string }) {
       ) : (
         <ul className="office-picker__chips" aria-labelledby={`${id}-label`}>
           {chips(current, known).map(({ office, known: k }) => (
-            <li key={office} className={`office-picker__chip${k ? '' : ' office-picker__chip--warn'}`}>
+            <li
+              key={office}
+              className={`office-picker__chip${k ? '' : ' office-picker__chip--warn'}`}
+            >
               <span>
                 {k ? (
                   <>
@@ -107,10 +109,7 @@ export default function OfficePicker({ path }: { path: string }) {
                       ({k.kind === 'department' ? t('department') : t('office')})
                     </span>
                     {k.live === false ? (
-                      <span className="office-picker__kind">
-                        {' '}
-                        — {t('notLive')}
-                      </span>
+                      <span className="office-picker__kind"> — {t('notLive')}</span>
                     ) : null}
                   </>
                 ) : (

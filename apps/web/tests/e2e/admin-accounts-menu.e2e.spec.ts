@@ -81,6 +81,7 @@ test.beforeAll(async () => {
   // a draft: published pages are public, so only an unpublished one shows what the contributor may not see
   otherId = (await api('POST', '/departments?draft=true', { name: OTHER })).doc.id
   progId = await createPublished('programmes', { name: PROG, department: deptId })
+  await createPublished('departments', { name: `Sample Department of E2E ${run}` })
 })
 
 test('a platform admin sees the Accounts section with three links; a head sees two (slice 3bf)', async ({ page }) => {
@@ -217,4 +218,14 @@ test('"Accounts already created" opens each kind of account, in the same words a
   await open('contributor')
   await expect(page.getByText(email('contrib')).first()).toBeVisible({ timeout: 30_000 })
   await expect(page.getByText(email('coord'))).toHaveCount(0)
+})
+
+test('the head dropdown lists real department names and leaves the Sample ones out (slice 3bh)', async ({ page }) => {
+  await signIn(page, fx.admin, fx.password)
+  await page.locator('a[data-account=head]').click()
+  await page.waitForURL(/for=head$/)
+  const chooser = page.locator('.account-for__chooser select')
+  await expect(chooser.locator('option', { hasText: DEPT })).toHaveCount(1, { timeout: 30_000 })
+  const options = await chooser.locator('option').allTextContents()
+  expect(options.filter((o) => /^sample\b/i.test(o.trim()))).toEqual([])
 })
