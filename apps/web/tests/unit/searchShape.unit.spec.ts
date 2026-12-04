@@ -37,7 +37,7 @@ describe('parseSearchParams', () => {
 describe('toHit', () => {
   it('builds a hit from a search record and skips one without a title or public page', () => {
     const rec = { id: 1, title: 'Fee notice', slug: 'fee', doc: { relationTo: 'notices', value: 4 }, meta: { description: ' text ' } }
-    expect(toHit(rec)).toEqual({ id: 1, title: 'Fee notice', href: '/notices/fee', type: 'Notice', description: 'text' })
+    expect(toHit(rec)).toEqual({ id: 1, title: 'Fee notice', href: '/notices/fee', type: 'Notice', description: 'text', ended: null, sample: false })
     expect(toHit({ ...rec, title: '', meta: {} })).toBeNull()
     expect(toHit({ ...rec, doc: { relationTo: 'people', value: 1 } })).toBeNull()
   })

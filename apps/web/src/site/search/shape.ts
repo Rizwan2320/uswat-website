@@ -1,4 +1,6 @@
 /* Pure helpers for the search page. Nothing here opens the CMS, so unit tests can use it. */
+import { endedLabel } from './rank'
+
 
 export const PER_PAGE = 20
 export const MAX_QUERY = 100
@@ -13,7 +15,20 @@ const PATHS: Record<string, string | null> = {
   jobs: 'jobs',
   tenders: 'tenders',
 }
-const LABELS: Record<string, string> = { pages: 'Page', posts: 'News', notices: 'Notice', events: 'Event', jobs: 'Job', tenders: 'Tender' }
+const LABELS: Record<string, string> = {
+  pages: 'Page',
+  posts: 'News',
+  notices: 'Notice',
+  events: 'Event',
+  jobs: 'Job',
+  tenders: 'Tender',
+  // not CMS search records: read from the people, department and programme readers and the office pages
+  people: 'Person',
+  departments: 'Department',
+  programmes: 'Programme',
+  offices: 'Office',
+  sitepages: 'Page',
+}
 
 export const typeLabel = (relationTo: string) => LABELS[relationTo] ?? null
 
@@ -24,14 +39,17 @@ export function resultHref(relationTo: string, slug: string): string | null {
   return dir ? `/${dir}/${encodeURIComponent(slug)}` : `/${encodeURIComponent(slug)}`
 }
 
-/** The `?type=` filter values and the collection each one means. */
-export const TYPE_PARAMS: Record<string, string> = {
-  news: 'posts',
-  notices: 'notices',
-  events: 'events',
-  jobs: 'jobs',
-  tenders: 'tenders',
-  pages: 'pages',
+/** The `?type=` filter values and the record kinds each one means. */
+export const TYPE_PARAMS: Record<string, string[]> = {
+  news: ['posts'],
+  notices: ['notices'],
+  events: ['events'],
+  jobs: ['jobs'],
+  tenders: ['tenders'],
+  pages: ['pages', 'sitepages'],
+  people: ['people'],
+  academics: ['departments', 'programmes'],
+  offices: ['offices'],
 }
 
 /** Filter links in the order shown: the label is English chrome text (translated by the page). */
@@ -43,6 +61,9 @@ export const FILTERS: { key: string; label: string }[] = [
   { key: 'jobs', label: 'Jobs' },
   { key: 'tenders', label: 'Tenders' },
   { key: 'pages', label: 'Pages' },
+  { key: 'people', label: 'People' },
+  { key: 'academics', label: 'Academics' },
+  { key: 'offices', label: 'Offices' },
 ]
 
 export type SearchParams = { q: string; page: number; type?: string }
@@ -60,7 +81,16 @@ export function parseSearchParams(sp: { q?: string | string[]; page?: string | s
 export const searchHref = ({ q, page, type }: SearchParams) =>
   `/search?q=${encodeURIComponent(q)}${type ? `&type=${type}` : ''}${page > 1 ? `&page=${page}` : ''}`
 
-export type Hit = { id: number | string; title: string; href: string; type: string | null; description: string | null }
+export type Hit = {
+  id: number | string
+  title: string
+  href: string
+  type: string | null
+  description: string | null
+  /** Set when the record has ended (Closed, Ended, Archived). */
+  ended: import('./rank').EndedLabel | null
+  sample: boolean
+}
 
 type Doc = Record<string, unknown> & { id: number | string }
 const s = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null)
@@ -72,7 +102,7 @@ export function toHit(d: Doc): Hit | null {
   const title = s(d.title) ?? s(meta.title)
   const href = resultHref(relationTo, s(d.slug) ?? '')
   if (!title || !href) return null
-  return { id: d.id, title, href, type: typeLabel(relationTo), description: s(meta.description) }
+  return { id: d.id, title, href, type: typeLabel(relationTo), description: s(meta.description), ended: null, sample: false }
 }
 
 /** A search record as a row for the matching code (`rank.ts`), or null when it has no title or public page. */
@@ -87,14 +117,19 @@ export function toRow(d: Doc): import('./rank').Row | null {
     title: hit.title,
     description: hit.description,
     slug: s(d.slug) ?? '',
+    ...(typeof doc === 'object' && doc && 'value' in doc && (typeof (doc as { value?: unknown }).value === 'string' || typeof (doc as { value?: unknown }).value === 'number')
+      ? { docId: (doc as { value: string | number }).value }
+      : {}),
   }
 }
 
 /** The row as a hit for the page. */
-export const rowToHit = (r: import('./rank').Row): Hit => ({
+export const rowToHit = (r: import('./rank').Row, now: Date = new Date()): Hit => ({
   id: r.id,
   title: r.title,
   href: r.href,
   type: typeLabel(r.type),
   description: r.description,
+  ended: endedLabel(r, now),
+  sample: r.sample === true,
 })
