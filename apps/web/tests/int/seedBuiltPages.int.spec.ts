@@ -6,7 +6,8 @@
 import type { Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { applyBuiltPages } from '../../scripts/seed-built-pages'
+import { applyBuiltPages, contentCounts } from '../../scripts/seed-built-pages'
+import { applyPageContent } from '../../scripts/seed-page-content'
 import type { BuiltPages } from '../../src/site/builtPages'
 import { getTestPayload } from '../helpers/governance'
 
@@ -66,5 +67,39 @@ describe('seed built pages', () => {
     expect(r.created).toEqual({ departments: 0, programmes: 0, offices: 0 })
     expect(r.existing).toEqual({ departments: 1, programmes: 1, offices: 1 })
     expect((await find('departments', 'zz-built-dept'))?.name).toBe('Edited by a person')
+  })
+})
+
+describe('seed built pages: the sections', () => {
+  // The profile for this slug is the real one, so the test makes the record only when the database has none and
+  // removes only what it made.
+  let made = false
+  beforeAll(async () => {
+    if (!(await find('departments', 'dcst'))) {
+      await applyBuiltPages(payload, { pages: { departments: [{ slug: 'dcst', name: 'Department of Computer and Software Technologies' }], programmes: [], offices: [] } })
+      made = true
+    }
+  }, 60_000)
+  afterAll(async () => {
+    const doc = made ? await find('departments', 'dcst') : undefined
+    if (doc) await payload.delete({ collection: 'departments', id: doc.id as number, overrideAccess: true })
+  })
+
+  it('fills the empty sections from the profile as drafts, then leaves them alone', async () => {
+    const first = await applyPageContent(payload, { only: 'dcst' })
+    if (made) expect(first['departments/dcst']).toMatch(/^draft: filled .*intro/)
+    const dept = await find('departments', 'dcst')
+    expect(dept?._status).toBe('draft')
+    const content = dept?.pageContent as Record<string, unknown>
+    expect(String(content.intro ?? '').length).toBeGreaterThan(0)
+    // An editor's change survives a second run, which finds every section filled.
+    await payload.update({ collection: 'departments', id: dept?.id as number, data: { pageContent: { ...content, tagline: 'Edited by a person' } } as never, draft: true, locale: 'en', context: { disableRevalidate: true }, overrideAccess: true })
+    const second = await applyPageContent(payload, { only: 'dcst' })
+    expect(second['departments/dcst']).toBe('already filled')
+    expect(((await find('departments', 'dcst'))?.pageContent as Record<string, unknown>).tagline).toBe('Edited by a person')
+  }, 60_000)
+
+  it('counts the report instead of listing every page', () => {
+    expect(contentCounts({ a: 'draft: filled x', b: 'already filled', c: 'already filled', d: 'no record' })).toEqual({ filled: 1, 'already filled': 2, 'no record': 1 })
   })
 })

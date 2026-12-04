@@ -3,6 +3,7 @@
  * dashboard can list them: 27 departments, 51 programmes and the offices, from `src/site/builtPages.ts`.
  *   pnpm seed:built-pages           create what is missing
  *   pnpm seed:built-pages --dry     print what would be created, write nothing
+ *   pnpm seed:built-pages --no-content   records only; by default the page sections are filled as well
  * A database on this machine, or a hosted one only behind the two confirmations of `assertDraftSeedTarget` (ADR-0035):
  * SEED_BUILT_PAGES=true|dry and SEED_BUILT_PAGES_CONFIRM_HOST equal to the database host. On Vercel the build runs it
  * when SEED_BUILT_PAGES is set; `dry` counts and writes nothing. Drafts only: nothing here is published, and
@@ -14,6 +15,8 @@ import type { Payload } from 'payload'
 import { assertDraftSeedTarget } from '../../../scripts/import/writer'
 
 import { builtPages, type BuiltPages } from '../src/site/builtPages'
+
+import { applyPageContent } from './seed-page-content'
 
 type Row = Record<string, unknown>
 const CONTEXT = { disableRevalidate: true }
@@ -77,12 +80,28 @@ export async function applyBuiltPages(
   return report
 }
 
+/** How many pages got sections, were already filled, or had no record (a count, not 78 lines). */
+export function contentCounts(report: Record<string, string>): Record<string, number> {
+  const counts: Record<string, number> = {}
+  for (const v of Object.values(report)) {
+    const k = v.startsWith('draft') || v.startsWith('published') ? 'filled' : v
+    counts[k] = (counts[k] ?? 0) + 1
+  }
+  return counts
+}
+
 async function main(): Promise<void> {
   const route = assertDraftSeedTarget(process.env.DATABASE_URL, process.env)
-  const dry = process.argv.slice(2).includes('--dry') || process.env.SEED_BUILT_PAGES === 'dry'
+  const args = process.argv.slice(2)
+  const dry = args.includes('--dry') || process.env.SEED_BUILT_PAGES === 'dry'
   const { getPayload } = await import('payload')
   const payload = await getPayload({ config: await (await import('../src/payload.config')).default })
-  console.log(JSON.stringify({ route, dry, ...(await applyBuiltPages(payload, { dry })) }, null, 1))
+  const records = await applyBuiltPages(payload, { dry })
+  // The records alone are empty pages. The sections come from the same code profiles the public pages render
+  // (slice 3ar's `applyPageContent`), only where a section is still empty and as drafts, behind the same target
+  // check as the records above. `--no-content` leaves them out.
+  const content = dry || args.includes('--no-content') ? undefined : await applyPageContent(payload)
+  console.log(JSON.stringify({ route, dry, ...records, content: content ? contentCounts(content) : 'not run' }, null, 1))
 }
 
 if (process.argv[1]?.endsWith('seed-built-pages.ts')) {
