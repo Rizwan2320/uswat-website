@@ -102,16 +102,20 @@ export default function SearchPage({ params, found }: { params: SearchParams; fo
               <ul className={styles.list}>
                 {found.hits.map((h) => (
                   <li key={h.id} className={styles.hit}>
-                    {h.type ? <span className={styles.type}><T k={h.type} /></span> : null}
-                    {h.ended ? (
-                      <span className={`${styles.type} ${styles.flag}`}>
-                        <T k={h.ended} />
-                      </span>
-                    ) : null}
-                    {h.sample ? (
-                      <span className={`${styles.type} ${styles.flag}`}>
-                        <T k="Sample" />
-                      </span>
+                    {h.type || h.ended || h.sample ? (
+                      <div className={styles.meta}>
+                        {h.type ? <span className={styles.type}><T k={h.type} /></span> : null}
+                        {h.ended ? (
+                          <span className={styles.flag}>
+                            <T k={h.ended} />
+                          </span>
+                        ) : null}
+                        {h.sample ? (
+                          <span className={styles.flag}>
+                            <T k="Sample" />
+                          </span>
+                        ) : null}
+                      </div>
                     ) : null}
                     <h2 className={styles.title}>
                       <a className={styles.link} href={h.href}>
