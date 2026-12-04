@@ -362,7 +362,11 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .portal-tabs { display: inline-flex; border: 1px solid var(--ivory-deep); border-radius: 999px; overflow: hidden; background: #fff; }
 .portal-tabs button { font: inherit; padding: 6px 16px; border: 0; background: transparent; color: inherit; cursor: pointer; min-height: 36px; }
 .portal-tabs button[aria-selected='true'] { background: var(--forest); color: #fff; }
-.portal-tabs button:focus-visible, .portal-toolbar button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* FP-31: the ring is forest on the white buttons (gold on white is 1.8 to 1, the rule asks 3 to 1). The tabs sit in a pill that clips anything
+   outside it, so their ring is drawn inside; on the forest (selected) tab it is gold, which is 8 to 1 against forest. */
+.portal-tabs button:focus-visible, .portal-toolbar button:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+.portal-tabs button:focus-visible { outline-offset: -3px; }
+.portal-tabs button[aria-selected='true']:focus-visible { outline-color: var(--gold); }
 .portal-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; max-width: 70ch; }
 .portal-toolbar button { font: inherit; padding: 6px 12px; min-height: 36px; border: 1px solid var(--ivory-deep); border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
 .portal-toolbar button:hover { background: var(--ivory-deep); }

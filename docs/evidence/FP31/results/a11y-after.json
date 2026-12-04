@@ -1,0 +1,1424 @@
+{
+  "axe": [
+    {
+      "role": "visitor",
+      "page": "sign-in",
+      "path": "/portal/sign-in",
+      "final": "/portal/sign-in",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "sign-in",
+      "path": "/portal/sign-in",
+      "final": "/portal/sign-in",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "recover",
+      "path": "/portal/recover",
+      "final": "/portal/recover",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "recover",
+      "path": "/portal/recover",
+      "final": "/portal/recover",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "claim (bad token)",
+      "path": "/portal/claim/not-a-real-token",
+      "final": "/portal/claim/not-a-real-token",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "claim (bad token)",
+      "path": "/portal/claim/not-a-real-token",
+      "final": "/portal/claim/not-a-real-token",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 0,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "role": "faculty",
+      "page": "home",
+      "path": "/portal",
+      "final": "/portal",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 4,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 4
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "home",
+      "path": "/portal",
+      "final": "/portal",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "profile",
+      "path": "/portal/profile",
+      "final": "/portal/profile",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 4
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "profile",
+      "path": "/portal/profile",
+      "final": "/portal/profile",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "publications",
+      "path": "/portal/publications",
+      "final": "/portal/publications",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "publications",
+      "path": "/portal/publications",
+      "final": "/portal/publications",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "courses",
+      "path": "/portal/courses",
+      "final": "/portal/courses",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "courses",
+      "path": "/portal/courses",
+      "final": "/portal/courses",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "cv",
+      "path": "/portal/cv",
+      "final": "/portal/cv",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "cv",
+      "path": "/portal/cv",
+      "final": "/portal/cv",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "articles list",
+      "path": "/portal/articles",
+      "final": "/portal/articles",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "articles list",
+      "path": "/portal/articles",
+      "final": "/portal/articles",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "article editor",
+      "path": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420",
+      "final": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 6,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 8
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "article editor",
+      "path": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420",
+      "final": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 5,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 7
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "article history",
+      "path": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420/history",
+      "final": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420/history",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "article history",
+      "path": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420/history",
+      "final": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420/history",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "delegation",
+      "path": "/portal/delegation",
+      "final": "/portal/delegation",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "delegation",
+      "path": "/portal/delegation",
+      "final": "/portal/delegation",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "notifications",
+      "path": "/portal/notifications",
+      "final": "/portal/notifications",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "notifications",
+      "path": "/portal/notifications",
+      "final": "/portal/notifications",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "security",
+      "path": "/portal/security",
+      "final": "/portal/security",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 2,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "security",
+      "path": "/portal/security",
+      "final": "/portal/security",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "home (head)",
+      "path": "/portal",
+      "final": "/portal",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 5,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "home (head)",
+      "path": "/portal",
+      "final": "/portal",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "article review queue",
+      "path": "/portal/articles/review",
+      "final": "/portal/articles/review",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "article review queue",
+      "path": "/portal/articles/review",
+      "final": "/portal/articles/review",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "article review",
+      "path": "/portal/articles/review/920d5953-6c5c-457e-a3f4-0d4b87052ae7",
+      "final": "/portal/articles/review/920d5953-6c5c-457e-a3f4-0d4b87052ae7",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "article review",
+      "path": "/portal/articles/review/920d5953-6c5c-457e-a3f4-0d4b87052ae7",
+      "final": "/portal/articles/review/920d5953-6c5c-457e-a3f4-0d4b87052ae7",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "my department",
+      "path": "/portal/department",
+      "final": "/portal/department",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "my department",
+      "path": "/portal/department",
+      "final": "/portal/department",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "access review",
+      "path": "/portal/department/review",
+      "final": "/portal/department/review",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "access review",
+      "path": "/portal/department/review",
+      "final": "/portal/department/review",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "activate",
+      "path": "/portal/activate",
+      "final": "/portal/activate",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "activate",
+      "path": "/portal/activate",
+      "final": "/portal/activate",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "publication review",
+      "path": "/portal/review",
+      "final": "/portal/review",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "head",
+      "page": "publication review",
+      "path": "/portal/review",
+      "final": "/portal/review",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "home (registrar)",
+      "path": "/portal",
+      "final": "/portal",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 5,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "home (registrar)",
+      "path": "/portal",
+      "final": "/portal",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "registrar",
+      "path": "/portal/registrar",
+      "final": "/portal/registrar",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "registrar",
+      "path": "/portal/registrar",
+      "final": "/portal/registrar",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "registrar: a person",
+      "path": "/portal/registrar/8Ish0xIaYnpt3cls5dPmVm6hTHRxnhn8",
+      "final": "/portal/registrar/8Ish0xIaYnpt3cls5dPmVm6hTHRxnhn8",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "registrar: a person",
+      "path": "/portal/registrar/8Ish0xIaYnpt3cls5dPmVm6hTHRxnhn8",
+      "final": "/portal/registrar/8Ish0xIaYnpt3cls5dPmVm6hTHRxnhn8",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "departments",
+      "path": "/portal/registrar/departments",
+      "final": "/portal/registrar/departments",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "departments",
+      "path": "/portal/registrar/departments",
+      "final": "/portal/registrar/departments",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 57,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 57
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "department: physics",
+      "path": "/portal/registrar/departments/physics",
+      "final": "/portal/registrar/departments/physics",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "department: physics",
+      "path": "/portal/registrar/departments/physics",
+      "final": "/portal/registrar/departments/physics",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "invite",
+      "path": "/portal/registrar/invite",
+      "final": "/portal/registrar/invite",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "invite",
+      "path": "/portal/registrar/invite",
+      "final": "/portal/registrar/invite",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "invite (after sending)",
+      "path": "/portal/registrar/invite",
+      "final": "/portal/registrar/invite",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 3,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "invite (after sending)",
+      "path": "/portal/registrar/invite",
+      "final": "/portal/registrar/invite",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "claim (valid invitation)",
+      "path": "/portal/claim/zwYoqBXPsxP7cIMueJcH0vZ4W8fMnqWtsLTohDgmJpY",
+      "final": "/portal/claim/zwYoqBXPsxP7cIMueJcH0vZ4W8fMnqWtsLTohDgmJpY",
+      "status": 200,
+      "width": 1280,
+      "hand": {
+        "checked": 1,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "claim (valid invitation)",
+      "path": "/portal/claim/zwYoqBXPsxP7cIMueJcH0vZ4W8fMnqWtsLTohDgmJpY",
+      "final": "/portal/claim/zwYoqBXPsxP7cIMueJcH0vZ4W8fMnqWtsLTohDgmJpY",
+      "status": 200,
+      "width": 390,
+      "hand": {
+        "checked": 0,
+        "failing": [],
+        "undetermined": []
+      },
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "reflow": [
+    {
+      "role": "visitor",
+      "page": "sign-in",
+      "path": "/portal/sign-in",
+      "over": 0,
+      "wide": [
+        "rect.[object SVGAnimatedString]",
+        "path.[object SVGAnimatedString]",
+        "path.[object SVGAnimatedString]"
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "recover",
+      "path": "/portal/recover",
+      "over": 0,
+      "wide": [
+        "rect.[object SVGAnimatedString]",
+        "path.[object SVGAnimatedString]",
+        "path.[object SVGAnimatedString]"
+      ]
+    },
+    {
+      "role": "visitor",
+      "page": "claim (bad token)",
+      "path": "/portal/claim/not-a-real-token",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "home",
+      "path": "/portal",
+      "over": 0,
+      "wide": [
+        "rect.[object SVGAnimatedString]",
+        "g.[object SVGAnimatedString]",
+        "circle.[object SVGAnimatedString]"
+      ]
+    },
+    {
+      "role": "faculty",
+      "page": "profile",
+      "path": "/portal/profile",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "publications",
+      "path": "/portal/publications",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "courses",
+      "path": "/portal/courses",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "cv",
+      "path": "/portal/cv",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "articles list",
+      "path": "/portal/articles",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "article editor",
+      "path": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "article history",
+      "path": "/portal/articles/e3c42afa-2f62-4570-bafd-813220e89420/history",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "delegation",
+      "path": "/portal/delegation",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "notifications",
+      "path": "/portal/notifications",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "faculty",
+      "page": "security",
+      "path": "/portal/security",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "head",
+      "page": "home (head)",
+      "path": "/portal",
+      "over": 0,
+      "wide": [
+        "rect.[object SVGAnimatedString]",
+        "g.[object SVGAnimatedString]",
+        "circle.[object SVGAnimatedString]"
+      ]
+    },
+    {
+      "role": "head",
+      "page": "article review queue",
+      "path": "/portal/articles/review",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "head",
+      "page": "article review",
+      "path": "/portal/articles/review/920d5953-6c5c-457e-a3f4-0d4b87052ae7",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "head",
+      "page": "my department",
+      "path": "/portal/department",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "head",
+      "page": "access review",
+      "path": "/portal/department/review",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "head",
+      "page": "activate",
+      "path": "/portal/activate",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "head",
+      "page": "publication review",
+      "path": "/portal/review",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "registrar",
+      "page": "home (registrar)",
+      "path": "/portal",
+      "over": 0,
+      "wide": [
+        "rect.[object SVGAnimatedString]",
+        "g.[object SVGAnimatedString]",
+        "circle.[object SVGAnimatedString]"
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "registrar",
+      "path": "/portal/registrar",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "registrar",
+      "page": "registrar: a person",
+      "path": "/portal/registrar/8Ish0xIaYnpt3cls5dPmVm6hTHRxnhn8",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "registrar",
+      "page": "departments",
+      "path": "/portal/registrar/departments",
+      "over": 0,
+      "wide": [
+        "table.portal-table",
+        "thead.",
+        "tr."
+      ]
+    },
+    {
+      "role": "registrar",
+      "page": "department: physics",
+      "path": "/portal/registrar/departments/physics",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "registrar",
+      "page": "invite",
+      "path": "/portal/registrar/invite",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "registrar",
+      "page": "invite (after sending)",
+      "path": "/portal/registrar/invite",
+      "over": 0,
+      "wide": []
+    },
+    {
+      "role": "visitor",
+      "page": "claim (valid invitation)",
+      "path": "/portal/claim/zwYoqBXPsxP7cIMueJcH0vZ4W8fMnqWtsLTohDgmJpY",
+      "over": 0,
+      "wide": []
+    }
+  ],
+  "keyboard": [
+    {
+      "page": "sign-in",
+      "stops": 8,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    },
+    {
+      "page": "article editor",
+      "stops": 30,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    },
+    {
+      "page": "article review",
+      "stops": 21,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    },
+    {
+      "page": "access review",
+      "stops": 12,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    },
+    {
+      "page": "registrar invite",
+      "stops": 17,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    }
+  ],
+  "notCovered": [
+    "/portal/pending (needs an account waiting for confirmation that can sign in), /portal/review/[id] (needs a publication claim), error and empty states other than those the seed produces"
+  ],
+  "pageErrors": []
+}
