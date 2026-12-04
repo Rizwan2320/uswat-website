@@ -1,0 +1,78 @@
+{
+  "tag": "run3",
+  "results": [
+    {
+      "id": "H1",
+      "ok": true,
+      "text": "the head of Physics signs in (first time) and has the invite link on home and on the department page",
+      "note": ""
+    },
+    {
+      "id": "H2",
+      "ok": true,
+      "text": "the invite page names Physics, offers only Physics (already chosen), and an invitation shows the link once",
+      "note": "http://localhost:3050/portal/claim/<token>"
+    },
+    {
+      "id": "H3",
+      "ok": true,
+      "text": "the head’s list shows the new invitation, waiting to be used",
+      "note": "Dr Sara Sample sara.sample@example.invalid · Page address: sample-person-31 · Waiting to be used Copied by the Registrar"
+    },
+    {
+      "id": "H4",
+      "ok": true,
+      "text": "the database records who invited (the head) and the department (Physics)",
+      "note": "judge.head.physics@example.invalid|Physics|shown"
+    },
+    {
+      "id": "N1",
+      "ok": true,
+      "text": "the person claims the account, adds a passkey and waits for the head",
+      "note": ""
+    },
+    {
+      "id": "H5",
+      "ok": true,
+      "text": "the head sees them waiting and confirms; they are let in",
+      "note": "confirmed by judge.head.physics@example.invalid"
+    },
+    {
+      "id": "L1",
+      "ok": true,
+      "text": "a plain faculty member opening the head’s invite page gets \"not found\"; no invite link on their home",
+      "note": "status 404"
+    },
+    {
+      "id": "L2",
+      "ok": true,
+      "text": "the head of Botany sees only Botany: one department in the form, and none of Physics’s invitations",
+      "note": "Botany only"
+    },
+    {
+      "id": "L3",
+      "ok": true,
+      "text": "a head cannot be talked into another department: the server refuses a Physics invitation from the Botany head and writes nothing",
+      "note": "refused: Please check the fields marked below."
+    },
+    {
+      "id": "R1",
+      "ok": true,
+      "text": "the Registrar’s invite page still offers every department and shows the head’s invitation",
+      "note": "27 departments"
+    },
+    {
+      "id": "R2",
+      "ok": true,
+      "text": "the Registrar can still invite into Botany",
+      "note": ""
+    },
+    {
+      "id": "Z2",
+      "ok": true,
+      "text": "no console errors or page errors during the run",
+      "note": "none"
+    }
+  ],
+  "consoleErrors": []
+}
