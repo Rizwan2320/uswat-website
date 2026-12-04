@@ -7,6 +7,7 @@ import {
 } from 'payload'
 
 import { auditAfterLogin } from '../../governance/audit'
+import { PAGE_COLLECTIONS } from '../../governance/assignedPages'
 import { isPlatformAdmin } from '../../governance/access'
 import { hiddenFromUsers } from '../../governance/adminMenu'
 import { actorFromRequest, normalizeOffice, ROLE_LABELS, ROLES } from '../../governance/roles'
@@ -135,7 +136,7 @@ export const Users: CollectionConfig = {
     }) as Access,
   },
   admin: {
-    defaultColumns: ['name', 'email', 'role', 'offices', 'programmes'],
+    defaultColumns: ['name', 'email', 'role', 'offices', 'programmes', 'pages'],
     useAsTitle: 'name',
     group: 'Administration',
     // Everyone can still reach their own account from the avatar at the top right.
@@ -163,6 +164,27 @@ export const Users: CollectionConfig = {
         components: { Field: '@/admin/RoleField' },
         description:
           'The first account ever created becomes platform admin. A head of a department or office may set Programme coordinator or Contributor for their own team.',
+      },
+    },
+    {
+      name: 'pages',
+      label: bi('Pages they work on', 'جن صفحات پر وہ کام کرتے ہیں'),
+      type: 'relationship',
+      relationTo: [...PAGE_COLLECTIONS],
+      hasMany: true,
+      // Only a platform admin decides which pages a contributor works on (slice 3bd). The hooks below keep the
+      // list for a Contributor only; the access rules in policy.ts and access.ts are what make it mean anything.
+      access: { create: ({ req }) => isPlatformAdmin(req), update: ({ req }) => isPlatformAdmin(req) },
+      // A validator reads each page back as the person saving; the admin can read all of them, but a draft with no
+      // name yet is not worth a refusal. The list is a choice from a menu, not typed text.
+      validate: () => true as const,
+      admin: {
+        components: { Field: '@/admin/PagePicker' },
+        condition: (data) => data?.role === 'contributor',
+        description: bi(
+          'The pages this contributor may edit as drafts. They cannot publish, and they see no other page than these and their own drafts.',
+          'وہ صفحات جنہیں یہ معاون مسودے کے طور پر بدل سکتا ہے۔ وہ شائع نہیں کر سکتا، اور ان اور اپنے مسودوں کے سوا کوئی صفحہ نہیں دیکھتا۔',
+        ),
       },
     },
     {
@@ -259,6 +281,13 @@ export const Users: CollectionConfig = {
         return next
       },
       coordinatorOfficeFromProgrammes,
+      // Pages are for a Contributor only: a role change away from it drops them, so a later change back starts clean.
+      ({ data, originalDoc }) => {
+        const role = data?.role ?? originalDoc?.role
+        return role !== 'contributor' && Array.isArray(data?.pages) && data.pages.length > 0
+          ? { ...data, pages: [] }
+          : data
+      },
     ],
     beforeDelete: [
       async ({ id, req }) => {

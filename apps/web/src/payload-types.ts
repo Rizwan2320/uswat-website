@@ -1034,6 +1034,49 @@ export interface User {
    */
   role?: ('platformAdmin' | 'siteManager' | 'approver' | 'editor' | 'contributor' | 'auditor') | null;
   /**
+   * The pages this contributor may edit as drafts. They cannot publish, and they see no other page than these and their own drafts.
+   */
+  pages?:
+    | (
+        | {
+            relationTo: 'departments';
+            value: number | Department;
+          }
+        | {
+            relationTo: 'programmes';
+            value: number | Programme;
+          }
+        | {
+            relationTo: 'offices';
+            value: number | Office;
+          }
+        | {
+            relationTo: 'pages';
+            value: number | Page;
+          }
+        | {
+            relationTo: 'posts';
+            value: number | Post;
+          }
+        | {
+            relationTo: 'notices';
+            value: number | Notice;
+          }
+        | {
+            relationTo: 'events';
+            value: number | Event;
+          }
+        | {
+            relationTo: 'jobs';
+            value: number | Job;
+          }
+        | {
+            relationTo: 'tenders';
+            value: number | Tender;
+          }
+      )[]
+    | null;
+  /**
    * Offices this person works for (matched against a record's owner office). Stored lower-case. A head of an office can add or take away only their own offices.
    */
   offices?: string[] | null;
@@ -1439,119 +1482,6 @@ export interface Campus {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "people".
- */
-export interface Person {
-  id: number;
-  name: string;
-  /**
-   * Leave ticked and the address follows the title. Untick it to type your own.
-   */
-  generateSlug?: boolean | null;
-  /**
-   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
-   */
-  slug: string;
-  designation?: string | null;
-  department?: (number | null) | Department;
-  office?: (number | null) | Office;
-  details?: string | null;
-  /**
-   * Shown publicly only when its visibility is Public.
-   */
-  email?: string | null;
-  photo?: (number | null) | Media;
-  cvLink?: string | null;
-  /**
-   * Short keywords, one per row. Written by the person in the faculty portal.
-   */
-  researchInterests?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  officeLocation?: string | null;
-  officeHours?: string | null;
-  /**
-   * Like 0000-0002-1825-0097. The faculty portal checks the last character.
-   */
-  orcid?: string | null;
-  scholarUrl?: string | null;
-  publications?:
-    | {
-        title: string;
-        url?: string | null;
-        year?: number | null;
-        venue?: string | null;
-        workType?: ('article' | 'conference' | 'chapter' | 'book' | 'thesis' | 'report' | 'patent' | 'other') | null;
-        featured?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
-  facultyStatus?: ('current' | 'former' | 'emeritus') | null;
-  /**
-   * Who may see each personal detail. Hidden unless set otherwise.
-   */
-  visibility?: {
-    email?: ('hidden' | 'internal' | 'public') | null;
-    photo?: ('hidden' | 'internal' | 'public') | null;
-  };
-  governance?: {
-    /**
-     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
-     */
-    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
-    /**
-     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
-     */
-    reviewNote?: string | null;
-    /**
-     * The office accountable for this record (for example "Registrar"). Required to publish.
-     */
-    ownerOffice?: string | null;
-    /**
-     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
-     */
-    source?: string | null;
-    /**
-     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
-     */
-    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
-    verifiedAt?: string | null;
-    verifiedBy?: (number | null) | User;
-    /**
-     * The date someone should re-check this. Needed to publish a high-impact record.
-     */
-    reviewDueAt?: string | null;
-    /**
-     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
-     */
-    riskClass?: ('low' | 'standard' | 'high_impact') | null;
-    /**
-     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
-     */
-    publishAt?: string | null;
-    /**
-     * Optional. After this time the item is archived and no longer shown.
-     */
-    expireAt?: string | null;
-    origin?: ('editor' | 'importer' | 'watcher') | null;
-    contentHash?: string | null;
-    sourceContentHash?: string | null;
-    collectedAt?: string | null;
-    /**
-     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
-     */
-    pinned?: boolean | null;
-    createdBy?: (number | null) | User;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "offices".
  */
 export interface Office {
@@ -1676,10 +1606,126 @@ export interface Office {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
+ * via the `definition` "people".
  */
-export interface Category {
+export interface Person {
   id: number;
+  name: string;
+  /**
+   * Leave ticked and the address follows the title. Untick it to type your own.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   */
+  slug: string;
+  designation?: string | null;
+  department?: (number | null) | Department;
+  office?: (number | null) | Office;
+  details?: string | null;
+  /**
+   * Shown publicly only when its visibility is Public.
+   */
+  email?: string | null;
+  photo?: (number | null) | Media;
+  cvLink?: string | null;
+  /**
+   * Short keywords, one per row. Written by the person in the faculty portal.
+   */
+  researchInterests?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  officeLocation?: string | null;
+  officeHours?: string | null;
+  /**
+   * Like 0000-0002-1825-0097. The faculty portal checks the last character.
+   */
+  orcid?: string | null;
+  scholarUrl?: string | null;
+  publications?:
+    | {
+        title: string;
+        url?: string | null;
+        year?: number | null;
+        venue?: string | null;
+        workType?: ('article' | 'conference' | 'chapter' | 'book' | 'thesis' | 'report' | 'patent' | 'other') | null;
+        featured?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  facultyStatus?: ('current' | 'former' | 'emeritus') | null;
+  /**
+   * Who may see each personal detail. Hidden unless set otherwise.
+   */
+  visibility?: {
+    email?: ('hidden' | 'internal' | 'public') | null;
+    photo?: ('hidden' | 'internal' | 'public') | null;
+  };
+  governance?: {
+    /**
+     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
+     */
+    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
+    /**
+     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
+     */
+    reviewNote?: string | null;
+    /**
+     * The office accountable for this record (for example "Registrar"). Required to publish.
+     */
+    ownerOffice?: string | null;
+    /**
+     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
+     */
+    source?: string | null;
+    /**
+     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
+     */
+    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
+    verifiedAt?: string | null;
+    verifiedBy?: (number | null) | User;
+    /**
+     * The date someone should re-check this. Needed to publish a high-impact record.
+     */
+    reviewDueAt?: string | null;
+    /**
+     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
+     */
+    riskClass?: ('low' | 'standard' | 'high_impact') | null;
+    /**
+     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
+     */
+    publishAt?: string | null;
+    /**
+     * Optional. After this time the item is archived and no longer shown.
+     */
+    expireAt?: string | null;
+    origin?: ('editor' | 'importer' | 'watcher') | null;
+    contentHash?: string | null;
+    sourceContentHash?: string | null;
+    collectedAt?: string | null;
+    /**
+     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
+     */
+    pinned?: boolean | null;
+    createdBy?: (number | null) | User;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notices".
+ */
+export interface Notice {
+  id: number;
+  /**
+   * The headline readers see.
+   */
   title: string;
   /**
    * Leave ticked and the address follows the title. Untick it to type your own.
@@ -1689,17 +1735,140 @@ export interface Category {
    * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
    */
   slug: string;
-  parent?: (number | null) | Category;
-  breadcrumbs?:
+  /**
+   * The address of the page on the old site. Used to match records on re-import and to redirect.
+   */
+  legacyUrl?: string | null;
+  /**
+   * The date printed on the item. It does not publish it; use "Go live on" under Ownership and approval for that.
+   */
+  publishedAt?: string | null;
+  bodyStatus?: ('full' | 'stub') | null;
+  /**
+   * One or two sentences shown in lists.
+   */
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * The large picture at the top. It needs alt text in the media library.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * PDFs and other files, added as links.
+   */
+  attachments?:
     | {
-        doc?: (number | null) | Category;
-        url?: string | null;
-        label?: string | null;
+        /**
+         * Say what the file is, for example "Fee schedule 2026 (PDF)".
+         */
+        label: string;
+        /**
+         * Where the file is, starting with https://
+         */
+        url: string;
         id?: string | null;
       }[]
     | null;
+  tags?: (number | ArticleTag)[] | null;
+  /**
+   * How this appears in search results and when shared. Leave blank to use the title and excerpt.
+   */
+  meta?: {
+    /**
+     * Up to 70 characters.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, up to 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the page is shared. Needs alt text and recorded rights, like any image.
+     */
+    image?: (number | null) | Media;
+  };
+  /**
+   * Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.
+   */
+  department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
+  /**
+   * Holds this notice at the top of the Notices list and the home page notices box, marked Pinned. Up to three are shown (the newest). This is not the same as "Keep in current lists".
+   */
+  pinToTop?: boolean | null;
+  /**
+   * Optional (Pakistan time). After this time the notice goes back to its normal place by itself. Leave empty to keep it at the top until you untick the box.
+   */
+  pinUntil?: string | null;
+  governance?: {
+    /**
+     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
+     */
+    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
+    /**
+     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
+     */
+    reviewNote?: string | null;
+    /**
+     * The office accountable for this record (for example "Registrar"). Required to publish.
+     */
+    ownerOffice?: string | null;
+    /**
+     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
+     */
+    source?: string | null;
+    /**
+     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
+     */
+    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
+    verifiedAt?: string | null;
+    verifiedBy?: (number | null) | User;
+    /**
+     * The date someone should re-check this. Needed to publish a high-impact record.
+     */
+    reviewDueAt?: string | null;
+    /**
+     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
+     */
+    riskClass?: ('low' | 'standard' | 'high_impact') | null;
+    /**
+     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
+     */
+    publishAt?: string | null;
+    /**
+     * Optional. After this time the item is archived and no longer shown.
+     */
+    expireAt?: string | null;
+    origin?: ('editor' | 'importer' | 'watcher') | null;
+    contentHash?: string | null;
+    sourceContentHash?: string | null;
+    collectedAt?: string | null;
+    /**
+     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
+     */
+    pinned?: boolean | null;
+    createdBy?: (number | null) | User;
+  };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1777,6 +1946,454 @@ export interface ArticleTag {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  /**
+   * The headline readers see.
+   */
+  title: string;
+  /**
+   * Leave ticked and the address follows the title. Untick it to type your own.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   */
+  slug: string;
+  /**
+   * The address of the page on the old site. Used to match records on re-import and to redirect.
+   */
+  legacyUrl?: string | null;
+  /**
+   * The date printed on the item. It does not publish it; use "Go live on" under Ownership and approval for that.
+   */
+  publishedAt?: string | null;
+  bodyStatus?: ('full' | 'stub') | null;
+  /**
+   * One or two sentences shown in lists.
+   */
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * The large picture at the top. It needs alt text in the media library.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * PDFs and other files, added as links.
+   */
+  attachments?:
+    | {
+        /**
+         * Say what the file is, for example "Fee schedule 2026 (PDF)".
+         */
+        label: string;
+        /**
+         * Where the file is, starting with https://
+         */
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  tags?: (number | ArticleTag)[] | null;
+  /**
+   * How this appears in search results and when shared. Leave blank to use the title and excerpt.
+   */
+  meta?: {
+    /**
+     * Up to 70 characters.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, up to 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the page is shared. Needs alt text and recorded rights, like any image.
+     */
+    image?: (number | null) | Media;
+  };
+  /**
+   * Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.
+   */
+  department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
+  startsAt: string;
+  venue?: string | null;
+  governance?: {
+    /**
+     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
+     */
+    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
+    /**
+     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
+     */
+    reviewNote?: string | null;
+    /**
+     * The office accountable for this record (for example "Registrar"). Required to publish.
+     */
+    ownerOffice?: string | null;
+    /**
+     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
+     */
+    source?: string | null;
+    /**
+     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
+     */
+    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
+    verifiedAt?: string | null;
+    verifiedBy?: (number | null) | User;
+    /**
+     * The date someone should re-check this. Needed to publish a high-impact record.
+     */
+    reviewDueAt?: string | null;
+    /**
+     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
+     */
+    riskClass?: ('low' | 'standard' | 'high_impact') | null;
+    /**
+     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
+     */
+    publishAt?: string | null;
+    /**
+     * Optional. After this time the item is archived and no longer shown.
+     */
+    expireAt?: string | null;
+    origin?: ('editor' | 'importer' | 'watcher') | null;
+    contentHash?: string | null;
+    sourceContentHash?: string | null;
+    collectedAt?: string | null;
+    /**
+     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
+     */
+    pinned?: boolean | null;
+    createdBy?: (number | null) | User;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs".
+ */
+export interface Job {
+  id: number;
+  /**
+   * The headline readers see.
+   */
+  title: string;
+  /**
+   * Leave ticked and the address follows the title. Untick it to type your own.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   */
+  slug: string;
+  /**
+   * The address of the page on the old site. Used to match records on re-import and to redirect.
+   */
+  legacyUrl?: string | null;
+  /**
+   * The date printed on the item. It does not publish it; use "Go live on" under Ownership and approval for that.
+   */
+  publishedAt?: string | null;
+  bodyStatus?: ('full' | 'stub') | null;
+  /**
+   * One or two sentences shown in lists.
+   */
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * The large picture at the top. It needs alt text in the media library.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * PDFs and other files, added as links.
+   */
+  attachments?:
+    | {
+        /**
+         * Say what the file is, for example "Fee schedule 2026 (PDF)".
+         */
+        label: string;
+        /**
+         * Where the file is, starting with https://
+         */
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  tags?: (number | ArticleTag)[] | null;
+  /**
+   * How this appears in search results and when shared. Leave blank to use the title and excerpt.
+   */
+  meta?: {
+    /**
+     * Up to 70 characters.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, up to 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the page is shared. Needs alt text and recorded rights, like any image.
+     */
+    image?: (number | null) | Media;
+  };
+  governance?: {
+    /**
+     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
+     */
+    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
+    /**
+     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
+     */
+    reviewNote?: string | null;
+    /**
+     * The office accountable for this record (for example "Registrar"). Required to publish.
+     */
+    ownerOffice?: string | null;
+    /**
+     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
+     */
+    source?: string | null;
+    /**
+     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
+     */
+    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
+    verifiedAt?: string | null;
+    verifiedBy?: (number | null) | User;
+    /**
+     * The date someone should re-check this. Needed to publish a high-impact record.
+     */
+    reviewDueAt?: string | null;
+    /**
+     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
+     */
+    riskClass?: ('low' | 'standard' | 'high_impact') | null;
+    /**
+     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
+     */
+    publishAt?: string | null;
+    /**
+     * Optional. After this time the item is archived and no longer shown.
+     */
+    expireAt?: string | null;
+    origin?: ('editor' | 'importer' | 'watcher') | null;
+    contentHash?: string | null;
+    sourceContentHash?: string | null;
+    collectedAt?: string | null;
+    /**
+     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
+     */
+    pinned?: boolean | null;
+    createdBy?: (number | null) | User;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tenders".
+ */
+export interface Tender {
+  id: number;
+  /**
+   * The headline readers see.
+   */
+  title: string;
+  /**
+   * Leave ticked and the address follows the title. Untick it to type your own.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   */
+  slug: string;
+  /**
+   * The address of the page on the old site. Used to match records on re-import and to redirect.
+   */
+  legacyUrl?: string | null;
+  /**
+   * The date printed on the item. It does not publish it; use "Go live on" under Ownership and approval for that.
+   */
+  publishedAt?: string | null;
+  bodyStatus?: ('full' | 'stub') | null;
+  /**
+   * One or two sentences shown in lists.
+   */
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * The large picture at the top. It needs alt text in the media library.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * PDFs and other files, added as links.
+   */
+  attachments?:
+    | {
+        /**
+         * Say what the file is, for example "Fee schedule 2026 (PDF)".
+         */
+        label: string;
+        /**
+         * Where the file is, starting with https://
+         */
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  tags?: (number | ArticleTag)[] | null;
+  /**
+   * How this appears in search results and when shared. Leave blank to use the title and excerpt.
+   */
+  meta?: {
+    /**
+     * Up to 70 characters.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, up to 170 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the page is shared. Needs alt text and recorded rights, like any image.
+     */
+    image?: (number | null) | Media;
+  };
+  governance?: {
+    /**
+     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
+     */
+    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
+    /**
+     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
+     */
+    reviewNote?: string | null;
+    /**
+     * The office accountable for this record (for example "Registrar"). Required to publish.
+     */
+    ownerOffice?: string | null;
+    /**
+     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
+     */
+    source?: string | null;
+    /**
+     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
+     */
+    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
+    verifiedAt?: string | null;
+    verifiedBy?: (number | null) | User;
+    /**
+     * The date someone should re-check this. Needed to publish a high-impact record.
+     */
+    reviewDueAt?: string | null;
+    /**
+     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
+     */
+    riskClass?: ('low' | 'standard' | 'high_impact') | null;
+    /**
+     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
+     */
+    publishAt?: string | null;
+    /**
+     * Optional. After this time the item is archived and no longer shown.
+     */
+    expireAt?: string | null;
+    origin?: ('editor' | 'importer' | 'watcher') | null;
+    contentHash?: string | null;
+    sourceContentHash?: string | null;
+    collectedAt?: string | null;
+    /**
+     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
+     */
+    pinned?: boolean | null;
+    createdBy?: (number | null) | User;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  /**
+   * Leave ticked and the address follows the title. Untick it to type your own.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   */
+  slug: string;
+  parent?: (number | null) | Category;
+  breadcrumbs?:
+    | {
+        doc?: (number | null) | Category;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2349,159 +2966,6 @@ export interface MeritList {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "notices".
- */
-export interface Notice {
-  id: number;
-  /**
-   * The headline readers see.
-   */
-  title: string;
-  /**
-   * Leave ticked and the address follows the title. Untick it to type your own.
-   */
-  generateSlug?: boolean | null;
-  /**
-   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
-   */
-  slug: string;
-  /**
-   * The address of the page on the old site. Used to match records on re-import and to redirect.
-   */
-  legacyUrl?: string | null;
-  /**
-   * The date printed on the item. It does not publish it; use "Go live on" under Ownership and approval for that.
-   */
-  publishedAt?: string | null;
-  bodyStatus?: ('full' | 'stub') | null;
-  /**
-   * One or two sentences shown in lists.
-   */
-  excerpt?: string | null;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * The large picture at the top. It needs alt text in the media library.
-   */
-  heroImage?: (number | null) | Media;
-  /**
-   * PDFs and other files, added as links.
-   */
-  attachments?:
-    | {
-        /**
-         * Say what the file is, for example "Fee schedule 2026 (PDF)".
-         */
-        label: string;
-        /**
-         * Where the file is, starting with https://
-         */
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  tags?: (number | ArticleTag)[] | null;
-  /**
-   * How this appears in search results and when shared. Leave blank to use the title and excerpt.
-   */
-  meta?: {
-    /**
-     * Up to 70 characters.
-     */
-    title?: string | null;
-    /**
-     * One or two sentences, up to 170 characters.
-     */
-    description?: string | null;
-    /**
-     * Shown when the page is shared. Needs alt text and recorded rights, like any image.
-     */
-    image?: (number | null) | Media;
-  };
-  /**
-   * Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.
-   */
-  department?: (number | null) | Department;
-  /**
-   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
-   */
-  programme?: (number | null) | Programme;
-  /**
-   * Holds this notice at the top of the Notices list and the home page notices box, marked Pinned. Up to three are shown (the newest). This is not the same as "Keep in current lists".
-   */
-  pinToTop?: boolean | null;
-  /**
-   * Optional (Pakistan time). After this time the notice goes back to its normal place by itself. Leave empty to keep it at the top until you untick the box.
-   */
-  pinUntil?: string | null;
-  governance?: {
-    /**
-     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
-     */
-    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
-    /**
-     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
-     */
-    reviewNote?: string | null;
-    /**
-     * The office accountable for this record (for example "Registrar"). Required to publish.
-     */
-    ownerOffice?: string | null;
-    /**
-     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
-     */
-    source?: string | null;
-    /**
-     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
-     */
-    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
-    verifiedAt?: string | null;
-    verifiedBy?: (number | null) | User;
-    /**
-     * The date someone should re-check this. Needed to publish a high-impact record.
-     */
-    reviewDueAt?: string | null;
-    /**
-     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
-     */
-    riskClass?: ('low' | 'standard' | 'high_impact') | null;
-    /**
-     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
-     */
-    publishAt?: string | null;
-    /**
-     * Optional. After this time the item is archived and no longer shown.
-     */
-    expireAt?: string | null;
-    origin?: ('editor' | 'importer' | 'watcher') | null;
-    contentHash?: string | null;
-    sourceContentHash?: string | null;
-    collectedAt?: string | null;
-    /**
-     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
-     */
-    pinned?: boolean | null;
-    createdBy?: (number | null) | User;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
  * Greetings for national and religious days, and calm notes for solemn ones. They show on the site only between their dates and then go away by themselves.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2601,427 +3065,6 @@ export interface SpecialDay {
    * One short line at the bottom of every page during the day.
    */
   footerLine?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "events".
- */
-export interface Event {
-  id: number;
-  /**
-   * The headline readers see.
-   */
-  title: string;
-  /**
-   * Leave ticked and the address follows the title. Untick it to type your own.
-   */
-  generateSlug?: boolean | null;
-  /**
-   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
-   */
-  slug: string;
-  /**
-   * The address of the page on the old site. Used to match records on re-import and to redirect.
-   */
-  legacyUrl?: string | null;
-  /**
-   * The date printed on the item. It does not publish it; use "Go live on" under Ownership and approval for that.
-   */
-  publishedAt?: string | null;
-  bodyStatus?: ('full' | 'stub') | null;
-  /**
-   * One or two sentences shown in lists.
-   */
-  excerpt?: string | null;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * The large picture at the top. It needs alt text in the media library.
-   */
-  heroImage?: (number | null) | Media;
-  /**
-   * PDFs and other files, added as links.
-   */
-  attachments?:
-    | {
-        /**
-         * Say what the file is, for example "Fee schedule 2026 (PDF)".
-         */
-        label: string;
-        /**
-         * Where the file is, starting with https://
-         */
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  tags?: (number | ArticleTag)[] | null;
-  /**
-   * How this appears in search results and when shared. Leave blank to use the title and excerpt.
-   */
-  meta?: {
-    /**
-     * Up to 70 characters.
-     */
-    title?: string | null;
-    /**
-     * One or two sentences, up to 170 characters.
-     */
-    description?: string | null;
-    /**
-     * Shown when the page is shared. Needs alt text and recorded rights, like any image.
-     */
-    image?: (number | null) | Media;
-  };
-  /**
-   * Set this when the item belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide items.
-   */
-  department?: (number | null) | Department;
-  /**
-   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
-   */
-  programme?: (number | null) | Programme;
-  startsAt: string;
-  venue?: string | null;
-  governance?: {
-    /**
-     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
-     */
-    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
-    /**
-     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
-     */
-    reviewNote?: string | null;
-    /**
-     * The office accountable for this record (for example "Registrar"). Required to publish.
-     */
-    ownerOffice?: string | null;
-    /**
-     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
-     */
-    source?: string | null;
-    /**
-     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
-     */
-    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
-    verifiedAt?: string | null;
-    verifiedBy?: (number | null) | User;
-    /**
-     * The date someone should re-check this. Needed to publish a high-impact record.
-     */
-    reviewDueAt?: string | null;
-    /**
-     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
-     */
-    riskClass?: ('low' | 'standard' | 'high_impact') | null;
-    /**
-     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
-     */
-    publishAt?: string | null;
-    /**
-     * Optional. After this time the item is archived and no longer shown.
-     */
-    expireAt?: string | null;
-    origin?: ('editor' | 'importer' | 'watcher') | null;
-    contentHash?: string | null;
-    sourceContentHash?: string | null;
-    collectedAt?: string | null;
-    /**
-     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
-     */
-    pinned?: boolean | null;
-    createdBy?: (number | null) | User;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "jobs".
- */
-export interface Job {
-  id: number;
-  /**
-   * The headline readers see.
-   */
-  title: string;
-  /**
-   * Leave ticked and the address follows the title. Untick it to type your own.
-   */
-  generateSlug?: boolean | null;
-  /**
-   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
-   */
-  slug: string;
-  /**
-   * The address of the page on the old site. Used to match records on re-import and to redirect.
-   */
-  legacyUrl?: string | null;
-  /**
-   * The date printed on the item. It does not publish it; use "Go live on" under Ownership and approval for that.
-   */
-  publishedAt?: string | null;
-  bodyStatus?: ('full' | 'stub') | null;
-  /**
-   * One or two sentences shown in lists.
-   */
-  excerpt?: string | null;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * The large picture at the top. It needs alt text in the media library.
-   */
-  heroImage?: (number | null) | Media;
-  /**
-   * PDFs and other files, added as links.
-   */
-  attachments?:
-    | {
-        /**
-         * Say what the file is, for example "Fee schedule 2026 (PDF)".
-         */
-        label: string;
-        /**
-         * Where the file is, starting with https://
-         */
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  tags?: (number | ArticleTag)[] | null;
-  /**
-   * How this appears in search results and when shared. Leave blank to use the title and excerpt.
-   */
-  meta?: {
-    /**
-     * Up to 70 characters.
-     */
-    title?: string | null;
-    /**
-     * One or two sentences, up to 170 characters.
-     */
-    description?: string | null;
-    /**
-     * Shown when the page is shared. Needs alt text and recorded rights, like any image.
-     */
-    image?: (number | null) | Media;
-  };
-  governance?: {
-    /**
-     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
-     */
-    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
-    /**
-     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
-     */
-    reviewNote?: string | null;
-    /**
-     * The office accountable for this record (for example "Registrar"). Required to publish.
-     */
-    ownerOffice?: string | null;
-    /**
-     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
-     */
-    source?: string | null;
-    /**
-     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
-     */
-    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
-    verifiedAt?: string | null;
-    verifiedBy?: (number | null) | User;
-    /**
-     * The date someone should re-check this. Needed to publish a high-impact record.
-     */
-    reviewDueAt?: string | null;
-    /**
-     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
-     */
-    riskClass?: ('low' | 'standard' | 'high_impact') | null;
-    /**
-     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
-     */
-    publishAt?: string | null;
-    /**
-     * Optional. After this time the item is archived and no longer shown.
-     */
-    expireAt?: string | null;
-    origin?: ('editor' | 'importer' | 'watcher') | null;
-    contentHash?: string | null;
-    sourceContentHash?: string | null;
-    collectedAt?: string | null;
-    /**
-     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
-     */
-    pinned?: boolean | null;
-    createdBy?: (number | null) | User;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "tenders".
- */
-export interface Tender {
-  id: number;
-  /**
-   * The headline readers see.
-   */
-  title: string;
-  /**
-   * Leave ticked and the address follows the title. Untick it to type your own.
-   */
-  generateSlug?: boolean | null;
-  /**
-   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
-   */
-  slug: string;
-  /**
-   * The address of the page on the old site. Used to match records on re-import and to redirect.
-   */
-  legacyUrl?: string | null;
-  /**
-   * The date printed on the item. It does not publish it; use "Go live on" under Ownership and approval for that.
-   */
-  publishedAt?: string | null;
-  bodyStatus?: ('full' | 'stub') | null;
-  /**
-   * One or two sentences shown in lists.
-   */
-  excerpt?: string | null;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * The large picture at the top. It needs alt text in the media library.
-   */
-  heroImage?: (number | null) | Media;
-  /**
-   * PDFs and other files, added as links.
-   */
-  attachments?:
-    | {
-        /**
-         * Say what the file is, for example "Fee schedule 2026 (PDF)".
-         */
-        label: string;
-        /**
-         * Where the file is, starting with https://
-         */
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  tags?: (number | ArticleTag)[] | null;
-  /**
-   * How this appears in search results and when shared. Leave blank to use the title and excerpt.
-   */
-  meta?: {
-    /**
-     * Up to 70 characters.
-     */
-    title?: string | null;
-    /**
-     * One or two sentences, up to 170 characters.
-     */
-    description?: string | null;
-    /**
-     * Shown when the page is shared. Needs alt text and recorded rights, like any image.
-     */
-    image?: (number | null) | Media;
-  };
-  governance?: {
-    /**
-     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
-     */
-    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
-    /**
-     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
-     */
-    reviewNote?: string | null;
-    /**
-     * The office accountable for this record (for example "Registrar"). Required to publish.
-     */
-    ownerOffice?: string | null;
-    /**
-     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
-     */
-    source?: string | null;
-    /**
-     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
-     */
-    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
-    verifiedAt?: string | null;
-    verifiedBy?: (number | null) | User;
-    /**
-     * The date someone should re-check this. Needed to publish a high-impact record.
-     */
-    reviewDueAt?: string | null;
-    /**
-     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
-     */
-    riskClass?: ('low' | 'standard' | 'high_impact') | null;
-    /**
-     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
-     */
-    publishAt?: string | null;
-    /**
-     * Optional. After this time the item is archived and no longer shown.
-     */
-    expireAt?: string | null;
-    origin?: ('editor' | 'importer' | 'watcher') | null;
-    contentHash?: string | null;
-    sourceContentHash?: string | null;
-    collectedAt?: string | null;
-    /**
-     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
-     */
-    pinned?: boolean | null;
-    createdBy?: (number | null) | User;
-  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -3785,6 +3828,7 @@ export interface CategoriesSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
+  pages?: T;
   offices?: T;
   programmes?: T;
   updatedAt?: T;

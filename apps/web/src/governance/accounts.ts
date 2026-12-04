@@ -157,16 +157,105 @@ export function describeAccount(
   }
 }
 
-/** `?for=head:12` / `?for=coordinator:34` on the new-account screen. */
-export type ForParam = { kind: 'head' | 'coordinator'; id: string }
+/**
+ * `?for=head:12` / `?for=coordinator:34` on the new-account screen open the form already set for that page.
+ * Without an id (`?for=head`, `?for=coordinator`, `?for=contributor`, slice 3bd) the form sets only the role and
+ * shows a dropdown of every page to choose from; those are the three links of the Accounts menu section.
+ */
+export type ForParam =
+  | { kind: 'head' | 'coordinator'; id: string | null }
+  | { kind: 'contributor'; id: null }
 
 export function parseFor(value: unknown): ForParam | null {
   if (typeof value !== 'string') return null
-  const m = /^(head|coordinator):([A-Za-z0-9_-]{1,40})$/.exec(value.trim())
-  return m ? { kind: m[1] as ForParam['kind'], id: m[2] } : null
+  const v = value.trim()
+  if (v === 'contributor') return { kind: 'contributor', id: null }
+  const m = /^(head|coordinator)(?::([A-Za-z0-9_-]{1,40}))?$/.exec(v)
+  return m ? { kind: m[1] as 'head' | 'coordinator', id: m[2] ?? null } : null
 }
 
 /** The address of the new-account form, prefilled for a head of a department or a coordinator of a programme. */
-export function createAccountHref(adminRoute: string, kind: ForParam['kind'], id: Id): string {
+export function createAccountHref(adminRoute: string, kind: 'head' | 'coordinator', id: Id): string {
   return `${adminRoute}/collections/users/create?for=${kind}:${encodeURIComponent(String(id))}`
+}
+
+/** The address of the blank new-account form for one kind, as the Accounts menu links to it. */
+export function newAccountHref(adminRoute: string, kind: 'head' | 'coordinator' | 'contributor'): string {
+  return `${adminRoute}/collections/users/create?for=${kind}`
+}
+
+export interface OfficeRef {
+  id: Id
+  name: string
+  /** The office word this page owns (what a head's account must hold to open it). */
+  office: string
+}
+
+export interface Choice {
+  /** What the dropdown stores: the page's id, as text. */
+  value: string
+  label: string
+  /** The group heading, so a long list stays readable. */
+  group: string
+}
+
+const named = (n: string) => n.trim() !== '' && !/^#\d+$/.test(n.trim())
+
+/**
+ * Every page a head of department or office can be made head of: each named department, then each named
+ * central office. A draft is listed and says so (its head can open it only after it is published); a page with
+ * no name yet is left out, because nobody could tell it from another. Alphabetical inside each group.
+ */
+export function headChoices(departments: DepartmentRef[], offices: OfficeRef[]): Choice[] {
+  const byName = (a: Choice, b: Choice) => a.label.localeCompare(b.label)
+  const d = departments
+    .filter((x) => named(x.name))
+    .map((x) => ({
+      value: `departments:${x.id}`,
+      label: x.published ? x.name : `${x.name} (draft)`,
+      group: 'Departments',
+    }))
+    .sort(byName)
+  const o = offices
+    .filter((x) => named(x.name))
+    .map((x) => ({ value: `offices:${x.id}`, label: x.name, group: 'Offices' }))
+    .sort(byName)
+  return [...d, ...o]
+}
+
+/** Every named programme, grouped by its department (a programme with no department goes last). */
+export function coordinatorChoices(programmes: ProgrammeRef[], departments: DepartmentRef[]): Choice[] {
+  const deptName = (id: Id | null) => {
+    const d = id === null ? undefined : departments.find((x) => String(x.id) === String(id))
+    return d && named(d.name) ? d.name : 'Other programmes'
+  }
+  const rows = programmes
+    .filter((p) => named(p.name))
+    .map((p) => ({ value: String(p.id), label: p.name, group: deptName(p.departmentId) }))
+  const last = 'Other programmes'
+  return rows.sort((a, b) =>
+    a.group === b.group
+      ? a.label.localeCompare(b.label)
+      : a.group === last
+        ? 1
+        : b.group === last
+          ? -1
+          : a.group.localeCompare(b.group),
+  )
+}
+
+/** The head account for a page chosen from `headChoices`: its role and the office word it holds. */
+export function headFromChoice(
+  value: string,
+  departments: DepartmentRef[],
+  offices: OfficeRef[],
+): ReturnType<typeof headAccount> | null {
+  const [kind, id] = value.split(':')
+  const found =
+    kind === 'departments'
+      ? departments.find((d) => String(d.id) === id)
+      : kind === 'offices'
+        ? offices.find((o) => String(o.id) === id)
+        : undefined
+  return found && normalizeOffice(found.office) !== '' ? headAccount(found) : null
 }

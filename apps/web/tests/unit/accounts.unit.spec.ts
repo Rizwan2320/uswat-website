@@ -2,12 +2,17 @@ import { describe, expect, it } from 'vitest'
 
 import {
   coordinatorAccount,
+  coordinatorChoices,
   createAccountHref,
   describeAccount,
   headAccount,
+  headChoices,
+  headFromChoice,
+  newAccountHref,
   officesForProgrammes,
   parseFor,
   type DepartmentRef,
+  type OfficeRef,
   type ProgrammeRef,
 } from '../../src/governance/accounts'
 
@@ -112,5 +117,63 @@ describe('the prefilled account form address (slice 3av)', () => {
   it('refuses anything else, so the address can never carry a role', () => {
     for (const bad of [undefined, '', 'admin:1', 'head:', 'head:1;drop', 'role=platformAdmin', 'head:../1', ['head:1'], 5])
       expect(parseFor(bad), String(bad)).toBeNull()
+  })
+})
+
+describe('the Accounts menu links and their dropdowns (slice 3bd)', () => {
+  it('links to a blank form for each of the three kinds, and reads them back', () => {
+    expect(newAccountHref('/admin', 'head')).toBe('/admin/collections/users/create?for=head')
+    expect(newAccountHref('/admin', 'coordinator')).toBe('/admin/collections/users/create?for=coordinator')
+    expect(newAccountHref('/admin', 'contributor')).toBe('/admin/collections/users/create?for=contributor')
+    expect(parseFor('head')).toEqual({ kind: 'head', id: null })
+    expect(parseFor('coordinator')).toEqual({ kind: 'coordinator', id: null })
+    expect(parseFor('contributor')).toEqual({ kind: 'contributor', id: null })
+    // a contributor never takes an id, and nothing else gets through
+    for (const bad of ['contributor:1', 'platformAdmin', 'approver', 'head;x', 'Head'])
+      expect(parseFor(bad), bad).toBeNull()
+  })
+
+  const registrar: OfficeRef = { id: 5, name: 'Registrar', office: 'registrar' }
+  const finance: OfficeRef = { id: 6, name: 'Finance Office', office: ' Finance  Office ' }
+  const untitled: DepartmentRef = { id: 9, name: '#9', office: 'it directorate', published: false }
+
+  it('lists every named department, then every named office, and marks a draft', () => {
+    const out = headChoices([maths, draftDept, physics, untitled], [registrar, finance])
+    expect(out.map((c) => `${c.group}|${c.label}`)).toEqual([
+      'Departments|Department of Botany (draft)',
+      'Departments|Department of Mathematics and Statistics',
+      'Departments|Department of Physics',
+      'Offices|Finance Office',
+      'Offices|Registrar',
+    ])
+    expect(out[0].value).toBe('departments:3')
+    expect(out[3].value).toBe('offices:6')
+  })
+
+  it('turns a chosen page into a head account holding that page’s office', () => {
+    expect(headFromChoice('departments:1', depts, [registrar])).toEqual({
+      role: 'approver',
+      offices: ['department of physics'],
+      programmes: [],
+    })
+    expect(headFromChoice('offices:6', depts, [registrar, finance])).toMatchObject({
+      role: 'approver',
+      offices: ['finance office'],
+    })
+    // nothing found, a type that is not a page, or a page whose office is empty gives no account
+    expect(headFromChoice('departments:404', depts, [])).toBeNull()
+    expect(headFromChoice('users:1', depts, [])).toBeNull()
+    expect(headFromChoice('offices:7', depts, [{ id: 7, name: 'Blank', office: '  ' }])).toBeNull()
+  })
+
+  it('lists every named programme under its department, those with no department last', () => {
+    const orphan: ProgrammeRef = { id: 12, name: 'Diploma in Surveying', departmentId: null, office: '' }
+    const blank: ProgrammeRef = { id: 13, name: '#13', departmentId: 1, office: '' }
+    const out = coordinatorChoices([bsMaths, orphan, bsPhysics, blank], depts)
+    expect(out.map((c) => `${c.group}|${c.label}|${c.value}`)).toEqual([
+      'Department of Mathematics and Statistics|BS Mathematics|11',
+      'Department of Physics|BS Physics|10',
+      'Other programmes|Diploma in Surveying|12',
+    ])
   })
 })

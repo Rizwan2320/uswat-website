@@ -6,8 +6,8 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import {
   governedCreate,
   governedDelete,
-  governedRead,
-  governedReadVersions,
+  governedReadFor,
+  governedReadVersionsFor,
   governedUpdate,
 } from '../governance/access'
 import { safeHrefValidate, withGovernance } from '../governance/fields'
@@ -62,8 +62,8 @@ export function postType(opts: PostTypeOptions): CollectionConfig {
       access: {
         create: governedCreate,
         delete: governedDelete,
-        read: governedRead,
-        readVersions: governedReadVersions,
+        read: governedReadFor(opts.slug),
+        readVersions: governedReadVersionsFor(opts.slug),
         update: governedUpdate,
       },
       ...(opts.academicLinks ? { hooks: { beforeValidate: [fillAcademicLinks] } } : {}),

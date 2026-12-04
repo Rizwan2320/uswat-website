@@ -1,0 +1,51 @@
+/* The Accounts section of the left menu (slice 3bd): three links that open the new-account form. */
+.nav .accounts-nav {
+  margin: 0 0 calc(var(--base) * 0.75);
+  padding: 0 0 calc(var(--base) * 0.75);
+  border-bottom: 1px solid color-mix(in srgb, var(--adm-ivory) 16%, transparent);
+
+  .accounts-nav__label {
+    margin: 0 0 0.15rem;
+    padding-inline: 0.85rem;
+    color: var(--adm-on-navy);
+    font-family: var(--admin-nav);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .accounts-nav__lead {
+    margin: 0 0 0.35rem;
+    padding-inline: 0.85rem;
+    color: var(--adm-on-navy-quiet);
+    font-size: 0.8rem;
+  }
+
+  .accounts-nav__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A link with its hint under it; wins over the indented single-line .nav__link. */
+  .accounts-nav__link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    padding-inline-start: 0.85rem;
+    font-weight: 600;
+  }
+
+  .accounts-nav__hint {
+    color: var(--adm-on-navy-quiet);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+
+  /* The list links come after the three ways to create, set apart by a rule. */
+  .accounts-nav__existing-lead {
+    margin-block-start: 0.6rem;
+    padding-block-start: 0.6rem;
+    border-block-start: 1px solid var(--adm-on-navy-quiet);
+  }
+}

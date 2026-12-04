@@ -15,6 +15,7 @@
  *   verified record back to unverified, so approval always refers to the content that was seen.
  */
 
+import { isAssigned } from './assignedPages'
 import { defaultReviewDueAt } from './lifecycle'
 import {
   RISK_RANK,
@@ -412,13 +413,14 @@ function evaluateUpdate(input: SaveInput & { prev: RecordState }): SaveOutcome {
     }
     if (
       actor.role === 'contributor' &&
+      !isAssigned(actor.pages, prev.target ?? next.target) &&
       (prev.createdBy == null ||
         String(prev.createdBy) !== String(actor.id) ||
         prev.status !== 'draft')
     ) {
       return deny(
         'NOT_YOUR_DRAFT',
-        'Contributors can only edit drafts they created, until a reviewer takes over.',
+        'Contributors can only edit drafts they created, or the pages a platform admin gave them, until a reviewer takes over.',
       )
     }
   }

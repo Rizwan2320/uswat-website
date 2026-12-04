@@ -7,10 +7,15 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   coordinatorAccount,
+  coordinatorChoices,
   describeAccount,
   headAccount,
+  headChoices,
+  headFromChoice,
   parseFor,
+  type Choice,
   type DepartmentRef,
+  type OfficeRef,
   type ProgrammeRef,
 } from '../../governance/accounts'
 
@@ -36,6 +41,10 @@ const COPY = {
     en: 'This account opens no department or programme page.',
     ur: 'یہ اکاؤنٹ کوئی شعبہ یا پروگرام کا صفحہ نہیں کھولتا۔',
   },
+  opensChosen: {
+    en: 'A contributor opens only the pages chosen below.',
+    ur: 'معاون صرف نیچے چنے گئے صفحات کھولتا ہے۔',
+  },
   loading: { en: 'Reading departments and programmes…', ur: 'شعبے اور پروگرام پڑھے جا رہے ہیں…' },
   failed: {
     en: 'The list of departments could not be read. You can still save the account.',
@@ -46,6 +55,25 @@ const COPY = {
     ur: 'وہ شعبہ یا پروگرام نہیں ملا۔ نیچے کردار اور دفتر چنیں۔',
   },
   creatingHead: { en: 'Creating the head account for', ur: 'سربراہ کا اکاؤنٹ بن رہا ہے برائے' },
+  chooseHead: {
+    en: 'Which department or office does this person lead?',
+    ur: 'یہ شخص کس شعبے یا دفتر کا سربراہ ہے؟',
+  },
+  chooseHeadNone: { en: 'Choose a department or office…', ur: 'شعبہ یا دفتر چنیں…' },
+  chooseCoordinator: {
+    en: 'Which programme does this person coordinate?',
+    ur: 'یہ شخص کس پروگرام کا کوآرڈینیٹر ہے؟',
+  },
+  chooseCoordinatorNone: { en: 'Choose a programme…', ur: 'پروگرام چنیں…' },
+  contributorNote: {
+    en: 'A contributor edits drafts only. Choose the pages they work on under "Pages they work on" below.',
+    ur: 'معاون صرف مسودے بدلتا ہے۔ نیچے "جن صفحات پر وہ کام کرتے ہیں" میں اس کے صفحات چنیں۔',
+  },
+  creatingContributor: { en: 'Creating a contributor account', ur: 'معاون کا اکاؤنٹ بن رہا ہے' },
+  sharedOffice: {
+    en: 'Other pages share this office, so this account will open all of them:',
+    ur: 'کچھ اور صفحات بھی یہی دفتر رکھتے ہیں، اس لیے یہ اکاؤنٹ ان سب کو کھولے گا:',
+  },
   creatingCoordinator: { en: 'Creating the coordinator account for', ur: 'کوآرڈینیٹر کا اکاؤنٹ بن رہا ہے برائے' },
   fromDashboard: {
     en: 'Easier: start from the list on your dashboard. Its buttons open this form already set for the right department or programme.',
@@ -75,6 +103,8 @@ export default function AccountFor() {
 
   const [departments, setDepartments] = useState<DepartmentRef[]>([])
   const [programmes, setProgrammes] = useState<ProgrammeRef[]>([])
+  const [offices, setOffices] = useState<OfficeRef[]>([])
+  const [picked, setPicked] = useState('')
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
   const applied = useRef(false)
   const adminRoute = config.routes.admin
@@ -91,8 +121,10 @@ export default function AccountFor() {
       get(`/departments?limit=500&depth=0&draft=true&${SELECT}`),
       get(`/departments?limit=500&depth=0&where[_status][equals]=published&select[name]=true&locale=en&fallback-locale=none`),
       get(`/programmes?limit=2000&depth=0&draft=true&select[department]=true&${SELECT}`),
+      // Central offices (Registrar, Finance ...). A person who cannot read them just gets no such group.
+      get(`/offices?limit=500&depth=0&draft=true&${SELECT}`).catch(() => [] as Loaded[]),
     ])
-      .then(([d, live2, p]) => {
+      .then(([d, live2, p, o]) => {
         if (!live) return
         const published = new Set(live2.map((x) => String(x.id)))
         setDepartments(
@@ -114,6 +146,13 @@ export default function AccountFor() {
             office: typeof x.governance?.ownerOffice === 'string' ? x.governance.ownerOffice : '',
           })),
         )
+        setOffices(
+          o.map((x) => ({
+            id: x.id,
+            name: typeof x.name === 'string' ? x.name : `#${x.id}`,
+            office: typeof x.governance?.ownerOffice === 'string' ? x.governance.ownerOffice : '',
+          })),
+        )
         setState('ready')
       })
       .catch(() => live && setState('failed'))
@@ -122,13 +161,20 @@ export default function AccountFor() {
     }
   }, [config.routes.api])
 
-  // Fill in the form once, on a new account opened from a "Create ..." button.
+  // Fill in the form once, on a new account opened from a "Create ..." button or an Accounts menu link.
   useEffect(() => {
     if (applied.current || id || !wanted || state !== 'ready') return
     applied.current = true
     const set = (path: string, value: unknown) =>
       dispatchFields({ type: 'UPDATE', path, value, valid: true, errorMessage: undefined })
-    if (wanted.kind === 'head') {
+    if (wanted.kind === 'contributor') {
+      set('role', 'contributor')
+      set('offices', [])
+      set('programmes', [])
+    } else if (wanted.id === null) {
+      // From the menu: only the role is known; the dropdown below chooses the page.
+      set('role', wanted.kind === 'head' ? 'approver' : 'editor')
+    } else if (wanted.kind === 'head') {
       const dept = departments.find((d) => String(d.id) === wanted.id)
       if (!dept) return
       const a = headAccount(dept)
@@ -145,6 +191,45 @@ export default function AccountFor() {
     }
     setModified(true)
   }, [id, wanted, state, departments, programmes, dispatchFields, setModified])
+
+  const headOptions = useMemo(() => headChoices(departments, offices), [departments, offices])
+  const coordinatorOptions = useMemo(
+    () => coordinatorChoices(programmes, departments),
+    [programmes, departments],
+  )
+
+  const choose = (value: string) => {
+    setPicked(value)
+    if (!value) return
+    const set = (path: string, v: unknown) =>
+      dispatchFields({ type: 'UPDATE', path, value: v, valid: true, errorMessage: undefined })
+    if (wanted?.kind === 'head') {
+      const a = headFromChoice(value, departments, offices)
+      if (!a) return
+      set('role', a.role)
+      set('offices', a.offices)
+      set('programmes', [])
+    } else if (wanted?.kind === 'coordinator') {
+      const prog = programmes.find((p) => String(p.id) === value)
+      if (!prog) return
+      const a = coordinatorAccount(prog)
+      set('role', a.role)
+      set('offices', a.offices)
+      set('programmes', a.programmes)
+    }
+    setModified(true)
+  }
+
+  // Pages other than the chosen one that hold the same office word: a head account opens all of them.
+  const wantedKind = wanted?.kind
+  const officesValue = fields?.offices?.value
+  const sharing = useMemo(() => {
+    if (wantedKind !== 'head') return [] as string[]
+    const offs = Array.isArray(officesValue) ? (officesValue as string[]) : []
+    return [...departments, ...offices]
+      .filter((x) => offs.includes(x.office.trim().replace(/\s+/g, ' ').toLowerCase()))
+      .map((x) => x.name)
+  }, [wantedKind, officesValue, departments, offices])
 
   const target = useMemo(
     () =>
@@ -163,8 +248,9 @@ export default function AccountFor() {
   const creating = !id
   // A `for` address pointing at nothing (deleted, or not readable by this person): say so, do not guess.
   const missing =
-    creating && state === 'ready' && wanted !== null && forNameOf(wanted) === undefined
+    creating && state === 'ready' && wanted !== null && wanted.id !== null && forNameOf(wanted) === undefined
   function forNameOf(w: NonNullable<typeof wanted>): string | undefined {
+    if (w.id === null) return undefined
     return w.kind === 'head'
       ? departments.find((d) => String(d.id) === w.id)?.name
       : programmes.find((p) => String(p.id) === w.id)?.name
@@ -176,6 +262,25 @@ export default function AccountFor() {
       {creating && wanted && forName ? (
         <p className="account-for__creating">
           {t(wanted.kind === 'head' ? 'creatingHead' : 'creatingCoordinator')} <strong>{forName}</strong>
+        </p>
+      ) : null}
+      {creating && wanted?.kind === 'contributor' ? (
+        <p className="account-for__creating">
+          {t('creatingContributor')}. {t('contributorNote')}
+        </p>
+      ) : null}
+      {creating && state === 'ready' && wanted && wanted.kind !== 'contributor' && wanted.id === null ? (
+        <PageChooser
+          label={t(wanted.kind === 'head' ? 'chooseHead' : 'chooseCoordinator')}
+          placeholder={t(wanted.kind === 'head' ? 'chooseHeadNone' : 'chooseCoordinatorNone')}
+          choices={wanted.kind === 'head' ? headOptions : coordinatorOptions}
+          value={picked}
+          onChange={choose}
+        />
+      ) : null}
+      {wantedKind === 'head' && sharing.length > 1 ? (
+        <p className="account-for__problem" role="status">
+          {t('sharedOffice')} {sharing.join(', ')}.
         </p>
       ) : null}
       {missing ? <p className="account-for__problem">{t('notFound')}</p> : null}
@@ -197,6 +302,8 @@ export default function AccountFor() {
                   </React.Fragment>
                 ))}
               </>
+            ) : fields?.role?.value === 'contributor' ? (
+              t('opensChosen')
             ) : (
               t('opensNothing')
             )}
@@ -222,5 +329,44 @@ export default function AccountFor() {
         </>
       ) : null}
     </section>
+  )
+}
+
+/** One dropdown with group headings (department names, "Offices" ...). */
+function PageChooser({
+  label,
+  placeholder,
+  choices,
+  value,
+  onChange,
+}: {
+  label: string
+  placeholder: string
+  choices: Choice[]
+  value: string
+  onChange: (v: string) => void
+}) {
+  const groups = [...new Set(choices.map((c) => c.group))]
+  const sid = React.useId()
+  return (
+    <div className="account-for__chooser">
+      <label htmlFor={sid} className="account-for__chooser-label">
+        {label}
+      </label>
+      <select id={sid} value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">{placeholder}</option>
+        {groups.map((g) => (
+          <optgroup key={g} label={g}>
+            {choices
+              .filter((c) => c.group === g)
+              .map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+          </optgroup>
+        ))}
+      </select>
+    </div>
   )
 }

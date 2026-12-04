@@ -51,3 +51,26 @@
     padding-inline-start: 1.4rem;
   }
 }
+
+/* The dropdown of pages at the top of a new account opened from the Accounts menu (slice 3bd). */
+.account-for__chooser {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.5rem 0 0.75rem;
+
+  &-label {
+    font-weight: 600;
+  }
+
+  select {
+    min-height: 2.5rem;
+    padding: 0 0.5rem;
+    font: inherit;
+    border: 1px solid var(--theme-elevation-300, #bbb);
+    border-radius: 4px;
+    background: #ffffff;
+    max-width: 32rem;
+    width: 100%;
+  }
+}
