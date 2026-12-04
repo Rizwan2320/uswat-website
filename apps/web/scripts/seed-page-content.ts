@@ -46,16 +46,22 @@ export async function applyPageContent(
   const report: Record<string, string> = {}
 
   const apply = async (collection: 'departments' | 'programmes', slug: string, wanted: Row) => {
-    const found = await payload.find({
-      collection,
-      where: { slug: { equals: slug } },
-      limit: 1,
-      depth: 0,
-      draft: false,
-      locale: 'en',
-      overrideAccess: true,
-    })
-    const doc = found.docs[0] as unknown as (Row & { id: number | string }) | undefined
+    // Read the latest draft, because that is where this script (and an editor) saves: reading the saved record
+    // instead would not see a previous run's sections and would fill them again over an editor's changes.
+    const look = (draft: boolean) =>
+      payload.find({
+        collection,
+        where: { slug: { equals: slug } },
+        limit: 1,
+        depth: 0,
+        draft,
+        locale: 'en',
+        overrideAccess: true,
+      })
+    const found = await look(true)
+    const doc = (found.docs[0] ?? (await look(false)).docs[0]) as unknown as
+      | (Row & { id: number | string })
+      | undefined
     if (!doc) {
       report[`${collection}/${slug}`] = 'no record'
       return
