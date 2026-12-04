@@ -11,6 +11,7 @@ import {
   newAccountHref,
   officesForProgrammes,
   parseFor,
+  programmesOfOffices,
   type DepartmentRef,
   type OfficeRef,
   type ProgrammeRef,
@@ -175,5 +176,18 @@ describe('the Accounts menu links and their dropdowns (slice 3bd)', () => {
       'Department of Physics|BS Physics|10',
       'Other programmes|Diploma in Surveying|12',
     ])
+  })
+})
+
+describe('programmes a head of department may make a coordinator for (slice 3bf)', () => {
+  const mk = (id: number, name: string, office: string): ProgrammeRef => ({ id, name, departmentId: 1, office })
+  const list = [mk(1, 'BS Software Engineering', 'Computer and Software Technology (DCST)'), mk(2, 'BS Physics', 'physics'), mk(3, 'BS Data Science', ' computer and software technology (dcst) ')]
+
+  it('keeps only the programmes of the head’s own office', () => {
+    expect(programmesOfOffices(list, ['computer and software technology (dcst)']).map((p) => p.id)).toEqual([1, 3])
+  })
+  it('keeps every programme for no limit, and none for a head with no office', () => {
+    expect(programmesOfOffices(list, null)).toHaveLength(3)
+    expect(programmesOfOffices(list, [])).toEqual([])
   })
 })

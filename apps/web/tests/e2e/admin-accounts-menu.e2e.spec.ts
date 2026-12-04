@@ -83,7 +83,7 @@ test.beforeAll(async () => {
   progId = await createPublished('programmes', { name: PROG, department: deptId })
 })
 
-test('a platform admin sees the Accounts section with three links; a head does not', async ({ page }) => {
+test('a platform admin sees the Accounts section with three links; a head sees two (slice 3bf)', async ({ page }) => {
   await signIn(page, fx.admin, fx.password)
   const nav = page.locator('aside.nav .accounts-nav')
   await expect(nav).toContainText('Accounts')
@@ -93,7 +93,10 @@ test('a platform admin sees the Accounts section with three links; a head does n
   await page.screenshot({ path: '/tmp/uswat-e2e/shots/3bd-menu.png' })
   await page.context().clearCookies()
   await signIn(page, fx.approver, fx.password)
-  await expect(page.locator('aside.nav .accounts-nav')).toHaveCount(0)
+  const headNav = page.locator('aside.nav .accounts-nav')
+  await expect(headNav.locator('a[data-account=coordinator]')).toBeVisible()
+  await expect(headNav.locator('a[data-account=contributor]')).toBeVisible()
+  await expect(headNav.locator('a[data-account=head]')).toHaveCount(0)
 })
 
 test('Head of department or office: choose a department from the dropdown and save', async ({ page }) => {

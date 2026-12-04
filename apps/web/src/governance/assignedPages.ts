@@ -118,6 +118,8 @@ export interface PageRow {
   collection: PageCollection
   id: string | number
   title: string
+  /** The office word the page belongs to (its owner office), when it was read. */
+  office?: string
 }
 
 export interface PageOption {
@@ -145,3 +147,29 @@ export const withPage = (keys: readonly string[], add: string): string[] =>
   keys.includes(add) ? [...keys] : [...keys, add]
 
 export const withoutPage = (keys: readonly string[], drop: string): string[] => keys.filter((k) => k !== drop)
+
+const officeWord = (v: unknown): string => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').toLowerCase() : '')
+
+/**
+ * Slice 3bf: a head of department may give a contributor only pages of their own offices. Returns the pages in `after`
+ * that were not in `before` and whose office is not one of `scope`. Pages already given (by the IT Directorate, say) are
+ * kept without being checked again, so a head can save their contributor without losing or re-approving them.
+ * A page whose office is unknown counts as outside.
+ */
+export function addedPagesOutsideScope(
+  before: readonly string[],
+  after: readonly string[],
+  officeByKey: Readonly<Record<string, string | undefined>>,
+  scope: readonly string[],
+): string[] {
+  const had = new Set(before)
+  const mine = new Set(scope.map(officeWord))
+  return after.filter((k) => !had.has(k) && !mine.has(officeWord(officeByKey[k])))
+}
+
+/** The rows a head may choose from: those whose owner office is one of theirs. Without a scope, every row. */
+export function rowsOfOffices(rows: readonly PageRow[], scope: readonly string[] | null): PageRow[] {
+  if (scope === null) return [...rows]
+  const mine = new Set(scope.map(officeWord))
+  return rows.filter((r) => mine.has(officeWord(r.office)))
+}

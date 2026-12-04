@@ -84,7 +84,7 @@ describe('giving a contributor pages', () => {
     ])
   })
 
-  it('only a platform admin can set them: a head’s attempt is dropped', async () => {
+  it('a head may set them, for a page of their own office (slice 3bf; the checks are below)', async () => {
     const made = (await payload.create({
       collection: 'users',
       data: {
@@ -97,7 +97,7 @@ describe('giving a contributor pages', () => {
       ...as(head),
     })) as User
     const u = await payload.findByID({ collection: 'users', id: made.id, depth: 0, overrideAccess: true })
-    expect(u.pages ?? []).toEqual([])
+    expect((u.pages ?? []).map((p) => p.value)).toEqual([notGiven.id])
   })
 
   it('are kept for a Contributor only: moving the person to another role empties them', async () => {
@@ -204,5 +204,80 @@ describe('what the contributor can do with them', () => {
         } as never),
       ),
     ).not.toBeNull()
+  })
+})
+
+describe('slice 3bf: a head of department gives a contributor pages of their own offices only', () => {
+  const other = uniq('other office')
+  let mine: { id: number }, mineProg: { id: number }, theirs: { id: number }
+  let team: User
+
+  const pagesOf = (...rows: Array<[string, number]>) => rows.map(([relationTo, value]) => ({ relationTo, value }))
+  const setPages = (id: number, rows: Array<[string, number]>) => () =>
+    payload.update({ collection: 'users', id, data: { pages: pagesOf(...rows) } as never, ...as(head) })
+
+  beforeAll(async () => {
+    mine = await draft('departments', { name: uniq('Dept mine'), governance: { ownerOffice: office, ...gov } })
+    mineProg = (await payload.create({
+      collection: 'programmes',
+      draft: true,
+      data: { name: uniq('Prog mine'), governance: { ownerOffice: office, ...gov } } as never,
+      ...as(admin),
+    })) as unknown as { id: number }
+    theirs = await draft('departments', { name: uniq('Dept theirs'), governance: { ownerOffice: other, ...gov } })
+    team = await makeUser(payload, 'contributor', [office])
+  })
+
+  it('lets the head give pages of their own office', async () => {
+    expect(await refusal(setPages(team.id, [['departments', mine.id], ['programmes', mineProg.id]]))).toBeNull()
+    const saved = await payload.findByID({ collection: 'users', id: team.id, depth: 0, overrideAccess: true })
+    expect(saved.pages).toHaveLength(2)
+  })
+
+  it('refuses a page of another office, with its own code, and keeps what was stored', async () => {
+    expect(await refusal(setPages(team.id, [['departments', mine.id], ['departments', theirs.id]]))).toBe('TEAM_PAGE_FORBIDDEN')
+    const saved = await payload.findByID({ collection: 'users', id: team.id, depth: 0, overrideAccess: true })
+    expect(saved.pages).toHaveLength(2)
+  })
+
+  it('refuses a page that does not exist', async () => {
+    expect(await refusal(setPages(team.id, [['departments', mine.id], ['departments', 99999999]]))).toBe('TEAM_PAGE_FORBIDDEN')
+  })
+
+  it('keeps pages the admin gave that are not the head’s, and lets the head remove them', async () => {
+    await payload.update({
+      collection: 'users',
+      id: team.id,
+      data: { pages: pagesOf(['departments', mine.id], ['departments', theirs.id]) } as never,
+      ...as(admin),
+    })
+    // The head saves again, changing nothing about the page list: the admin's page stays and is not re-checked.
+    expect(await refusal(setPages(team.id, [['departments', mine.id], ['departments', theirs.id]]))).toBeNull()
+    // The head may take it off.
+    expect(await refusal(setPages(team.id, [['departments', mine.id]]))).toBeNull()
+    const saved = await payload.findByID({ collection: 'users', id: team.id, depth: 0, overrideAccess: true })
+    expect(saved.pages).toHaveLength(1)
+  })
+
+  it('lets the head create a contributor with pages of their own office, and refuses others', async () => {
+    const create = (rows: Array<[string, number]>) => () =>
+      payload.create({
+        collection: 'users',
+        data: {
+          email: `${uniq('c')}@example.test`,
+          password: 'a-long-enough-password',
+          role: 'contributor',
+          offices: [office],
+          pages: pagesOf(...rows),
+        } as never,
+        ...as(head),
+      })
+    expect(await refusal(create([['departments', mine.id]]))).toBeNull()
+    expect(await refusal(create([['departments', theirs.id]]))).toBe('TEAM_PAGE_FORBIDDEN')
+  })
+
+  it('does not let a person outside the head’s team be changed this way', async () => {
+    const stranger = await makeUser(payload, 'contributor', [other])
+    expect(await refusal(setPages(stranger.id, [['departments', mine.id]]))).not.toBeNull()
   })
 })

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { scopeFilter } from '@/governance/access'
 import {
+  addedPagesOutsideScope,
   assignedIds,
   isAssigned,
   PAGE_COLLECTIONS,
@@ -9,6 +10,7 @@ import {
   pageKeysOf,
   pageOptions,
   pagesValue,
+  rowsOfOffices,
   withoutPage,
   withPage,
   type PageRow,
@@ -218,5 +220,44 @@ describe('what an assigned contributor can save', () => {
     expect(
       checkDelete(contributor, { ...rec(), createdBy: 99 }, false),
     ).toMatchObject({ code: 'NOT_YOUR_DRAFT' })
+  })
+})
+
+describe('pages a head of department may give (slice 3bf)', () => {
+  const scope = ['Computer and Software Technology (DCST)']
+  const offices = {
+    'departments:1': 'computer and software technology (dcst)',
+    'programmes:2': 'computer and software technology (dcst)',
+    'programmes:3': 'physics',
+    'notices:4': undefined,
+  }
+
+  it('accepts newly added pages of the head’s own office, in any case or spacing', () => {
+    expect(addedPagesOutsideScope([], ['departments:1', 'programmes:2'], offices, scope)).toEqual([])
+    expect(addedPagesOutsideScope([], ['programmes:2'], { 'programmes:2': '  Computer  and Software Technology (DCST) ' }, scope)).toEqual([])
+  })
+
+  it('returns a newly added page of another office, and one whose office is unknown', () => {
+    expect(addedPagesOutsideScope([], ['programmes:2', 'programmes:3'], offices, scope)).toEqual(['programmes:3'])
+    expect(addedPagesOutsideScope([], ['notices:4', 'programmes:9'], offices, scope)).toEqual(['notices:4', 'programmes:9'])
+  })
+
+  it('does not check pages that were already given, so a head can save without losing them', () => {
+    expect(addedPagesOutsideScope(['programmes:3'], ['programmes:3', 'departments:1'], offices, scope)).toEqual([])
+  })
+
+  it('lets a head remove pages, including ones that are not theirs', () => {
+    expect(addedPagesOutsideScope(['programmes:3', 'departments:1'], ['departments:1'], offices, scope)).toEqual([])
+  })
+
+  it('cuts the picker rows to the head’s offices, and leaves them all for no limit', () => {
+    const rows = [
+      { collection: 'departments' as const, id: 1, title: 'DCST', office: 'computer and software technology (dcst)' },
+      { collection: 'programmes' as const, id: 3, title: 'BS Physics', office: 'physics' },
+      { collection: 'notices' as const, id: 4, title: 'Notice' },
+    ]
+    expect(rowsOfOffices(rows, scope).map((r) => r.id)).toEqual([1])
+    expect(rowsOfOffices(rows, null)).toHaveLength(3)
+    expect(rowsOfOffices(rows, [])).toEqual([])
   })
 })
