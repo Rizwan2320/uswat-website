@@ -1,7 +1,7 @@
 'use client'
 
 import { formatAdminURL } from 'payload/shared'
-import { useConfig, useField, useTranslation } from '@payloadcms/ui'
+import { useAuth, useConfig, useField, useTranslation } from '@payloadcms/ui'
 import React, { useEffect, useId, useMemo, useState } from 'react'
 
 import {
@@ -12,6 +12,7 @@ import {
   pageKeysOf,
   pageOptions,
   pagesValue,
+  rowsOfOffices,
   withoutPage,
   withPage,
   type PageRow,
@@ -40,7 +41,7 @@ const COPY = {
   gone: { en: 'This page no longer exists', ur: 'یہ صفحہ اب موجود نہیں' },
 } as const
 
-type Loaded = { id: number | string; name?: unknown; title?: unknown }
+type Loaded = { id: number | string; name?: unknown; title?: unknown; governance?: { ownerOffice?: unknown } }
 
 /**
  * "Pages they work on" on a Contributor's account (slice 3bd): a dropdown of every page of the nine page types,
@@ -49,6 +50,12 @@ type Loaded = { id: number | string; name?: unknown; title?: unknown }
 export default function PagePicker({ path }: { path: string }) {
   const { value, setValue } = useField<unknown>({ path })
   const { config } = useConfig()
+  const { user } = useAuth()
+  // A head of department chooses only among pages of their own offices (slice 3bf); the server refuses the rest.
+  const scope = useMemo(() => {
+    const u = user as { role?: string; offices?: unknown } | null
+    return u?.role === 'approver' && Array.isArray(u.offices) ? (u.offices as string[]) : null
+  }, [user])
   const { i18n } = useTranslation()
   const ur = i18n?.language === 'ur'
   const t = (k: keyof typeof COPY) => COPY[k][ur ? 'ur' : 'en']
@@ -64,15 +71,18 @@ export default function PagePicker({ path }: { path: string }) {
         const field = PAGE_TITLE_FIELD[collection]
         const url = formatAdminURL({
           apiRoute: config.routes.api,
-          path: `/${collection}?limit=500&depth=0&draft=true&select[${field}]=true&locale=en&fallback-locale=none`,
+          path: `/${collection}?limit=500&depth=0&draft=true&select[${field}]=true&select[governance]=true&locale=en&fallback-locale=none`,
         })
         const res = await fetch(url, { credentials: 'include' })
+        // A type this person may not read just has no pages to offer; any other failure is a failure.
+        if (res.status === 401 || res.status === 403) return []
         if (!res.ok) throw new Error(`${collection} ${res.status}`)
         const docs = ((await res.json()) as { docs?: Loaded[] }).docs ?? []
         return docs.map((d) => ({
           collection,
           id: d.id,
           title: typeof d[field] === 'string' ? (d[field] as string) : '',
+          office: typeof d.governance?.ownerOffice === 'string' ? d.governance.ownerOffice : '',
         }))
       }),
     )
@@ -88,7 +98,7 @@ export default function PagePicker({ path }: { path: string }) {
   }, [config.routes.api])
 
   const chosen = useMemo(() => pageKeysOf(value), [value])
-  const options = useMemo(() => pageOptions(rows, chosen), [rows, chosen])
+  const options = useMemo(() => pageOptions(rowsOfOffices(rows, scope), chosen), [rows, chosen, scope])
   const groups = [...new Set(options.map((o) => o.group))]
   const titleOf = (key: string) => rows.find((r) => pageKey(r.collection, r.id) === key)
 

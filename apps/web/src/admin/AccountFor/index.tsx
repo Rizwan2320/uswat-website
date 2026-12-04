@@ -1,6 +1,6 @@
 'use client'
 
-import { useAllFormFields, useConfig, useDocumentInfo, useForm, useTranslation } from '@payloadcms/ui'
+import { useAllFormFields, useAuth, useConfig, useDocumentInfo, useForm, useTranslation } from '@payloadcms/ui'
 import { formatAdminURL } from 'payload/shared'
 import { useSearchParams } from 'next/navigation'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
@@ -13,6 +13,7 @@ import {
   headChoices,
   headFromChoice,
   parseFor,
+  programmesOfOffices,
   type Choice,
   type DepartmentRef,
   type OfficeRef,
@@ -96,6 +97,12 @@ export default function AccountFor() {
   const ur = i18n?.language === 'ur'
   const t = (k: keyof typeof COPY) => COPY[k][ur ? 'ur' : 'en']
   const { id } = useDocumentInfo()
+  const { user } = useAuth()
+  // A head of department sees only their own department's programmes (slice 3bf); a platform admin sees all.
+  const headOffices = useMemo(() => {
+    const u = user as { role?: string; offices?: unknown } | null
+    return u?.role === 'approver' && Array.isArray(u.offices) ? (u.offices as string[]) : null
+  }, [user])
   const { dispatchFields, setModified } = useForm()
   const [fields] = useAllFormFields()
   const params = useSearchParams()
@@ -169,7 +176,8 @@ export default function AccountFor() {
       dispatchFields({ type: 'UPDATE', path, value, valid: true, errorMessage: undefined })
     if (wanted.kind === 'contributor') {
       set('role', 'contributor')
-      set('offices', [])
+      // A head with one office gives the contributor that office; with several, they choose below.
+      set('offices', headOffices !== null && headOffices.length === 1 ? headOffices : [])
       set('programmes', [])
     } else if (wanted.id === null) {
       // From the menu: only the role is known; the dropdown below chooses the page.
@@ -190,12 +198,12 @@ export default function AccountFor() {
       set('programmes', a.programmes)
     }
     setModified(true)
-  }, [id, wanted, state, departments, programmes, dispatchFields, setModified])
+  }, [id, wanted, state, departments, programmes, headOffices, dispatchFields, setModified])
 
   const headOptions = useMemo(() => headChoices(departments, offices), [departments, offices])
   const coordinatorOptions = useMemo(
-    () => coordinatorChoices(programmes, departments),
-    [programmes, departments],
+    () => coordinatorChoices(programmesOfOffices(programmes, headOffices), departments),
+    [programmes, departments, headOffices],
   )
 
   const choose = (value: string) => {

@@ -26,14 +26,25 @@ export const EXISTING_LINKS = [
 export const existingAccountsHref = (adminRoute: string, role: string): string =>
   `${adminRoute}/collections/users?where[or][0][and][0][role][equals]=${encodeURIComponent(role)}`
 
-/** Presentational and synchronous, so it can be rendered in a test. */
-export function AccountsNavView({ adminRoute }: { adminRoute: string }): React.ReactElement {
+/**
+ * Presentational and synchronous, so it can be rendered in a test. A head of department or office is offered only
+ * what they may give (coordinators and contributors of their own team); the platform admin is offered all three.
+ */
+export function AccountsNavView({
+  adminRoute,
+  forHead = false,
+}: {
+  adminRoute: string
+  forHead?: boolean
+}): React.ReactElement {
+  const createLinks = ACCOUNT_LINKS.filter((l) => !forHead || l.kind !== 'head')
+  const existingLinks = EXISTING_LINKS.filter((l) => !forHead || l.kind !== 'head')
   return (
     <nav className="accounts-nav" aria-label="Accounts">
       <p className="accounts-nav__label">Accounts</p>
       <p className="accounts-nav__lead">Create an account for:</p>
       <ul className="accounts-nav__list">
-        {ACCOUNT_LINKS.map((l) => (
+        {createLinks.map((l) => (
           <li key={l.kind}>
             <a className="nav__link accounts-nav__link" href={newAccountHref(adminRoute, l.kind)} data-account={l.kind}>
               <span className="nav__link-label">{l.label}</span>
@@ -44,7 +55,7 @@ export function AccountsNavView({ adminRoute }: { adminRoute: string }): React.R
       </ul>
       <p className="accounts-nav__lead accounts-nav__existing-lead">Accounts already created:</p>
       <ul className="accounts-nav__list">
-        {EXISTING_LINKS.map((l) => (
+        {existingLinks.map((l) => (
           <li key={l.kind}>
             <a
               className="nav__link accounts-nav__link"
@@ -61,10 +72,16 @@ export function AccountsNavView({ adminRoute }: { adminRoute: string }): React.R
 }
 
 /**
- * The Accounts section of the left menu (slice 3bd): three ways to create an account, each opening the new-account
- * form with a dropdown of the pages it can be given. For a platform admin only; the limits stay on the server.
+ * The Accounts section of the left menu (slice 3bd): ways to create an account, each opening the new-account form
+ * with a dropdown of the pages it can be given. For a platform admin, and (slice 3bf) for a head of department or
+ * office, who is offered coordinators and contributors only. The limits stay on the server.
  */
 export default function AccountsNav({ payload, user }: ServerProps) {
-  if (!user || (user as { role?: string }).role !== 'platformAdmin') return null
-  return <AccountsNavView adminRoute={payload.config.routes.admin} />
+  const u = user as { role?: string; offices?: unknown } | null
+  if (!u) return null
+  const adminRoute = payload.config.routes.admin
+  if (u.role === 'platformAdmin') return <AccountsNavView adminRoute={adminRoute} />
+  const holdsOffice = Array.isArray(u.offices) && u.offices.length > 0
+  if (u.role === 'approver' && holdsOffice) return <AccountsNavView adminRoute={adminRoute} forHead />
+  return null
 }
