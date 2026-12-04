@@ -7,7 +7,12 @@ import {
 } from 'payload'
 
 import { auditAfterLogin } from '../../governance/audit'
-import { PAGE_COLLECTIONS } from '../../governance/assignedPages'
+import {
+  addedPagesOutsideScope,
+  isPageCollection,
+  PAGE_COLLECTIONS,
+  pageKeysOf,
+} from '../../governance/assignedPages'
 import { isPlatformAdmin } from '../../governance/access'
 import { hiddenFromUsers } from '../../governance/adminMenu'
 import { actorFromRequest, normalizeOffice, ROLE_LABELS, ROLES } from '../../governance/roles'
@@ -96,6 +101,44 @@ async function assertProgrammesOwned(
   }
 }
 
+/**
+ * A head of department may give a contributor only pages of their own offices (slice 3bf): the department, its
+ * programmes, and whatever else carries their office. Only pages newly added by this save are checked; pages the IT
+ * Directorate gave earlier stay as they are. The platform admin and trusted code never reach this.
+ */
+async function assertPagesInScope(
+  req: PayloadRequest,
+  actor: ReturnType<typeof actorFromRequest>,
+  before: unknown,
+  after: unknown,
+): Promise<void> {
+  if (after === undefined) return
+  const next = pageKeysOf(after)
+  const prev = pageKeysOf(before)
+  const added = next.filter((k) => !prev.includes(k))
+  if (added.length === 0) return
+  const offices: Record<string, string | undefined> = {}
+  for (const key of added) {
+    const i = key.indexOf(':')
+    const collection = key.slice(0, i)
+    if (!isPageCollection(collection)) continue
+    const doc = (await req.payload
+      .findByID({ collection, id: key.slice(i + 1), depth: 0, draft: true, overrideAccess: true, req })
+      .catch(() => null)) as { governance?: { ownerOffice?: unknown } } | null
+    const office = doc?.governance?.ownerOffice
+    offices[key] = typeof office === 'string' ? office : undefined
+  }
+  const mine = actor.kind === 'user' ? actor.offices : []
+  if (addedPagesOutsideScope(prev, next, offices, mine).length > 0) {
+    throw new APIError(
+      'You can give a contributor only pages of your own department or office.',
+      403,
+      { code: 'TEAM_PAGE_FORBIDDEN' },
+      true,
+    )
+  }
+}
+
 export const Users: CollectionConfig = {
   slug: 'users',
   access: {
@@ -172,9 +215,10 @@ export const Users: CollectionConfig = {
       type: 'relationship',
       relationTo: [...PAGE_COLLECTIONS],
       hasMany: true,
-      // Only a platform admin decides which pages a contributor works on (slice 3bd). The hooks below keep the
-      // list for a Contributor only; the access rules in policy.ts and access.ts are what make it mean anything.
-      access: { create: ({ req }) => isPlatformAdmin(req), update: ({ req }) => isPlatformAdmin(req) },
+      // A platform admin decides which pages a contributor works on (slice 3bd); a head of department may too, for
+      // pages of their own offices only (slice 3bf, checked in the hook below). The hooks keep the list for a
+      // Contributor only; the access rules in policy.ts and access.ts are what make it mean anything.
+      access: { create: adminOrHead, update: adminOrHead },
       // A validator reads each page back as the person saving; the admin can read all of them, but a draft with no
       // name yet is not worth a refusal. The list is a choice from a menu, not typed text.
       validate: () => true as const,
@@ -256,6 +300,7 @@ export const Users: CollectionConfig = {
             const result = checkTeamCreate(actor, data)
             if (!result.ok) throw teamError(result)
             await assertProgrammesOwned(req, actor, data.programmes, result.role)
+            await assertPagesInScope(req, actor, undefined, data.pages)
             return { ...data, role: result.role, offices: result.offices }
           }
           return trusted ? data : { ...data, role: 'contributor', offices: [] }
@@ -268,6 +313,7 @@ export const Users: CollectionConfig = {
           const result = checkTeamUpdate(actor, originalDoc ?? {}, data)
           if (!result.ok) throw teamError(result)
           await assertProgrammesOwned(req, actor, data.programmes, result.role)
+          await assertPagesInScope(req, actor, originalDoc?.pages, data.pages)
           return { ...data, role: result.role, offices: result.offices }
         }
         const next = { ...data }

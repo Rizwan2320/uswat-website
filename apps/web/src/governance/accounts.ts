@@ -259,3 +259,14 @@ export function headFromChoice(
         : undefined
   return found && normalizeOffice(found.office) !== '' ? headAccount(found) : null
 }
+
+/**
+ * Slice 3bf: the programmes a head of department may make a coordinator for. A programme takes its department's
+ * owner office, so a department's head gets that department's programmes and no others. `null` means no limit
+ * (a platform admin). The server refuses the rest (`TEAM_PROGRAMME_FORBIDDEN`); this only keeps the list honest.
+ */
+export function programmesOfOffices(programmes: ProgrammeRef[], scope: readonly string[] | null): ProgrammeRef[] {
+  if (scope === null) return programmes
+  const mine = new Set(scope.map(normalizeOffice))
+  return programmes.filter((p) => mine.has(normalizeOffice(p.office)))
+}
