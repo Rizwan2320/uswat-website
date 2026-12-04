@@ -65,6 +65,33 @@ export function assertSeedTarget(url: string | undefined, env: SeedEnv): 'local'
   return 'preview'
 }
 
+/**
+ * The confirmed, one-off run of `seed:built-pages` (ADR-0035). This script only creates missing DRAFT records, so unlike
+ * `assertSeedTarget` it may be pointed at the pilot database, but only with two deliberate settings: `SEED_BUILT_PAGES`
+ * is `true` (create) or `dry` (count only), and `SEED_BUILT_PAGES_CONFIRM_HOST` equals the database host exactly (the
+ * direct host, as the build strips "-pooler"). A database on this machine is allowed as before. Nothing else uses this.
+ */
+export function assertDraftSeedTarget(url: string | undefined, env: SeedEnv): 'local' | 'confirmed-hosted' {
+  try {
+    assertLocalDatabase(url)
+    return 'local'
+  } catch (localError) {
+    if (!url) throw localError
+  }
+  let host = ''
+  try {
+    host = new URL(url as string).hostname.toLowerCase()
+  } catch {
+    throw new Error('Refusing to seed: DATABASE_URL is not a valid address')
+  }
+  if (env.SEED_BUILT_PAGES !== 'true' && env.SEED_BUILT_PAGES !== 'dry')
+    throw new Error('Refusing to seed a hosted database: SEED_BUILT_PAGES is not "true" or "dry"')
+  const confirmed = env.SEED_BUILT_PAGES_CONFIRM_HOST?.trim().toLowerCase()
+  if (!confirmed) throw new Error('Refusing to seed a hosted database: SEED_BUILT_PAGES_CONFIRM_HOST is not set')
+  if (host !== confirmed) throw new Error(`Refusing to seed a hosted database: host "${host}" is not the confirmed host`)
+  return 'confirmed-hosted'
+}
+
 export function textToLexical(text: string) {
   const paragraph = (t: string) => ({
     type: 'paragraph',
