@@ -13,7 +13,9 @@ import type { Payload } from 'payload'
 import { assertLocalDatabase } from '../../../scripts/import/writer'
 
 import { departmentPageContent, programmePageContent } from '../src/collections/academics/profileToCms'
+import { officePageContent } from '../src/collections/officeProfileToCms'
 import { departmentProfiles, disciplineProfiles } from '../src/site/academics/profiles'
+import { OFFICE_PROFILES } from '../src/site/offices/profiles'
 
 type Row = Record<string, unknown>
 const CONTEXT = { disableRevalidate: true }
@@ -136,4 +138,36 @@ if (process.argv[1]?.endsWith('seed-page-content.ts')) {
       process.exit(1)
     },
   )
+}
+
+/**
+ * Fills the text, hours, phones and e-mails of every office that has a code profile and a record, only where the
+ * field is still empty, as drafts. A record that does not take a value (an invalid address, say) is reported and
+ * the others go on.
+ */
+export async function applyOfficeContent(payload: Payload, { only }: { only?: string } = {}): Promise<Record<string, string>> {
+  const report: Record<string, string> = {}
+  for (const p of OFFICE_PROFILES.filter((o) => !only || o.slug === only)) {
+    const key = `offices/${p.slug}`
+    try {
+      const look = (draft: boolean) =>
+        payload.find({ collection: 'offices', where: { slug: { equals: p.slug } }, limit: 1, depth: 0, draft, locale: 'en', overrideAccess: true })
+      const doc = ((await look(true)).docs[0] ?? (await look(false)).docs[0]) as unknown as (Row & { id: number | string }) | undefined
+      if (!doc) {
+        report[key] = 'no record'
+        continue
+      }
+      const add = missingSections(doc, officePageContent(p))
+      const keys = Object.keys(add)
+      if (keys.length === 0) {
+        report[key] = 'already filled'
+        continue
+      }
+      await payload.update({ collection: 'offices', id: doc.id, data: add as never, locale: 'en', draft: true, context: CONTEXT, overrideAccess: true })
+      report[key] = `draft: filled ${keys.join(', ')}`
+    } catch (error) {
+      report[key] = `failed: ${error instanceof Error ? error.message.slice(0, 120) : 'error'}`
+    }
+  }
+  return report
 }

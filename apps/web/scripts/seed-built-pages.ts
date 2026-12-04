@@ -16,7 +16,7 @@ import { assertDraftSeedTarget } from '../../../scripts/import/writer'
 
 import { builtPages, type BuiltPages } from '../src/site/builtPages'
 
-import { applyPageContent } from './seed-page-content'
+import { applyOfficeContent, applyPageContent } from './seed-page-content'
 
 type Row = Record<string, unknown>
 const CONTEXT = { disableRevalidate: true }
@@ -100,7 +100,7 @@ async function main(): Promise<void> {
   // The records alone are empty pages. The sections come from the same code profiles the public pages render
   // (slice 3ar's `applyPageContent`), only where a section is still empty and as drafts, behind the same target
   // check as the records above. `--no-content` leaves them out.
-  const content = dry || args.includes('--no-content') ? undefined : await applyPageContent(payload)
+  const content = dry || args.includes('--no-content') ? undefined : { ...(await applyPageContent(payload)), ...(await applyOfficeContent(payload)) }
   console.log(JSON.stringify({ route, dry, ...records, content: content ? contentCounts(content) : 'not run' }, null, 1))
 }
 

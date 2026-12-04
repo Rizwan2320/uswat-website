@@ -7,7 +7,7 @@ import type { Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { applyBuiltPages, contentCounts } from '../../scripts/seed-built-pages'
-import { applyPageContent } from '../../scripts/seed-page-content'
+import { applyOfficeContent, applyPageContent } from '../../scripts/seed-page-content'
 import type { BuiltPages } from '../../src/site/builtPages'
 import { getTestPayload } from '../helpers/governance'
 
@@ -102,4 +102,31 @@ describe('seed built pages: the sections', () => {
   it('counts the report instead of listing every page', () => {
     expect(contentCounts({ a: 'draft: filled x', b: 'already filled', c: 'already filled', d: 'no record' })).toEqual({ filled: 1, 'already filled': 2, 'no record': 1 })
   })
+})
+
+describe('seed built pages: the office fields', () => {
+  // Same rule as above: the record is made only when the database has none, and only that is removed.
+  let made = false
+  beforeAll(async () => {
+    if (!(await find('offices', 'treasurer-office'))) {
+      await applyBuiltPages(payload, { pages: { departments: [], programmes: [], offices: [{ slug: 'treasurer-office', name: 'Treasurer Office', group: 'Directorates', ownerOffice: 'treasurer office' }] } })
+      made = true
+    }
+  }, 60_000)
+  afterAll(async () => {
+    const doc = made ? await find('offices', 'treasurer-office') : undefined
+    if (doc) await payload.delete({ collection: 'offices', id: doc.id as number, overrideAccess: true })
+  })
+
+  it('fills the phones and e-mails from the profile as a draft, then leaves an edit alone', async () => {
+    const first = await applyOfficeContent(payload, { only: 'treasurer-office' })
+    if (made) expect(first['offices/treasurer-office']).toMatch(/^draft: filled .*phones/)
+    const office = await find('offices', 'treasurer-office')
+    expect(office?._status).toBe('draft')
+    expect((office?.phones as unknown[]).length).toBeGreaterThan(0)
+    expect((office?.emails as unknown[]).length).toBeGreaterThan(0)
+    await payload.update({ collection: 'offices', id: office?.id as number, data: { phones: [{ number: 'Edited by a person' }] } as never, draft: true, locale: 'en', context: { disableRevalidate: true }, overrideAccess: true })
+    expect((await applyOfficeContent(payload, { only: 'treasurer-office' }))['offices/treasurer-office']).toBe('already filled')
+    expect(((await find('offices', 'treasurer-office'))?.phones as { number: string }[])[0].number).toBe('Edited by a person')
+  }, 60_000)
 })
