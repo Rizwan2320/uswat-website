@@ -1165,6 +1165,7 @@ export const COPY = {
     tooMany: 'Too many attempts. Please wait a little and try again.',
     passkeyFailed: 'That passkey could not be used. Try again, or sign in with your password.',
     passkeyCancelled: 'The passkey prompt was closed. Try again when you are ready.',
+    passkeyAlready: 'This device already has a passkey for your account. To add another, use a different device or a security key.',
     badCode: 'That code is not right. Check it and try again.',
     badRecovery: 'The email, password or recovery code is not right. Check them and try again.',
     generic: 'Something went wrong. Please try again in a moment.',
