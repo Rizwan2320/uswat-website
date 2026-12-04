@@ -1674,3 +1674,10 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - **Needs the owner's yes (from #240):** the 8 Sample departments on Neon `main` share one owner office, so a head made for one opens all eight.
 - **Not run by anyone:** `pnpm seed:built-pages` against the pilot database (the lead runs it; it refuses non-local addresses by design). Dropdown lists stay short until it is run.
 - Still not searched: words inside the body of a page, notice or news item (needs a migration and a different cache).
+
+## Combined merge of #248 and #249 (2026-12-04)
+- Owner approved ("merge"). Combined PR #250 passed CI (check, browser) and went to `main` as a fast-forward at `6fb4022f`; #250 shows merged, #248 and #249 were closed by hand with a comment (their commits are in main).
+- Merged: accounts for a head of department (#248, slice 3bf): menu, department-limited coordinator list, and the new rule `TEAM_PAGE_FORBIDDEN` (a head may give a contributor pages of their own offices only); the faculty portal end-to-end journey (#249, FP-33): 40 of 40 steps, four fixes, evidence in `docs/evidence/FP33/`, readiness note `docs/testing/user-testing-readiness.md`. No migration in either.
+- Checked on the combination before CI: tsc, lint (0 errors), unit 1843 passed, integration 83 passed (access matrix, account board, access, team, role boards, account seed).
+- No open pull requests when this was written.
+- Not run: the live site after this merge (deploy not yet confirmed), FP-33's own not-run list (real phone and authenticator, real email, screen readers, other browsers).
