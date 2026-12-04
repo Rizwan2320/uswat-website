@@ -52,6 +52,15 @@ async function createPublished(collection: string, body: Record<string, unknown>
 }
 
 async function signIn(page: Page, who: string, password: string) {
+  // The menu folds its sections the first time a browser opens the admin (NavHome). The flag below says that has
+  // already happened, so a section keeps the state the person (or this test) left it in.
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem('uos-admin-menu-tidied-v1', '1')
+    } catch {
+      /* the flag is optional */
+    }
+  })
   await page.goto(`${BASE}/admin/login`)
   await page.fill('input[name=email]', who)
   await page.fill('input[name=password]', password)

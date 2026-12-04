@@ -53,6 +53,15 @@ async function createPublished(collection: string, body: Record<string, unknown>
 }
 
 async function signIn(page: Page, who: string, password: string) {
+  // The menu folds its sections the first time a browser opens the admin (NavHome). The flag below says that has
+  // already happened, so a section keeps the state the person (or this test) left it in.
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem('uos-admin-menu-tidied-v1', '1')
+    } catch {
+      /* the flag is optional */
+    }
+  })
   await page.goto(`${BASE}/admin/login`)
   await page.fill('input[name=email]', who)
   await page.fill('input[name=password]', password)
@@ -217,4 +226,28 @@ test('"Accounts already created" opens each kind of account, in the same words a
   await open('contributor')
   await expect(page.getByText(email('contrib')).first()).toBeVisible({ timeout: 30_000 })
   await expect(page.getByText(email('coord'))).toHaveCount(0)
+})
+
+test('the Accounts group folds away like the other menu groups, and stays folded after a reload', async ({ page }) => {
+  await signIn(page, fx.admin, fx.password)
+  const nav = page.locator('aside.nav .accounts-nav')
+  const links = nav.locator('a[data-account=coordinator]')
+  await expect(links).toBeVisible()
+  const toggle = nav.locator('.nav-group__toggle')
+  await expect(toggle).toBeVisible()
+  await toggle.click()
+  await expect(links).toBeHidden()
+  await page.screenshot({ path: '/tmp/uswat-e2e/shots/3bf-accounts-folded.png' })
+  // The choice is kept in the person's preferences: after a reload the group is still closed ...
+  await expect
+    .poll(async () => {
+      await page.reload()
+      await expect(page.locator('aside.nav')).not.toHaveAttribute('inert', '', { timeout: 15_000 })
+      return nav.locator('a[data-account=coordinator]').isVisible()
+    }, { timeout: 30_000 })
+    .toBe(false)
+  // ... and opens again with one click, leaving the menu as it was found.
+  await nav.locator('.nav-group__toggle').click()
+  await expect(nav.locator('a[data-account=coordinator]')).toBeVisible()
+  await page.screenshot({ path: '/tmp/uswat-e2e/shots/3bf-accounts-open.png' })
 })
