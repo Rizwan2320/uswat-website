@@ -38,14 +38,14 @@ function CommentSlot({ index, block, comments, used, onAdd, onRemove }: { index:
     <div className="review-comments" data-testid={`slot-${index}`}>
       {mine.map((c, i) => (
         <div key={i} className="review-comment" data-testid={`comment-${index}-${i}`}>
-          <span className="review-comment-text">{c.text}</span>
+          <span className="review-comment-text" dir="auto">{c.text}</span>
           <button type="button" className="portal-linkbtn" onClick={() => onRemove(c)} data-testid={`comment-remove-${index}-${i}`}>{CC.remove}</button>
         </div>
       ))}
       {open ? (
         <div className="portal-field review-comment-form">
           <label htmlFor={`${uid}-t`}>{CC.label}</label>
-          <textarea id={`${uid}-t`} rows={3} maxLength={COMMENT_LIMITS.text} value={text} onChange={(e) => setText(e.target.value)} aria-describedby={`${uid}-h${error ? ` ${uid}-e` : ''}`} aria-invalid={error ? true : undefined} data-testid={`comment-text-${index}`} />
+          <textarea id={`${uid}-t`} dir="auto" rows={3} maxLength={COMMENT_LIMITS.text} value={text} onChange={(e) => setText(e.target.value)} aria-describedby={`${uid}-h${error ? ` ${uid}-e` : ''}`} aria-invalid={error ? true : undefined} data-testid={`comment-text-${index}`} />
           <span id={`${uid}-h`} className="hint">{CC.textHint}</span>
           {error ? <span id={`${uid}-e`} className="field-error" data-testid={`comment-error-${index}`}>{error}</span> : null}
           <div className="portal-actions">

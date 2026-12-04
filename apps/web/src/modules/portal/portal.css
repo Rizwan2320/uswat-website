@@ -352,6 +352,8 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 /* Articles (FP-27). The reading view keeps the author's paragraphs; long words and links wrap instead of widening the page. */
 .portal-article-body { overflow-wrap: anywhere; max-width: 70ch; line-height: 1.7; background: #fff; border: 1px solid var(--ivory-deep); border-radius: var(--radius); padding: 14px 18px; margin: 10px 0; }
 .portal-article-form .portal-article-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+/* Shown only while the page is getting ready; with scripting off it would never go away, so the no-script note speaks instead. */
+@media (scripting: none) { .portal-loading { display: none; } }
 .portal-article-form .portal-field textarea, .portal-article-form .portal-field input, .portal-article-form .portal-field select { box-sizing: border-box; width: 100%; max-width: 70ch; }
 .portal-article-actions { margin-top: 18px; }
 .portal-article-title { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
@@ -411,6 +413,9 @@ a.portal-btn { display: inline-flex; align-items: center; box-sizing: border-box
 .portal-diff del.diff-del { background: rgb(122 31 38 / 0.12); color: var(--maroon-deep); text-decoration: line-through; }
 .portal-diff .diff-label { font-size: .85rem; color: var(--text); margin-inline-end: 6px; }
 .portal-diff-fields { margin-bottom: 14px; }
+/* Urdu (FP-32): the script's letters are small at the same size as Latin text and carry marks above and below, so it is set larger with more room between lines. */
+p:lang(ur), li:lang(ur), dd:lang(ur), textarea:lang(ur), input:lang(ur), .portal-article-body:lang(ur) { font-size: 1.15em; line-height: 1.9; }
+.portal-diff:lang(ur) p, .portal-diff:lang(ur) li { line-height: 1.9; }
 .portal-diff-fields > div { margin-bottom: 8px; }
 .review-comments { margin: 4px 0 14px; max-width: 70ch; }
 .review-comment { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; border-inline-start: 3px solid var(--gold); background: rgb(242 183 5 / 0.14); padding: 6px 10px; margin: 6px 0; }

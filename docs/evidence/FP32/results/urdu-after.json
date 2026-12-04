@@ -1,0 +1,126 @@
+{
+  "tag": "after",
+  "findings": [
+    {
+      "id": "editor: saves by itself",
+      "ok": true,
+      "note": "save state reached \"saved\""
+    },
+    {
+      "id": "urdu 1-editor-write (phone)",
+      "ok": true,
+      "note": "4 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 1-editor-write (desktop)",
+      "ok": true,
+      "note": "4 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 2-editor-preview (phone)",
+      "ok": true,
+      "note": "13 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 2-editor-preview (desktop)",
+      "ok": true,
+      "note": "13 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "send: the Urdu article is waiting for review",
+      "ok": true,
+      "note": "97dc318d-a7a2-4581-a75f-648c67f9f621"
+    },
+    {
+      "id": "urdu 3-author-list (phone)",
+      "ok": true,
+      "note": "1 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 3-author-list (desktop)",
+      "ok": true,
+      "note": "1 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 4-review-first (phone)",
+      "ok": true,
+      "note": "11 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 4-review-first (desktop)",
+      "ok": true,
+      "note": "11 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 5-review-comment-form (phone)",
+      "ok": true,
+      "note": "12 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 5-review-comment-form (desktop)",
+      "ok": true,
+      "note": "12 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 6-review-with-comments (phone)",
+      "ok": true,
+      "note": "12 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 6-review-with-comments (desktop)",
+      "ok": true,
+      "note": "12 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "review: changes asked for",
+      "ok": true,
+      "note": "back with the author"
+    },
+    {
+      "id": "urdu 7-author-sees-comments (phone)",
+      "ok": true,
+      "note": "14 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 7-author-sees-comments (desktop)",
+      "ok": true,
+      "note": "14 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "author sees an English comment with its full stop at the end of the sentence",
+      "ok": true,
+      "note": "{\"direction\":\"ltr\",\"fullStopLeftOfFirstLetter\":false}"
+    },
+    {
+      "id": "edit: saves by itself",
+      "ok": true,
+      "note": "saved after the edit"
+    },
+    {
+      "id": "what changed: shows the added words",
+      "ok": true,
+      "note": "2 added, 0 removed (the edit only adds words)"
+    },
+    {
+      "id": "urdu 8-what-changed (phone)",
+      "ok": true,
+      "note": "17 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 8-what-changed (desktop)",
+      "ok": true,
+      "note": "17 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 9-history (phone)",
+      "ok": true,
+      "note": "16 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 9-history (desktop)",
+      "ok": true,
+      "note": "16 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    }
+  ],
+  "problems": []
+}

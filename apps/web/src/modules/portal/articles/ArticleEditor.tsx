@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { COPY } from '../copy'
+import { useHydrated } from '../useHydrated'
 import { saveArticle, submitArticle } from './actions'
 import ArticleBlocks from './ArticleBlocks'
 import { countWords, isSafeHref, outline, parseMarkup, readingMinutes } from './markup'
@@ -44,6 +45,8 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
   const [linkHref, setLinkHref] = useState('https://')
   const [linkError, setLinkError] = useState(false)
   const rtl = language === 'ur'
+  /** The fields stay shut until React has taken the page over: text typed earlier stays on screen but the app never hears of it. */
+  const hydrated = useHydrated()
 
   const ta = useRef<HTMLTextAreaElement>(null)
   const pendingSel = useRef<{ start: number; end: number } | null>(null)
@@ -233,11 +236,17 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
     save === 'saving' ? C.autosave.saving : save === 'error' ? C.autosave.error : save === 'stale' ? C.autosave.stale : dirty ? C.autosave.unsaved : savedAt ? C.autosave.saved(savedAt) : ''
 
   return (
-    <form className="portal-article-form" ref={(el) => { if (el) el.dataset.ready = 'true' }} onSubmit={(e) => { e.preventDefault(); if (timer.current) clearTimeout(timer.current); void persist() }} noValidate>
+    <form className="portal-article-form" data-ready={hydrated ? 'true' : undefined} aria-busy={!hydrated || undefined} onSubmit={(e) => { e.preventDefault(); if (timer.current) clearTimeout(timer.current); void persist() }} noValidate>
+      {!hydrated && !locked ? (
+        <>
+          <div className="portal-notice portal-loading" role="status" data-testid="editor-loading">{C.loading}</div>
+          <noscript><div className="portal-notice" role="note" data-testid="editor-noscript">{C.noScript}</div></noscript>
+        </>
+      ) : null}
       {locked ? <div className="portal-notice" role="note" data-testid="locked-note">{C.lockedNote}</div> : null}
       {publishedNote ? <div className="portal-notice" role="note" data-testid="published-note">{C.publishedNote}</div> : null}
       {message ? <div className="portal-error" role="alert" data-testid="article-message">{message}</div> : null}
-      <fieldset className="portal-article-fields" disabled={locked}>
+      <fieldset className="portal-article-fields" disabled={locked || !hydrated}>
         <div className="portal-article-meta">
           <div className="portal-field">
             <label htmlFor={`${uid}-language`}>{C.labels.language}</label>
@@ -338,7 +347,7 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
           </details>
           <details className="portal-outline" open={heads.length > 0}>
             <summary>{C.outline.title}</summary>
-            {heads.length === 0 ? <p>{C.outline.empty}</p> : <ol data-testid="outline">{heads.map((h) => <li key={h.index} className={h.level === 3 ? 'sub' : undefined}>{h.text}</li>)}</ol>}
+            {heads.length === 0 ? <p>{C.outline.empty}</p> : <ol data-testid="outline" {...textProps}>{heads.map((h) => <li key={h.index} className={h.level === 3 ? 'sub' : undefined}>{h.text}</li>)}</ol>}
           </details>
         </div>
 
@@ -364,8 +373,8 @@ export default function ArticleEditor({ initial, locked, publishedNote }: { init
       <div className="portal-actions">
         {locked ? null : (
           <>
-            <button type="submit" className="portal-btn secondary" disabled={sending || save === 'saving'} data-testid="save-draft">{save === 'saving' && !sending ? C.working : C.save}</button>
-            <button type="button" className="portal-btn" disabled={sending || missing > 0 || save === 'stale'} onClick={() => void send()} data-testid="submit-article">{sending ? C.working : C.submit}</button>
+            <button type="submit" className="portal-btn secondary" disabled={!hydrated || sending || save === 'saving'} data-testid="save-draft">{save === 'saving' && !sending ? C.working : C.save}</button>
+            <button type="button" className="portal-btn" disabled={!hydrated || sending || missing > 0 || save === 'stale'} onClick={() => void send()} data-testid="submit-article">{sending ? C.working : C.submit}</button>
           </>
         )}
         <Link className="portal-link" href="/portal/articles" onClick={(e) => { if (dirty && !locked && !window.confirm(C.leaveSure)) e.preventDefault() }}>{C.back}</Link>

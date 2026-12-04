@@ -42,7 +42,7 @@ Say: "A member of faculty manages their own page here. Nothing they write is pub
 
 ### 2. Writing an article (3 minutes) – Faculty, Physics
 
-Open the draft "Sample: a first draft about spring water".
+Open the draft "Sample: a first draft about spring water". The fields are shut for a moment while the page gets ready ("Getting the editor ready…"); wait until the note goes, so nothing typed is lost.
 - Under the editor a **checklist** says what is missing (title, summary, topic, enough text) and **Send for review** is off.
 - Fill the summary and a topic. Type a few paragraphs (or paste the text you prepared). Select a line and press **Subheading**; select two lines and press **Bullets**; select a word and press Ctrl+B.
 - Press **Preview**: heading, list and bold text appear as readers will see them. Press **Write** again.
