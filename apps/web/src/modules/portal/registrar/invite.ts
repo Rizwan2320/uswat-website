@@ -20,8 +20,13 @@ export type InviteResult =
 export type InvitesResult = { ok: true; items: InvitationRow[] } | Gate
 export type CancelResult = { ok: true } | Gate | { ok: false; error: 'fresh' | 'gone' }
 
+/** Who is inviting: the Registrar's office (any department) or a head of department (only their own, FP-34, ADR-0035). */
+type Scope = { kind: 'registrar' } | { kind: 'head'; department: string }
+
 export function createInviteService(deps: {
   isVerifier: (userId: string) => Promise<boolean>
+  /** The department a head heads, or null when the account is not a head. From the database, never from the request. */
+  headDepartment?: (userId: string) => Promise<string | null>
   getVerifier: () => Promise<VerifierSession | null>
   invitations: InvitationStore
   /** The department list: an invitation names a listed department, stored in its listed spelling. */
@@ -32,24 +37,33 @@ export function createInviteService(deps: {
   now?: () => number
 }) {
   const now = deps.now ?? Date.now
-  async function gate(): Promise<VerifierSession | Gate> {
+  async function gate(): Promise<(VerifierSession & { scope: Scope }) | Gate> {
     const me = await deps.getVerifier()
     if (!me) return { ok: false, error: 'session' }
-    if (!me.hasPasskey || !(await deps.isVerifier(me.id))) return { ok: false, error: 'unavailable' }
-    return me
+    if (!me.hasPasskey) return { ok: false, error: 'unavailable' }
+    if (await deps.isVerifier(me.id)) return { ...me, scope: { kind: 'registrar' } }
+    const dept = deps.headDepartment ? await deps.headDepartment(me.id) : null
+    if (dept) return { ...me, scope: { kind: 'head', department: dept } }
+    return { ok: false, error: 'unavailable' }
   }
+  const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
   return {
     async list(): Promise<InvitesResult> {
       const me = await gate()
       if ('ok' in me) return me
-      return { ok: true, items: await deps.invitations.recent(20, now()) }
+      if (me.scope.kind === 'registrar') return { ok: true, items: await deps.invitations.recent(20, now()) }
+      const own = me.scope.department
+      return { ok: true, items: (await deps.invitations.recent(50, now())).filter((i) => same(i.department, own)).slice(0, 20) }
     },
 
     /** The listed departments for the invite form, each with whether it has an active head. */
     async departments(): Promise<{ ok: true; options: { name: string; sample: boolean; hasHead: boolean }[] } | Gate> {
       const me = await gate()
       if ('ok' in me) return me
-      return { ok: true, options: await deps.departments.options() }
+      const all = await deps.departments.options()
+      if (me.scope.kind === 'registrar') return { ok: true, options: all }
+      const own = me.scope.department
+      return { ok: true, options: all.filter((o) => same(o.name, own)) }
     },
 
     async invite(input: unknown): Promise<InviteResult> {
@@ -62,6 +76,8 @@ export function createInviteService(deps: {
       if (!me.fresh) return { ok: false, error: 'fresh' }
       const listed = await deps.departments.resolve(checked.value.department)
       if (!listed) return { ok: false, error: 'invalid', field: 'department' }
+      // A head invites only into their own department, whatever the request says.
+      if (me.scope.kind === 'head' && !same(listed.name, me.scope.department)) return { ok: false, error: 'invalid', field: 'department' }
       const value = { ...checked.value, department: listed.name }
       const blocked = await deps.invitations.blocker(value)
       if (blocked) return { ok: false, error: blocked }
@@ -84,6 +100,12 @@ export function createInviteService(deps: {
       if ('ok' in me) return me
       if (typeof id !== 'string') return { ok: false, error: 'gone' }
       if (!me.fresh) return { ok: false, error: 'fresh' }
+      if (me.scope.kind === 'head') {
+        // A head cancels only an invitation into their own department.
+        const own = me.scope.department
+        const mine = (await deps.invitations.recent(50, now())).some((i) => i.id === id && same(i.department, own))
+        if (!mine) return { ok: false, error: 'gone' }
+      }
       return (await deps.invitations.cancel(id, now())) ? { ok: true } : { ok: false, error: 'gone' }
     },
   }
