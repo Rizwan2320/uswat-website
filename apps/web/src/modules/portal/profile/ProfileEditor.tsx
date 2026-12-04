@@ -175,7 +175,7 @@ export default function ProfileEditor({ initial, forId }: { initial: LoadedProfi
   const p = initial.profile
   const statusText = self
     ? status === 'none' && !live ? C.statusNone : live ? C.statusSelfLive : C.statusSelfDraft
-    : status === 'submitted' ? C.statusSubmitted : status === 'draft' ? C.statusDraft : C.statusNone
+    : status === 'submitted' ? C.statusSubmitted : status === 'draft' ? (live ? C.statusApproved : C.statusDraft) : C.statusNone
 
   return (
     <div className="portal-profile">

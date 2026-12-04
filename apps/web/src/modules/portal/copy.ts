@@ -162,6 +162,7 @@ export const COPY = {
     statusNone: 'You have not saved anything yet.',
     statusDraft: 'Saved as a draft. It has not been sent for review.',
     statusSubmitted: 'Sent for review. You cannot change it until you take it back.',
+    statusApproved: 'Approved and published. Nothing of yours is waiting to be sent.',
     fixedTitle: 'Set by the university',
     fixedHelp: 'You cannot change these here. Ask your department if something is wrong.',
     nameLabel: 'Name', designationLabel: 'Designation', departmentLabel: 'Department', statusLabel: 'Status', emailLabel: 'Email address',
