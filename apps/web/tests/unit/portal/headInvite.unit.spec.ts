@@ -12,6 +12,7 @@ const DEPTS = [
 function setup(who: { id: string; fresh?: boolean; passkey?: boolean } | null, role: 'registrar' | 'head' | 'none', headOf: string | null = 'DCST') {
   const rows: InvitationRow[] = []
   const sent: string[] = []
+  const texts: string[] = []
   let n = 0
   const invitations: InvitationStore = {
     async create(input: { recordRef: string; email: string; name: string; department: string }) {
@@ -33,11 +34,11 @@ function setup(who: { id: string; fresh?: boolean; passkey?: boolean } | null, r
       async resolve(name: string) { const d = DEPTS.find((x) => x.name.toLowerCase() === name.trim().toLowerCase()); return d ? { name: d.name, hasHead: d.hasHead } : null },
       async options() { return DEPTS },
     },
-    mailer: { async send(m: { to: string }) { sent.push(m.to); return { ok: false as const, reason: 'failed' as const } } } as never,
+    mailer: { async send(m: { to: string; text: string }) { sent.push(m.to); texts.push(m.text); return { ok: false as const, reason: 'failed' as const } } } as never,
     origin: 'https://portal.test',
     now: () => 1,
   })
-  return { service, rows, sent }
+  return { service, rows, sent, texts }
 }
 
 const form = (department: string, n = 1) => ({ recordRef: `sample-person-${n}`, email: `p${n}@example.invalid`, name: `Person ${n}`, department })
@@ -49,6 +50,16 @@ describe('head invite scope', () => {
     expect(r.ok).toBe(true)
     expect(rows[0].department).toBe('DCST')
     if (r.ok && !r.sent) expect(r.noHead).toBe(false)
+  })
+
+  it('the message a head sends says the head invited, not the Registrar’s office; the Registrar’s still says so', async () => {
+    const head = setup({ id: 'h1' }, 'head')
+    await head.service.invite(form('DCST'))
+    expect(head.texts[0]).toContain('Your head of department has invited you')
+    expect(head.texts[0]).not.toContain("Registrar's office has invited")
+    const reg = setup({ id: 'r1' }, 'registrar')
+    await reg.service.invite(form('DCST'))
+    expect(reg.texts[0]).toContain("The Registrar's office has invited you")
   })
 
   it('accepts the department in any letter case and stores the listed spelling', async () => {

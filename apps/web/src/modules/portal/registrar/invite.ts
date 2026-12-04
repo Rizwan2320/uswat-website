@@ -84,7 +84,7 @@ export function createInviteService(deps: {
       const at = now()
       const made = await deps.invitations.create(value, at, me.id)
       const link = `${deps.origin.replace(/\/+$/, '')}/portal/claim/${made.token}`
-      const message = invitationMessage({ ...value, link, expiresAt: made.expiresAt })
+      const message = invitationMessage({ ...value, link, expiresAt: made.expiresAt, by: me.scope.kind })
       const noHead = !listed.hasHead
       const sent = await deps.mailer.send(message).catch(() => ({ ok: false as const, reason: 'failed' as const }))
       if (sent.ok) {
