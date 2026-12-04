@@ -23,6 +23,11 @@ describe('mapAuthError: what a person is told', () => {
     expect(COPY.errors.passkeyFailed).not.toBe(COPY.errors.passkeyCancelled)
   })
 
+  it('says plainly that a device already holds a passkey for the account, instead of a vague failure (FP-33)', () => {
+    expect(mapAuthError({ code: 'ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED', status: 400 })).toBe(COPY.errors.passkeyAlready)
+    expect(COPY.errors.passkeyAlready).not.toBe(COPY.errors.generic)
+  })
+
   it('maps a wrong authenticator-app code and an expired step', () => {
     expect(mapAuthError({ code: 'INVALID_CODE', status: 401 })).toBe(COPY.errors.badCode)
     expect(mapAuthError({ status: 401, message: 'Invalid code' })).toBe(COPY.errors.badCode)

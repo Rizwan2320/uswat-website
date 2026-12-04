@@ -1,0 +1,236 @@
+{
+  "tag": "run4",
+  "results": [
+    {
+      "id": "V1",
+      "ok": true,
+      "text": "sign-in page: heading, both ways to sign in, the Sample banner",
+      "note": ""
+    },
+    {
+      "id": "V2",
+      "ok": true,
+      "text": "a wrong password and an unknown email give the same plain message (the page does not say which accounts exist)",
+      "note": "The email or password is not right. Check them and try again."
+    },
+    {
+      "id": "V3",
+      "ok": true,
+      "text": "every signed-in page sends a visitor to the sign-in page",
+      "note": "14 pages"
+    },
+    {
+      "id": "V4",
+      "ok": true,
+      "text": "a made-up invitation link shows the unavailable page and nothing else",
+      "note": "The invitation link was already used, has expired (they last 72 hours) or is not valid. Ask your department for a new on"
+    },
+    {
+      "id": "V5",
+      "ok": true,
+      "text": "a wrong recovery code is refused in words",
+      "note": "The email, password or recovery code is not right. Check them and try again."
+    },
+    {
+      "id": "V6",
+      "ok": true,
+      "text": "a page that does not exist shows a not-found page",
+      "note": ""
+    },
+    {
+      "id": "R1",
+      "ok": true,
+      "text": "the Registrar signs in with the password and adds a passkey (first time)",
+      "note": "10 recovery codes shown"
+    },
+    {
+      "id": "R2",
+      "ok": true,
+      "text": "the Registrar creates an invitation and is shown the message once, with the link and the \"no email is sent\" note",
+      "note": "http://localhost:3050/portal/claim/<token>"
+    },
+    {
+      "id": "N1",
+      "ok": true,
+      "text": "the new person opens the link, chooses a password (a short one is refused), and is sent to sign in",
+      "note": "short password: Use at least 15 characters."
+    },
+    {
+      "id": "N2",
+      "ok": true,
+      "text": "the new person signs in, adds a passkey and lands on a page that says the head must confirm",
+      "note": ""
+    },
+    {
+      "id": "N3",
+      "ok": true,
+      "text": "while waiting, the other pages send the new person back to the waiting page",
+      "note": "all five"
+    },
+    {
+      "id": "H1",
+      "ok": true,
+      "text": "the head of Physics signs in (first time), sees the new person waiting, and confirms",
+      "note": ""
+    },
+    {
+      "id": "N4",
+      "ok": true,
+      "text": "the new person is let in without signing in again",
+      "note": "Dr Nadia Sample"
+    },
+    {
+      "id": "F1",
+      "ok": true,
+      "text": "profile: a wrong ORCID iD is refused with a message tied to the field",
+      "note": "Some fields need attention."
+    },
+    {
+      "id": "F2",
+      "ok": true,
+      "text": "profile: fill in English and Urdu biography, interests, office, ORCID; save a draft; the preview shows it",
+      "note": ""
+    },
+    {
+      "id": "F3",
+      "ok": true,
+      "text": "profile: send for review; the page says it is waiting",
+      "note": "Sent for review. You cannot change it until you take it back."
+    },
+    {
+      "id": "F4",
+      "ok": true,
+      "text": "the head sees the change, compares it with what is public, and approves",
+      "note": "Approved. The profile is now published as approved (sample)."
+    },
+    {
+      "id": "F5",
+      "ok": true,
+      "text": "after approval the profile shows as published (to the Sample store)",
+      "note": "Approved and published. Nothing of yours is waiting to be sent."
+    },
+    {
+      "id": "F6",
+      "ok": true,
+      "text": "publications: a DOI lookup with no internet fails in plain words and nothing is added",
+      "note": "The service could not be reached. Try again later, or type the work in."
+    },
+    {
+      "id": "F7",
+      "ok": true,
+      "text": "publications: type a work in by hand; it appears under claimed; feature it; update the public page",
+      "note": "added by hand (rows in database: 1)"
+    },
+    {
+      "id": "F8",
+      "ok": true,
+      "text": "courses: a bad code is refused with a linked message; a good course is added and can be removed",
+      "note": ""
+    },
+    {
+      "id": "F9",
+      "ok": true,
+      "text": "CV: both layouts show the name, the course and the publication; Word download is a real file; print button is there",
+      "note": "word 2849 bytes, content-type application/msword; charset=utf-8"
+    },
+    {
+      "id": "F10",
+      "ok": true,
+      "text": "delegation: give a colleague access to the profile for 7 days; the colleague sees it; revoke it",
+      "note": "given then revoked"
+    },
+    {
+      "id": "F11",
+      "ok": true,
+      "text": "notices: choose a weekly summary; it is saved and shown again after a reload",
+      "note": "This is a demonstration. No email is sent. The list below is the log of what would be sent."
+    },
+    {
+      "id": "A1",
+      "ok": false,
+      "text": "the new person writes an article, sends it; the head approves; the stand-in public site received it",
+      "note": "the stand-in site log does not show a verified delivery of the article"
+    },
+    {
+      "id": "S1",
+      "ok": true,
+      "text": "security: the sign-in events list shows this person’s sign-ins",
+      "note": "Recent security activity The last sign-ins and changes to how you sign in. If something here is not "
+    },
+    {
+      "id": "S3",
+      "ok": false,
+      "text": "security: adding a second passkey on the same device is explained; on another device it works; new recovery codes can be made",
+      "note": "cdpSession.send: Protocol error (WebAuthn.addVirtualAuthenticator): Chrome only supports one internal authenticator per environment"
+    },
+    {
+      "id": "S4",
+      "ok": true,
+      "text": "security: sign out everywhere ends this session; the passkey signs in again",
+      "note": "passkey sign-in landed on /portal"
+    },
+    {
+      "id": "S2",
+      "ok": true,
+      "text": "recovery: signing in with the password and one saved recovery code works once and not twice",
+      "note": "first use (the other sessions are signed out by it, so the person signs in again) landed on /portal/enrol; second use refused"
+    },
+    {
+      "id": "S5",
+      "ok": true,
+      "text": "after the recovery code the person signs in again with the passkey",
+      "note": "signed out by the recovery, passkey signed in again"
+    },
+    {
+      "id": "AR1",
+      "ok": true,
+      "text": "the head reviews access (one person still needed, Nadia flagged with a reason) and sends it",
+      "note": ""
+    },
+    {
+      "id": "AR2",
+      "ok": true,
+      "text": "the Registrar finds the person in search, sees Physics review done and the flagged reason",
+      "note": "ok"
+    },
+    {
+      "id": "P-nadia",
+      "ok": true,
+      "text": "phone width 390: 9 pages do not scroll sideways (nadia)",
+      "note": "9 pages"
+    },
+    {
+      "id": "P-head",
+      "ok": true,
+      "text": "phone width 390: 5 pages do not scroll sideways (head)",
+      "note": "5 pages"
+    },
+    {
+      "id": "P-registrar",
+      "ok": true,
+      "text": "phone width 390: 4 pages do not scroll sideways (registrar)",
+      "note": "4 pages"
+    },
+    {
+      "id": "Z1",
+      "ok": true,
+      "text": "sign out: the button ends the session and the back button does not show private pages",
+      "note": ""
+    },
+    {
+      "id": "Z3",
+      "ok": true,
+      "text": "dialogs the portal opened (a person would see these)",
+      "note": "nadia: confirm \"Dr Author of Physics (Sample): The person loses access straight away. Continue?\" | nadia: confirm \"Sign out of every device, including this one?\""
+    },
+    {
+      "id": "Z2",
+      "ok": false,
+      "text": "no console errors or page errors during the whole journey",
+      "note": "1: visitor /portal/nothing-here: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "consoleErrors": [
+    "visitor /portal/nothing-here: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -37,6 +37,8 @@ export async function guardPage(deps: GuardDeps, headers: Headers, pathname: str
 
   const state = await readSessionState(deps, headers, cls, now)
   if (state.kind === 'expired') return { action: 'redirect', to: `${SIGN_IN}?reason=expired` }
+  // A suspended or closed account: the person is sent to sign in and told what a wrong password is told, nothing more (FP-33: the page used to reset with no message).
+  if (state.kind === 'none' && state.closed) return { action: 'redirect', to: `${SIGN_IN}?reason=refused` }
 
   const d = decide(
     state.kind === 'active'
