@@ -1,21 +1,12 @@
-/* The Accounts section of the left menu (slice 3bd): three links that open the new-account form. */
+/*
+ * The Accounts section of the left menu (slice 3bd). It is Payload's own collapsible group (Collections, Content ...),
+ * so the toggle, icon and arrow come from the shell styles; this file styles what is inside it: a quiet lead line and
+ * links with a hint under them, indented under the group's name like the pages of the other groups.
+ */
 .nav .accounts-nav {
-  margin: 0 0 calc(var(--base) * 0.75);
-  padding: 0 0 calc(var(--base) * 0.75);
-  border-bottom: 1px solid color-mix(in srgb, var(--adm-ivory) 16%, transparent);
-
-  .accounts-nav__label {
-    margin: 0 0 0.15rem;
-    padding-inline: 0.85rem;
-    color: var(--adm-on-navy);
-    font-family: var(--admin-nav);
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
-
   .accounts-nav__lead {
-    margin: 0 0 0.35rem;
-    padding-inline: 0.85rem;
+    margin: 0.2rem 0 0.35rem;
+    padding-inline: 3.1rem 0.85rem;
     color: var(--adm-on-navy-quiet);
     font-size: 0.8rem;
   }
@@ -26,13 +17,13 @@
     list-style: none;
   }
 
-  /* A link with its hint under it; wins over the indented single-line .nav__link. */
+  /* A link with its hint under it; wins over the single-line .nav__link. */
   .accounts-nav__link {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.1rem;
-    padding-inline-start: 0.85rem;
+    padding-inline-start: 3.1rem;
     font-weight: 600;
   }
 
@@ -42,10 +33,10 @@
     font-weight: 400;
   }
 
-  /* The list links come after the three ways to create, set apart by a rule. */
+  /* The list links come after the ways to create, set apart by a space and a rule. */
   .accounts-nav__existing-lead {
-    margin-block-start: 0.6rem;
+    margin-block-start: 0.7rem;
     padding-block-start: 0.6rem;
-    border-block-start: 1px solid var(--adm-on-navy-quiet);
+    border-block-start: 1px solid color-mix(in srgb, var(--adm-ivory) 16%, transparent);
   }
 }
