@@ -13,6 +13,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
     expired: COPY.signIn.expired,
     'second-factor': COPY.signIn.needSecondFactor,
     claimed: COPY.signIn.claimed,
+    refused: COPY.errors.badCredentials,
     'signed-out-everywhere': COPY.signIn.signedOutEverywhere,
     'not-me': COPY.signIn.notMe,
     'not-me-no-alert': COPY.signIn.notMeNoAlert,

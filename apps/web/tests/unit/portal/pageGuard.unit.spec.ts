@@ -175,10 +175,10 @@ describe('account status (FP-17)', () => {
     const weak = setup({ session: true, strong: false, factors: { passkeys: 0, totpVerified: false, recoveryCodesRemaining: 0 }, status: 'pending-activation' })
     expect(await weak.run('/portal/enrol')).toMatchObject({ action: 'render' })
   })
-  it('a suspended or left account is treated as signed out and its session is ended', async () => {
+  it('a suspended or left account is treated as signed out, its session is ended, and the sign-in page gets a reason so it is not silent (FP-33)', async () => {
     for (const status of ['suspended', 'left'] as const) {
       const { run, endSession } = setup({ ...strongDeps, status })
-      expect(await run('/portal/profile'), status).toEqual({ action: 'redirect', to: '/portal/sign-in' })
+      expect(await run('/portal/profile'), status).toEqual({ action: 'redirect', to: '/portal/sign-in?reason=refused' })
       expect(endSession).toHaveBeenCalledWith('s1')
     }
   })
