@@ -54,7 +54,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       {a?.reviewNote && a.status === 'draft' ? (
         <section className="portal-card" aria-labelledby="returned-title" data-testid="review-note">
           <h2 id="returned-title" style={{ marginTop: 0 }}>{C.returnedTitle}</h2>
-          <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginBottom: 0 }}>{a.reviewNote}</p>
+          <p dir="auto" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginBottom: 0 }}>{a.reviewNote}</p>
         </section>
       ) : null}
       {reviewed && lastReview && lastReview.comments.length > 0 ? (
@@ -71,8 +71,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
                   <>
                     {mine.map((c, j) => (
                       <div key={j} className="author-comment" data-testid={`author-comment-${i}-${j}`}>
-                        <strong>{C.commentsOn}</strong>
-                        {c.text}
+                        <strong><bdi lang="en">{C.commentsOn}</bdi></strong>
+                        <span dir="auto">{c.text}</span>
                       </div>
                     ))}
                   </>

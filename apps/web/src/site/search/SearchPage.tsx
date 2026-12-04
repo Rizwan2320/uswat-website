@@ -83,7 +83,7 @@ export default function SearchPage({ params, found }: { params: SearchParams; fo
 
           {!params.q ? (
             <p className={styles.empty}>
-              <T k="Type a word to search news, notices, events, jobs, tenders and pages." />
+              <T k="Type a word to search news, notices, events, jobs, tenders, pages, people, departments and offices." />
             </p>
           ) : found.hits.length === 0 ? (
             <p className={styles.empty} role="status">
@@ -102,7 +102,21 @@ export default function SearchPage({ params, found }: { params: SearchParams; fo
               <ul className={styles.list}>
                 {found.hits.map((h) => (
                   <li key={h.id} className={styles.hit}>
-                    {h.type ? <span className={styles.type}><T k={h.type} /></span> : null}
+                    {h.type || h.ended || h.sample ? (
+                      <div className={styles.meta}>
+                        {h.type ? <span className={styles.type}><T k={h.type} /></span> : null}
+                        {h.ended ? (
+                          <span className={styles.flag}>
+                            <T k={h.ended} />
+                          </span>
+                        ) : null}
+                        {h.sample ? (
+                          <span className={styles.flag}>
+                            <T k="Sample" />
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
                     <h2 className={styles.title}>
                       <a className={styles.link} href={h.href}>
                         <Marked text={h.title} words={marks} />

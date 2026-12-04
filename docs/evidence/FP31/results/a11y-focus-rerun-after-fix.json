@@ -1,0 +1,45 @@
+{
+  "axe": [],
+  "reflow": [],
+  "keyboard": [
+    {
+      "page": "sign-in",
+      "stops": 8,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    },
+    {
+      "page": "article editor",
+      "stops": 30,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    },
+    {
+      "page": "article review",
+      "stops": 21,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    },
+    {
+      "page": "access review",
+      "stops": 12,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    },
+    {
+      "page": "registrar invite",
+      "stops": 17,
+      "noRing": [],
+      "hidden": [],
+      "weak": []
+    }
+  ],
+  "notCovered": [
+    "/portal/pending (needs an account waiting for confirmation that can sign in), /portal/review/[id] (needs a publication claim), error and empty states other than those the seed produces"
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,149 @@
+{
+  "tag": "before",
+  "loads": 20,
+  "racedLoads": 20,
+  "wrongText": 0,
+  "wrongTextWhenRaced": 0,
+  "rows": [
+    {
+      "i": 1,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3964
+    },
+    {
+      "i": 2,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3773
+    },
+    {
+      "i": 3,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3404
+    },
+    {
+      "i": 4,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3890
+    },
+    {
+      "i": 5,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3502
+    },
+    {
+      "i": 6,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3855
+    },
+    {
+      "i": 7,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3613
+    },
+    {
+      "i": 8,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3851
+    },
+    {
+      "i": 9,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3829
+    },
+    {
+      "i": 10,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3473
+    },
+    {
+      "i": 11,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3796
+    },
+    {
+      "i": 12,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 4037
+    },
+    {
+      "i": 13,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3534
+    },
+    {
+      "i": 14,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 4061
+    },
+    {
+      "i": 15,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3668
+    },
+    {
+      "i": 16,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3692
+    },
+    {
+      "i": 17,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 4030
+    },
+    {
+      "i": 18,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 3608
+    },
+    {
+      "i": 19,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 4007
+    },
+    {
+      "i": 20,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "ms": 4318
+    }
+  ]
+}

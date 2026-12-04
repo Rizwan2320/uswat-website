@@ -101,7 +101,7 @@ export default async function ArticleHistoryPage({ params, searchParams }: { par
               <li key={i} data-testid={`review-${i}`}>
                 <strong>{x.decision === 'approved' ? H.approved : H.changes}</strong>, {when.format(new Date(x.at))} UTC{x.fallback ? ` ${H.byRegistrar}` : ''}
                 {x.comments.length > 0 ? <> · {H.commentCount(x.comments.length)}</> : null}
-                {x.note ? <><br /><span style={{ whiteSpace: 'pre-wrap' }}>{H.noteLabel} {x.note}</span></> : null}
+                {x.note ? <><br /><span style={{ whiteSpace: 'pre-wrap' }}>{H.noteLabel} <bdi dir="auto">{x.note}</bdi></span></> : null}
               </li>
             ))}
           </ul>

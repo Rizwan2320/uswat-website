@@ -1,0 +1,121 @@
+{
+  "tag": "before",
+  "findings": [
+    {
+      "id": "editor: saves by itself",
+      "ok": true,
+      "note": "save state reached \"saved\""
+    },
+    {
+      "id": "urdu 1-editor-write (phone)",
+      "ok": false,
+      "note": "4 Urdu elements, 1 not right-to-left or not at the right edge, sideways overflow 0px [{\"tag\":\"li.\",\"dir\":\"ltr\",\"gapFromRight\":232,\"text\":\"چشموں کا جائزہ\"}]"
+    },
+    {
+      "id": "urdu 1-editor-write (desktop)",
+      "ok": false,
+      "note": "4 Urdu elements, 1 not right-to-left or not at the right edge, sideways overflow 0px [{\"tag\":\"li.\",\"dir\":\"ltr\",\"gapFromRight\":524,\"text\":\"چشموں کا جائزہ\"}]"
+    },
+    {
+      "id": "urdu 2-editor-preview (phone)",
+      "ok": false,
+      "note": "12 Urdu elements, 1 not right-to-left or not at the right edge, sideways overflow 0px [{\"tag\":\"li.\",\"dir\":\"ltr\",\"gapFromRight\":232,\"text\":\"چشموں کا جائزہ\"}]"
+    },
+    {
+      "id": "urdu 2-editor-preview (desktop)",
+      "ok": false,
+      "note": "12 Urdu elements, 1 not right-to-left or not at the right edge, sideways overflow 0px [{\"tag\":\"li.\",\"dir\":\"ltr\",\"gapFromRight\":524,\"text\":\"چشموں کا جائزہ\"}]"
+    },
+    {
+      "id": "send: the Urdu article is waiting for review",
+      "ok": true,
+      "note": "2cb0511c-c2f2-45ae-b613-0e283e66eddb"
+    },
+    {
+      "id": "urdu 3-author-list (phone)",
+      "ok": false,
+      "note": "0 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 3-author-list (desktop)",
+      "ok": false,
+      "note": "0 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 4-review-first (phone)",
+      "ok": true,
+      "note": "10 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 4-review-first (desktop)",
+      "ok": true,
+      "note": "10 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 5-review-comment-form (phone)",
+      "ok": true,
+      "note": "11 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 5-review-comment-form (desktop)",
+      "ok": true,
+      "note": "11 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 6-review-with-comments (phone)",
+      "ok": true,
+      "note": "11 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 6-review-with-comments (desktop)",
+      "ok": true,
+      "note": "11 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "review: changes asked for",
+      "ok": true,
+      "note": "back with the author"
+    },
+    {
+      "id": "urdu 7-author-sees-comments (phone)",
+      "ok": false,
+      "note": "14 Urdu elements, 2 not right-to-left or not at the right edge, sideways overflow 0px [{\"tag\":\"p.\",\"dir\":\"ltr\",\"gapFromRight\":14,\"text\":\"براہ کرم دوسرے پیراگراف میں چش\"},{\"tag\":\"li.\",\"dir\":\"ltr\",\"gapFromRight\":232,\"text\":\"چشموں کا جائزہ\"}]"
+    },
+    {
+      "id": "urdu 7-author-sees-comments (desktop)",
+      "ok": false,
+      "note": "14 Urdu elements, 2 not right-to-left or not at the right edge, sideways overflow 0px [{\"tag\":\"p.\",\"dir\":\"ltr\",\"gapFromRight\":872,\"text\":\"براہ کرم دوسرے پیراگراف میں چش\"},{\"tag\":\"li.\",\"dir\":\"ltr\",\"gapFromRight\":524,\"text\":\"چشموں کا جائزہ\"}]"
+    },
+    {
+      "id": "edit: saves by itself",
+      "ok": true,
+      "note": "saved after the edit"
+    },
+    {
+      "id": "what changed: shows added and removed words",
+      "ok": false,
+      "note": "2 added, 0 removed"
+    },
+    {
+      "id": "urdu 8-what-changed (phone)",
+      "ok": false,
+      "note": "16 Urdu elements, 1 not right-to-left or not at the right edge, sideways overflow 0px [{\"tag\":\"ins.diff-add\",\"dir\":\"rtl\",\"gapFromRight\":285,\"text\":\"اور دوسرے علاقوں میں میں\"}]"
+    },
+    {
+      "id": "urdu 8-what-changed (desktop)",
+      "ok": true,
+      "note": "16 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    },
+    {
+      "id": "urdu 9-history (phone)",
+      "ok": false,
+      "note": "15 Urdu elements, 1 not right-to-left or not at the right edge, sideways overflow 0px [{\"tag\":\"ins.diff-add\",\"dir\":\"rtl\",\"gapFromRight\":285,\"text\":\"اور دوسرے علاقوں میں میں\"}]"
+    },
+    {
+      "id": "urdu 9-history (desktop)",
+      "ok": true,
+      "note": "15 Urdu elements, 0 not right-to-left or not at the right edge, sideways overflow 0px"
+    }
+  ],
+  "problems": []
+}

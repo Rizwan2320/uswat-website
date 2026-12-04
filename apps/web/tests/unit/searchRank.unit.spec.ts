@@ -161,7 +161,8 @@ describe('quick links', () => {
 describe('type filter in the address', () => {
   it('accepts only the known values', () => {
     expect(parseSearchParams({ q: 'x', type: 'news' }).type).toBe('news')
-    expect(parseSearchParams({ q: 'x', type: 'people' }).type).toBeUndefined()
+    expect(parseSearchParams({ q: 'x', type: 'users' }).type).toBeUndefined()
+    expect(parseSearchParams({ q: 'x', type: 'people' }).type).toBe('people')
     expect(parseSearchParams({ q: 'x', type: '__proto__' }).type).toBeUndefined()
     expect(parseSearchParams({ q: 'x', type: ['jobs', 'news'] }).type).toBe('jobs')
   })

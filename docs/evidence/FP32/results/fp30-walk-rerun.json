@@ -1,0 +1,122 @@
+[
+  {
+    "id": "home: the head has a tile for the access review, and it says the review is due",
+    "ok": true,
+    "note": "Quarterly access review Your access review for Q4 2026 is not done yet."
+  },
+  {
+    "id": "my department: links to the review",
+    "ok": true,
+    "note": "link"
+  },
+  {
+    "id": "review: lists the three people still in the department, not the head and not the person who left",
+    "ok": true,
+    "note": "[\"Dr Author of Physics (Sample)\",\"Dr Second of Physics (Sample)\",\"Dr Waiting of Physics (Sample)\"]"
+  },
+  {
+    "id": "review: shows state, delegation, passkeys and last sign-in",
+    "ok": true,
+    "note": "Account Active Roles None Delegations Given 1, received 0 Passkeys 1 Last sign-in No sign-in yet"
+  },
+  {
+    "id": "review: the quarter and the due date are named; the head’s own row is explained",
+    "ok": true,
+    "note": "Q4 2026. Please finish by 31 December 2026."
+  },
+  {
+    "id": "review: Send is off and says how many answers are missing",
+    "ok": true,
+    "note": "Answer for 3 more people to send the review."
+  },
+  {
+    "id": "review: a flag with no reason keeps Send off",
+    "ok": true,
+    "note": "Answer for 1 more person to send the review."
+  },
+  {
+    "id": "review: with every answer given and a reason, the remaining line goes",
+    "ok": true,
+    "note": "no remaining line"
+  },
+  {
+    "id": "review: without a recent passkey proof the page says so and Send is off",
+    "ok": true,
+    "note": "needs-fresh"
+  },
+  {
+    "id": "review: after confirming, every answer given and Send on",
+    "ok": true,
+    "note": "enabled"
+  },
+  {
+    "id": "review: sending shows it as done, by whom, how many, how many flagged",
+    "ok": true,
+    "note": "Done on 3 December 2026 by Dr Head of Physics (Sample). 3 people reviewed, 1 flagged for the Registrar."
+  },
+  {
+    "id": "review: the form is gone",
+    "ok": true,
+    "note": "no form"
+  },
+  {
+    "id": "home: the due notice is gone",
+    "ok": true,
+    "note": "Quarterly access review Check who still needs access."
+  },
+  {
+    "id": "record: one review with three items is stored",
+    "ok": true,
+    "note": "reviews 1, items 3"
+  },
+  {
+    "id": "a member of faculty who is not a head gets \"not found\"",
+    "ok": true,
+    "note": "status 404"
+  },
+  {
+    "id": "a visitor who is not signed in is sent to sign-in",
+    "ok": true,
+    "note": "/portal/sign-in"
+  },
+  {
+    "id": "Registrar: Physics is shown as done, with the date and the head’s name",
+    "ok": true,
+    "note": "Done 3 December 2026 by Dr Head of Physics (Sample)"
+  },
+  {
+    "id": "Registrar: Botany is shown as not done",
+    "ok": true,
+    "note": "Not done"
+  },
+  {
+    "id": "Registrar: Physics page lists the flagged person with the reason, and only that person",
+    "ok": true,
+    "note": "[\"Dr Second of Physics (Sample)\\n\\nHas not signed in since joining; please check they still need access.\"]"
+  },
+  {
+    "id": "Registrar: Botany page says the head has not done it",
+    "ok": true,
+    "note": "The head has not done the access review for Q4 2026."
+  },
+  {
+    "id": "the flagged list is not open to a head or faculty (Registrar pages answer \"not found\")",
+    "ok": true,
+    "note": "status 404"
+  },
+  {
+    "id": "another head sees only their own department’s people",
+    "ok": true,
+    "note": "[\"Dr Author of Botany (Sample)\"]"
+  },
+  {
+    "id": "phone width 390: no sideways scroll on the review page",
+    "ok": true,
+    "note": "overflow 0px"
+  },
+  {
+    "id": "no browser console errors or page errors during the run",
+    "ok": true,
+    "note": "none"
+  }
+]

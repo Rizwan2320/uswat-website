@@ -33,7 +33,7 @@ export type SessionDeps = {
 }
 
 export type SessionState =
-  | { kind: 'none' }
+  | { kind: 'none'; closed?: true }
   | { kind: 'expired' }
   | {
       kind: 'active'
@@ -94,7 +94,7 @@ export async function readSessionState(
     if (accountStatus === 'suspended' || accountStatus === 'left') {
       // Treated as signed out, and the session is ended: the same answer as a wrong password, so nothing about the account leaks.
       await deps.endSession(found.session.id).catch(() => {})
-      return { kind: 'none' }
+      return { kind: 'none', closed: true }
     }
     try {
       factors = await deps.loadFactors(found.user.id)

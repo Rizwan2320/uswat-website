@@ -1,0 +1,226 @@
+{
+  "tag": "run1",
+  "results": [
+    {
+      "id": "V1",
+      "ok": true,
+      "text": "sign-in page: heading, both ways to sign in, the Sample banner",
+      "note": ""
+    },
+    {
+      "id": "V2",
+      "ok": false,
+      "text": "a wrong password and an unknown email give the same plain message (the page does not say which accounts exist)",
+      "note": "known: \"\" unknown: \"\""
+    },
+    {
+      "id": "V3",
+      "ok": true,
+      "text": "every signed-in page sends a visitor to the sign-in page",
+      "note": "14 pages"
+    },
+    {
+      "id": "V4",
+      "ok": true,
+      "text": "a made-up invitation link shows the unavailable page and nothing else",
+      "note": "The invitation link was already used, has expired (they last 72 hours) or is not valid. Ask your department for a new on"
+    },
+    {
+      "id": "V5",
+      "ok": true,
+      "text": "a wrong recovery code is refused in words",
+      "note": ""
+    },
+    {
+      "id": "V6",
+      "ok": true,
+      "text": "a page that does not exist shows a not-found page",
+      "note": ""
+    },
+    {
+      "id": "R1",
+      "ok": true,
+      "text": "the Registrar signs in with the password and adds a passkey (first time)",
+      "note": "10 recovery codes shown"
+    },
+    {
+      "id": "R2",
+      "ok": false,
+      "text": "the Registrar creates an invitation and is shown the message once, with the link and the \"no email is sent\" note",
+      "note": "locator.fill: Error: Element is not an <input>, <textarea> or [contenteditable] element"
+    },
+    {
+      "id": "N1",
+      "ok": false,
+      "text": "the new person opens the link, chooses a password (a short one is refused), and is sent to sign in",
+      "note": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL"
+    },
+    {
+      "id": "N2",
+      "ok": false,
+      "text": "the new person signs in, adds a passkey and lands on a page that says the head must confirm",
+      "note": "page.waitForURL: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "N3",
+      "ok": false,
+      "text": "while waiting, the other pages send the new person back to the waiting page",
+      "note": "/portal/sign-in /portal/sign-in /portal/sign-in /portal/sign-in /portal/sign-in"
+    },
+    {
+      "id": "H1",
+      "ok": false,
+      "text": "the head of Physics signs in (first time), sees the new person waiting, and confirms",
+      "note": "locator.waitFor: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "N4",
+      "ok": false,
+      "text": "the new person is let in without signing in again",
+      "note": "http://localhost:3050/portal/sign-in"
+    },
+    {
+      "id": "F1",
+      "ok": false,
+      "text": "profile: a wrong ORCID iD is refused with a message tied to the field",
+      "note": "locator.fill: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F2",
+      "ok": false,
+      "text": "profile: fill in English and Urdu biography, interests, office, ORCID; save a draft; the preview shows it",
+      "note": "locator.fill: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F3",
+      "ok": false,
+      "text": "profile: send for review; the page says it is waiting",
+      "note": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F4",
+      "ok": false,
+      "text": "the head sees the change, compares it with what is public, and approves",
+      "note": "locator.waitFor: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F5",
+      "ok": false,
+      "text": "after approval the profile shows as published and the (scratch) public record holds the text",
+      "note": "locator.innerText: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F6",
+      "ok": false,
+      "text": "publications: a DOI lookup with no internet fails in plain words and nothing is added",
+      "note": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F7",
+      "ok": false,
+      "text": "publications: type a work in by hand; it appears under claimed; feature it; update the public page",
+      "note": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F8",
+      "ok": false,
+      "text": "courses: a bad code is refused with a linked message; a good course is added and can be removed",
+      "note": "locator.fill: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F9",
+      "ok": false,
+      "text": "CV: both layouts show the name, the course and the publication; Word download is a real file; print button is there",
+      "note": "locator.innerText: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F10",
+      "ok": false,
+      "text": "delegation: give a colleague access to the profile for 7 days; the colleague sees it; revoke it",
+      "note": "locator.check: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "F11",
+      "ok": false,
+      "text": "notices: choose a weekly summary; it is saved and shown again after a reload",
+      "note": "locator.check: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "A1",
+      "ok": false,
+      "text": "the new person writes an article, sends it; the head approves; the stand-in public site received it",
+      "note": "locator.selectOption: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "S1",
+      "ok": false,
+      "text": "security: the sign-in events list shows this person’s sign-ins",
+      "note": "locator.innerText: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "S2",
+      "ok": false,
+      "text": "recovery: signing in with the password and one saved recovery code works once and not twice",
+      "note": "no code captured"
+    },
+    {
+      "id": "S3",
+      "ok": false,
+      "text": "security: add another passkey and make new recovery codes",
+      "note": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "S4",
+      "ok": false,
+      "text": "security: sign out everywhere ends this session; the passkey signs in again",
+      "note": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "AR1",
+      "ok": false,
+      "text": "the head reviews access (one person still needed, Nadia flagged with a reason) and sends it",
+      "note": "0 people listed"
+    },
+    {
+      "id": "AR2",
+      "ok": false,
+      "text": "the Registrar finds the person in search, sees Physics review done and the flagged reason",
+      "note": "locator.fill: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "P-nadia",
+      "ok": true,
+      "text": "phone width 390: 9 pages do not scroll sideways (nadia)",
+      "note": "9 pages"
+    },
+    {
+      "id": "P-head",
+      "ok": true,
+      "text": "phone width 390: 5 pages do not scroll sideways (head)",
+      "note": "5 pages"
+    },
+    {
+      "id": "P-registrar",
+      "ok": true,
+      "text": "phone width 390: 4 pages do not scroll sideways (registrar)",
+      "note": "4 pages"
+    },
+    {
+      "id": "Z1",
+      "ok": false,
+      "text": "sign out: the button ends the session and the back button does not show private pages",
+      "note": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "Z2",
+      "ok": false,
+      "text": "no console errors or page errors during the whole journey",
+      "note": "3: visitor /portal/sign-in: Failed to load resource: the server responded with a status of 401 (UNAUTHORIZED) || visitor /portal/nothing-here: Failed to load resource: the server responded with a status of 404 (Not Found"
+    }
+  ],
+  "consoleErrors": [
+    "visitor /portal/sign-in: Failed to load resource: the server responded with a status of 401 (UNAUTHORIZED)",
+    "visitor /portal/nothing-here: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "nadia /portal/sign-in: Failed to load resource: the server responded with a status of 401 (UNAUTHORIZED)"
+  ]
+}

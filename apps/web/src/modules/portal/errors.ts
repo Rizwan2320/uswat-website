@@ -15,6 +15,7 @@ export function mapAuthError(error: unknown): string {
 
   if (status === 429) return COPY.errors.tooMany
   if (c === 'AUTHENTICATION_FAILED') return COPY.errors.passkeyFailed
+  if (c === 'ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED') return COPY.errors.passkeyAlready
   if (c === 'ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY') return COPY.errors.passkeyCancelled
   if (c === 'INVALID_CODE' || /invalid code/i.test(m)) return COPY.errors.badCode
   if (

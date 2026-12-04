@@ -1,0 +1,203 @@
+{
+  "tag": "before",
+  "loads": 20,
+  "racedLoads": 20,
+  "wrongText": 3,
+  "wrongTextWhenRaced": 3,
+  "checklistBlind": 17,
+  "notSaved": 20,
+  "rows": [
+    {
+      "i": 1,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8413
+    },
+    {
+      "i": 2,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8403
+    },
+    {
+      "i": 3,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8423
+    },
+    {
+      "i": 4,
+      "typedBeforeReady": true,
+      "endedBeforeReady": false,
+      "ok": false,
+      "checklistKnows": true,
+      "savedOk": false,
+      "got": {
+        "title": "Sample: a first draft about spring water",
+        "summary": "The spring ran lower in June than in March."
+      },
+      "ms": 9308
+    },
+    {
+      "i": 5,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8418
+    },
+    {
+      "i": 6,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8536
+    },
+    {
+      "i": 7,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8391
+    },
+    {
+      "i": 8,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8456
+    },
+    {
+      "i": 9,
+      "typedBeforeReady": true,
+      "endedBeforeReady": false,
+      "ok": false,
+      "checklistKnows": true,
+      "savedOk": false,
+      "got": {
+        "title": "Sample: a first draft about spring water",
+        "summary": "The spring ran lower in June than in March."
+      },
+      "ms": 8357
+    },
+    {
+      "i": 10,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8610
+    },
+    {
+      "i": 11,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8467
+    },
+    {
+      "i": 12,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8147
+    },
+    {
+      "i": 13,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8222
+    },
+    {
+      "i": 14,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 9368
+    },
+    {
+      "i": 15,
+      "typedBeforeReady": true,
+      "endedBeforeReady": false,
+      "ok": false,
+      "checklistKnows": true,
+      "savedOk": false,
+      "got": {
+        "title": "Sample: a first draft about spring water",
+        "summary": "The spring ran lower in June than in March."
+      },
+      "ms": 8490
+    },
+    {
+      "i": 16,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8131
+    },
+    {
+      "i": 17,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8381
+    },
+    {
+      "i": 18,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8540
+    },
+    {
+      "i": 19,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8284
+    },
+    {
+      "i": 20,
+      "typedBeforeReady": true,
+      "endedBeforeReady": true,
+      "ok": true,
+      "checklistKnows": false,
+      "savedOk": false,
+      "ms": 8908
+    }
+  ]
+}
