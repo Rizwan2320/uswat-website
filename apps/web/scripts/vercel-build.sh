@@ -16,4 +16,13 @@ else
   echo "[seed:preview] skipped (needs VERCEL_ENV=preview and SEED_SAMPLE_ON_PREVIEW=true)"
 fi
 
+# A confirmed one-off run that creates a DRAFT record for every built page (docs/adr/0035-built-pages-hosted-draft-seed.md).
+# Runs only when SEED_BUILT_PAGES is "true" or "dry"; `seed:built-pages` refuses a hosted database unless
+# SEED_BUILT_PAGES_CONFIRM_HOST equals the database host. Creates missing drafts only; a failure never fails the build.
+if [ "${SEED_BUILT_PAGES:-}" = "true" ] || [ "${SEED_BUILT_PAGES:-}" = "dry" ]; then
+  DATABASE_URL="$(printf '%s' "$DATABASE_URL" | sed 's/-pooler//')" pnpm seed:built-pages || echo "[seed:built-pages] failed; continuing the build"
+else
+  echo "[seed:built-pages] skipped (SEED_BUILT_PAGES is not set)"
+fi
+
 pnpm build

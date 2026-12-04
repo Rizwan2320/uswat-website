@@ -16,4 +16,4 @@ The built pages are code (`src/site/academics`, `src/site/offices`). The dropdow
 - The owner counted 30 offices; the code has 29 (27 office profiles, the library and the quality enhancement cell).
 - Drafts have no source URL. Publishing still needs one (rule 3). Nothing here is published.
 - The 8 Sample departments stay, so some names appear twice in a dropdown until the owner removes the Samples.
-- The script cannot run against Neon from this repo by design; the lead runs it against the pilot database.
+- The script cannot run against Neon from this repo by design. Update 2026-12-04: the owner chose a confirmed one-off run through the Vercel build, drafts only (ADR-0035): `SEED_BUILT_PAGES=dry|true` plus `SEED_BUILT_PAGES_CONFIRM_HOST` equal to the direct database host, then removed after the run.

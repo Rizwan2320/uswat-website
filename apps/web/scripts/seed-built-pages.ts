@@ -3,14 +3,15 @@
  * dashboard can list them: 27 departments, 51 programmes and the offices, from `src/site/builtPages.ts`.
  *   pnpm seed:built-pages           create what is missing
  *   pnpm seed:built-pages --dry     print what would be created, write nothing
- * Local database only (assertLocalDatabase), like the other seeds; the lead runs it against the pilot database from
- * a machine that is allowed to reach it, with the guard's confirmation. Drafts only: nothing here is published, and
+ * A database on this machine, or a hosted one only behind the two confirmations of `assertDraftSeedTarget` (ADR-0035):
+ * SEED_BUILT_PAGES=true|dry and SEED_BUILT_PAGES_CONFIRM_HOST equal to the database host. On Vercel the build runs it
+ * when SEED_BUILT_PAGES is set; `dry` counts and writes nothing. Drafts only: nothing here is published, and
  * publishing still needs a source and a verification (rule 3). A record found by its slug is left exactly as it is,
  * so a re-run never overwrites an edit. Acts as the system; no secret is read or printed.
  */
 import type { Payload } from 'payload'
 
-import { assertLocalDatabase } from '../../../scripts/import/writer'
+import { assertDraftSeedTarget } from '../../../scripts/import/writer'
 
 import { builtPages, type BuiltPages } from '../src/site/builtPages'
 
@@ -77,11 +78,11 @@ export async function applyBuiltPages(
 }
 
 async function main(): Promise<void> {
-  assertLocalDatabase(process.env.DATABASE_URL)
-  const dry = process.argv.slice(2).includes('--dry')
+  const route = assertDraftSeedTarget(process.env.DATABASE_URL, process.env)
+  const dry = process.argv.slice(2).includes('--dry') || process.env.SEED_BUILT_PAGES === 'dry'
   const { getPayload } = await import('payload')
   const payload = await getPayload({ config: await (await import('../src/payload.config')).default })
-  console.log(JSON.stringify(await applyBuiltPages(payload, { dry }), null, 1))
+  console.log(JSON.stringify({ route, dry, ...(await applyBuiltPages(payload, { dry })) }, null, 1))
 }
 
 if (process.argv[1]?.endsWith('seed-built-pages.ts')) {
