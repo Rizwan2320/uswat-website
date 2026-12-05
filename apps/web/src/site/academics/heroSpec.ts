@@ -19,9 +19,10 @@ export const DEFAULT_HERO_PHOTO = slide('hero-6-campus-sunset')
 export const DEFAULT_STRIP_PHOTO = slide('hero-7-main-gate')
 
 export function departmentHero(p: DepartmentProfile): HeroSpec {
-  if (p.heroBanner) return p.heroBanner
+  // A main picture in the department's CMS record replaces the photograph; the words stay the profile's.
+  if (p.heroBanner) return p.cmsHero ? { ...p.heroBanner, photo: p.cmsHero } : p.heroBanner
   return {
-    photo: DEFAULT_HERO_PHOTO,
+    photo: p.cmsHero ?? DEFAULT_HERO_PHOTO,
     pre: (p.fullName ?? '').startsWith('Faculty of') ? 'Faculty of' : 'Department of',
     accent: p.shortName,
     line: p.tagline,
@@ -29,10 +30,11 @@ export function departmentHero(p: DepartmentProfile): HeroSpec {
 }
 
 /** A programme page: "Bachelor of Science in" over the name for BS degrees, the name alone for the others (DPT, BBA, B.Ed, BA LL.B). */
-export function programmeHero(name: string, tagline: string, department: DepartmentProfile | null): HeroSpec {
+export function programmeHero(name: string, tagline: string, department: DepartmentProfile | null, own?: Art): HeroSpec {
   const bs = /^BS\s+/.test(name)
   return {
-    photo: department?.heroBanner?.photo ?? DEFAULT_HERO_PHOTO,
+    // the programme's own main picture (its CMS record) first, then the department's photograph
+    photo: own ?? department?.heroBanner?.photo ?? DEFAULT_HERO_PHOTO,
     ...(bs ? { pre: 'Bachelor of Science in' } : {}),
     accent: bs ? name.replace(/^BS\s+/, '') : name,
     line: department?.heroBanner?.line ?? tagline,

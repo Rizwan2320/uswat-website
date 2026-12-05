@@ -193,7 +193,7 @@ export default function RichDepartmentPage({
             {programmeCards.map(({ p, d }) => (
               <PictureCard
                 key={p.id}
-                art={d?.tile ?? profile.tile ?? art('dcst', 'tile')}
+                art={p.tile ?? d?.tile ?? profile.tile ?? art('dcst', 'tile')}
                 title={p.name}
                 href={programmeHref(p.slug)}
                 tag={d?.shortName}

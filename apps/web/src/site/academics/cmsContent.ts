@@ -5,7 +5,7 @@
    (src/collections/academics/pageFields.ts). */
 
 import { safeHref } from '../../utilities/safeHref'
-import { paragraphs as splitParagraphs, rel, str, type Doc } from '../organisation/shape'
+import { paragraphs as splitParagraphs, pictureOf, str, type Doc } from '../organisation/shape'
 
 import type { OfficePhone } from '../offices/types'
 
@@ -55,16 +55,7 @@ const group = (doc: Doc): Row => (isRow(doc.pageContent) ? doc.pageContent : {})
 const words = (v: unknown): string[] =>
   Array.isArray(v) ? v.map((x) => str(x)).filter((x): x is string => x !== null) : []
 
-/** A Media record as a picture. Pictures with no address, or no alt text, are not used: the profile's stay. */
-export function pictureOf(v: unknown): Art | null {
-  const m = rel(v)
-  if (!m) return null
-  const src = str(m.url)
-  const width = typeof m.width === 'number' ? m.width : null
-  const height = typeof m.height === 'number' ? m.height : null
-  if (!src || !width || !height) return null
-  return { src, alt: str(m.alt) ?? '', width, height }
-}
+export { pictureOf }
 
 const icon = (v: unknown, fallback: IconName): IconName =>
   KNOWN_ICONS.includes(v as IconName) ? (v as IconName) : fallback
@@ -142,6 +133,12 @@ const alumniOf = (pc: Row, profile: { alumniCards?: AlumniCard[] }) => {
 const pick = <T>(fromCms: T[], fromProfile: T[]): T[] =>
   fromCms.length > 0 ? fromCms : fromProfile
 
+/** `{ cmsHero }` when the record has a usable main picture, else nothing, so a page nobody edited is unchanged. */
+const cmsHeroOf = (pc: Row) => {
+  const art = pictureOf(pc.heroImage)
+  return art ? { cmsHero: art } : {}
+}
+
 export function applyDepartmentContent(profile: DepartmentProfile, doc: Doc): DepartmentProfile {
   const pc = group(doc)
   const labs: Lab[] = rows(pc.labs).flatMap((r, i) => {
@@ -163,6 +160,7 @@ export function applyDepartmentContent(profile: DepartmentProfile, doc: Doc): De
     tagline: str(pc.tagline) ?? profile.tagline,
     intro: str(pc.intro) ?? profile.intro,
     hero: pictureOf(pc.heroImage) ?? profile.hero,
+    ...cmsHeroOf(pc),
     campusPhoto: pictureOf(pc.campusPhoto) ?? profile.campusPhoto,
     about: pick(paragraphList(pc.about), profile.about),
     highlights: pick(iconTitled(pc.highlights), profile.highlights),
@@ -210,6 +208,7 @@ export function applyProgrammeContent(profile: DisciplineProfile, doc: Doc): Dis
     tagline: str(pc.tagline) ?? profile.tagline,
     summary: str(pc.summary) ?? profile.summary,
     hero: pictureOf(pc.heroImage) ?? profile.hero,
+    ...cmsHeroOf(pc),
     tile: pictureOf(pc.tileImage) ?? profile.tile,
     figure: pictureOf(pc.figureImage) ?? profile.figure,
     about: pick(paragraphList(pc.about), profile.about),
