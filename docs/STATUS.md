@@ -1074,6 +1074,13 @@ P3 agent (slice 3a), own entry:
 - 2026-11-24 later: owner asked for a smaller gap under "View All News & Events" and slightly shorter cards, then to deploy. Gap 90 -> 38 px (desktop) and cards about 515 -> 464 px tall (photo 3:2, tighter text). Home baselines regenerated against `next start`.
 - Visual baselines must be made against the production server (`next build` then `next start -p 3000`, which Playwright reuses). Without a server on port 3000 Playwright starts `pnpm dev`, which adds a Next.js dev badge to the 404 page and fails its baselines.
 
+## FP session 2026-12-05 (evening): bridge settings set on both Vercel projects (owner "can you do this")
+Done on Vercel at the owner's request in chat; nothing in the repo or any database changed. The secret is not recorded anywhere in the repo.
+- `PORTAL_BRIDGE_SECRET` (sensitive, production, 64 hex characters, same value) added to **uswat-faculty-portal** and **uswat-website**. `PORTAL_BRIDGE_SITE_URL=https://uswat-website.vercel.app` (plain, production) added to **uswat-faculty-portal** only. Both projects were then redeployed from `main` (9aa2d4b) and are READY.
+- Why: a head's invitation now asks the public site whether the People page exists (ADR-0036 addendum) and fails closed without these settings; article delivery also uses them (ADR-0029).
+- **Not tested from here:** the sandbox cannot reach the public site, so a signed request to `/api/portal/person` was not sent. The first test is a head's invitation on the live portal: "No public page has that address" means the bridge works; "could not be reached" means it does not (then read the runtime logs of both projects).
+- **Still needed for a head to invite:** a published People page with the address and department DCST in the live CMS (lead's content, not created by this agent).
+- To rotate the secret: set a new value on both projects and redeploy both.
 ## FP session 2026-12-05 (night): a head's department check matches by key (FP-35b, owner report "it says it is not in DCST")
 Branch `fp/head-invite-dept-key`. ADR-0036 second addendum.
 - Cause: the owner's People page `mranwar` is in "Computer and Software Technology (DCST)" on the public site; the portal calls the department "DCST". The name check refused it. **The bridge works** (the page was found).
