@@ -1553,6 +1553,150 @@ export interface Office {
         id?: string | null;
       }[]
     | null;
+  /**
+   * The sections of the office page. Plain text only: no links in sentences, no formatting. A part left empty shows the standard text for that section.
+   */
+  pageContent?: {
+    /**
+     * One sentence in the card at the top of the page.
+     */
+    lead?: string | null;
+    /**
+     * Plain paragraphs, up to 6.
+     */
+    about?:
+      | {
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Short numbers shown at the top, for example "Since 2012". Up to 4.
+     */
+    stats?:
+      | {
+          value: string;
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * The heading above the services. Leave empty for "Services".
+     */
+    servicesTitle?: string | null;
+    /**
+     * What the office does, each with an icon. Up to 12.
+     */
+    services?:
+      | {
+          /**
+           * The small picture drawn beside the title.
+           */
+          icon:
+            | 'code'
+            | 'layers'
+            | 'network'
+            | 'chart'
+            | 'brain'
+            | 'flask'
+            | 'book'
+            | 'briefcase'
+            | 'users'
+            | 'trophy'
+            | 'spark'
+            | 'shield'
+            | 'cloud'
+            | 'phone'
+            | 'search'
+            | 'rocket'
+            | 'globe'
+            | 'cap'
+            | 'gear'
+            | 'database';
+          title?: string | null;
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * For example the vision and the mission. Up to 3.
+     */
+    statements?:
+      | {
+          title?: string | null;
+          /**
+           * Separate paragraphs with a blank line.
+           */
+          body?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Plain lists with a heading: programmes, objectives, documents the page names. Up to 20.
+     */
+    itemLists?:
+      | {
+          title?: string | null;
+          /**
+           * One line each. Up to 150.
+           */
+          items?:
+            | {
+                text?: string | null;
+                id?: string | null;
+              }[]
+            | null;
+          note?: string | null;
+          /**
+           * Only for the downloads page.
+           */
+          short?: string | null;
+          /**
+           * Only for the downloads page.
+           */
+          href?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Leave empty for "Dates".
+     */
+    milestonesTitle?: string | null;
+    /**
+     * Dated items, oldest first. Up to 20.
+     */
+    milestones?:
+      | {
+          /**
+           * Year-month-day, as the university writes it.
+           */
+          date: string;
+          title?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Portals, forms and pages the office points to. Up to 12.
+     */
+    links?:
+      | {
+          label?: string | null;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+    address?: string | null;
+    /**
+     * Names and titles shown under "Who to ask". No telephone or e-mail here. Up to 24.
+     */
+    people?:
+      | {
+          name?: string | null;
+          title?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   governance?: {
     /**
      * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
@@ -4593,6 +4737,78 @@ export interface OfficesSelect<T extends boolean = true> {
         label?: T;
         url?: T;
         id?: T;
+      };
+  pageContent?:
+    | T
+    | {
+        lead?: T;
+        about?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        stats?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        servicesTitle?: T;
+        services?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        statements?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              id?: T;
+            };
+        itemLists?:
+          | T
+          | {
+              title?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              note?: T;
+              short?: T;
+              href?: T;
+              id?: T;
+            };
+        milestonesTitle?: T;
+        milestones?:
+          | T
+          | {
+              date?: T;
+              title?: T;
+              id?: T;
+            };
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        address?: T;
+        people?:
+          | T
+          | {
+              name?: T;
+              title?: T;
+              id?: T;
+            };
       };
   governance?:
     | T

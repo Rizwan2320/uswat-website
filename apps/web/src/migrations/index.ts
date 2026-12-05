@@ -37,6 +37,7 @@ import * as migration_20261203_092806_admissions_contact from './20261203_092806
 import * as migration_20261203_194100_accounts_pages from './20261203_194100_accounts_pages';
 import * as migration_20261204_124118_calculators from './20261204_124118_calculators';
 import * as migration_20261205_071006_search_body_text from './20261205_071006_search_body_text';
+import * as migration_20261205_071718_office_page_content from './20261205_071718_office_page_content';
 
 export const migrations = [
   {
@@ -232,6 +233,11 @@ export const migrations = [
   {
     up: migration_20261205_071006_search_body_text.up,
     down: migration_20261205_071006_search_body_text.down,
-    name: '20261205_071006_search_body_text'
+    name: '20261205_071006_search_body_text',
+  },
+  {
+    up: migration_20261205_071718_office_page_content.up,
+    down: migration_20261205_071718_office_page_content.down,
+    name: '20261205_071718_office_page_content',
   },
 ];

@@ -6,10 +6,10 @@ import { builtPages } from '../../src/site/builtPages'
 const pages = builtPages()
 
 describe('the built pages catalogue (slice 3be)', () => {
-  it('has the owner’s counts: 27 departments, 51 programmes, 29 offices', () => {
+  it('has the owner’s counts (27 departments, 51 programmes) and every office-style page: 27 offices and 15 service pages', () => {
     expect(pages.departments).toHaveLength(27)
     expect(pages.programmes).toHaveLength(51)
-    expect(pages.offices).toHaveLength(29)
+    expect(pages.offices).toHaveLength(42)
   })
 
   it('names every department, taking the name from the owner’s list, and covers every department profile', () => {
@@ -33,9 +33,10 @@ describe('the built pages catalogue (slice 3be)', () => {
     expect(pages.offices.filter((o) => !o.group || !o.ownerOffice.trim()).map((o) => o.slug)).toEqual([])
   })
 
-  it('includes the library and the quality enhancement cell among the offices', () => {
+  it('includes the library, the quality enhancement cell and the other service pages among the offices', () => {
     const slugs = pages.offices.map((o) => o.slug)
     expect(slugs).toContain('central-library-office')
     expect(slugs).toContain('quality-enhancement-cell')
+    for (const slug of ['maincampus', 'women-campus', 'sangota-campus', 'academic-calendar', 'admissions', 'downloads']) expect(slugs).toContain(slug)
   })
 })
