@@ -110,7 +110,7 @@ export default function NavMenu({ items, apply }: { items: NavItem[]; apply: Nav
                           <li key={child.label}>
                             <SiteLink href={child.href} onClick={close}>
                               <span className={styles.ico}><NavIcon name={child.icon} /></span>
-                              <span>{child.label}</span>
+                              <span><T k={child.label} /></span>
                             </SiteLink>
                           </li>
                         ))}

@@ -61,7 +61,7 @@ export default function MobileDrawer({
               <ul id={`m-sub-${i}`} className={styles.sub} hidden={expanded !== i}>
                 {item.children.map((c) => (
                   <li key={c.label}>
-                    <SiteLink href={c.href} onClick={onClose}>{c.label}</SiteLink>
+                    <SiteLink href={c.href} onClick={onClose}><T k={c.label} /></SiteLink>
                   </li>
                 ))}
               </ul>

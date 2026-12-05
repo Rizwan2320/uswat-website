@@ -28,7 +28,7 @@ export default function NewsletterForm() {
     const email = String(data.get('email') ?? '').trim()
     const company = String(data.get('company') ?? '') // honeypot
     if (!EMAIL_RE.test(email)) {
-      setStatus({ kind: 'error', message: 'Please enter a valid email address.' })
+      setStatus({ kind: 'error', message: t('Please enter a valid email address.') })
       return
     }
     sending.current = true
@@ -42,7 +42,7 @@ export default function NewsletterForm() {
       })
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string }
       if (res.ok && body.ok) {
-        setStatus({ kind: 'ok', message: body.message ?? 'Thank you for subscribing.' })
+        setStatus({ kind: 'ok', message: body.message ?? t('Thank you for subscribing.') })
         form.reset()
       } else {
         setStatus({ kind: 'error', message: body.message ?? 'Could not subscribe. Please try again.' })
@@ -57,9 +57,9 @@ export default function NewsletterForm() {
 
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate>
-      <label htmlFor={inputId} className="visually-hidden">Your email address</label>
+      <label htmlFor={inputId} className="visually-hidden">{t('Your email address')}</label>
       <div className={styles.field}>
-        <input id={inputId} name="email" type="email" inputMode="email" autoComplete="email" placeholder="Your Email Address" className={styles.input} aria-describedby={`${inputId}-msg`} />
+        <input id={inputId} name="email" type="email" inputMode="email" autoComplete="email" placeholder={t('Your Email Address')} className={styles.input} aria-describedby={`${inputId}-msg`} />
         <button type="submit" className={styles.go} disabled={busy} aria-label={t('Subscribe')}>
           <ArrowRightIcon className="flip" />
         </button>
