@@ -153,6 +153,8 @@ export const ur: Record<string, string> = {
   'Office page': 'آفس کا صفحہ',
   "Read from the university's Financial Aid Office page on": 'یونیورسٹی کے فنانشل ایڈ آفس کے صفحے سے پڑھا گیا، تاریخ:',
   "Names and the rule are the office's own words; check them with the office before you rely on them.": 'نام اور اصول آفس کے اپنے الفاظ ہیں؛ ان پر بھروسا کرنے سے پہلے آفس سے تصدیق کر لیں۔',
+  'Sample numbers in the merit calculator. Its formula is not yet confirmed as official, so the weights there are placeholders. Do not use them to plan an application.': 'میرٹ کیلکولیٹر کے اعداد نمونہ ہیں۔ اس کا فارمولا ابھی سرکاری طور پر تصدیق شدہ نہیں، اس لیے وہاں کے وزن صرف نمونہ ہیں۔ انہیں داخلے کی منصوبہ بندی کے لیے استعمال نہ کریں۔',
+  'Sample numbers in the fee calculator. Its fee schedule is not yet confirmed as official, so the fees there are placeholders. Do not use them to plan an application.': 'فیس کیلکولیٹر کے اعداد نمونہ ہیں۔ اس کا فیس کا نظام ابھی سرکاری طور پر تصدیق شدہ نہیں، اس لیے وہاں کی فیسیں صرف نمونہ ہیں۔ انہیں داخلے کی منصوبہ بندی کے لیے استعمال نہ کریں۔',
   'Skip to content': 'مواد پر جائیں',
   'Read more': 'مزید پڑھیں',
   Menu: 'مینو',
