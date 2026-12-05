@@ -1742,3 +1742,9 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Not run: the `#256` content step on Neon (it needs the confirmed hosted switch, which is off); the Admin form on the live site; native Urdu review of the calculators texts.
 - Branch previews of feature branches show ERROR on Vercel; they did before this merge and production builds are READY. Not investigated here.
 - Next, one by one: searching inside page text; Urdu for the department pages.
+
+## The page content filled on Neon `main` (2026-12-05, owner: "256 merged", "you do it")
+- Run through the Production build (ADR-0035, amended): `SEED_BUILT_PAGES=true` and the direct host set, one production deployment of `main` at 2524d7c, seed step about 11 minutes, build 14 minutes, READY. Both variables set back to inert (`off`, `unset`) immediately after; the owner can delete them in the Vercel dashboard.
+- Result (prediction SEED-CONTENT-d): 95 records got content as drafts (27 departments, 51 programmes, 17 offices), 10 offices had nothing to copy, none failed, no record created. Neon now: 27 departments with sections, 51 programmes with sections, 13 offices with e-mails and 7 with phones. Nothing published: 0 departments, 0 programmes, the same 4 offices. DCST and BS Artificial Intelligence are filled (DCST 2 about, 6 highlights, 5 labs, 6 careers, 5 FAQ rows).
+- What it is not: the public site does not change (everything is a draft until an approver publishes with a source); not every section exists (alumni, pictures stay empty; the 19 gap departments have fewer); an office's services, statements and people are still only in code.
+- Not run: a second run on Neon; the admin and public pages in a browser against Neon. ADR-0035 amended (it ruled out updates; the content step updates empty fields only, as drafts).
