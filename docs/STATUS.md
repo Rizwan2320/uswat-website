@@ -1074,6 +1074,13 @@ P3 agent (slice 3a), own entry:
 - 2026-11-24 later: owner asked for a smaller gap under "View All News & Events" and slightly shorter cards, then to deploy. Gap 90 -> 38 px (desktop) and cards about 515 -> 464 px tall (photo 3:2, tighter text). Home baselines regenerated against `next start`.
 - Visual baselines must be made against the production server (`next build` then `next start -p 3000`, which Playwright reuses). Without a server on port 3000 Playwright starts `pnpm dev`, which adds a Next.js dev badge to the 404 page and fails its baselines.
 
+## FP session 2026-12-05 (night): a head's department check matches by key (FP-35b, owner report "it says it is not in DCST")
+Branch `fp/head-invite-dept-key`. ADR-0036 second addendum.
+- Cause: the owner's People page `mranwar` is in "Computer and Software Technology (DCST)" on the public site; the portal calls the department "DCST". The name check refused it. **The bridge works** (the page was found).
+- Fix: the public site's answer also carries the department slug; a head's invitation passes when it equals the portal department key (`dcst`) or the names match. Needs both Vercel projects redeployed (the public site answers the question).
+- Checks run: 1941 unit tests, tsc, eslint, two mutants caught (key rule removed, name rule removed), 313 identity integration tests. **Not run:** a browser run of this change, and the live site (the owner retries on the live portal).
+- Next: after merge and both deployments READY, the head retries `mranwar` with the department DCST.
+
 ## FP session 2026-12-05 (midday): no passkey re-confirmation (FP-36, ADR-0037, owner "remove the 10 min of confirm passkey")
 Branch `fp/no-stepup` (off `fp/head-invite-check`, PR #262). Brief `docs/briefs/fp36-no-stepup.md`, ADR-0037, predictions FP36-a and b (actuals filled), evidence `docs/evidence/FP36/`.
 - A signed-in strong session (passkey, authenticator app or recovery code) is now enough: no "Confirm it is you" for inviting, confirming, deciding, giving access or changing sign-in methods. One setting, `PORTAL_STEP_UP`: `on` brings the 10-minute rule back everywhere with no code change; unset or anything else is off. Only `modules/identity/gate.ts` changed in source.
