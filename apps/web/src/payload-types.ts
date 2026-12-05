@@ -148,6 +148,7 @@ export interface Config {
     'emergency-banner': EmergencyBanner;
     'campus-status': CampusStatus;
     'admissions-contact': AdmissionsContact;
+    'admission-calculators': AdmissionCalculator;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -157,6 +158,7 @@ export interface Config {
     'emergency-banner': EmergencyBannerSelect<false> | EmergencyBannerSelect<true>;
     'campus-status': CampusStatusSelect<false> | CampusStatusSelect<true>;
     'admissions-contact': AdmissionsContactSelect<false> | AdmissionsContactSelect<true>;
+    'admission-calculators': AdmissionCalculatorsSelect<false> | AdmissionCalculatorsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en' | 'ur';
@@ -5586,6 +5588,80 @@ export interface AdmissionsContact {
   createdAt?: string | null;
 }
 /**
+ * The numbers behind the merit and fee calculators. Leave a list empty to show the Sample numbers. Type the official numbers only when the Admissions office has confirmed them, switch "official" on and give the source address and date; until then the page labels every result Sample. Only an approver, site manager or platform admin can publish.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admission-calculators".
+ */
+export interface AdmissionCalculator {
+  id: number;
+  /**
+   * Each part is one exam or test, for example Matric, Intermediate, Entry test. The shares of all the parts must add up to 100. Up to 8 parts.
+   */
+  meritParts?:
+    | {
+        label: string;
+        /**
+         * Share of the aggregate, in percent. For example 40 for forty percent.
+         */
+        weight: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Leave off while the numbers are placeholders: the page then shows a Sample label next to every merit result. Switch on only with the source address and date below.
+   */
+  meritVerified?: boolean | null;
+  /**
+   * Required when "official" is on: the web address (https://…) of the document that states the formula.
+   */
+  meritSource?: string | null;
+  /**
+   * Required when "official" is on: the day the formula was confirmed.
+   */
+  meritVerifiedAt?: string | null;
+  /**
+   * One row for each programme or group of programmes with the same fees. Whole rupees. Up to 30 rows.
+   */
+  feeRows?:
+    | {
+        name: string;
+        /**
+         * How many semesters the programme has.
+         */
+        semesters: number;
+        /**
+         * Charged once, in the first semester.
+         */
+        admission: number;
+        /**
+         * Charged every semester.
+         */
+        tuition: number;
+        /**
+         * Charged every semester: library, labs, exams and so on.
+         */
+        other: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Leave off while the fees are placeholders: the page then shows a Sample label next to every fee result. Switch on only with the source address and date below.
+   */
+  feesVerified?: boolean | null;
+  /**
+   * Required when "official" is on: the web address (https://…) of the document that states the fees.
+   */
+  feesSource?: string | null;
+  /**
+   * Required when "official" is on: the day the fee schedule was confirmed.
+   */
+  feesVerifiedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -5878,6 +5954,39 @@ export interface AdmissionsContactSelect<T extends boolean = true> {
   hours?: T;
   source?: T;
   verifiedAt?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admission-calculators_select".
+ */
+export interface AdmissionCalculatorsSelect<T extends boolean = true> {
+  meritParts?:
+    | T
+    | {
+        label?: T;
+        weight?: T;
+        id?: T;
+      };
+  meritVerified?: T;
+  meritSource?: T;
+  meritVerifiedAt?: T;
+  feeRows?:
+    | T
+    | {
+        name?: T;
+        semesters?: T;
+        admission?: T;
+        tuition?: T;
+        other?: T;
+        id?: T;
+      };
+  feesVerified?: T;
+  feesSource?: T;
+  feesVerifiedAt?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
