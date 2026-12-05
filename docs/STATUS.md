@@ -1074,6 +1074,14 @@ P3 agent (slice 3a), own entry:
 - 2026-11-24 later: owner asked for a smaller gap under "View All News & Events" and slightly shorter cards, then to deploy. Gap 90 -> 38 px (desktop) and cards about 515 -> 464 px tall (photo 3:2, tighter text). Home baselines regenerated against `next start`.
 - Visual baselines must be made against the production server (`next build` then `next start -p 3000`, which Playwright reuses). Without a server on port 3000 Playwright starts `pnpm dev`, which adds a Next.js dev badge to the 404 page and fails its baselines.
 
+## FP session 2026-12-05 (midday): no passkey re-confirmation (FP-36, ADR-0037, owner "remove the 10 min of confirm passkey")
+Branch `fp/no-stepup` (off `fp/head-invite-check`, PR #262). Brief `docs/briefs/fp36-no-stepup.md`, ADR-0037, predictions FP36-a and b (actuals filled), evidence `docs/evidence/FP36/`.
+- A signed-in strong session (passkey, authenticator app or recovery code) is now enough: no "Confirm it is you" for inviting, confirming, deciding, giving access or changing sign-in methods. One setting, `PORTAL_STEP_UP`: `on` brings the 10-minute rule back everywhere with no code change; unset or anything else is off. Only `modules/identity/gate.ts` changed in source.
+- **What it costs (ADR-0037):** anyone at an unlocked signed-in browser can add or remove passkeys, issue recovery codes, and act as a head or the Registrar until the session ends. Still in force: password-only sessions cannot enter, session idle and absolute limits, sign-out everywhere, security notifications and "not me", a head cannot confirm themselves.
+- Checks run: 1899 unit tests (142 files), tsc, eslint, two mutants caught; browser: setting off 5 of 5 (proof set three hours old), setting on 3 of 3 (notice and disabled button). Integration: identity files pass; full run 66 of 68 files: `homeFromCms` (date offset, lead's lane, also failed before) and `samplePack` (passes alone; flaky under full-suite load).
+- **Not run:** the live deployment (not live until merged and redeployed; nothing to set, off is the default); the server refusing a forced request with the setting on is covered by unit tests only.
+- Next: lead merges #257, #262 and this PR in order.
+
 ## FP session 2026-12-05: a head's invitation must name a People page in their own department (FP-35, ADR-0036 addendum, owner "yes")
 Branch `fp/head-invite-check` (off `fp/head-invites`, PR #257). Brief `docs/briefs/fp35-head-invite-check.md`, predictions FP35-a and b (actuals filled), evidence `docs/evidence/FP35/`.
 - Gap closed: a head could type any public page address. Now the portal asks the public site over the signed bridge (new read-only route `/api/portal/person`, empty 404 on any failure) whether the People page exists and in which department; the head's invitation is made only if it exists and matches the head's department. The Registrar is not checked.

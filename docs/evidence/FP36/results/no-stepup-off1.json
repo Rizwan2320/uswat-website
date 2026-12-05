@@ -1,0 +1,37 @@
+{
+  "tag": "off1",
+  "stepup": "off",
+  "results": [
+    {
+      "id": "H1",
+      "ok": true,
+      "text": "the head of Physics signs in (first time)",
+      "note": ""
+    },
+    {
+      "id": "A1",
+      "ok": true,
+      "text": "proof three hours old: the invite page shows no \"confirm it is you\" notice, and the invitation is made",
+      "note": "made"
+    },
+    {
+      "id": "A2",
+      "ok": true,
+      "text": "the security page does not ask the head to confirm either",
+      "note": "no confirm card"
+    },
+    {
+      "id": "A3",
+      "ok": true,
+      "text": "the Registrar, proof three hours old, invites without confirming",
+      "note": ""
+    },
+    {
+      "id": "Z2",
+      "ok": true,
+      "text": "no console errors or page errors during the run",
+      "note": "none"
+    }
+  ],
+  "consoleErrors": []
+}

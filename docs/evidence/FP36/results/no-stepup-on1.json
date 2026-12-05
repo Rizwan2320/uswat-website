@@ -1,0 +1,25 @@
+{
+  "tag": "on1",
+  "stepup": "on",
+  "results": [
+    {
+      "id": "H1",
+      "ok": true,
+      "text": "the head of Physics signs in (first time)",
+      "note": ""
+    },
+    {
+      "id": "B1",
+      "ok": true,
+      "text": "setting on, proof three hours old: the invite page says to confirm, and the server refuses the invitation",
+      "note": "asked to confirm, nothing made"
+    },
+    {
+      "id": "Z2",
+      "ok": true,
+      "text": "no console errors or page errors during the run",
+      "note": "none"
+    }
+  ],
+  "consoleErrors": []
+}
