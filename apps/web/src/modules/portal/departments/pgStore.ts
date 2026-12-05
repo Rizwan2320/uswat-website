@@ -60,10 +60,10 @@ export function createPgDepartmentStore(pool: pg.Pool): DepartmentStore {
     },
 
     async resolve(name) {
-      const dep = (await pool.query<{ name: string }>(`select "name" from "department" where lower("name") = lower($1)`, [name.trim()])).rows[0]
+      const dep = (await pool.query<{ name: string; key: string }>(`select "name", "key" from "department" where lower("name") = lower($1)`, [name.trim()])).rows[0]
       if (!dep) return null
       const head = await pool.query(`select ${HAS_ACTIVE_HEAD('$1')} as has`, [dep.name])
-      return { name: dep.name, hasHead: head.rows[0]?.has === true }
+      return { name: dep.name, key: dep.key, hasHead: head.rows[0]?.has === true }
     },
 
     async options() {

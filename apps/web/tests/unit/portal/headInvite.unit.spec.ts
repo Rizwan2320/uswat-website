@@ -2,14 +2,19 @@
 import { describe, expect, it } from 'vitest'
 
 import type { InvitationRow, InvitationStore } from '../../../src/modules/identity/invitations'
+import type { LookupResult } from '../../../src/modules/portal/bridge/personLookup'
 import { createInviteService } from '../../../src/modules/portal/registrar/invite'
 
 const DEPTS = [
-  { name: 'DCST', sample: false, hasHead: true },
-  { name: 'Physics', sample: false, hasHead: false },
+  { name: 'DCST', key: 'dcst', sample: false, hasHead: true },
+  { name: 'Physics', key: 'physics', sample: false, hasHead: false },
 ]
 
-function setup(who: { id: string; fresh?: boolean; passkey?: boolean } | null, role: 'registrar' | 'head' | 'none', headOf: string | null = 'DCST') {
+type Lookup = (slug: string) => Promise<LookupResult>
+const inDcst: Lookup = async () => ({ ok: true, person: { found: true, department: 'DCST' } })
+
+function setup(who: { id: string; fresh?: boolean; passkey?: boolean } | null, role: 'registrar' | 'head' | 'none', headOf: string | null = 'DCST', lookup: Lookup | null = inDcst, blocker: 'has-account' | 'claimed' | null = null) {
+  const asked: string[] = []
   const rows: InvitationRow[] = []
   const sent: string[] = []
   const texts: string[] = []
@@ -20,7 +25,7 @@ function setup(who: { id: string; fresh?: boolean; passkey?: boolean } | null, r
       rows.unshift({ id: `00000000-0000-0000-0000-00000000000${n}`, recordRef: input.recordRef, email: input.email, name: input.name, department: input.department, createdAt: 1, expiresAt: 9e12, state: 'open', delivery: null })
       return { token: `tok${n}`, expiresAt: 9e12, id: rows[0].id }
     },
-    async blocker() { return null },
+    async blocker() { return blocker },
     async setDelivery() {},
     async recent() { return [...rows] },
     async cancel(id: string) { const r = rows.find((x) => x.id === id); if (!r || r.state !== 'open') return false; r.state = 'cancelled'; return true },
@@ -28,17 +33,18 @@ function setup(who: { id: string; fresh?: boolean; passkey?: boolean } | null, r
   const service = createInviteService({
     isVerifier: async () => role === 'registrar',
     headDepartment: async () => (role === 'head' ? headOf : null),
+    ...(lookup ? { people: { lookup: async (slug: string) => { asked.push(slug); return lookup(slug) } } } : {}),
     getVerifier: async () => (who ? { id: who.id, fresh: who.fresh ?? true, hasPasskey: who.passkey ?? true } : null),
     invitations,
     departments: {
-      async resolve(name: string) { const d = DEPTS.find((x) => x.name.toLowerCase() === name.trim().toLowerCase()); return d ? { name: d.name, hasHead: d.hasHead } : null },
+      async resolve(name: string) { const d = DEPTS.find((x) => x.name.toLowerCase() === name.trim().toLowerCase()); return d ? { name: d.name, key: d.key, hasHead: d.hasHead } : null },
       async options() { return DEPTS },
     },
     mailer: { async send(m: { to: string; text: string }) { sent.push(m.to); texts.push(m.text); return { ok: false as const, reason: 'failed' as const } } } as never,
     origin: 'https://portal.test',
     now: () => 1,
   })
-  return { service, rows, sent, texts }
+  return { service, rows, sent, texts, asked }
 }
 
 const form = (department: string, n = 1) => ({ recordRef: `sample-person-${n}`, email: `p${n}@example.invalid`, name: `Person ${n}`, department })
@@ -135,5 +141,68 @@ describe('head invite scope', () => {
   it('treats an account that is both Registrar and head as the Registrar', async () => {
     const reg = setup({ id: 'b1' }, 'registrar', 'DCST')
     expect((await reg.service.invite(form('Physics'))).ok).toBe(true)
+  })
+
+  it('a head’s invitation needs a public page that exists (FP-35)', async () => {
+    const { service, rows, sent, asked } = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: false, department: null } }))
+    expect(await service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-unknown' })
+    expect(rows).toHaveLength(0); expect(sent).toHaveLength(0); expect(asked).toEqual(['sample-person-1'])
+  })
+
+  it('a head’s invitation needs the public page to be in the head’s own department', async () => {
+    const other = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Physics' } }))
+    expect(await other.service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
+    expect(other.rows).toHaveLength(0)
+    const none = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: null } }))
+    expect(await none.service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
+    expect(none.rows).toHaveLength(0)
+  })
+
+  it('compares the page’s department with the head’s regardless of letter case or spaces', async () => {
+    const { service, rows } = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: '  dcst ' } }))
+    expect((await service.invite(form('DCST'))).ok).toBe(true)
+    expect(rows).toHaveLength(1)
+  })
+
+  it('accepts a public department name that is longer than the portal’s when the department slug is the same (live case: "Computer and Software Technology (DCST)")', async () => {
+    const { service, rows } = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Computer and Software Technology (DCST)', departmentKey: 'dcst' } }))
+    expect((await service.invite(form('DCST'))).ok).toBe(true)
+    expect(rows).toHaveLength(1)
+  })
+
+  it('refuses the long public name when the slug is another department’s, or when an older site sends no slug', async () => {
+    const other = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Computer and Software Technology (DCST)', departmentKey: 'physics' } }))
+    expect(await other.service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
+    const old = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Computer and Software Technology (DCST)' } }))
+    expect(await old.service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
+    expect(other.rows).toHaveLength(0); expect(old.rows).toHaveLength(0)
+  })
+
+  it('compares the slug ignoring letter case, and a page with no department and no slug is refused', async () => {
+    const up = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Long name', departmentKey: 'DCST' } }))
+    expect((await up.service.invite(form('DCST'))).ok).toBe(true)
+    const none = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: null, departmentKey: null } }))
+    expect(await none.service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
+  })
+
+  it('makes nothing when the public site cannot be asked: no setting, no answer, or an unusable answer', async () => {
+    for (const lookup of [null, async () => ({ ok: false as const, reason: 'config' as const }), async () => ({ ok: false as const, reason: 'network' as const }), async () => ({ ok: false as const, reason: 'server' as const }), async () => ({ ok: false as const, reason: 'rejected' as const })]) {
+      const { service, rows, sent } = setup({ id: 'h1' }, 'head', 'DCST', lookup)
+      expect(await service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-unchecked' })
+      expect(rows).toHaveLength(0); expect(sent).toHaveLength(0)
+    }
+  })
+
+  it('asks about the page before it says anything about accounts, so a head learns nothing about another department’s people', async () => {
+    const { service } = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Physics' } }), 'claimed')
+    expect(await service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
+    const mine = setup({ id: 'h1' }, 'head', 'DCST', inDcst, 'has-account')
+    expect(await mine.service.invite(form('DCST'))).toEqual({ ok: false, error: 'has-account' })
+  })
+
+  it('does not ask the public site for the Registrar, who may invite before a page exists', async () => {
+    const { service, rows, asked } = setup({ id: 'r1' }, 'registrar', 'DCST', async () => ({ ok: false, reason: 'network' }))
+    expect((await service.invite(form('Physics'))).ok).toBe(true)
+    expect(rows).toHaveLength(1); expect(asked).toHaveLength(0)
   })
 })

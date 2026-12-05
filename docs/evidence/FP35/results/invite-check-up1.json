@@ -1,0 +1,55 @@
+{
+  "tag": "up1",
+  "mode": "up",
+  "results": [
+    {
+      "id": "H1",
+      "ok": true,
+      "text": "the head of Physics signs in (first time)",
+      "note": ""
+    },
+    {
+      "id": "C1",
+      "ok": true,
+      "text": "a page that exists in the head’s own department: the invitation is made and the link shown",
+      "note": "made"
+    },
+    {
+      "id": "C2",
+      "ok": true,
+      "text": "a page that exists but in another department (Botany): refused in plain words, nothing made",
+      "note": "That public page is not listed under your department. You can invite only people in your own department."
+    },
+    {
+      "id": "C3",
+      "ok": true,
+      "text": "a page address nobody has: refused in plain words, nothing made",
+      "note": "No public page has that address. Check it against the address on the university website, then try again."
+    },
+    {
+      "id": "C4",
+      "ok": true,
+      "text": "a page with no department set: refused as not in the head’s department, nothing made",
+      "note": "That public page is not listed under your department. You can invite only people in your own department."
+    },
+    {
+      "id": "C5",
+      "ok": true,
+      "text": "the refused attempts left only the one invitation",
+      "note": "1 invitation"
+    },
+    {
+      "id": "R1",
+      "ok": true,
+      "text": "the Registrar is not checked: an invitation for a page nobody has still works",
+      "note": ""
+    },
+    {
+      "id": "Z2",
+      "ok": true,
+      "text": "no console errors or page errors during the run",
+      "note": "none"
+    }
+  ],
+  "consoleErrors": []
+}

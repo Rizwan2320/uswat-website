@@ -4,6 +4,7 @@
  * the link is not returned at all.
  */
 import { checkInvite, type InvitationRow, type InvitationStore } from '../../identity/invitations'
+import type { LookupResult } from '../bridge/personLookup'
 import type { DepartmentStore } from '../departments/types'
 import { invitationMessage } from '../mail/invitation'
 import type { Mailer } from '../mail/types'
@@ -15,7 +16,7 @@ export type InviteResult =
   | { ok: true; to: string; expiresAt: number; sent: true; noHead: boolean }
   | { ok: true; to: string; expiresAt: number; sent: false; subject: string; text: string; link: string; noHead: boolean }
   | Gate
-  | { ok: false; error: 'fresh' | 'has-account' | 'claimed' }
+  | { ok: false; error: 'fresh' | 'has-account' | 'claimed' | 'record-unknown' | 'record-other-department' | 'record-unchecked' }
   | { ok: false; error: 'invalid'; field: InviteFieldError }
 export type InvitesResult = { ok: true; items: InvitationRow[] } | Gate
 export type CancelResult = { ok: true } | Gate | { ok: false; error: 'fresh' | 'gone' }
@@ -27,6 +28,8 @@ export function createInviteService(deps: {
   isVerifier: (userId: string) => Promise<boolean>
   /** The department a head heads, or null when the account is not a head. From the database, never from the request. */
   headDepartment?: (userId: string) => Promise<string | null>
+  /** Asks the public site about a People page (FP-35). Only a head's invitation is checked; without it a head cannot invite. */
+  people?: { lookup: (slug: string) => Promise<LookupResult> }
   getVerifier: () => Promise<VerifierSession | null>
   invitations: InvitationStore
   /** The department list: an invitation names a listed department, stored in its listed spelling. */
@@ -79,6 +82,16 @@ export function createInviteService(deps: {
       // A head invites only into their own department, whatever the request says.
       if (me.scope.kind === 'head' && !same(listed.name, me.scope.department)) return { ok: false, error: 'invalid', field: 'department' }
       const value = { ...checked.value, department: listed.name }
+      if (me.scope.kind === 'head') {
+        // The page address must be a real People page in the head's own department; if the public site cannot be asked, nothing is made.
+        const found = deps.people ? await deps.people.lookup(value.recordRef) : null
+        if (!found || !found.ok) return { ok: false, error: 'record-unchecked' }
+        if (!found.person.found) return { ok: false, error: 'record-unknown' }
+        // Same department when the site's department slug is the portal's department key (the public name can be longer, for example "Computer and Software Technology (DCST)"), or when the names are the same.
+        const sameKey = !!found.person.departmentKey && !!listed.key && found.person.departmentKey.toLowerCase() === listed.key.toLowerCase()
+        const sameName = !!found.person.department && same(found.person.department, me.scope.department)
+        if (!sameKey && !sameName) return { ok: false, error: 'record-other-department' }
+      }
       const blocked = await deps.invitations.blocker(value)
       if (blocked) return { ok: false, error: blocked }
       const at = now()

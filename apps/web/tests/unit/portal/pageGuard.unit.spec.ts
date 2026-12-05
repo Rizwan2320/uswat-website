@@ -142,10 +142,19 @@ describe('guardPage: the same rules as the route, applied to pages', () => {
     expect(await setup({ session: true, factors: none, strong: false }).run('/portal/security')).toEqual({ action: 'redirect', to: '/portal/enrol' })
   })
 
-  it('AUTH-09: the security page says whether the second factor was proved in the last ten minutes', async () => {
+  it('AUTH-09: with PORTAL_STEP_UP=on the security page says whether the second factor was proved in the last ten minutes', async () => {
+    vi.stubEnv('PORTAL_STEP_UP', 'on')
     expect(await setup({ session: true, factors: passkey, strong: true, verifiedAgoMs: 60_000 }).run('/portal/security')).toMatchObject({ action: 'render', fresh: true })
     expect(await setup({ session: true, factors: passkey, strong: true, verifiedAgoMs: 11 * 60_000 }).run('/portal/security')).toMatchObject({ action: 'render', fresh: false })
     expect(await setup({ session: true, factors: passkey, strong: true, verifiedAgoMs: null }).run('/portal/security')).toMatchObject({ action: 'render', fresh: false })
+    vi.unstubAllEnvs()
+  })
+
+  it('ADR-0037: by default a strong session is fresh however long ago the passkey was used; a weak session still is not strong', async () => {
+    vi.unstubAllEnvs()
+    expect(await setup({ session: true, factors: passkey, strong: true, verifiedAgoMs: 3 * 3600_000 }).run('/portal/security')).toMatchObject({ action: 'render', fresh: true })
+    expect(await setup({ session: true, factors: passkey, strong: true, verifiedAgoMs: null }).run('/portal/security')).toMatchObject({ action: 'render', fresh: true })
+    expect(await setup({ session: true, factors: passkey, strong: false, verifiedAgoMs: 1000 }).run('/portal/security')).toMatchObject({ action: 'redirect' })
   })
 })
 

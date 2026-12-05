@@ -596,6 +596,10 @@ describe.skipIf(!DB)('step-up (AUTH-09) and session rotation (SES-03) with the r
   let pool: pg.Pool
   let seq = 0
 
+  // ADR-0037: the re-confirmation is off by default; this block tests it with PORTAL_STEP_UP=on.
+  beforeAll(() => { vi.stubEnv('PORTAL_STEP_UP', 'on') })
+  afterAll(() => { vi.unstubAllEnvs() })
+
   beforeAll(() => {
     const config = readPortalConfig(env)
     if (!config.enabled) throw new Error(`config: ${config.reason}`)
@@ -3876,10 +3880,10 @@ describe.skipIf(!DB)('departments, roles and the Registrar fallback (FP-24), Pos
       expect(rows.some((r) => /^(bs|ms|phd|bachelor|master)\b/i.test(r.name))).toBe(false)
     })
     it('resolve ignores letter case and spacing at the ends, and says whether the department has an active head', async () => {
-      expect(await depts().resolve('  PHYSICS ')).toEqual({ name: 'Physics', hasHead: false })
+      expect(await depts().resolve('  PHYSICS ')).toEqual({ name: 'Physics', key: 'physics', hasHead: false })
       expect(await depts().resolve('Dept R')).toBeNull()
       await account('h', { dept: 'Physics', head: true })
-      expect(await depts().resolve('physics')).toEqual({ name: 'Physics', hasHead: true })
+      expect(await depts().resolve('physics')).toEqual({ name: 'Physics', key: 'physics', hasHead: true })
     })
     it('a head who has left, is suspended or is still waiting does not count as an active head', async () => {
       for (const [name, status] of [['Chemistry', 'left'], ['Botany', 'suspended'], ['Zoology', 'pending-activation']] as const) {

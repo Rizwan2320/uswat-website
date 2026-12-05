@@ -1,0 +1,31 @@
+{
+  "tag": "down1",
+  "mode": "down",
+  "results": [
+    {
+      "id": "H1",
+      "ok": true,
+      "text": "the head of Physics signs in (first time)",
+      "note": ""
+    },
+    {
+      "id": "D1",
+      "ok": false,
+      "text": "with the public site not reachable from the portal, a head’s invitation is refused in plain words and nothing is made",
+      "note": "locator.waitFor: Timeout 30000ms exceeded."
+    },
+    {
+      "id": "R1",
+      "ok": true,
+      "text": "the Registrar can still invite when the site cannot be asked",
+      "note": ""
+    },
+    {
+      "id": "Z2",
+      "ok": true,
+      "text": "no console errors or page errors during the run",
+      "note": "none"
+    }
+  ],
+  "consoleErrors": []
+}

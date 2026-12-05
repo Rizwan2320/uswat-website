@@ -23,7 +23,7 @@ export interface DepartmentStore {
   /** The department of this head's own account and its people, or null. */
   membersOfHead(headId: string): Promise<{ department: DepartmentRef | null; name: string; people: Member[] } | null>
   /** The listed department for a name typed in any letter case, with whether it has an active head. Null when not on the list. */
-  resolve(name: string): Promise<{ name: string; hasHead: boolean } | null>
+  resolve(name: string): Promise<{ name: string; key: string; hasHead: boolean } | null>
   /** Every listed department with whether it has an active head, for the invite screen. */
   options(): Promise<{ name: string; sample: boolean; hasHead: boolean }[]>
   setRole(actorId: string, input: RoleInput, now: number): Promise<RoleOutcome>

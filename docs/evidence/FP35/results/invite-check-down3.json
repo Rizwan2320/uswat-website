@@ -1,0 +1,31 @@
+{
+  "tag": "down3",
+  "mode": "down",
+  "results": [
+    {
+      "id": "H1",
+      "ok": true,
+      "text": "the head of Physics signs in (first time)",
+      "note": ""
+    },
+    {
+      "id": "D1",
+      "ok": true,
+      "text": "with the public site not reachable from the portal, a head’s invitation is refused in plain words and nothing is made",
+      "note": "The university website could not be reached to check that address, so the invitation was not made. Try again later, or ask the Registrar’s office to invite the person."
+    },
+    {
+      "id": "R1",
+      "ok": true,
+      "text": "the Registrar can still invite when the site cannot be asked",
+      "note": ""
+    },
+    {
+      "id": "Z2",
+      "ok": true,
+      "text": "no console errors or page errors during the run",
+      "note": "none"
+    }
+  ],
+  "consoleErrors": []
+}
