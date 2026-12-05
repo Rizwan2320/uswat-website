@@ -1,6 +1,8 @@
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { plainSlugField } from '@/fields/plainSlug'
 
+import { officePageContentField } from './officePageContent'
+
 import {
   documentsField,
   emailsField,
@@ -34,6 +36,7 @@ export const Offices = governedCollection({
     },
     emailsField,
     documentsField,
+    officePageContentField,
   ],
   contentFields: [
     'name',
@@ -46,5 +49,6 @@ export const Offices = governedCollection({
     'phones',
     'emails',
     'documents',
+    'pageContent',
   ],
 })

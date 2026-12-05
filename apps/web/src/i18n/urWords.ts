@@ -877,6 +877,51 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Hide it after': 'اس کے بعد چھپا دیں',
   'Optional. The banner hides itself after this time without anyone publishing again. Leave empty to keep it until you switch it off.':
     'اختیاری۔ اس وقت کے بعد بینر خود چھپ جاتا ہے، دوبارہ شائع کرنے کی ضرورت نہیں۔ خالی چھوڑیں تو آپ کے بند کرنے تک رہے گا۔',
+  // --- Offices: page content group (slice 3bk). Draft Urdu, same status as the rest of this file.
+  'The sections of the office page. Plain text only: no links in sentences, no formatting. A part left empty shows the standard text for that section.':
+    'دفتر کے صفحے کے حصے۔ صرف سادہ متن: جملوں میں لنک نہیں، کوئی فارمیٹنگ نہیں۔ جو حصہ خالی چھوڑا جائے اس میں اس حصے کا معیاری متن نظر آتا ہے۔',
+  'Opening line': 'ابتدائی سطر',
+  'One sentence in the card at the top of the page.': 'صفحے کے اوپر کارڈ میں ایک جملہ۔',
+  'About the office': 'دفتر کے بارے میں',
+  'Plain paragraphs, up to 6.': 'سادہ پیراگراف، زیادہ سے زیادہ 6۔',
+  Figures: 'اعداد و شمار',
+  'Short numbers shown at the top, for example "Since 2012". Up to 4.':
+    'اوپر دکھائے جانے والے مختصر اعداد، مثلاً "2012 سے"۔ زیادہ سے زیادہ 4۔',
+  Figure: 'عدد',
+  'Number or short text': 'عدد یا مختصر متن',
+  'What it counts': 'یہ کیا گنتا ہے',
+  'Services heading': 'خدمات کا عنوان',
+  'The heading above the services. Leave empty for "Services".':
+    'خدمات کے اوپر کا عنوان۔ "خدمات" کے لیے خالی چھوڑیں۔',
+  Services: 'خدمات',
+  'What the office does, each with an icon. Up to 12.':
+    'دفتر کیا کام کرتا ہے، ہر ایک کے ساتھ ایک آئیکن۔ زیادہ سے زیادہ 12۔',
+  Service: 'خدمت',
+  Statements: 'بیانات',
+  'For example the vision and the mission. Up to 3.': 'مثلاً وژن اور مشن۔ زیادہ سے زیادہ 3۔',
+  Statement: 'بیان',
+  'Separate paragraphs with a blank line.': 'پیراگراف کو خالی سطر سے الگ کریں۔',
+  Lists: 'فہرستیں',
+  'Plain lists with a heading: programmes, objectives, documents the page names. Up to 20.':
+    'عنوان کے ساتھ سادہ فہرستیں: پروگرام، مقاصد، وہ دستاویزات جن کا صفحہ ذکر کرتا ہے۔ زیادہ سے زیادہ 20۔',
+  List: 'فہرست',
+  Items: 'اندراجات',
+  'One line each. Up to 150.': 'ہر ایک ایک سطر میں۔ زیادہ سے زیادہ 150۔',
+  'Note under the list': 'فہرست کے نیچے نوٹ',
+  'Only for the downloads page.': 'صرف ڈاؤن لوڈ کے صفحے کے لیے۔',
+  'Link for the whole list': 'پوری فہرست کا لنک',
+  'Dates heading': 'تاریخوں کا عنوان',
+  'Leave empty for "Dates".': '"تاریخیں" کے لیے خالی چھوڑیں۔',
+  Dates: 'تاریخیں',
+  'Dated items, oldest first. Up to 20.':
+    'تاریخ والے اندراجات، سب سے پرانا پہلے۔ زیادہ سے زیادہ 20۔',
+  Date: 'تاریخ',
+  'Year-month-day, as the university writes it.': 'سال-ماہ-دن، جیسے جامعہ لکھتی ہے۔',
+  'Where to go': 'کہاں جانا ہے',
+  'Portals, forms and pages the office points to. Up to 12.':
+    'پورٹل، فارم اور وہ صفحات جن کی طرف دفتر رہنمائی کرتا ہے۔ زیادہ سے زیادہ 12۔',
+  'Names and titles shown under "Who to ask". No telephone or e-mail here. Up to 24.':
+    'نام اور عہدے جو "کس سے پوچھیں" کے نیچے دکھائے جاتے ہیں۔ یہاں ٹیلیفون یا ای میل نہ لکھیں۔ زیادہ سے زیادہ 24۔',
 }
 
 /**
