@@ -11,3 +11,15 @@
 - Owner: Rizwan Khan.
 - Review date: after the first user-testing round.
 - Prediction: FP34-a, FP34-b in `docs/predictions.md`.
+
+## Addendum 2026-12-05 (FP-35): the page address is checked for heads
+
+- Gap found: ADR-0036 let a head type any public page address (`recordRef`); nothing checked it exists or belongs to the head's department.
+- Decision: For a head, the portal asks the public site over the signed bridge whether a People page with that address exists and in which department (`/api/portal/person`, read only). The invitation is made only if the page exists and its department equals the head's (ignoring case and spaces). The Registrar is not checked.
+- Fails closed: bridge not configured, site unreachable, rejected or unusable answer: the head's invitation is refused ("could not be reached"), nothing written. Refusal wording for a page with no department is the same as for another department.
+- Order: the page check runs before any message about an existing or claimed account, so a head learns nothing about other departments' people.
+- Alternatives considered: Copy People departments into the portal database (a second source of truth that drifts). Let the head invite and have the Registrar confirm the page (puts the bottleneck back). Check only that the page exists (still lets a head claim another department's page).
+- Consequences: Heads' invitations depend on the public site being reachable and the bridge being configured on both projects. A department named differently in the CMS and the portal list refuses safely until the names are aligned (a lead/owner decision).
+- Cost of reversal: Low. Remove the `people` check in `invite.ts`; the route can stay or go.
+- Prediction: FP35-a, FP35-b in `docs/predictions.md`.
+
