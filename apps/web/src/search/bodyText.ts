@@ -75,8 +75,8 @@ export function recordText(collection: string, doc: unknown): string {
 
 export type BodyFields = { bodyText: string; bodyFolded: string }
 
-/** The two stored fields from the record's text in each language (English first). Empty languages are left out. */
+/** The two stored fields from the record's text in each language (English first). Empty languages are left out, and a text that a field shared by both languages repeats is kept once. */
 export function bodyFields(perLanguage: string[]): BodyFields {
-  const bodyText = perLanguage.map((t) => t.trim()).filter(Boolean).join(' \n ')
+  const bodyText = [...new Set(perLanguage.map((t) => t.trim()).filter(Boolean))].join(' ')
   return { bodyText, bodyFolded: fold(bodyText) }
 }

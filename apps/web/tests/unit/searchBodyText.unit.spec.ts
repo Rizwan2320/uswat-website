@@ -64,8 +64,11 @@ describe('recordText', () => {
 describe('bodyFields', () => {
   it('joins the languages and folds the text the way the query is folded', () => {
     const f = bodyFields(['Fee Schedule', '', 'داخلہ كا اعلان'])
-    expect(f.bodyText).toBe('Fee Schedule \n داخلہ كا اعلان')
+    expect(f.bodyText).toBe('Fee Schedule داخلہ كا اعلان')
     expect(f.bodyFolded).toBe('fee schedule داخلہ کا اعلان')
+  })
+  it('keeps a text once when a field that is not saved per language gives the same words in both', () => {
+    expect(bodyFields(['The office has moved.', 'The office has moved.']).bodyText).toBe('The office has moved.')
   })
   it('is empty when no language has text', () => {
     expect(bodyFields(['', ' '])).toEqual({ bodyText: '', bodyFolded: '' })
