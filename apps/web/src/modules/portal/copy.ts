@@ -799,7 +799,7 @@ export const COPY = {
       colState: 'State',
       colHow: 'How it was passed on',
       states: { open: 'Waiting to be used', used: 'Used', cancelled: 'Cancelled', expired: 'Expired' } as Record<string, string>,
-      how: { shown: 'Copied by the Registrar', sent: 'Emailed' } as Record<string, string>,
+      how: { shown: 'Link shown on screen to copy', sent: 'Emailed' } as Record<string, string>,
       howNone: 'Not recorded',
       cancel: 'Cancel',
       cancelling: 'Cancelling…',
