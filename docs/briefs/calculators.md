@@ -20,3 +20,5 @@
 **Tests.** Unit: aggregate maths and rounding, validation messages, fee totals, the provenance guard, menu entry. Browser: screenshots English, Urdu, phone, an error state.
 
 **Gate.** CI green; the owner reviews the screenshots before merge.
+
+**Update 2026-12-05.** The numbers are no longer edited in `config.ts`: they are typed in Admin, Admission calculators (docs/briefs/calculators-editable.md). `config.ts` keeps only the Sample defaults.

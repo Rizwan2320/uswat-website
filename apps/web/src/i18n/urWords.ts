@@ -800,6 +800,67 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
     'نمبر شائع کرنے کے لیے لازمی۔ مثلاً: داخلہ دفتر نے تصدیق کی، 3 دسمبر 2026 کا خط۔',
   'Confirmed on': 'تصدیق کی تاریخ',
   'Required to publish a number. The day the number was confirmed.': 'نمبر شائع کرنے کے لیے لازمی۔ وہ دن جب نمبر کی تصدیق ہوئی۔',
+  // Admission calculators
+  'Admission calculators':
+    'داخلہ کیلکولیٹرز',
+  'Merit formula':
+    'میرٹ کا فارمولا',
+  'Parts of the merit formula':
+    'میرٹ فارمولے کے حصے',
+  'Each part is one exam or test, for example Matric, Intermediate, Entry test. The shares of all the parts must add up to 100. Up to 8 parts.':
+    'ہر حصہ ایک امتحان یا ٹیسٹ ہے، مثلاً میٹرک، انٹرمیڈیٹ، داخلہ ٹیسٹ۔ تمام حصوں کے تناسب کا مجموعہ 100 ہونا چاہیے۔ زیادہ سے زیادہ 8 حصے۔',
+  'Part':
+    'حصہ',
+  'Parts':
+    'حصے',
+  'Share (percent)':
+    'تناسب (فیصد)',
+  'Share of the aggregate, in percent. For example 40 for forty percent.':
+    'ایگریگیٹ میں حصہ، فیصد میں۔ مثلاً چالیس فیصد کے لیے 40۔',
+  'These are the official merit numbers':
+    'یہ میرٹ کے سرکاری اعداد ہیں',
+  'Leave off while the numbers are placeholders: the page then shows a Sample label next to every merit result. Switch on only with the source address and date below.':
+    'جب تک اعداد عارضی ہیں اسے بند رکھیں: تب صفحہ ہر میرٹ نتیجے کے ساتھ «نمونہ» کا نشان دکھاتا ہے۔ صرف نیچے ماخذ کے پتے اور تاریخ کے ساتھ آن کریں۔',
+  'Where the merit formula comes from':
+    'میرٹ کا فارمولا کہاں سے لیا گیا',
+  'Required when "official" is on: the web address (https://…) of the document that states the formula.':
+    'جب «سرکاری» آن ہو تو لازمی: اس دستاویز کا ویب پتہ (https://…) جس میں فارمولا درج ہے۔',
+  'Required when "official" is on: the day the formula was confirmed.':
+    'جب «سرکاری» آن ہو تو لازمی: وہ دن جب فارمولے کی تصدیق ہوئی۔',
+  'Fee schedule':
+    'فیس کا شیڈول',
+  'Programmes and fees':
+    'پروگرام اور فیسیں',
+  'One row for each programme or group of programmes with the same fees. Whole rupees. Up to 30 rows.':
+    'ہر پروگرام یا یکساں فیس والے پروگراموں کے گروپ کے لیے ایک قطار۔ پورے روپوں میں۔ زیادہ سے زیادہ 30 قطاریں۔',
+  'Programme fee':
+    'پروگرام کی فیس',
+  'Programme fees':
+    'پروگراموں کی فیسیں',
+  'How many semesters the programme has.':
+    'پروگرام میں کتنے سمسٹر ہیں۔',
+  'Admission fee (Rs)':
+    'داخلہ فیس (روپے)',
+  'Charged once, in the first semester.':
+    'ایک بار، پہلے سمسٹر میں لی جاتی ہے۔',
+  'Tuition fee per semester (Rs)':
+    'فی سمسٹر ٹیوشن فیس (روپے)',
+  'Charged every semester.':
+    'ہر سمسٹر میں لی جاتی ہے۔',
+  'Other charges per semester (Rs)':
+    'فی سمسٹر دیگر واجبات (روپے)',
+  'Charged every semester: library, labs, exams and so on.':
+    'ہر سمسٹر میں لیے جاتے ہیں: لائبریری، لیبارٹریاں، امتحانات وغیرہ۔',
+  'These are the official fees':
+    'یہ فیس کے سرکاری اعداد ہیں',
+  'Leave off while the fees are placeholders: the page then shows a Sample label next to every fee result. Switch on only with the source address and date below.':
+    'جب تک فیسیں عارضی ہیں اسے بند رکھیں: تب صفحہ ہر فیس نتیجے کے ساتھ «نمونہ» کا نشان دکھاتا ہے۔ صرف نیچے ماخذ کے پتے اور تاریخ کے ساتھ آن کریں۔',
+  'Where the fee schedule comes from':
+    'فیس کا شیڈول کہاں سے لیا گیا',
+  'Required when "official" is on: the web address (https://…) of the document that states the fees.':
+    'جب «سرکاری» آن ہو تو لازمی: اس دستاویز کا ویب پتہ (https://…) جس میں فیسیں درج ہیں۔',
+  'Required when "official" is on: the day the fee schedule was confirmed.':
+    'جب «سرکاری» آن ہو تو لازمی: وہ دن جب فیس کے شیڈول کی تصدیق ہوئی۔',
   // Emergency banner
   'Emergency banner': 'ہنگامی بینر',
   'Show the banner': 'بینر دکھائیں',

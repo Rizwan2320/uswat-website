@@ -1,14 +1,18 @@
-/* The numbers behind the calculators. THEY ARE SAMPLE VALUES: the repo holds no real merit formula and no real fee table (the university's
-   own Admission Rules and Fee Structure pages are empty, see offices/profiles/admissions-hub.ts), and the plan forbids invented facts.
-   While `verified` is false the page shows a Sample label next to every result. To go live: type the official numbers, set `verified: true`
-   and fill `source` (an https address of the document) and `verifiedAt` (YYYY-MM-DD). A test fails if `verified` is true without both. */
+/* The Sample numbers behind the calculators: what the page shows until real ones are published in Admin, Admission calculators.
+   THEY ARE SAMPLE VALUES: the repo holds no real merit formula and no real fee table (the university's own Admission Rules and Fee
+   Structure pages are empty, see offices/profiles/admissions-hub.ts), and the plan forbids invented facts. While a calculator's numbers
+   are not official the page shows a Sample label next to every result. To go live: in Admin, Admission calculators, type the official
+   numbers, switch "official" on and fill the source (an https address of the document) and the date, then publish; publishing is
+   refused without them (src/governance/calculators.ts). Nothing is edited in this file for that any more. */
 
-export type Provenance = { verified: boolean; source?: string; verifiedAt?: string }
+import { CALC_LIMITS, type FeeRow, type MeritPart, type Provenance } from '../../governance/calculators'
 
-export type MeritPart = { key: string; label: string; /** Share of the aggregate, in percent. The shares add up to 100. */ weight: number }
-export type FeeRow = { id: string; name: string; /** Semesters in the programme. */ semesters: number; /** One-time, charged in the first semester (Rs). */ admission: number; /** Per semester (Rs). */ tuition: number; /** Other per-semester charges (Rs). */ other: number }
+export { CALC_LIMITS }
+export type { FeeRow, MeritPart, Provenance }
+export type MeritConfig = { provenance: Provenance; parts: MeritPart[] }
+export type FeesConfig = { provenance: Provenance; rows: FeeRow[] }
 
-export const MERIT: { provenance: Provenance; parts: MeritPart[] } = {
+export const MERIT: MeritConfig = {
   provenance: { verified: false },
   parts: [
     { key: 'matric', label: 'Matric (SSC)', weight: 10 },
@@ -17,7 +21,7 @@ export const MERIT: { provenance: Provenance; parts: MeritPart[] } = {
   ],
 }
 
-export const FEES: { provenance: Provenance; rows: FeeRow[] } = {
+export const FEES: FeesConfig = {
   provenance: { verified: false },
   rows: [
     { id: 'sample-ug', name: 'Sample undergraduate programme', semesters: 8, admission: 10000, tuition: 20000, other: 5000 },

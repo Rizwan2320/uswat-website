@@ -35,6 +35,7 @@ import * as migration_20261201_144557_campus_status from './20261201_144557_camp
 import * as migration_20261202_015513_pinned_notices from './20261202_015513_pinned_notices';
 import * as migration_20261203_092806_admissions_contact from './20261203_092806_admissions_contact';
 import * as migration_20261203_194100_accounts_pages from './20261203_194100_accounts_pages';
+import * as migration_20261204_124118_calculators from './20261204_124118_calculators';
 
 export const migrations = [
   {
@@ -220,6 +221,11 @@ export const migrations = [
   {
     up: migration_20261203_194100_accounts_pages.up,
     down: migration_20261203_194100_accounts_pages.down,
-    name: '20261203_194100_accounts_pages'
+    name: '20261203_194100_accounts_pages',
+  },
+  {
+    up: migration_20261204_124118_calculators.up,
+    down: migration_20261204_124118_calculators.down,
+    name: '20261204_124118_calculators'
   },
 ];

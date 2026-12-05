@@ -274,6 +274,14 @@ describe('the menu: a link to my own page, and Home page content kept for the we
     expect(globalHidden('admissions-contact', null)).toBe(true)
   })
 
+  it('the Admission calculators are in the menu of the same four roles, hidden from the rest', () => {
+    for (const role of ['platformAdmin', 'siteManager', 'approver', 'auditor'])
+      expect(globalHidden('admission-calculators', as_(role)), role).toBe(false)
+    for (const user of [as_('editor'), as_('editor', [5]), as_('contributor')])
+      expect(globalHidden('admission-calculators', user), `${user.role}`).toBe(true)
+    expect(globalHidden('admission-calculators', null)).toBe(true)
+  })
+
   it('gives a head a link to their department page and a coordinator a link to their programme, and nobody else a link', async () => {
     expect((await links(hod)).map((l) => `${l.collection}:${l.id}`)).toEqual([`departments:${dept.id}`])
     expect((await links(hod))[0]!.href).toBe(`/admin/collections/departments/${dept.id}`)

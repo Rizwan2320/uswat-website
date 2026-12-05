@@ -91,6 +91,7 @@ const GLOBALS: Record<string, Rule> = {
   'emergency-banner': { read: ALL, update: ['platformAdmin', 'siteManager', 'approver', 'editor'] },
   'campus-status': { read: ALL, update: ['platformAdmin', 'siteManager', 'approver', 'editor'] },
   'admissions-contact': { read: ALL, update: ['platformAdmin', 'siteManager', 'approver', 'editor'] },
+  'admission-calculators': { read: ALL, update: ['platformAdmin', 'siteManager', 'approver', 'editor'] },
   // Written by Payload on every job run; operators only.
   'payload-jobs-stats': { read: ADMINS, update: NOBODY },
 }
