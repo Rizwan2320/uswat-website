@@ -16,13 +16,21 @@ export function registrarService(path: string) {
   return createRegistrarService({ store: createPgRegistrarStore(pool), departments: createPgDepartmentStore(pool), getVerifier: () => strongVerifier(path) })
 }
 
+async function headDepartmentOf(pool: ReturnType<typeof getIdentityPool>, userId: string): Promise<string | null> {
+  const { rows } = await pool.query<{ department: string }>(
+    `select d."department" from "head_role" h join "account_department" d on d."userId" = h."userId" where h."userId" = $1`,
+    [userId],
+  )
+  return rows[0]?.department ?? null
+}
+
 /** The invitation service for pages and actions: the Registrar from the session, the portal's own origin, and the mailer in use. */
 export function inviteService(path: string) {
   const config = readPortalConfig(process.env)
   if (!config.enabled) throw new Error('portal disabled')
   const pool = getIdentityPool(config.databaseUrl)
   const store = createPgRegistrarStore(pool)
-  return createInviteService({ isVerifier: (id) => store.isVerifier(id), getVerifier: () => strongVerifier(path), invitations: createPgInvitationStore(pool), departments: createPgDepartmentStore(pool), mailer: mailerFromEnv(process.env), origin: config.origin })
+  return createInviteService({ isVerifier: (id) => store.isVerifier(id), getVerifier: () => strongVerifier(path), headDepartment: (id) => headDepartmentOf(pool, id), invitations: createPgInvitationStore(pool), departments: createPgDepartmentStore(pool), mailer: mailerFromEnv(process.env), origin: config.origin })
 }
 
 /** True when the signed-in account may use the Registrar screen; used to show the link. Needs a registered passkey. */

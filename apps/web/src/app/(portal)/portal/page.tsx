@@ -52,7 +52,7 @@ export default async function PortalHome() {
   ]
   const duties: Tile[] = [
     ...(confirms ? [{ href: '/portal/activate', label: COPY.home.activateLink, hint: T.activate, icon: 'activate' } as Tile] : []),
-    ...(deptHead ? [{ href: '/portal/department', label: COPY.home.departmentLink, hint: T.department, icon: 'registrar' } as Tile, { href: '/portal/department/review', label: COPY.home.accessReviewLink, hint: reviewDue ? COPY.home.accessReviewDue(quarterLabel(reviewDue)) : T.accessReview, icon: 'review' } as Tile] : []),
+    ...(deptHead ? [{ href: '/portal/department', label: COPY.home.departmentLink, hint: T.department, icon: 'registrar' } as Tile, { href: '/portal/department/invite', label: COPY.home.headInviteLink, hint: T.headInvite, icon: 'activate' } as Tile, { href: '/portal/department/review', label: COPY.home.accessReviewLink, hint: reviewDue ? COPY.home.accessReviewDue(quarterLabel(reviewDue)) : T.accessReview, icon: 'review' } as Tile] : []),
     ...(reviewer ? [{ href: '/portal/review', label: COPY.home.reviewLink, hint: T.review, icon: 'review' } as Tile] : []),
     ...(articleDecider ? [{ href: '/portal/articles/review', label: COPY.home.articleReviewLink, hint: T.articleReview, icon: 'articles' } as Tile] : []),
     ...(registrar ? [{ href: '/portal/registrar', label: COPY.home.registrarLink, hint: T.registrar, icon: 'registrar' } as Tile] : []),

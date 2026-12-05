@@ -15,7 +15,9 @@ type Chosen = { name: string; sample: boolean; hasHead: boolean }
 export function InviteForm({ fresh, departments }: { fresh: boolean; departments: { name: string; sample: boolean; hasHead: boolean }[] }) {
   const uid = useId()
   const router = useRouter()
-  const [v, setV] = useState({ recordRef: '', email: '', name: '', department: '' })
+  // A head can invite into one department only, so it is chosen for them.
+  const only = departments.length === 1 ? departments[0].name : ''
+  const [v, setV] = useState({ recordRef: '', email: '', name: '', department: only })
   const [fieldError, setFieldError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [sentTo, setSentTo] = useState<string | null>(null)
@@ -32,7 +34,7 @@ export function InviteForm({ fresh, departments }: { fresh: boolean; departments
         const r = await inviteSomeone(v)
         if (r.ok) {
           if (r.noHead) setNoHead(v.department)
-          setV({ recordRef: '', email: '', name: '', department: '' })
+          setV({ recordRef: '', email: '', name: '', department: only })
           if (r.sent) setSentTo(r.to)
           else setShown({ to: r.to, text: r.text })
           return router.refresh()
