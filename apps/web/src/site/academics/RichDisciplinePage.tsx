@@ -1,3 +1,4 @@
+import { T } from '../components/I18n'
 import { admissions } from '../content/admissions'
 import {
   DEPARTMENTS_PATH,
@@ -136,7 +137,7 @@ export default function RichDisciplinePage({
 
       {newsBand}
 
-      <Band id="overview" kicker="About the programme" title={`About ${name}`}>
+      <Band id="overview" kicker="About the programme" title="About {name}" vars={{ name }}>
         <div className={styles.split}>
           <div>
             <Prose paragraphs={profile.about} />
@@ -146,7 +147,7 @@ export default function RichDisciplinePage({
         </div>
       </Band>
 
-      <Band id="why" tint kicker="Why study it" title={`Why ${name}`}>
+      <Band id="why" tint kicker="Why study it" title="Why {name}" vars={{ name }}>
         {profile.whyStudy.length ? (
           <IconCards items={profile.whyStudy} />
         ) : (
@@ -190,8 +191,7 @@ export default function RichDisciplinePage({
           <>
             <Curriculum years={profile.years} />
             <p className={styles.note}>
-              Course lists are a plan, not a timetable. The department publishes the approved scheme
-              of studies for each intake.
+              <T k="Course lists are a plan, not a timetable. The department publishes the approved scheme of studies for each intake." />
             </p>
           </>
         ) : (
@@ -217,7 +217,8 @@ export default function RichDisciplinePage({
 
       <AlumniShowcase
         items={alumni}
-        lede={`Theses, projects and papers by graduates of ${profile.badge ?? `BS ${profile.shortName}`}.${alumni.some((a) => a.href) ? ' Select a card to read about the work.' : ''}`}
+        lede={`Theses, projects and papers by graduates of {name}.${alumni.some((a) => a.href) ? ' Select a card to read about the work.' : ''}`}
+        vars={{ name: profile.badge ?? `BS ${profile.shortName}` }}
         emptyText="The department has not added alumni work for this programme yet."
       />
 
@@ -226,8 +227,12 @@ export default function RichDisciplinePage({
         <ol className={styles.steps} style={{ marginTop: 20 }}>
           {STEPS.map((s) => (
             <li key={s.title} className={styles.step}>
-              <h3 className={styles.cardTitle}>{s.title}</h3>
-              <p className={styles.cardText}>{s.text}</p>
+              <h3 className={styles.cardTitle}>
+                <T k={s.title} />
+              </h3>
+              <p className={styles.cardText}>
+                <T k={s.text} />
+              </p>
             </li>
           ))}
         </ol>
@@ -243,7 +248,8 @@ export default function RichDisciplinePage({
 
       <div className="container">
         <Cta
-          title={`Study ${name}`}
+          title="Study {name}"
+          vars={{ name }}
           text="Applications open through the university admissions portal. Merit lists and announcements are posted on the notices page."
           actions={[
             { label: 'Apply online', href: admissions.applyUrl },

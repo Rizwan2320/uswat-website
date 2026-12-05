@@ -1,4 +1,5 @@
 import { initials, SiteLink } from '../academics/blocks'
+import { T } from '../components/I18n'
 
 import styles from './Offices.module.css'
 import type { Milestone, OfficePerson, OfficePhone, Source } from './types'
@@ -115,8 +116,10 @@ export function Sources({ sources, verifiedAt, openPoints }: { sources: Source[]
   return (
     <div className={styles.sources}>
       <p>
-        The facts on this page were read from the university’s own pages on {longDate(verifiedAt)}. Please confirm with the office before
-        relying on them.
+        <T
+          k="The facts on this page were read from the university’s own pages on {date}. Please confirm with the office before relying on them."
+          v={{ date: longDate(verifiedAt) }}
+        />
       </p>
       <ul>
         {sources.map((s) => (
@@ -127,7 +130,9 @@ export function Sources({ sources, verifiedAt, openPoints }: { sources: Source[]
       </ul>
       {openPoints?.length ? (
         <>
-          <h3 className={styles.openTitle}>Still to be confirmed</h3>
+          <h3 className={styles.openTitle}>
+            <T k="Still to be confirmed" />
+          </h3>
           <ul>
             {openPoints.map((o) => (
               <li key={o}>{o}</li>
