@@ -28,12 +28,17 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
 export const useI18n = () => useContext(I18nContext)
 
-/** Translated chrome text: <T k="Apply Online" />. Falls back to the English key when no Urdu string exists. */
-export function T({ k }: { k: string }) {
+/** Puts values into `{name}` placeholders: <T k="About {name}" v={{ name: 'DCST' }} />. A placeholder with no value is left as it is. */
+const fill = (text: string, v?: Record<string, string | number>) =>
+  v ? text.replace(/\{(\w+)\}/g, (m, name: string) => (name in v ? String(v[name]) : m)) : text
+
+/** Translated chrome text: <T k="Apply Online" />. Falls back to the English key when no Urdu string exists.
+    A key may hold `{name}` placeholders; the Urdu line puts them where the Urdu word order wants them. */
+export function T({ k, v }: { k: string; v?: Record<string, string | number> }) {
   const { lang, t } = useI18n()
   const text = t(k)
   // Only strings that really were translated get lang="ur" (and so the Urdu typeface); untranslated English stays as is.
-  return text !== k && lang === 'ur' ? <span lang="ur">{text}</span> : <>{text}</>
+  return text !== k && lang === 'ur' ? <span lang="ur">{fill(text, v)}</span> : <>{fill(text, v)}</>
 }
 
 export function LanguageToggle({ className }: { className?: string }) {

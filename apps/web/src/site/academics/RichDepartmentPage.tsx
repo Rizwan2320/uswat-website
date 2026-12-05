@@ -31,6 +31,7 @@ import {
   SectionNav,
   TitledCards,
 } from './blocks'
+import { T } from '../components/I18n'
 import { ContactList, Sources } from '../offices/blocks'
 
 import AlumniShowcase from './Alumni'
@@ -101,7 +102,8 @@ export default function RichDepartmentPage({
       tint
       kicker="Latest"
       title="News, events and notices"
-      lede={`Announcements from ${profile.shortName}. Items tagged "${profile.shortName}" in the CMS appear here.`}
+      lede={'Announcements from {name}. Items tagged "{name}" in the CMS appear here.'}
+      vars={{ name: profile.shortName }}
     >
       <DeptFeed feed={feed} />
     </Band>
@@ -133,7 +135,7 @@ export default function RichDepartmentPage({
 
       {newsBand}
 
-      <Band id="overview" kicker="About" title={`About ${profile.shortName}`}>
+      <Band id="overview" kicker="About" title="About {name}" vars={{ name: profile.shortName }}>
         <div className={styles.split}>
           <Prose paragraphs={profile.about} />
           {head?.photo ? (
@@ -154,13 +156,17 @@ export default function RichDepartmentPage({
         </div>
         <div className={styles.vm}>
           <div className={styles.vmCard}>
-            <h3>Vision</h3>
+            <h3>
+              <T k="Vision" />
+            </h3>
             {paragraphs(vision).map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
           <div className={styles.vmCard}>
-            <h3>Mission</h3>
+            <h3>
+              <T k="Mission" />
+            </h3>
             {paragraphs(mission).map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -168,7 +174,7 @@ export default function RichDepartmentPage({
         </div>
       </Band>
 
-      <Band id="why" tint kicker="Why study here" title={`Why ${profile.shortName}`}>
+      <Band id="why" tint kicker="Why study here" title="Why {name}" vars={{ name: profile.shortName }}>
         <IconCards items={profile.highlights} />
       </Band>
 
@@ -204,7 +210,9 @@ export default function RichDepartmentPage({
             ))}
           </ul>
         ) : (
-          <p>No programmes are listed for this department yet.</p>
+          <p>
+            <T k="No programmes are listed for this department yet." />
+          </p>
         )}
       </Band>
 
@@ -304,7 +312,9 @@ export default function RichDepartmentPage({
         {head ? <HeadCard member={head} /> : null}
         {coordinators.length ? (
           <>
-            <h3 className={styles.subhead}>Programme coordinators</h3>
+            <h3 className={styles.subhead}>
+              <T k="Programme coordinators" />
+            </h3>
             <CoordinatorCards
               members={coordinators}
               programmeNames={programmeNames}
@@ -314,7 +324,9 @@ export default function RichDepartmentPage({
         ) : null}
         {members.length ? (
           <>
-            <h3 className={styles.subhead}>Faculty members</h3>
+            <h3 className={styles.subhead}>
+              <T k="Faculty members" />
+            </h3>
             <CoordinatorCards
               compact
               members={members}
@@ -345,7 +357,7 @@ export default function RichDepartmentPage({
         )}
       </Band>
 
-      <Band id="contact" tint kicker="Contact" title={`Contact ${profile.shortName}`}>
+      <Band id="contact" tint kicker="Contact" title="Contact {name}" vars={{ name: profile.shortName }}>
         {hasContact ? (
           <ContactList phones={contact.phones} emails={contact.emails} />
         ) : (
@@ -361,9 +373,7 @@ export default function RichDepartmentPage({
         <Band id="sources" kicker="Where this comes from" title="Sources">
           {profile.status === 'draft' ? (
             <p className={styles.note}>
-              Only the facts listed below come from the university’s own pages. The rest of this
-              page, including the laboratories, research areas, careers and study plans, is
-              illustrative text that the faculty has not yet reviewed.
+              <T k="Only the facts listed below come from the university’s own pages. The rest of this page, including the laboratories, research areas, careers and study plans, is illustrative text that the faculty has not yet reviewed." />
             </p>
           ) : null}
           <Sources sources={ref.sources} verifiedAt={ref.verifiedAt} openPoints={ref.openPoints} />

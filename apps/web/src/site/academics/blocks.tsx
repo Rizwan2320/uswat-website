@@ -50,7 +50,9 @@ export function SiteLink({
 
 /** One honest line for a section that has no data yet. It says what is missing and nothing about when it will arrive. */
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className={styles.empty}>{children}</p>
+  // a plain sentence is looked up in the Urdu dictionary; one with a link inside stays as written
+  const content = typeof children === 'string' ? <T k={children} /> : children
+  return <p className={styles.empty}>{content}</p>
 }
 
 export function Band({
@@ -59,6 +61,7 @@ export function Band({
   kicker,
   lede,
   tint,
+  vars,
   children,
 }: {
   id: string
@@ -66,6 +69,8 @@ export function Band({
   kicker?: string
   lede?: string
   tint?: boolean
+  /** Values for `{name}` placeholders in the title and the lede. */
+  vars?: Record<string, string | number>
   children: ReactNode
 }) {
   return (
@@ -81,9 +86,13 @@ export function Band({
           </p>
         ) : null}
         <h2 id={`${id}-h`} className={styles.h2}>
-          <T k={title} />
+          <T k={title} v={vars} />
         </h2>
-        {lede ? <p className={styles.lede}>{lede}</p> : null}
+        {lede ? (
+          <p className={styles.lede}>
+            <T k={lede} v={vars} />
+          </p>
+        ) : null}
         {children}
       </div>
     </section>
@@ -141,7 +150,10 @@ export function HeroBanner({
               <ul className={styles.hbFacts}>
                 {facts.map(([k, v]) => (
                   <li key={k}>
-                    <span>{k}</span> {v}
+                    <span>
+                      <T k={k} />
+                    </span>{' '}
+                    <T k={v} />
                   </li>
                 ))}
               </ul>
@@ -165,7 +177,7 @@ export function HeroBanner({
                   <span className={styles.hbStatIcon} aria-hidden="true">
                     <AcademicIcon name={s.icon} size="28px" />
                   </span>
-                  <span className={styles.hbStatValue}>{s.value}</span>
+                  <span className={styles.hbStatValue}><T k={String(s.value)} /></span>
                   <span className={styles.hbStatLabel}>
                     <T k={s.label} />
                   </span>
@@ -245,7 +257,9 @@ export function HeadIntroCard({ name, title, photo, label = 'Head of the departm
         <SafeImage src={photo} alt={`Portrait of ${name}`} fill sizes="(max-width: 860px) 45vw, 230px" />
       </div>
       <figcaption className={styles.aboutHeadText}>
-        <span className={styles.aboutHeadKicker}>{label}</span>
+        <span className={styles.aboutHeadKicker}>
+          <T k={label} />
+        </span>
         <strong className={styles.aboutHeadName}>{name}</strong>
         <span className={styles.aboutHeadTitle}>{title}</span>
       </figcaption>
@@ -345,7 +359,7 @@ export function PictureCard({
         {tools?.length ? <Chips items={tools} /> : null}
         {href && more ? (
           <span className={styles.more} aria-hidden="true">
-            {more} →
+            <T k={more} /> →
           </span>
         ) : null}
       </div>
@@ -380,12 +394,14 @@ export function Curriculum({ years }: { years: Year[] }) {
       label="Curriculum by year"
       items={years.map((y) => ({
         id: `y${y.year}`,
-        label: `Year ${y.year}`,
+        label: <T k="Year {n}" v={{ n: y.year }} />,
         content: (
           <div className={styles.sems}>
             {y.semesters.map((s) => (
               <div key={s.name} className={styles.sem}>
-                <h3>{s.name}</h3>
+                <h3>
+                  <T k={s.name} />
+                </h3>
                 <ol className={styles.courses}>
                   {s.courses.map((c) => (
                     <li key={c}>{c}</li>
@@ -419,16 +435,23 @@ export function Cta({
   title,
   text,
   actions,
+  vars,
 }: {
   title: string
   text: string
   actions: { label: string; href: string; ghost?: boolean }[]
+  /** Values for `{name}` placeholders in the title. */
+  vars?: Record<string, string | number>
 }) {
   return (
     <div className={styles.cta}>
       <div>
-        <h2>{title}</h2>
-        <p>{text}</p>
+        <h2>
+          <T k={title} v={vars} />
+        </h2>
+        <p>
+          <T k={text} />
+        </p>
       </div>
       <div className={styles.actions}>
         {actions.map((a) => (
@@ -444,7 +467,7 @@ export function Cta({
 export function DraftNote() {
   return (
     <p className={styles.draft} role="note">
-      Draft page: the text and course lists are being reviewed by the department.
+      <T k="Draft page: the text and course lists are being reviewed by the department." />
     </p>
   )
 }
@@ -490,7 +513,9 @@ export function HeadCard({ member }: { member: TeamMember }) {
     <article className={styles.headCard}>
       <Portrait member={member} className={styles.headPortrait} sizes="(max-width: 700px) 60vw, 260px" />
       <div className={styles.headBody}>
-        <span className={styles.roleTag}>{member.roleLabel ?? 'Head of Department (HoD)'}</span>
+        <span className={styles.roleTag}>
+          <T k={member.roleLabel ?? 'Head of Department (HoD)'} />
+        </span>
         <h3 className={styles.headName}>{member.name}</h3>
         <p className={styles.personTitle}>{member.title}</p>
         {member.qualifications?.length ? (
@@ -524,7 +549,9 @@ export function CoordinatorCards({
         <li key={m.id} className={styles.coordCard}>
           <Portrait member={m} className={styles.coordPortrait} />
           <div className={styles.coordBody}>
-            <span className={styles.roleTag}>{m.roleLabel ?? (m.role === 'member' ? 'Faculty' : 'Coordinator')}</span>
+            <span className={styles.roleTag}>
+              <T k={m.roleLabel ?? (m.role === 'member' ? 'Faculty' : 'Coordinator')} />
+            </span>
             <h3 className={styles.coordName}>{m.name}</h3>
             <p className={styles.personTitle}>{m.title}</p>
             {m.qualifications?.map((q) => (
@@ -554,7 +581,9 @@ export function CoordinatorNote({ member }: { member: TeamMember }) {
     <aside className={styles.coordNote} aria-label="Programme coordinator">
       <Portrait member={member} className={styles.notePortrait} sizes="96px" />
       <div>
-        <span className={styles.roleTag}>Coordinator</span>
+        <span className={styles.roleTag}>
+          <T k="Coordinator" />
+        </span>
         <p className={styles.coordName}>{member.name}</p>
         <p className={styles.personTitle}>{member.title}</p>
         {member.qualifications?.map((q) => (
@@ -592,10 +621,10 @@ export function DeptFeed({ feed }: { feed: DepartmentFeed }) {
         <Icon />
       </span>
       <h3 id={id} className={`card-title ${feedStyles.title}`}>
-        {title}
+        <T k={title} />
       </h3>
       <SiteLink href={all} className={feedStyles.all}>
-        View All <ArrowRightIcon className={`card-arrow flip ${feedStyles.allArrow}`} />
+        <T k="View All" /> <ArrowRightIcon className={`card-arrow flip ${feedStyles.allArrow}`} />
       </SiteLink>
     </header>
   )
@@ -606,7 +635,9 @@ export function DeptFeed({ feed }: { feed: DepartmentFeed }) {
         {feed.news.length ? (
           <ul className={feedStyles.list}>{feed.news.map((i) => row('news', i))}</ul>
         ) : (
-          <p className={feedStyles.empty}>No news for this department yet.</p>
+          <p className={feedStyles.empty}>
+            <T k="No news for this department yet." />
+          </p>
         )}
       </article>
 
@@ -635,7 +666,9 @@ export function DeptFeed({ feed }: { feed: DepartmentFeed }) {
             })}
           </ul>
         ) : (
-          <p className={feedStyles.empty}>No upcoming events yet.</p>
+          <p className={feedStyles.empty}>
+            <T k="No upcoming events yet." />
+          </p>
         )}
       </article>
 
@@ -644,7 +677,9 @@ export function DeptFeed({ feed }: { feed: DepartmentFeed }) {
         {feed.notices.length ? (
           <ul className={feedStyles.list}>{feed.notices.map((i) => row('notices', i))}</ul>
         ) : (
-          <p className={feedStyles.empty}>No notices at the moment.</p>
+          <p className={feedStyles.empty}>
+            <T k="No notices at the moment." />
+          </p>
         )}
       </article>
     </div>

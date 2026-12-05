@@ -19,7 +19,7 @@ export default async function TopBar() {
             <PinIcon /> <span>{bar.place}</span>
           </span>
           <span className={styles.divider} aria-hidden="true" />
-          <span className={styles.tagline}>{bar.established}</span>
+          <span className={styles.tagline}><T k={bar.established} /></span>
         </p>
         <nav className={styles.right} aria-label="Portals and language">
           <DepartmentSearch triggerClassName={styles.linkBtn} />

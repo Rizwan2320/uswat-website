@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { T } from '../components/I18n'
 import SafeImage from '../components/SafeImage'
 import { ArrowRightIcon } from '../components/icons'
 
@@ -35,16 +36,23 @@ function CardBody({ w }: { w: AlumniCard }) {
     <>
       <AlumniPortrait name={w.name} photo={w.photo} sizes="(max-width: 700px) 90vw, 360px" />
       <span className={styles.alumniBody}>
-        <span className={styles.alumniKind}>{w.kind}</span>
+        <span className={styles.alumniKind}>
+          <T k={w.kind} />
+        </span>
         <span className={styles.alumniHeadline}>{w.headline}</span>
         <span className={styles.alumniMeta}>
-          {w.name}, class of {w.classOf}
+          <T k="{name}, class of {year}" v={{ name: w.name, year: w.classOf }} />
         </span>
         {w.summary ? <span className={styles.alumniSummary}>{w.summary}</span> : null}
         {w.href ? (
           <span className={styles.alumniMore}>
-            See the work
-            {w.external ? <span className={styles.srOnly}> (opens in a new tab)</span> : null}{' '}
+            <T k="See the work" />
+            {w.external ? (
+              <span className={styles.srOnly}>
+                {' '}
+                <T k="(opens in a new tab)" />
+              </span>
+            ) : null}{' '}
             <ArrowRightIcon />
           </span>
         ) : null}
@@ -60,11 +68,14 @@ function CardBody({ w }: { w: AlumniCard }) {
 export default function AlumniShowcase({
   items,
   lede,
+  vars,
   tint,
   emptyText = 'No alumni work has been added yet.',
 }: {
   items: AlumniCard[]
   lede: string
+  /** Values for `{name}` placeholders in the lede. */
+  vars?: Record<string, string | number>
   tint?: boolean
   emptyText?: string
 }) {
@@ -78,13 +89,13 @@ export default function AlumniShowcase({
   }
   const anySample = items.some((w) => w.sample)
   return (
-    <Band id="alumni" tint={tint} kicker="Our alumni" title="Work by our graduates" lede={lede}>
+    <Band id="alumni" tint={tint} kicker="Our alumni" title="Work by our graduates" lede={lede} vars={vars}>
       {anySample ? (
         <p className={styles.alumniNote}>
           <span className="sample-tag" style={{ marginInlineStart: 0 }}>
-            Sample
+            <T k="Sample" />
           </span>
-          Example entries until the department adds real alumni work.
+          <T k="Example entries until the department adds real alumni work." />
         </p>
       ) : null}
       <ul className={styles.alumniGrid}>

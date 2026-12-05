@@ -4,7 +4,7 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'rea
 
 import styles from './Tabs.module.css'
 
-export type TabItem = { id: string; label: string; content: ReactNode }
+export type TabItem = { id: string; label: ReactNode; content: ReactNode }
 
 /* Tabs with automatic activation. Left and Right arrows move (reversed in right-to-left), Home and End jump. Only the active tab is in the tab order. */
 export default function Tabs({ items, label }: { items: TabItem[]; label: string }) {

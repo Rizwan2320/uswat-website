@@ -31,12 +31,12 @@ export default async function Footer() {
             <Crest size={52} />
             <span>
               <span className={styles.brandName}>{site.nameCaps}</span>
-              <span className={styles.brandTag}>{f.tagline}</span>
+              <span className={styles.brandTag}><T k={f.tagline} /></span>
             </span>
           </p>
           <address className={styles.address}>
-            <p><PinIcon /> <span>{f.addressLine}{f.addressSample ? <span className="sample-tag">Sample</span> : null}</span></p>
-            <p><PhoneIcon /> <a href={`tel:${f.phone.tel}`}>{f.phone.display}</a> <small><bdi>({f.phone.note})</bdi></small></p>
+            <p><PinIcon /> <span>{f.addressLine}{f.addressSample ? <span className="sample-tag"><T k="Sample" /></span> : null}</span></p>
+            <p><PhoneIcon /> <a href={`tel:${f.phone.tel}`}>{f.phone.display}</a> <small><bdi>(<T k={f.phone.note} />)</bdi></small></p>
             <p><MailIcon /> <a href={`mailto:${f.email}`}>{f.email}</a></p>
           </address>
         </div>
@@ -44,14 +44,14 @@ export default async function Footer() {
         <nav aria-label="Quick links">
           <h2 className={styles.h}><T k="Quick Links" /></h2>
           <ul className={styles.links}>
-            {f.quick.map((l) => (<li key={l.label}><SiteLink href={l.href}>{l.label}</SiteLink></li>))}
+            {f.quick.map((l) => (<li key={l.label}><SiteLink href={l.href}><T k={l.label} /></SiteLink></li>))}
           </ul>
         </nav>
 
         <nav aria-label="Useful links">
           <h2 className={styles.h}><T k="Useful Links" /></h2>
           <ul className={styles.links}>
-            {f.useful.map((l) => (<li key={l.label}><SiteLink href={l.href}>{l.label}</SiteLink></li>))}
+            {f.useful.map((l) => (<li key={l.label}><SiteLink href={l.href}><T k={l.label} /></SiteLink></li>))}
           </ul>
         </nav>
 
@@ -93,9 +93,9 @@ export default async function Footer() {
         </BannerExpiry>
       ) : null}
       <div className={`container ${styles.bottom}`}>
-        <p>© {year} {site.name}. All rights reserved.</p>
+        <p><T k="© {year} {name}. All rights reserved." v={{ year, name: site.name }} /></p>
         {/* TODO(route): Privacy and Terms pages do not exist yet; they are plain text until they do. */}
-        <p className={styles.legal}><span>Privacy</span><span aria-hidden="true">·</span><span>Terms</span></p>
+        <p className={styles.legal}><span><T k="Privacy" /></span><span aria-hidden="true">·</span><span><T k="Terms" /></span></p>
       </div>
     </footer>
   )
