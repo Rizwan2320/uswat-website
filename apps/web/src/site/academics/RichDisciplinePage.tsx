@@ -1,3 +1,4 @@
+import { safeHref } from '../../utilities/safeHref'
 import { admissions } from '../content/admissions'
 import {
   DEPARTMENTS_PATH,
@@ -67,6 +68,10 @@ export default function RichDisciplinePage({
   const dept = rel(doc.department)
   const campus = rel(doc.campus)
   const eligibility = str(doc.eligibility) ?? profile.eligibility ?? null
+  // links the programme's own record holds (an unsafe address is dropped); the university's admissions portal is the fallback for Apply
+  const applyHref = safeHref(str(doc.applyUrl)) ?? admissions.applyUrl
+  const curriculumHref = safeHref(str(doc.curriculumUrl))
+  const feeHref = safeHref(str(doc.feeLink))
   const courseCount = profile.years.reduce(
     (n, y) => n + y.semesters.reduce((m, s) => m + s.courses.length, 0),
     0,
@@ -116,7 +121,7 @@ export default function RichDisciplinePage({
   return (
     <div className={styles.root}>
       <HeroBanner
-        hero={programmeHero(name, profile.tagline, department)}
+        hero={programmeHero(name, profile.tagline, department, profile.cmsHero)}
         crumbs={crumbs}
         lead={profile.summary}
         facts={facts}
@@ -246,7 +251,9 @@ export default function RichDisciplinePage({
           title={`Study ${name}`}
           text="Applications open through the university admissions portal. Merit lists and announcements are posted on the notices page."
           actions={[
-            { label: 'Apply online', href: admissions.applyUrl },
+            { label: 'Apply online', href: applyHref },
+            ...(curriculumHref ? [{ label: 'Curriculum (PDF)', href: curriculumHref, ghost: true }] : []),
+            ...(feeHref ? [{ label: 'Fee information', href: feeHref, ghost: true }] : []),
             ...(deptHref || (dept && str(dept.slug))
               ? [
                   {

@@ -82,6 +82,8 @@ export type DepartmentProfile = {
       left, ONE photograph on the right that fades into the green (no rotation), two buttons, and the statistics in a strip that overlaps the
       bottom of the hero (with `campusPhoto` at its right end). Set for DCST only (owner, 2026-11-28). */
   heroBanner?: { photo: Art; pre: string; main: string; accent: string; line: string }
+  /** The main picture the department's CMS record holds. Set only by the CMS merge; the banner uses it in place of its own photograph. */
+  cmsHero?: Art
   /** The wide banner at the top of the page (1672 x 941, the title is in the picture, so `alt` is the page title and tagline). */
   banner: Art
   about: string[]
@@ -142,6 +144,8 @@ export type DisciplineProfile = {
   /** One or two sentences for the card on the department page. */
   summary: string
   hero: Art
+  /** The main picture the programme's CMS record holds. Set only by the CMS merge; the banner uses it in place of the department's photograph. */
+  cmsHero?: Art
   /** The wide banner at the top of the page (1672 x 941, the title is in the picture, so `alt` is the page title and tagline). */
   banner: Art
   tile: Art

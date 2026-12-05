@@ -2,6 +2,7 @@
 
 import { programmeDisplayName } from '../academics/programmeName'
 import { profileForDiscipline } from '../academics/profiles'
+import type { Art } from '../academics/types'
 
 export const DEPARTMENTS_PATH = '/academics/departments'
 export const PROGRAMMES_PATH = '/academics/programmes'
@@ -13,6 +14,17 @@ export const LIST_REVALIDATE_SECONDS = 300
 export type Doc = Record<string, unknown> & { id: number | string }
 export const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null)
 export const rel = (v: unknown): Doc | null => (v && typeof v === 'object' ? (v as Doc) : null)
+
+/** A Media record as a picture. A picture with no address or no size (an id that was not loaded, a file that is gone) is not used: the page keeps its own. */
+export function pictureOf(v: unknown): Art | null {
+  const m = rel(v)
+  if (!m) return null
+  const src = str(m.url)
+  const width = typeof m.width === 'number' ? m.width : null
+  const height = typeof m.height === 'number' ? m.height : null
+  if (!src || !width || !height) return null
+  return { src, alt: str(m.alt) ?? '', width, height }
+}
 
 /** Records made by `pnpm seed:sample` (and any other invented data) carry a source on this host. */
 export const SAMPLE_HOST = 'sample.invalid'
@@ -62,6 +74,8 @@ export type ProgrammeCard = {
   departmentId: string
   departmentName: string
   sample: boolean
+  /** The card picture the programme's record holds (`pageContent.tileImage`), when it has one. */
+  tile?: Art
 }
 
 export const NO_GROUP = { id: 'none', label: 'Other departments' }
@@ -89,6 +103,7 @@ export function toProgrammeCard(p: Doc): ProgrammeCard | null {
   // the full name from the programme profile when the stored name is only the abbreviation ("BS CS")
   const name = programmeDisplayName(stored, profileForDiscipline(slug))
   const dept = rel(p.department)
+  const tile = pictureOf(rel(p.pageContent)?.tileImage)
   return {
     id: p.id,
     name,
@@ -99,5 +114,6 @@ export function toProgrammeCard(p: Doc): ProgrammeCard | null {
     departmentId: dept ? String(dept.id) : 'none',
     departmentName: str(dept?.name) ?? 'Other programmes',
     sample: isSample(p),
+    ...(tile ? { tile } : {}),
   }
 }
