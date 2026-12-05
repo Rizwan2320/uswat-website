@@ -596,6 +596,10 @@ describe.skipIf(!DB)('step-up (AUTH-09) and session rotation (SES-03) with the r
   let pool: pg.Pool
   let seq = 0
 
+  // ADR-0037: the re-confirmation is off by default; this block tests it with PORTAL_STEP_UP=on.
+  beforeAll(() => { vi.stubEnv('PORTAL_STEP_UP', 'on') })
+  afterAll(() => { vi.unstubAllEnvs() })
+
   beforeAll(() => {
     const config = readPortalConfig(env)
     if (!config.enabled) throw new Error(`config: ${config.reason}`)

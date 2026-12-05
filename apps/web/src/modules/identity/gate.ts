@@ -100,6 +100,15 @@ export function classifyPath(pathname: string): RouteClass {
  */
 export const STEP_UP_WINDOW_MS = 10 * 60_000
 
+/**
+ * ADR-0037: the 10-minute passkey re-confirmation is OFF by default (owner decision, 2026-12-05): a signed-in strong session is enough.
+ * Setting PORTAL_STEP_UP=on turns it back on everywhere (portal actions and sign-in changes) with no code change.
+ * Read on every call so a change of setting needs no rebuild of this module and tests can set it.
+ */
+export function stepUpEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return env.PORTAL_STEP_UP?.trim().toLowerCase() === 'on'
+}
+
 const STEP_UP = new Set<string>([
   `${AUTH_BASE}/passkey/generate-register-options`,
   `${AUTH_BASE}/passkey/verify-registration`,
@@ -118,6 +127,7 @@ export function needsStepUp(pathname: string): boolean {
 
 /** Unknown, in the future (clock trouble) or older than the window all mean not fresh. */
 export function isFresh(verifiedAt: number | null | undefined, now: number): boolean {
+  if (!stepUpEnabled()) return true
   if (verifiedAt === null || verifiedAt === undefined || !Number.isFinite(verifiedAt)) return false
   const age = now - verifiedAt
   return age >= -60_000 && age <= STEP_UP_WINDOW_MS
@@ -169,7 +179,7 @@ export function decide({ hasSession, sessionStrong, factors, pathname, verifiedA
       return { allow: false, status: 401, redirectTo: `${PORTAL_BASE}/sign-in`, reason: 'no session' }
     }
   }
-  if (!decision.allow || !needsStepUp(pathname)) return decision
+  if (!decision.allow || !stepUpEnabled() || !needsStepUp(pathname)) return decision
   // Only an account that already has a second factor is asked to prove it again.
   if (factors === null || !hasSecondFactor(factors)) return decision
   if (now !== undefined && isFresh(verifiedAt, now)) return decision

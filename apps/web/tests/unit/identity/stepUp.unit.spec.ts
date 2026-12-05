@@ -1,6 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { STEP_UP_WINDOW_MS, decide, isFresh, needsStepUp, type FactorState } from '@/modules/identity/gate'
+
+// ADR-0037: step-up is off by default; these tests cover the behaviour when PORTAL_STEP_UP=on.
+beforeEach(() => { vi.stubEnv('PORTAL_STEP_UP', 'on') })
+afterEach(() => { vi.unstubAllEnvs() })
 
 const NOW = 1_800_000_000_000
 const passkey: FactorState = { passkeys: 1, totpVerified: false, recoveryCodesRemaining: 10 }
