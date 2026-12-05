@@ -3199,6 +3199,8 @@ export interface Search {
     description?: string | null;
     image?: (number | null) | Media;
   };
+  bodyText?: string | null;
+  bodyFolded?: string | null;
   categories?:
     | {
         relationTo?: string | null;
@@ -4920,6 +4922,8 @@ export interface SearchSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  bodyText?: T;
+  bodyFolded?: T;
   categories?:
     | T
     | {

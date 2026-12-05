@@ -911,6 +911,9 @@ export const INTERNAL_ENGLISH: readonly string[] = [
   'large',
   'xlarge',
   'og',
+  // Hidden text fields of the search record, never shown in Admin or any API response (ADR-0037)
+  'Body Text',
+  'Body Folded',
   // Hidden storage fields the media adapter adds in every environment (slice 3t, ADR-0014)
   'Prefix',
   '_object Key',

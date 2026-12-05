@@ -37,6 +37,20 @@ export const searchFields: Field[] = [
     ],
   },
   {
+    // The words inside the record (docs/briefs/search-body-text.md). `hidden` keeps them out of every API response and the
+    // admin form: the site reads them only through a database query and a select, never as part of a list.
+    name: 'bodyText',
+    type: 'text',
+    hidden: true,
+    admin: { readOnly: true },
+  },
+  {
+    name: 'bodyFolded',
+    type: 'text',
+    hidden: true,
+    admin: { readOnly: true },
+  },
+  {
     label: 'Categories',
     name: 'categories',
     type: 'array',
