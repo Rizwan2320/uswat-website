@@ -15,9 +15,12 @@ describe('the question and the answer', () => {
     for (const bad of [null, [], {}, { subject: '' }, { subject: 'a b' }, { subject: 'x'.repeat(65) }, { subject: 5 }, { subject: 'ok', extra: 1 }, 'text']) expect(parsePersonQuery(bad)).toBeNull()
   })
   it('accepts an answer that is found with a department or not found with none, and nothing else', () => {
-    expect(parsePersonAnswer({ found: true, department: 'Physics' })).toEqual({ found: true, department: 'Physics' })
-    expect(parsePersonAnswer({ found: true, department: null })).toEqual({ found: true, department: null })
-    expect(parsePersonAnswer({ found: false, department: null })).toEqual({ found: false, department: null })
+    expect(parsePersonAnswer({ found: true, department: 'Physics' })).toEqual({ found: true, department: 'Physics', departmentKey: null })
+    expect(parsePersonAnswer({ found: true, department: 'Computer and Software Technology (DCST)', departmentKey: 'dcst' })).toEqual({ found: true, department: 'Computer and Software Technology (DCST)', departmentKey: 'dcst' })
+    for (const k of ['Not A Slug', '-x', 5, 'x'.repeat(90), '']) expect(parsePersonAnswer({ found: true, department: 'Physics', departmentKey: k })?.departmentKey).toBeNull()
+    expect(parsePersonAnswer({ found: false, department: null, departmentKey: 'dcst' })?.departmentKey).toBeNull()
+    expect(parsePersonAnswer({ found: true, department: null })).toEqual({ found: true, department: null, departmentKey: null })
+    expect(parsePersonAnswer({ found: false, department: null })).toEqual({ found: false, department: null, departmentKey: null })
     for (const bad of [null, {}, { found: 'yes' }, { found: false, department: 'Physics' }, { found: true, department: 5 }, { found: true, department: 'x'.repeat(201) }]) expect(parsePersonAnswer(bad)).toBeNull()
   })
 })
@@ -27,7 +30,7 @@ describe('asking the site', () => {
     let seen: { url: string; body: string; headers: Headers } | null = null
     const f = (async (url: string, init: RequestInit) => { seen = { url, body: String(init.body), headers: new Headers(init.headers) }; return new Response(JSON.stringify({ found: true, department: 'Physics' })) }) as unknown as typeof fetch
     const r = await lookupPerson(config, 'sample-person-31', f, 1_790_000_000_000)
-    expect(r).toEqual({ ok: true, person: { found: true, department: 'Physics' } })
+    expect(r).toEqual({ ok: true, person: { found: true, department: 'Physics', departmentKey: null } })
     expect(seen!.url).toBe('https://site.test' + PERSON_PATH)
     expect(seen!.body).toBe('{"subject":"sample-person-31"}')
     expect(seen!.headers.get(HEADER_SIG)).toBeTruthy()
@@ -36,7 +39,7 @@ describe('asking the site', () => {
     expect(verifyRequest('x'.repeat(40), seen!.body, seen!.headers, 1_790_000_000_000)).toBe(false)
   })
   it('answers "not found" as an answer, not as a failure', async () => {
-    expect(await lookupPerson(config, 'nobody-here', reply(200, { found: false, department: null }))).toEqual({ ok: true, person: { found: false, department: null } })
+    expect(await lookupPerson(config, 'nobody-here', reply(200, { found: false, department: null }))).toEqual({ ok: true, person: { found: false, department: null, departmentKey: null } })
   })
   it('does not ask without a bridge setting, or for a bad address', async () => {
     let called = 0
@@ -58,12 +61,13 @@ describe('asking the site', () => {
 describe('the site’s side of the lookup', () => {
   const payload = (docs: unknown[]) => ({ find: async () => ({ docs }) }) as never
   it('names the department of a page that has one', async () => {
-    expect(await personDepartment(payload([{ department: { id: 1, name: ' Physics ' } }]), 'a')).toEqual({ found: true, department: 'Physics' })
+    expect(await personDepartment(payload([{ department: { id: 1, name: ' Physics ' } }]), 'a')).toEqual({ found: true, department: 'Physics', departmentKey: null })
+    expect(await personDepartment(payload([{ department: { id: 1, name: 'Computer and Software Technology (DCST)', slug: ' dcst ' } }]), 'a')).toEqual({ found: true, department: 'Computer and Software Technology (DCST)', departmentKey: 'dcst' })
   })
   it('finds a page with no department, or only a department id, without a name', async () => {
-    expect(await personDepartment(payload([{}]), 'a')).toEqual({ found: true, department: null })
-    expect(await personDepartment(payload([{ department: 7 }]), 'a')).toEqual({ found: true, department: null })
-    expect(await personDepartment(payload([{ department: { id: 1, name: '  ' } }]), 'a')).toEqual({ found: true, department: null })
+    expect(await personDepartment(payload([{}]), 'a')).toEqual({ found: true, department: null, departmentKey: null })
+    expect(await personDepartment(payload([{ department: 7 }]), 'a')).toEqual({ found: true, department: null, departmentKey: null })
+    expect(await personDepartment(payload([{ department: { id: 1, name: '  ' } }]), 'a')).toEqual({ found: true, department: null, departmentKey: null })
   })
   it('says not found for an unknown page', async () => {
     expect(await personDepartment(payload([]), 'a')).toEqual({ found: false, department: null })

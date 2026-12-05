@@ -11,7 +11,10 @@ const SLUG = /^[A-Za-z0-9_-]{1,64}$/
 const MAX_ANSWER = 2000
 
 export type PersonQuery = { subject: string }
-export type PersonAnswer = { found: boolean; department: string | null }
+/** `departmentKey` is the department's short identifier on the public site (its slug), the same as the portal's department key. Optional so an older site still answers. */
+export type PersonAnswer = { found: boolean; department: string | null; departmentKey?: string | null }
+
+const DEPARTMENT_KEY = /^[a-z0-9][a-z0-9-]{0,80}$/
 export type LookupResult = { ok: true; person: PersonAnswer } | { ok: false; reason: 'config' | 'network' | 'rejected' | 'server' }
 
 /** The question is one field, the page address; anything else is refused. */
@@ -29,7 +32,9 @@ export function parsePersonAnswer(raw: unknown): PersonAnswer | null {
   const d = o.department
   if (d !== null && (typeof d !== 'string' || d.length > 200)) return null
   if (!o.found && d !== null) return null
-  return { found: o.found, department: d as string | null }
+  const k = o.departmentKey
+  const key = typeof k === 'string' && DEPARTMENT_KEY.test(k) && o.found ? k : null
+  return { found: o.found, department: d as string | null, departmentKey: key }
 }
 
 export async function lookupPerson(config: BridgeConfig | null, subject: string, fetchImpl: typeof fetch = fetch, now: number = Date.now()): Promise<LookupResult> {

@@ -6,8 +6,8 @@ import type { LookupResult } from '../../../src/modules/portal/bridge/personLook
 import { createInviteService } from '../../../src/modules/portal/registrar/invite'
 
 const DEPTS = [
-  { name: 'DCST', sample: false, hasHead: true },
-  { name: 'Physics', sample: false, hasHead: false },
+  { name: 'DCST', key: 'dcst', sample: false, hasHead: true },
+  { name: 'Physics', key: 'physics', sample: false, hasHead: false },
 ]
 
 type Lookup = (slug: string) => Promise<LookupResult>
@@ -37,7 +37,7 @@ function setup(who: { id: string; fresh?: boolean; passkey?: boolean } | null, r
     getVerifier: async () => (who ? { id: who.id, fresh: who.fresh ?? true, hasPasskey: who.passkey ?? true } : null),
     invitations,
     departments: {
-      async resolve(name: string) { const d = DEPTS.find((x) => x.name.toLowerCase() === name.trim().toLowerCase()); return d ? { name: d.name, hasHead: d.hasHead } : null },
+      async resolve(name: string) { const d = DEPTS.find((x) => x.name.toLowerCase() === name.trim().toLowerCase()); return d ? { name: d.name, key: d.key, hasHead: d.hasHead } : null },
       async options() { return DEPTS },
     },
     mailer: { async send(m: { to: string; text: string }) { sent.push(m.to); texts.push(m.text); return { ok: false as const, reason: 'failed' as const } } } as never,
@@ -162,6 +162,27 @@ describe('head invite scope', () => {
     const { service, rows } = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: '  dcst ' } }))
     expect((await service.invite(form('DCST'))).ok).toBe(true)
     expect(rows).toHaveLength(1)
+  })
+
+  it('accepts a public department name that is longer than the portal’s when the department slug is the same (live case: "Computer and Software Technology (DCST)")', async () => {
+    const { service, rows } = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Computer and Software Technology (DCST)', departmentKey: 'dcst' } }))
+    expect((await service.invite(form('DCST'))).ok).toBe(true)
+    expect(rows).toHaveLength(1)
+  })
+
+  it('refuses the long public name when the slug is another department’s, or when an older site sends no slug', async () => {
+    const other = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Computer and Software Technology (DCST)', departmentKey: 'physics' } }))
+    expect(await other.service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
+    const old = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Computer and Software Technology (DCST)' } }))
+    expect(await old.service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
+    expect(other.rows).toHaveLength(0); expect(old.rows).toHaveLength(0)
+  })
+
+  it('compares the slug ignoring letter case, and a page with no department and no slug is refused', async () => {
+    const up = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: 'Long name', departmentKey: 'DCST' } }))
+    expect((await up.service.invite(form('DCST'))).ok).toBe(true)
+    const none = setup({ id: 'h1' }, 'head', 'DCST', async () => ({ ok: true, person: { found: true, department: null, departmentKey: null } }))
+    expect(await none.service.invite(form('DCST'))).toEqual({ ok: false, error: 'record-other-department' })
   })
 
   it('makes nothing when the public site cannot be asked: no setting, no answer, or an unusable answer', async () => {

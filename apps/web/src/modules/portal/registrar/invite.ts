@@ -87,7 +87,10 @@ export function createInviteService(deps: {
         const found = deps.people ? await deps.people.lookup(value.recordRef) : null
         if (!found || !found.ok) return { ok: false, error: 'record-unchecked' }
         if (!found.person.found) return { ok: false, error: 'record-unknown' }
-        if (!found.person.department || !same(found.person.department, me.scope.department)) return { ok: false, error: 'record-other-department' }
+        // Same department when the site's department slug is the portal's department key (the public name can be longer, for example "Computer and Software Technology (DCST)"), or when the names are the same.
+        const sameKey = !!found.person.departmentKey && !!listed.key && found.person.departmentKey.toLowerCase() === listed.key.toLowerCase()
+        const sameName = !!found.person.department && same(found.person.department, me.scope.department)
+        if (!sameKey && !sameName) return { ok: false, error: 'record-other-department' }
       }
       const blocked = await deps.invitations.blocker(value)
       if (blocked) return { ok: false, error: blocked }

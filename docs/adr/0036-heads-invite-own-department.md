@@ -23,3 +23,9 @@
 - Cost of reversal: Low. Remove the `people` check in `invite.ts`; the route can stay or go.
 - Prediction: FP35-a, FP35-b in `docs/predictions.md`.
 
+## Addendum 2026-12-05 (evening, FP-35b): the department is matched by key, not only by name
+- Found on the live site: the owner's first People page (`mranwar`) has the department "Computer and Software Technology (DCST)" on the public site, while the portal's list calls it "DCST". The name check refused the head's own department. The bridge itself worked (the page was found).
+- Decision: the site's answer now also carries the department's slug (`departmentKey`). A head's invitation passes when that slug equals the portal department's key (both are `dcst` for DCST), or when the names are the same as before. An older site that sends no slug falls back to the name check.
+- Why the key: it is the identifier both lists already share, and it does not depend on how the public name is written. It is still data from the site, checked against the head's own department from the portal database, never from the request.
+- Risk: a department whose public slug differs from the portal key and whose names differ is refused (safe) until the lead aligns them. Not run against the live site by this agent.
+
