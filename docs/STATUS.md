@@ -1734,3 +1734,11 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Tests: unit `calculatorsEditable` (15), integration `governance.calculators` (20), access-matrix and role-board rows; full unit 1868 and integration 2598 passed; tsc clean; eslint 0 errors. Looked at in a browser on a local database: the page (English, Urdu, phone) with official merit numbers and Sample fees, and the Admin form. Not run: against Neon (the migration is applied by the Vercel build after merge); native Urdu review.
 - No number was supplied by this work. The calculators still show the Sample values and label until someone publishes real numbers with a source and date.
 - Next, one by one: searching inside page text; Urdu for the department pages.
+
+## Combined merge #256, #257, #258 (2026-12-05, owner said "merge")
+- Merged as PR #259 (fast-forward, main `f6f5f7fb`): #256 seed the page sections with the built-page records, #257 heads of department invite into their own department (FP-34), #258 editable calculator numbers. Only conflict: `docs/predictions.md` (both sides kept). GitHub closed all four PRs as merged.
+- Checks before the merge: tsc clean, unit 1881 passed; CI (check, browser, axe) passed on the combined branch.
+- After the merge: production build `dpl_AYuNwyazPS2Kf7WHQoMuNjgnyM8v` READY. Neon `main` (shiny-pine-02268194) has migration `20261204_124118_calculators` recorded and all six calculators tables. The live `/admissions/calculators` page loads and still shows the Sample banner and Sample numbers.
+- Not run: the `#256` content step on Neon (it needs the confirmed hosted switch, which is off); the Admin form on the live site; native Urdu review of the calculators texts.
+- Branch previews of feature branches show ERROR on Vercel; they did before this merge and production builds are READY. Not investigated here.
+- Next, one by one: searching inside page text; Urdu for the department pages.
