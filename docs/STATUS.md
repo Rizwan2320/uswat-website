@@ -1751,3 +1751,9 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Not run: any search on the live site; native Urdu review of the one new site string.
 - Not covered: the text of the built department, programme and office pages (they come from the code profiles and the drafts, not from the search records); a trigram index (not needed at this size, can be added later).
 - Next, one by one: Urdu for the department pages.
+
+### Follow-up: search inside page text is live (2026-12-05, owner said "MERGE")
+- Merged as PR #261 (fast-forward, main `cb7483a0`). Production build `dpl_6bZq3wmRkdAt3c9ZjdWxamvRJZST` READY. Neon `main` has migration `20261205_071006_search_body_text` recorded and both columns present.
+- **Correction to the Reindex note above:** the live `search` table holds 0 entries, because no news, notice, event, job, tender or page record is published yet. So there is nothing to reindex today, and no step is needed. Records published from now on are indexed with their text when they are published. Reindex is only needed if records are published before a future change to what is indexed.
+- Live check: `/search?q=admission` loads and returns 3 results (two pages and an office, from the built-in pages, not from CMS records), as before; none shows "Found in the text", which is expected with an empty index. Not run on live: a search that matches record text, because there is no record text yet.
+
