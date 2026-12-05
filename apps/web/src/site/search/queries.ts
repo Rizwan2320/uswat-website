@@ -7,12 +7,14 @@ import { findQuickLinks, type QuickLink } from './directory'
 import { listDepartments, listProgrammes } from '../organisation/queries'
 import { listPeople } from '../people/queries'
 
+import { MAX_INDEX } from './bodyIndex'
+import { loadBodyIndex, loadBodyTexts } from './bodyMatch'
 import { departmentRow, personRow, programmeRow, staticRows } from './directoryRows'
-import { rank, type Row } from './rank'
+import { excerpt, foundInText, rank, type Row } from './rank'
+import { queryWords } from './normalize'
 import { PER_PAGE, rowToHit, toRow, TYPE_PARAMS, type Hit, type SearchParams } from './shape'
 
-/** Most records kept in the index. A university's published news, notices, events, jobs, tenders and pages fit well under this. */
-export const MAX_INDEX = 5000
+export { MAX_INDEX }
 
 export type Found = {
   hits: Hit[]
@@ -79,7 +81,9 @@ const loadRows = unstable_cache(
       limit: MAX_INDEX,
       pagination: false,
       sort: '-updatedAt',
-    })
+      // Never the record text (it can be large and is read through its own query): only what a row needs.
+      select: { title: true, slug: true, meta: true, doc: true },
+    } as never)
     if (res.docs.length >= MAX_INDEX) payload.logger.warn({ max: MAX_INDEX }, 'Search index is full: the oldest records are not searchable')
     const endings = await loadEndings()
     return (res.docs as unknown as Record<string, unknown>[]).flatMap((d) => {
@@ -107,15 +111,23 @@ async function loadDirectoryRows(): Promise<Row[]> {
 export async function searchSite({ q, page, type }: SearchParams): Promise<Found> {
   if (!q) return EMPTY(page)
   const now = new Date()
-  const [records, directory] = await Promise.all([loadRows(), loadDirectoryRows()])
-  const ranked = rank([...records, ...directory], q, undefined, now)
+  const words = queryWords(q)
+  const [records, directory, text] = await Promise.all([loadRows(), loadDirectoryRows(), loadBodyIndex(words)])
+  const ranked = rank([...records, ...directory], q, undefined, now, text)
   const counts: Record<string, number> = {}
   for (const [key, kinds] of Object.entries(TYPE_PARAMS)) counts[key] = ranked.rows.filter((r) => kinds.includes(r.type)).length
   const shown = type ? ranked.rows.filter((r) => TYPE_PARAMS[type]!.includes(r.type)) : ranked.rows
   const totalPages = Math.ceil(shown.length / PER_PAGE)
   const slice = shown.slice((page - 1) * PER_PAGE, page * PER_PAGE)
+  // Excerpts only for the hits on this page that were found through their text, from one query.
+  const wanted = slice.filter((r) => r.docId !== undefined && foundInText(r, words))
+  const texts = await loadBodyTexts(wanted.map((r) => r.id))
   return {
-    hits: slice.map((r) => rowToHit(r, now)),
+    hits: slice.map((r) => {
+      const hit = rowToHit(r, now)
+      const t = texts.get(r.id)
+      return t ? { ...hit, snippet: excerpt(t, words) } : hit
+    }),
     total: shown.length,
     totalPages,
     page,

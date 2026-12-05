@@ -1,5 +1,6 @@
 /* Pure matching and ranking for site search. Works on rows already read from the CMS, so unit tests need no database. */
 import { editDistance, fold, foldWithMap, queryWords, typoAllowance, words } from './normalize'
+import { bodyKey, type BodyIndex } from './bodyIndex'
 
 /** One searchable published record, as kept in the cached index. */
 export type Row = {
@@ -67,7 +68,7 @@ const prepareCached = (row: Row): Prepared => {
 }
 
 /** Points for one query word against one record. 0 means the word is not there. `fuzzy` allows small spelling slips. */
-function wordScore(w: string, p: Prepared, fuzzy: boolean): number {
+function wordScore(w: string, p: Prepared, fuzzy: boolean, inText = false): number {
   let best = 0
   const tw = p.titleWords
   if (tw.includes(w)) best = 10
@@ -76,6 +77,7 @@ function wordScore(w: string, p: Prepared, fuzzy: boolean): number {
   if (best < 4 && p.descWords.includes(w)) best = Math.max(best, 3)
   else if (best < 2 && p.desc.includes(w)) best = Math.max(best, 2)
   if (best < 1.5 && p.slugWords.some((x) => x === w || x.startsWith(w))) best = Math.max(best, 1.5)
+  if (best === 0 && inText) best = 1 // only in the record's text: below everything else
   if (best === 0 && fuzzy) {
     const max = typoAllowance([...w].length)
     if (max > 0) {
@@ -87,10 +89,11 @@ function wordScore(w: string, p: Prepared, fuzzy: boolean): number {
 }
 
 /** Score of a record for all the words, or 0 when any word is missing. */
-function score(ws: string[], whole: string, p: Prepared, fuzzy: boolean): number {
+function score(ws: string[], whole: string, p: Prepared, fuzzy: boolean, text?: BodyIndex): number {
   let total = 0
+  const key = text ? bodyKey(p.row) : null
   for (const w of ws) {
-    const s = wordScore(w, p, fuzzy)
+    const s = wordScore(w, p, fuzzy, key !== null && (text?.get(w)?.has(key) ?? false))
     if (s === 0) return 0
     total += s
   }
@@ -105,14 +108,14 @@ export type Ranked = { rows: Row[]; fuzzy: boolean; words: string[] }
  * Records that have every word, best first. When nothing matches exactly, tries again forgiving small
  * spelling slips and says so (`fuzzy`), so the page can tell the visitor. Ties: type order, then title.
  */
-export function rank(rows: Row[], q: string, type?: string, now: Date = new Date()): Ranked {
+export function rank(rows: Row[], q: string, type?: string, now: Date = new Date(), text?: BodyIndex): Ranked {
   const ws = queryWords(q)
   if (ws.length === 0) return { rows: [], fuzzy: false, words: [] }
   const whole = fold(q)
   const pool = (type ? rows.filter((r) => r.type === type) : rows).map(prepareCached)
   const run = (fuzzy: boolean) =>
     pool
-      .map((p) => ({ p, s: score(ws, whole, p, fuzzy) }))
+      .map((p) => ({ p, s: score(ws, whole, p, fuzzy, text) }))
       .filter((x) => x.s > 0)
       .map((x) => ({ p: x.p, s: x.s - (endedLabel(x.p.row, now) ? ENDED_PENALTY : 0) }))
       .sort((a, b) => b.s - a.s || a.p.row.title.localeCompare(b.p.row.title))
@@ -156,4 +159,38 @@ export function highlight(source: string, ws: string[]): Part[] {
     else parts.push({ text: text[i], mark: marked[i] })
   }
   return parts
+}
+
+/** True when some query word is not in the record's title, summary or address: it was found through its text. */
+export function foundInText(row: Row, ws: string[]): boolean {
+  const p = prepare(row)
+  return ws.some((w) => !(p.title.includes(w) || p.desc.includes(w) || p.slugWords.some((x) => x === w || x.startsWith(w))))
+}
+
+/**
+ * A short stretch of `text` around the first query word it has, cut at word edges, with an ellipsis where it was cut.
+ * Null when no word is there. The words are marked by `highlight` when the page shows it.
+ */
+export function excerpt(text: string, ws: string[], width = 160): string | null {
+  const source = text.normalize('NFKC')
+  const { folded, map } = foldWithMap(source)
+  let at = -1
+  for (const w of ws) {
+    const i = w ? folded.indexOf(w) : -1
+    if (i !== -1 && (at === -1 || i < at)) at = i
+  }
+  if (at === -1) return null
+  const hit = map[at] ?? 0
+  let start = Math.max(0, hit - Math.floor(width / 3))
+  let end = Math.min(source.length, start + width)
+  if (start > 0) {
+    const sp = source.indexOf(' ', start)
+    if (sp !== -1 && sp < hit) start = sp + 1
+  }
+  if (end < source.length) {
+    const sp = source.lastIndexOf(' ', end)
+    if (sp > hit) end = sp
+  }
+  const body = source.slice(start, end).trim()
+  return `${start > 0 ? '… ' : ''}${body}${end < source.length ? ' …' : ''}`
 }

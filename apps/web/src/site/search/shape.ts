@@ -90,6 +90,8 @@ export type Hit = {
   /** Set when the record has ended (Closed, Ended, Archived). */
   ended: import('./rank').EndedLabel | null
   sample: boolean
+  /** A stretch of the record's text with the query words, set when the words were found through the text. */
+  snippet?: string | null
 }
 
 type Doc = Record<string, unknown> & { id: number | string }

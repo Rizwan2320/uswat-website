@@ -127,6 +127,14 @@ export default function SearchPage({ params, found }: { params: SearchParams; fo
                         <Marked text={h.description} words={marks} />
                       </p>
                     ) : null}
+                    {h.snippet ? (
+                      <p className={styles.snippet}>
+                        <span className={styles.found}>
+                          <T k="Found in the text" />
+                        </span>{' '}
+                        <Marked text={h.snippet} words={marks} />
+                      </p>
+                    ) : null}
                   </li>
                 ))}
               </ul>
