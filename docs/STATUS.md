@@ -1827,3 +1827,10 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Tests: unit 1 907 passed (adds a test that every Urdu line keeps its placeholders and none is empty or equal to its key); tsc clean. Integration 2 651 passed, 313 skipped (fresh migrated local database, 408 s). The browser suite runs in CI.
 - Not run: a native Urdu read; the live site.
 - Next: if the owner wants the profile prose in Urdu too, that needs a translator or a machine draft they approve (about 6 900 words of department introductions, or about 44 000 words for everything); not started.
+
+### Follow-up: combined merge #260, #264, #267, #268 (2026-12-05, owner said "merge all other prs")
+- Merged as PR #269 (fast-forward, main `7d6be588`): #260 (Neon page content run record, ADR-0035 amendment), #264 (office and service pages editable in the CMS, 3bk), #267 (Urdu for department pages, menus and footer), #268 (head-saved pictures and links, 3bl). Conflicts were docs only, plus one import line in `RichDisciplinePage.tsx` (kept both).
+- Checks on the combined branch: tsc clean, unit 1 961 passed, integration 2 716 passed (313 skipped); CI (check, browser, axe, public-a11y, admin-e2e) passed.
+- After the merge: production build `dpl_FcFhN767oYkLj7g65yvbrrvkwyWW` READY. Neon `main` has migration `20261205_071718_office_page_content` recorded (batch 37). `/academics/departments/dcst` loads on the live site.
+- Not run: a native Urdu read of the new lines; the Urdu toggle on the live site; the 3bk office-page editing in the live Admin.
+- No pull requests are open now.
