@@ -12,3 +12,6 @@
 - Owner: lead. Decision by the owner: given 2026-12-04, for this one run.
 - Review date: after the run. Run done 2026-12-04 (see prediction SEED-BUILT-b): 107 drafts created, nothing published. Both variables set inert afterwards (`SEED_BUILT_PAGES=off`, host cleared); Vercel's tools cannot delete a variable, so the owner can delete them in the dashboard. The guard and the build step stay in the code; with the switch off they do nothing.
 - Prediction: SEED-BUILT-b.
+
+## Amendment 2026-12-05 (slice 3bi, owner: "yes and do for all pages", "you do it")
+The script now also fills EMPTY page sections of existing department and programme records, and the empty text, hours, phones and e-mails of existing office records, from the code profiles. This is an update of existing records, which the Decision above ruled out. Limits kept: same guard (`assertDraftSeedTarget`, the same two variables); only fields that are empty are written; every write is a draft (`draft: true`), nothing is published and no `_status` changes; the text is what the public pages already render from code (rule 3); `--no-content` or `SEED_BUILT_PAGES=dry` skips it. A second run changes nothing (prediction SEED-CONTENT-a, -c). Reversal: the drafts can be discarded from each record's version history.
