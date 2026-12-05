@@ -12,6 +12,7 @@ import RichAboutPage from '../about/RichAboutPage'
 import RichMessagePage from '../about/RichMessagePage'
 import { ABOUT_PATH, MESSAGE_PATH } from '../about/data'
 import RichAdministrationPage from '../offices/RichAdministrationPage'
+import { mergeOfficeProfile } from '../offices/cmsContent'
 import RichOfficePage from '../offices/RichOfficePage'
 import RichResearchPage from '../offices/RichResearchPage'
 import { ADMINISTRATION_PATH, RESEARCH_PATH } from '../offices/landings'
@@ -109,7 +110,7 @@ export async function OfficeRoute({ params }: { params: SlugParams }) {
   // An office with a profile shows even when the CMS has no record for it yet (the profile carries the facts and their sources).
   if (!doc && profile) return <RichOfficePage doc={{ id: profile.slug, slug: profile.slug, name: profile.name }} profile={profile} feed={await departmentFeed(profile.slug)} />
   if (!doc) notFound()
-  if (profile) return <RichOfficePage doc={doc} profile={profile} feed={await departmentFeed(profile.slug)} />
+  if (profile) return <RichOfficePage doc={doc} profile={mergeOfficeProfile(profile, doc)} feed={await departmentFeed(profile.slug)} />
   return <OfficePage doc={doc} />
 }
 export async function officeMetadata({ params }: { params: SlugParams }): Promise<Metadata> {
@@ -173,12 +174,14 @@ export const messageMetadata: Metadata = {
   alternates: { canonical: MESSAGE_PATH },
 }
 
-/* Pages built from an office-style profile and served at their own static address (PAGE_PROFILES): two departments, the Central Library,
-   the Quality Enhancement Cell and the Academic Calendar. No CMS record is needed; the route files pass the slug. */
+/* Pages built from an office-style profile and served at their own static address (PAGE_PROFILES): the campuses, the Central Library,
+   the Quality Enhancement Cell, the Academic Calendar and the other service pages. No CMS record is needed; the route files pass the slug. */
 export async function PageProfileRoute({ slug }: { slug: string }) {
   const profile = profileForPage(slug)
   if (!profile) notFound()
-  return <RichOfficePage doc={{ id: profile.slug }} profile={profile} feed={await departmentFeed(profile.slug)} />
+  // A record with the same slug (an office record, a draft until it is published) lets the CMS change the page; without one the profile shows as it is.
+  const doc = await getOffice(slug, await preview())
+  return <RichOfficePage doc={doc ?? { id: profile.slug }} profile={mergeOfficeProfile(profile, doc)} feed={await departmentFeed(profile.slug)} />
 }
 export function pageProfileMetadata(slug: string): Metadata {
   const profile = profileForPage(slug)
