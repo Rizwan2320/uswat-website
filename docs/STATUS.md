@@ -1742,3 +1742,12 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Not run: the `#256` content step on Neon (it needs the confirmed hosted switch, which is off); the Admin form on the live site; native Urdu review of the calculators texts.
 - Branch previews of feature branches show ERROR on Vercel; they did before this merge and production builds are READY. Not investigated here.
 - Next, one by one: searching inside page text; Urdu for the department pages.
+
+## Searching inside page text (2026-12-05, branch `feat/search-body-text`, item 2 of 3)
+- Built: search now finds words inside the text of published news, notices, events, jobs, tenders and pages (excerpt, body, text blocks, attachment labels, event venue; English and Urdu together). A text-only match ranks below title, summary and address matches and shows a "Found in the text" label with a short excerpt and the words marked. Words of 3 letters or more are looked up in text (2 for Urdu).
+- How: two hidden columns on the search record (plain and folded text; additive migration `20261205_071006_search_body_text`, no dependency). The text is matched in the database per query word, the id list cached per word for five minutes; the cached row list is unchanged (the 2 MB data-cache limit). ADR-0037, brief `docs/briefs/search-body-text.md`, prediction SEARCH-BODY-a (actuals filled).
+- Tests: unit 1904 passed; integration 2648 passed, 313 skipped; tsc clean; eslint clean; looked at in a browser on a local database. Speed: about 140 ms per query word over 5 000 records of 3 100 characters (local Postgres).
+- **After the deploy, a platform admin must press "Reindex" in Admin, Search** (for each kind). Until then the existing entries have no text and search behaves as before; new and edited records are indexed on save. Reindex briefly empties a kind while it rebuilds. Not run by me: the sandbox cannot reach Neon, and a reindex is a write to the live database.
+- Not run: any search on the live site; native Urdu review of the one new site string.
+- Not covered: the text of the built department, programme and office pages (they come from the code profiles and the drafts, not from the search records); a trigram index (not needed at this size, can be added later).
+- Next, one by one: Urdu for the department pages.
