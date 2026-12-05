@@ -5,16 +5,16 @@ import { useId, useState } from 'react'
 import { T } from '../components/I18n'
 import { SamplePill } from '../organisation/SamplePill'
 
-import { FEES, isSample } from './config'
+import { isSample, type FeesConfig } from './config'
 import { feeTotals, rupees } from './fee'
 import styles from './Calculators.module.css'
 
 /* Pick a programme, see what the first semester, the later ones and the whole programme cost. In the browser only. */
-export default function FeeCalculator() {
+export default function FeeCalculator({ fees }: { fees: FeesConfig }) {
   const id = useId()
-  const sample = isSample(FEES.provenance)
-  const [rowId, setRowId] = useState(FEES.rows[0].id)
-  const row = FEES.rows.find((r) => r.id === rowId) ?? FEES.rows[0]
+  const sample = isSample(fees.provenance)
+  const [rowId, setRowId] = useState(fees.rows[0].id)
+  const row = fees.rows.find((r) => r.id === rowId) ?? fees.rows[0]
   const f = feeTotals(row)
   const money = (n: number) => <span dir="ltr">{rupees(n)}</span>
 
@@ -34,7 +34,7 @@ export default function FeeCalculator() {
           <T k="Programme" />
         </label>
         <select id={`${id}-p`} className={styles.input} value={rowId} onChange={(e) => setRowId(e.target.value)}>
-          {FEES.rows.map((r) => (
+          {fees.rows.map((r) => (
             <option key={r.id} value={r.id}>
               {r.name}
             </option>

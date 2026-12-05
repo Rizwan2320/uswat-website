@@ -5,7 +5,7 @@ import { useId, useState } from 'react'
 import { T, useI18n } from '../components/I18n'
 import { SamplePill } from '../organisation/SamplePill'
 
-import { isSample, MERIT } from './config'
+import { isSample, type MeritConfig } from './config'
 import { meritAggregate, type Entry, type ProblemCode } from './merit'
 import styles from './Calculators.module.css'
 
@@ -18,12 +18,12 @@ const MESSAGE: Record<ProblemCode, string> = {
 }
 
 /* Marks in, aggregate out, live in the browser. Nothing is sent or stored. */
-export default function MeritCalculator() {
+export default function MeritCalculator({ merit }: { merit: MeritConfig }) {
   const { t } = useI18n()
   const id = useId()
-  const sample = isSample(MERIT.provenance)
-  const [entries, setEntries] = useState<Record<string, Entry>>(() => Object.fromEntries(MERIT.parts.map((p) => [p.key, { obtained: '', total: '' }])))
-  const result = meritAggregate(MERIT.parts, entries)
+  const sample = isSample(merit.provenance)
+  const [entries, setEntries] = useState<Record<string, Entry>>(() => Object.fromEntries(merit.parts.map((p) => [p.key, { obtained: '', total: '' }])))
+  const result = meritAggregate(merit.parts, entries)
   const set = (key: string, field: keyof Entry, value: string) => setEntries((e) => ({ ...e, [key]: { ...e[key], [field]: value } }))
   const bad = (key: string, field: 'obtained' | 'total') => (result.state === 'problems' ? result.problems.find((p) => p.key === key && p.field === field) : undefined)
 
@@ -39,7 +39,7 @@ export default function MeritCalculator() {
         <T k="Type the marks you obtained and the total marks for each part. The aggregate updates as you type." />
       </p>
       <div className={styles.parts}>
-        {MERIT.parts.map((p) => (
+        {merit.parts.map((p) => (
           <fieldset key={p.key} className={styles.part}>
             <legend className={styles.legend}>
               <T k={p.label} /> <span className={styles.weight} dir="ltr">{p.weight}%</span>
