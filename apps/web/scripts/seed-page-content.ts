@@ -15,7 +15,7 @@ import { assertLocalDatabase } from '../../../scripts/import/writer'
 import { departmentPageContent, programmePageContent } from '../src/collections/academics/profileToCms'
 import { officePageContent } from '../src/collections/officeProfileToCms'
 import { departmentProfiles, disciplineProfiles } from '../src/site/academics/profiles'
-import { OFFICE_PROFILES } from '../src/site/offices/profiles'
+import { OFFICE_PROFILES, PAGE_PROFILES } from '../src/site/offices/profiles'
 
 type Row = Record<string, unknown>
 const CONTEXT = { disableRevalidate: true }
@@ -141,13 +141,13 @@ if (process.argv[1]?.endsWith('seed-page-content.ts')) {
 }
 
 /**
- * Fills the text, hours, phones and e-mails of every office that has a code profile and a record, only where the
- * field is still empty, as drafts. A record that does not take a value (an invalid address, say) is reported and
- * the others go on.
+ * Fills every office and service page that has a code profile and a record (slices 3bi and 3bk): the record's text,
+ * hours, phones and e-mails, and each section of `pageContent`, only where still empty, as drafts. A section the
+ * record does not take (a value over a limit, say) is reported by name and the others still go in.
  */
 export async function applyOfficeContent(payload: Payload, { only }: { only?: string } = {}): Promise<Record<string, string>> {
   const report: Record<string, string> = {}
-  for (const p of OFFICE_PROFILES.filter((o) => !only || o.slug === only)) {
+  for (const p of [...OFFICE_PROFILES, ...PAGE_PROFILES].filter((o) => !only || o.slug === only)) {
     const key = `offices/${p.slug}`
     try {
       const look = (draft: boolean) =>
@@ -157,14 +157,45 @@ export async function applyOfficeContent(payload: Payload, { only }: { only?: st
         report[key] = 'no record'
         continue
       }
-      const add = missingSections(doc, officePageContent(p))
-      const keys = Object.keys(add)
-      if (keys.length === 0) {
+      const wanted = officePageContent(p)
+      const { pageContent: wantedGroup, ...top } = wanted as { pageContent?: Row } & Row
+      const topAdd = missingSections(doc, top)
+      const groupAdd = missingSections(doc.pageContent as Row | undefined, wantedGroup ?? {})
+      const names = [...Object.keys(topAdd), ...Object.keys(groupAdd).map((k) => `pageContent.${k}`)]
+      if (names.length === 0) {
         report[key] = 'already filled'
         continue
       }
-      await payload.update({ collection: 'offices', id: doc.id, data: add as never, locale: 'en', draft: true, context: CONTEXT, overrideAccess: true })
-      report[key] = `draft: filled ${keys.join(', ')}`
+      const save = (data: Row) =>
+        payload.update({ collection: 'offices', id: doc.id, data: data as never, locale: 'en', draft: true, context: CONTEXT, overrideAccess: true })
+      const existingGroup = (doc.pageContent as Row | undefined) ?? {}
+      try {
+        await save({ ...topAdd, ...(Object.keys(groupAdd).length ? { pageContent: { ...existingGroup, ...groupAdd } } : {}) })
+        report[key] = `draft: filled ${names.join(', ')}`
+      } catch {
+        // One value the record refuses must not keep the others out: put the parts in one at a time and say which failed.
+        const done: string[] = []
+        const failed: string[] = []
+        let group = existingGroup
+        for (const [k, v] of Object.entries(topAdd)) {
+          try {
+            await save({ [k]: v })
+            done.push(k)
+          } catch (e) {
+            failed.push(`${k} (${e instanceof Error ? e.message.slice(0, 80) : 'error'})`)
+          }
+        }
+        for (const [k, v] of Object.entries(groupAdd)) {
+          try {
+            await save({ pageContent: { ...group, [k]: v } })
+            group = { ...group, [k]: v }
+            done.push(`pageContent.${k}`)
+          } catch (e) {
+            failed.push(`pageContent.${k} (${e instanceof Error ? e.message.slice(0, 80) : 'error'})`)
+          }
+        }
+        report[key] = `${failed.length ? 'failed' : 'draft'}: filled ${done.join(', ') || 'nothing'}${failed.length ? `; refused ${failed.join('; ')}` : ''}`
+      }
     } catch (error) {
       report[key] = `failed: ${error instanceof Error ? error.message.slice(0, 120) : 'error'}`
     }

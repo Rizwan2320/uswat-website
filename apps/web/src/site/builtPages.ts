@@ -70,10 +70,9 @@ export interface BuiltPages {
 export function builtPages(): BuiltPages {
   const departments = departmentProfiles.map((p) => ({ slug: p.slug, name: DEPARTMENT_NAMES[p.slug] ?? '' }))
   const programmes = disciplineProfiles.map((p) => ({ slug: p.slug, name: p.name ?? `BS ${p.shortName}`, department: p.department }))
-  // The registry of offices, and the two pages at their own address that the owner counts as offices.
-  const wanted = new Set(['central-library-office', 'quality-enhancement-cell'])
-  const extra = PAGE_PROFILES.filter((p) => wanted.has(p.slug))
-  const offices = [...OFFICE_PROFILES, ...extra].map((p) => ({
+  // The registry of offices, and every page served at its own address from an office-style profile (the library, the QEC, the
+  // campuses, the calendar, admissions and the rest, slice 3bk): each needs a record so its sections can be edited in the CMS.
+  const offices = [...OFFICE_PROFILES, ...PAGE_PROFILES].map((p) => ({
     slug: p.slug,
     name: p.name,
     group: p.group,

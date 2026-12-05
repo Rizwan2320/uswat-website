@@ -84,7 +84,7 @@ export async function applyBuiltPages(
 export function contentCounts(report: Record<string, string>): Record<string, number> {
   const counts: Record<string, number> = {}
   for (const v of Object.values(report)) {
-    const k = v.startsWith('draft') || v.startsWith('published') ? 'filled' : v
+    const k = v.startsWith('draft') || v.startsWith('published') ? 'filled' : v.startsWith('failed') ? 'refused (see problems)' : v
     counts[k] = (counts[k] ?? 0) + 1
   }
   return counts
@@ -101,7 +101,19 @@ async function main(): Promise<void> {
   // (slice 3ar's `applyPageContent`), only where a section is still empty and as drafts, behind the same target
   // check as the records above. `--no-content` leaves them out.
   const content = dry || args.includes('--no-content') ? undefined : { ...(await applyPageContent(payload)), ...(await applyOfficeContent(payload)) }
-  console.log(JSON.stringify({ route, dry, ...records, content: content ? contentCounts(content) : 'not run' }, null, 1))
+  console.log(
+    JSON.stringify(
+      {
+        route,
+        dry,
+        ...records,
+        content: content ? contentCounts(content) : 'not run',
+        problems: content ? Object.fromEntries(Object.entries(content).filter(([, v]) => v.startsWith('failed') || v === 'no record')) : undefined,
+      },
+      null,
+      1,
+    ),
+  )
 }
 
 if (process.argv[1]?.endsWith('seed-built-pages.ts')) {
