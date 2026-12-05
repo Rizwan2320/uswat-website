@@ -7,6 +7,7 @@ import {
   hasGovernance,
   revalidateGoverned,
   pathsFor,
+  patternsFor,
   tagsFor,
   typeName,
 } from '../../src/plugins/revalidateOnChange'
@@ -34,8 +35,23 @@ describe('pathsFor (journey findings F-3 and F-4)', () => {
     expect(pathsFor('jobs', undefined)).toEqual(['/', '/jobs'])
   })
   it('does nothing for collections whose pages are not of this shape', () => {
-    expect(pathsFor('departments', 'x')).toEqual([])
     expect(pathsFor('pages', 'x')).toEqual([])
+    expect(pathsFor('categories', 'x')).toEqual([])
+  })
+  it('drops the list and the record page for a department, a programme, a person; the record page for an office and a campus (slice 3bm)', () => {
+    expect(pathsFor('departments', 'dcst')).toEqual(['/academics/departments', '/academics/departments/dcst'])
+    expect(pathsFor('programmes', 'bs-artificial-intelligence')).toEqual(['/academics/programmes', '/academics/programmes/bs-artificial-intelligence'])
+    expect(pathsFor('people', 'a b')).toEqual(['/people', '/people/a%20b'])
+    expect(pathsFor('offices', 'registrar')).toEqual(['/administration/registrar'])
+    expect(pathsFor('campuses', 'main')).toEqual(['/campuses/main'])
+  })
+  it('skips the record page when there is no slug', () => {
+    expect(pathsFor('departments', undefined)).toEqual(['/academics/departments'])
+    expect(pathsFor('offices', '')).toEqual([])
+  })
+  it('a programme also drops every department page, which shows its card; nothing else does', () => {
+    expect(patternsFor('programmes')).toEqual(['/academics/departments/[slug]'])
+    for (const c of ['departments', 'offices', 'notices', 'people']) expect(patternsFor(c)).toEqual([])
   })
 })
 
