@@ -806,6 +806,9 @@ export const COPY = {
       cancelled: 'Cancelled.',
       errors: {
         session: 'Your session has ended. Sign in again.',
+        'record-unknown': 'No public page has that address. Check it against the address on the university website, then try again.',
+        'record-other-department': 'That public page is not listed under your department. You can invite only people in your own department.',
+        'record-unchecked': 'The university website could not be reached to check that address, so the invitation was not made. Try again later, or ask the Registrar’s office to invite the person.',
         fresh: 'Confirm it is you with your passkey first, then try again.',
         unavailable: 'This is not available to you.',
         'has-account': 'This email address already has an account.',
