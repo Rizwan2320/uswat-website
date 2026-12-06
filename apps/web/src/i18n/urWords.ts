@@ -360,6 +360,16 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   Background: 'پس منظر',
   'The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. White cards and the menu bar keep their own colour. Pick a light colour; text on green keeps the same colour.':
     'صفحے کا ہلکا پس منظر (معیاری: گرم آئیوری) اور باری باری آنے والے حصوں کا ذرا گہرا رنگ۔ سفید کارڈ اور مینو پٹی اپنا رنگ رکھتے ہیں۔ ہلکا رنگ چنیں؛ سبز پر لکھا متن بھی یہی رنگ لیتا ہے۔',
+  'Change the colours of this page only. Leave a colour empty to keep the standard one. The darker and lighter shades are worked out for you. The menu bar and the footer of the site keep their usual colours.':
+    'صرف اسی صفحے کے رنگ بدلیں۔ معیاری رنگ رکھنے کے لیے خانہ خالی چھوڑ دیں۔ گہرے اور ہلکے شیڈ خود بخود بن جاتے ہیں۔ سائٹ کی مینو پٹی اور فوٹر اپنے معمول کے رنگ رکھتے ہیں۔',
+  'The deep green: headings, the banner at the top of the page and the page text.':
+    'گہرا سبز: سرخیاں، صفحے کے اوپر کا بینر اور صفحے کا متن۔',
+  'The crest maroon: dates and small accents. Use a dark colour.':
+    'نشان کا عنابی رنگ: تاریخیں اور چھوٹے نمایاں حصے۔ گہرا رنگ استعمال کریں۔',
+  'The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. Pick a light colour; text on green keeps the same colour.':
+    'صفحے کا ہلکا پس منظر (معیاری: گرم آئیوری) اور باری باری آنے والے حصوں کا ذرا گہرا رنگ۔ ہلکا رنگ چنیں؛ سبز پر لکھا متن بھی یہی رنگ لیتا ہے۔',
+  'The white cards on this page: the numbers, the head and coordinator cards, the programme and course cards, the questions and the alumni cards. Text on them stays dark green, so pick a light colour.':
+    'اس صفحے کے سفید کارڈ: اعداد، سربراہ اور کوآرڈینیٹر کے کارڈ، پروگرام اور کورس کے کارڈ، سوالات اور سابق طلبہ کے کارڈ۔ ان پر لکھا متن گہرا سبز رہتا ہے، اس لیے ہلکا رنگ چنیں۔',
   'The white cards on the home page: the numbers strip, the portal cards, the news, notices, jobs and tenders cards, the news and events cards and the alumni cards. Text on them stays dark green, so pick a light colour.':
     'ہوم صفحے کے سفید کارڈ: اعداد کی پٹی، پورٹل کارڈ، خبروں، نوٹسز، ملازمتوں اور ٹینڈرز کے کارڈ، خبروں اور تقریبات کے کارڈ اور سابق طلبہ کے کارڈ۔ ان پر لکھا متن گہرا سبز رہتا ہے، اس لیے ہلکا رنگ چنیں۔',
   'The Vice Chancellor’s section on the home page and the full message in the window that opens from "Read Full Message". Leave a field empty to keep the standard text or photograph.':

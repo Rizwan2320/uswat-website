@@ -880,6 +880,31 @@ export interface Department {
      * When the office is open. Not shown on the public page yet.
      */
     officeHours?: string | null;
+    /**
+     * Change the colours of this page only. Leave a colour empty to keep the standard one. The darker and lighter shades are worked out for you. The menu bar and the footer of the site keep their usual colours.
+     */
+    colours?: {
+      /**
+       * The deep green: headings, the banner at the top of the page and the page text.
+       */
+      green?: string | null;
+      /**
+       * The gold: buttons, highlights and the accent words on green.
+       */
+      yellow?: string | null;
+      /**
+       * The crest maroon: dates and small accents. Use a dark colour.
+       */
+      maroon?: string | null;
+      /**
+       * The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. Pick a light colour; text on green keeps the same colour.
+       */
+      background?: string | null;
+      /**
+       * The white cards on this page: the numbers, the head and coordinator cards, the programme and course cards, the questions and the alumni cards. Text on them stays dark green, so pick a light colour.
+       */
+      card?: string | null;
+    };
   };
   governance?: {
     /**
@@ -1337,6 +1362,31 @@ export interface Programme {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Change the colours of this page only. Leave a colour empty to keep the standard one. The darker and lighter shades are worked out for you. The menu bar and the footer of the site keep their usual colours.
+     */
+    colours?: {
+      /**
+       * The deep green: headings, the banner at the top of the page and the page text.
+       */
+      green?: string | null;
+      /**
+       * The gold: buttons, highlights and the accent words on green.
+       */
+      yellow?: string | null;
+      /**
+       * The crest maroon: dates and small accents. Use a dark colour.
+       */
+      maroon?: string | null;
+      /**
+       * The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. Pick a light colour; text on green keeps the same colour.
+       */
+      background?: string | null;
+      /**
+       * The white cards on this page: the numbers, the head and coordinator cards, the programme and course cards, the questions and the alumni cards. Text on them stays dark green, so pick a light colour.
+       */
+      card?: string | null;
+    };
   };
   governance?: {
     /**
@@ -1678,6 +1728,31 @@ export interface Office {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Change the colours of this page only. Leave a colour empty to keep the standard one. The darker and lighter shades are worked out for you. The menu bar and the footer of the site keep their usual colours.
+     */
+    colours?: {
+      /**
+       * The deep green: headings, the banner at the top of the page and the page text.
+       */
+      green?: string | null;
+      /**
+       * The gold: buttons, highlights and the accent words on green.
+       */
+      yellow?: string | null;
+      /**
+       * The crest maroon: dates and small accents. Use a dark colour.
+       */
+      maroon?: string | null;
+      /**
+       * The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. Pick a light colour; text on green keeps the same colour.
+       */
+      background?: string | null;
+      /**
+       * The white cards on this page: the numbers, the head and coordinator cards, the programme and course cards, the questions and the alumni cards. Text on them stays dark green, so pick a light colour.
+       */
+      card?: string | null;
+    };
   };
   governance?: {
     /**
@@ -4444,6 +4519,15 @@ export interface DepartmentsSelect<T extends boolean = true> {
             };
         location?: T;
         officeHours?: T;
+        colours?:
+          | T
+          | {
+              green?: T;
+              yellow?: T;
+              maroon?: T;
+              background?: T;
+              card?: T;
+            };
       };
   governance?:
     | T
@@ -4566,6 +4650,15 @@ export interface ProgrammesSelect<T extends boolean = true> {
               question?: T;
               answer?: T;
               id?: T;
+            };
+        colours?:
+          | T
+          | {
+              green?: T;
+              yellow?: T;
+              maroon?: T;
+              background?: T;
+              card?: T;
             };
       };
   governance?:
@@ -4729,6 +4822,15 @@ export interface OfficesSelect<T extends boolean = true> {
               name?: T;
               title?: T;
               id?: T;
+            };
+        colours?:
+          | T
+          | {
+              green?: T;
+              yellow?: T;
+              maroon?: T;
+              background?: T;
+              card?: T;
             };
       };
   governance?:

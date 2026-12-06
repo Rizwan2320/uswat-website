@@ -11,6 +11,7 @@ import {
   pictureField,
   shortListField,
 } from './academics/pageFields'
+import { pageColoursField } from './academics/pageColours'
 
 import {
   documentsField,
@@ -132,6 +133,7 @@ export const Departments = governedCollection({
           maxLength: 80,
           description: 'When the office is open. Not shown on the public page yet.',
         }),
+        pageColoursField,
       ],
     },
   ],

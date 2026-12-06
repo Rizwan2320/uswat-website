@@ -1986,3 +1986,11 @@ Method: every admin field of every collection and global dumped from the Payload
 - Owner saw Accounts open itself when Special days was opened. Not reproduced on main (browser, soft and full navigation). Made it impossible instead: own markup and own state (this browser only), skipped by the NavHome helper. Brief: `docs/briefs/p3bq-accounts-own-state.md`.
 - Checked: 3 menu browser tests passed on a scratch site; `tsc` clean. Not run: full CI, the other Accounts specs after the change.
 - **Next:** lead reviews; owner confirms on the live site in a fresh tab (an old open tab still runs the old helper).
+
+## Page colours for department, programme and office pages (2026-12-06, owner request, slice 3bp, branch `p3/page-colours-3bp`, draft PR)
+- Owner: the home page's colour picker, exactly, for the head and coordinator dashboards. Done: a Colours group (Green, Yellow, Maroon, Background, Cards) at the end of the page content of departments, programmes and offices, using the same picker component as the home page. Brief `docs/briefs/p3bp-page-colours.md`.
+- Public side: chosen colours become CSS variables on a wrapper round the page body; nothing chosen adds nothing. Menu bar and footer keep their colours. Page cards now read `var(--card)` (standard `#ffffff`) instead of a hard-coded white.
+- Migration `20261206_173725_page_colours`: 30 columns, as predicted (`docs/predictions.md` PAGE-COLOURS-a). Not yet applied to Neon; the lead's merge runs it with the deploy.
+- Run: tsc, 1,989 unit tests, 800 integration tests, browser check on the scratch database (picker on the department form; coloured page served; header and footer unchanged).
+- Not run: a coordinator or head logged in to the picker (access follows the existing page content group, tested only as admin in the browser); a side-by-side screenshot of a default page before and after the `#fff` change; every page type with colours set; a native Urdu read of the four new help texts.
+- Next: lead reviews the draft PR; the owner looks at one coloured page.

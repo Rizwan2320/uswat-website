@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { draftMode, headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 
+import PageColours from '../PageColours'
 import RichDepartmentPage from '../academics/RichDepartmentPage'
 import RichDisciplinePage from '../academics/RichDisciplinePage'
 import { departmentFeed } from '../academics/feed'
@@ -64,10 +65,18 @@ export async function DepartmentRoute({ params }: { params: SlugParams }) {
     const fromProfile: ProgrammeCard[] = disciplinesOf(profile.slug)
       .filter((d) => !have.has(d.slug))
       .map((d) => ({ id: d.slug, name: d.name ?? `BS ${d.shortName}`, slug: d.slug, level: d.level ?? 'BS', duration: d.duration ?? '4 years', campus: null, departmentId: profile.slug, departmentName: profile.shortName, sample: false }))
-    return <RichDepartmentPage doc={doc ?? stub(profile.slug)} profile={profile} programmes={[...stored, ...fromProfile]} feed={feed} />
+    return (
+      <PageColours doc={doc}>
+        <RichDepartmentPage doc={doc ?? stub(profile.slug)} profile={profile} programmes={[...stored, ...fromProfile]} feed={feed} />
+      </PageColours>
+    )
   }
   const [programmes, people] = await Promise.all([programmesOfDepartment(doc!.id), peopleOfDepartment(doc!.id)])
-  return <DepartmentPage doc={doc!} programmes={programmes} people={people} />
+  return (
+    <PageColours doc={doc}>
+      <DepartmentPage doc={doc!} programmes={programmes} people={people} />
+    </PageColours>
+  )
 }
 export async function departmentMetadata({ params }: { params: SlugParams }): Promise<Metadata> {
   const slug = decode((await params).slug ?? '')
@@ -88,9 +97,17 @@ export async function ProgrammeRoute({ params }: { params: SlugParams }) {
   if (!doc && !profile) notFound()
   if (profile) {
     const feed = await departmentFeed(profile.department, { departmentId: rel(doc?.department)?.id ?? (typeof doc?.department === 'number' ? doc.department : null), programmeId: doc?.id })
-    return <RichDisciplinePage doc={doc ?? stub(profile.slug)} profile={profile} feed={feed} />
+    return (
+      <PageColours doc={doc}>
+        <RichDisciplinePage doc={doc ?? stub(profile.slug)} profile={profile} feed={feed} />
+      </PageColours>
+    )
   }
-  return <ProgrammePage doc={doc!} />
+  return (
+    <PageColours doc={doc}>
+      <ProgrammePage doc={doc!} />
+    </PageColours>
+  )
 }
 export async function programmeMetadata({ params }: { params: SlugParams }): Promise<Metadata> {
   const slug = decode((await params).slug ?? '')
@@ -110,8 +127,18 @@ export async function OfficeRoute({ params }: { params: SlugParams }) {
   // An office with a profile shows even when the CMS has no record for it yet (the profile carries the facts and their sources).
   if (!doc && profile) return <RichOfficePage doc={{ id: profile.slug, slug: profile.slug, name: profile.name }} profile={profile} feed={await departmentFeed(profile.slug)} />
   if (!doc) notFound()
-  if (profile) return <RichOfficePage doc={doc} profile={mergeOfficeProfile(profile, doc)} feed={await departmentFeed(profile.slug)} />
-  return <OfficePage doc={doc} />
+  if (profile) {
+    return (
+      <PageColours doc={doc}>
+        <RichOfficePage doc={doc} profile={mergeOfficeProfile(profile, doc)} feed={await departmentFeed(profile.slug)} />
+      </PageColours>
+    )
+  }
+  return (
+    <PageColours doc={doc}>
+      <OfficePage doc={doc} />
+    </PageColours>
+  )
 }
 export async function officeMetadata({ params }: { params: SlugParams }): Promise<Metadata> {
   const slug = decode((await params).slug ?? '')
@@ -181,7 +208,11 @@ export async function PageProfileRoute({ slug }: { slug: string }) {
   if (!profile) notFound()
   // A record with the same slug (an office record, a draft until it is published) lets the CMS change the page; without one the profile shows as it is.
   const doc = await getOffice(slug, await preview())
-  return <RichOfficePage doc={doc ?? { id: profile.slug }} profile={mergeOfficeProfile(profile, doc)} feed={await departmentFeed(profile.slug)} />
+  return (
+    <PageColours doc={doc}>
+      <RichOfficePage doc={doc ?? { id: profile.slug }} profile={mergeOfficeProfile(profile, doc)} feed={await departmentFeed(profile.slug)} />
+    </PageColours>
+  )
 }
 export function pageProfileMetadata(slug: string): Metadata {
   const profile = profileForPage(slug)

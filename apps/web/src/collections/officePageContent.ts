@@ -11,6 +11,7 @@ import type { ArrayField, Field } from 'payload'
 
 import { safeHrefValidate } from '../governance/fields'
 
+import { pageColoursField } from './academics/pageColours'
 import { iconField, line, paragraph, paragraphsField, plainTextValidate } from './academics/pageFields'
 
 const isoDate: Field = {
@@ -100,5 +101,6 @@ export const officePageContentField: Field = {
       line('name', { label: 'Name', maxLength: 100 }),
       line('title', { label: 'Title', maxLength: 140 }),
     ]),
+    pageColoursField,
   ],
 }
