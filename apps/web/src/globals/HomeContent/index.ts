@@ -100,7 +100,9 @@ export const HomeContent: GlobalConfig = {
   slug: 'home-content',
   label: 'Home page content',
   admin: {
-    group: 'Content',
+    // Not in a section of the menu: it has its own "Home Page" section, drawn by admin/HomeNav (slice 3bn). `false`
+    // only keeps it out of Payload's list; the screen and its address are unchanged.
+    group: false,
     // The home page is the web team's work, so heads, coordinators, editors and contributors do not see it in the
     // menu (slice 3as); admin, site manager and auditor do. Access rules are unchanged.
     hidden: hiddenFromEditors,

@@ -247,10 +247,30 @@ test('the Accounts group folds away like the other menu groups, and stays folded
       return nav.locator('a[data-account=coordinator]').isVisible()
     }, { timeout: 30_000 })
     .toBe(false)
-  // ... and opens again with one click, leaving the menu as it was found.
-  await nav.locator('.nav-group__toggle').click()
-  await expect(nav.locator('a[data-account=coordinator]')).toBeVisible()
+  // ... and opens again with one click, leaving the menu as it was found. A press made before the page has finished
+  // starting up does nothing, so the press is repeated only while the group is still shut.
+  await expect(async () => {
+    if (!(await nav.locator('a[data-account=coordinator]').isVisible())) await nav.locator('.nav-group__toggle').click()
+    await expect(nav.locator('a[data-account=coordinator]')).toBeVisible({ timeout: 2_000 })
+  }).toPass({ timeout: 20_000 })
   await page.screenshot({ path: '/tmp/uswat-e2e/shots/3bf-accounts-open.png' })
+})
+
+test('Accounts is the last section and stays shut when another page opens (slice 3bn)', async ({ page }) => {
+  await signIn(page, fx.admin, fx.password)
+  const groups = page.locator('aside.nav .nav-group')
+  await expect(groups.last().locator('.nav-group__label')).toHaveText('Accounts')
+  const accounts = page.locator('aside.nav .accounts-nav')
+  await accounts.locator('.nav-group__toggle').click()
+  await expect(accounts.locator('a[data-account=coordinator]')).toBeHidden()
+  // Opening the Users list used to throw Accounts open again, because its links lead into the Users pages.
+  await page.goto(`${BASE}/admin/collections/users`)
+  await expect(page.locator('aside.nav')).not.toHaveAttribute('inert', '', { timeout: 15_000 })
+  await page.waitForTimeout(3000)
+  await expect(accounts.locator('a[data-account=coordinator]')).toBeHidden()
+  // Leave the menu as it was found.
+  await accounts.locator('.nav-group__toggle').click()
+  await expect(accounts.locator('a[data-account=coordinator]')).toBeVisible()
 })
 
 test('the head dropdown lists real department names and leaves the Sample ones out (slice 3bh)', async ({ page }) => {

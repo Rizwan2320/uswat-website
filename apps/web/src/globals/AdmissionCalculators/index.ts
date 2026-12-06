@@ -25,7 +25,7 @@ export const AdmissionCalculators: GlobalConfig = {
   slug: 'admission-calculators',
   label: 'Admission calculators',
   admin: {
-    group: 'Content',
+    group: 'Admissions',
     hidden: bannerHidden,
     description:
       'The numbers behind the merit and fee calculators. Leave a list empty to show the Sample numbers. Type the official numbers only when the Admissions office has confirmed them, switch "official" on and give the source address and date; until then the page labels every result Sample. Only an approver, site manager or platform admin can publish.',

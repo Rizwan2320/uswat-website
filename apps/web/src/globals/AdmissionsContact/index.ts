@@ -21,7 +21,7 @@ export const AdmissionsContact: GlobalConfig = {
   slug: 'admissions-contact',
   label: 'Admissions contact',
   admin: {
-    group: 'Content',
+    group: 'Admissions',
     hidden: bannerHidden,
     description:
       'The WhatsApp number behind the "Ask admissions" button that appears on every page. Enter the number the Admissions office confirmed, say where it was confirmed, and publish. To switch the button off, clear the number and publish. Only an approver, site manager or platform admin can publish.',

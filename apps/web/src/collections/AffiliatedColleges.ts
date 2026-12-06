@@ -19,7 +19,7 @@ export const AffiliatedColleges: CollectionConfig = withGovernance(
     admin: {
       useAsTitle: 'name',
       defaultColumns: ['name', 'sector', 'number', 'updatedAt'],
-      group: 'Academics',
+      group: 'Organisation',
     },
     access: {
       create: governedCreate,

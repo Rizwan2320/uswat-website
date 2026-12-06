@@ -37,7 +37,7 @@ test.describe('side menu', () => {
   }) => {
     await signIn(page)
     await expect(menu(page)).toBeVisible()
-    const group = menu(page).locator('.nav-group.Academics')
+    const group = menu(page).locator('.nav-group.Content')
     const collapsed = () => group.evaluate((el) => el.classList.contains('nav-group--collapsed'))
     const was = await collapsed()
     await group.locator('.nav-group__toggle').click()

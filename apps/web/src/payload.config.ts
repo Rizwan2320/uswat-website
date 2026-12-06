@@ -58,8 +58,9 @@ const built = buildConfig({
       // Operations (3v): sweep status and work by office, for admin, site manager and auditor only.
       beforeDashboard: ['@/admin/EditorDashboard', '@/admin/OperationsPanel'],
       // The crest and name (slice 3aw), then your own page: one link at the top of the menu for a head and a coordinator (slice 3as).
-      beforeNavLinks: ['@/admin/NavBrand', '@/admin/NavHome', '@/admin/AccountsNav', '@/admin/PageNav'],
-      afterNavLinks: ['@/admin/NavFoot'],
+      beforeNavLinks: ['@/admin/NavBrand', '@/admin/NavHome', '@/admin/PageNav', '@/admin/HomeNav'],
+      // Accounts is the last section, after all the others (slice 3bn).
+      afterNavLinks: ['@/admin/AccountsNav', '@/admin/NavFoot'],
       // "You are...": who you are and what that means, on every screen (slice 3ai).
       // Back and Sign out, always visible (slice 3ap).
       header: ['@/admin/TopBar', '@/admin/RoleBanner'],
@@ -142,31 +143,34 @@ const built = buildConfig({
   },
   // A coordinator sees only their programme page(s), media, news, notices and events in the menu (slices 3am, 3at). A head's and a coordinator's own
   // page is a link at the top (slice 3as); the Department and Programme list entries are hidden by a style rule, not here.
+  // The order here is the order of the menu sections: Payload lists a section where its first entry appears (slice 3bn).
+  // Globals (the built-in one: the header, footer and site-wide pages) comes first, then Content, Announcements,
+  // Organisation, Admissions, Administration; Accounts is drawn last by AccountsNav.
   collections: [
     Pages,
     Posts,
     Media,
     Categories,
-    Users,
-    AffiliatedColleges,
     ArticleTags,
-    ContactDirectory,
-    MeritLists,
     Notices,
-    SpecialDays,
     Events,
     Jobs,
     Tenders,
-    FacultyGroups,
     Departments,
     Programmes,
+    FacultyGroups,
     Offices,
     Campuses,
     People,
+    AffiliatedColleges,
+    ContactDirectory,
+    MeritLists,
+    SpecialDays,
+    Users,
     AuditLogs,
   ].map(forCoordinators),
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, HomeContent, EmergencyBanner, CampusStatus, AdmissionsContact, AdmissionCalculators].map(forCoordinators),
+  globals: [HomeContent, EmergencyBanner, CampusStatus, Header, Footer, AdmissionsContact, AdmissionCalculators].map(forCoordinators),
   plugins: [...plugins, governancePlugin],
   // Write paths go through REST and the admin only, where draft versus unpublish is visible to
   // the policy hook (docs/adr/0010). Nothing in the site uses GraphQL.

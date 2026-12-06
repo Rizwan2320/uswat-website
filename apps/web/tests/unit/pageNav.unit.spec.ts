@@ -41,6 +41,18 @@ describe('the link to my own page at the top of the menu (slice 3as)', () => {
     expect(two).toContain('href="/p/2"')
   })
 
+  it('gives a contributor a link to each page they were given, and says so when there is none (slice 3bn)', () => {
+    const one = render({ links: [link({ collection: 'pages', name: 'Open day', href: '/p/open' })], desk: 'contributor' })
+    expect(one).toContain('Your page')
+    expect(one).not.toContain('Your pages')
+    expect(one).toContain('data-contributor')
+    expect(one).toContain('href="/p/open"')
+    const none = render({ links: [], desk: 'contributor' })
+    expect(none).toContain('Your pages')
+    expect(none).toContain('No page has been given to you yet')
+    expect(none).toContain('data-contributor')
+  })
+
   it('shows nothing when there is no page to link to', () => {
     expect(render({ links: [], desk: 'head' })).toBe('')
     expect(render({ links: [], desk: 'coordinator' })).toBe('')

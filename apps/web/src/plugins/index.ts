@@ -39,7 +39,7 @@ export const plugins: Plugin[] = [
     // Every public content type that can be the target of an old address (MIG-02).
     collections: REDIRECT_TARGETS,
     overrides: {
-      admin: { hidden: hiddenFromEditors },
+      admin: { hidden: hiddenFromEditors, group: 'Administration' },
       // @ts-expect-error - This is a valid override, mapped fields don't resolve to the same type
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
@@ -78,9 +78,9 @@ export const plugins: Plugin[] = [
     fields: {
       payment: false,
     },
-    formSubmissionOverrides: { admin: { hidden: hiddenFromEditors } },
+    formSubmissionOverrides: { admin: { hidden: hiddenFromEditors, group: 'Administration' } },
     formOverrides: {
-      admin: { hidden: hiddenFromEditors },
+      admin: { hidden: hiddenFromEditors, group: 'Administration' },
       fields: ({ defaultFields }) => {
         return defaultFields.map((field) => {
           if ('name' in field && field.name === 'confirmationMessage') {
@@ -107,7 +107,7 @@ export const plugins: Plugin[] = [
     collections: SEARCH_COLLECTIONS,
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
-      admin: { hidden: hiddenFromEditors },
+      admin: { hidden: hiddenFromEditors, group: 'Administration' },
       // The site keeps the list of searchable records for a few minutes; any change to it drops that copy.
       hooks: { afterChange: [dropSearchIndex], afterDelete: [dropSearchIndex] },
       fields: ({ defaultFields }) => {
