@@ -1941,3 +1941,8 @@ Method: every admin field of every collection and global dumped from the Payload
 ## Decision: where the Articles menu item goes (2026-12-06, lead, owner delegated)
 - One item, "Faculty Articles", inside the existing News and Events section, linking to `/articles`. Not a new section (one entry does not earn a column in a menu this size), and not Research (it would read as peer-reviewed work). The owner adds it in Admin when PR 2 is merged; nothing is hard-coded. `docs/briefs/p4p5-articles.md` updated. If the owner wants it elsewhere later, it is a one-minute change in Admin.
 - Home page placement (2026-12-06, lead): a "From our Faculty" band under News & Events, three newest articles plus a View all link, hidden when there are none. Added to `docs/briefs/p4p5-articles.md` as PR 3.
+
+## Slice 3bq: Accounts opens only when pressed (2026-12-06, owner report, draft PR)
+- Owner saw Accounts open itself when Special days was opened. Not reproduced on main (browser, soft and full navigation). Made it impossible instead: own markup and own state (this browser only), skipped by the NavHome helper. Brief: `docs/briefs/p3bq-accounts-own-state.md`.
+- Checked: 3 menu browser tests passed on a scratch site; `tsc` clean. Not run: full CI, the other Accounts specs after the change.
+- **Next:** lead reviews; owner confirms on the live site in a fresh tab (an old open tab still runs the old helper).
