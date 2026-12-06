@@ -1896,3 +1896,8 @@ Method: every admin field of every collection and global dumped from the Payload
 - Seen locally (1440 and 390 px, home, a department, a programme, news): headings compute as Poppins, no sideways overflow. Some small card titles and the big stat numbers keep their own Lato rules; they were not touched.
 - The faculty portal and Payload Admin keep their own fonts. No migration, no data. Visual baselines still not regenerated (project not in CI).
 - Not run: the live site; a native check of Urdu (no Urdu text changed).
+
+### Follow-up: Poppins headings merged (2026-12-06, owner said "merge")
+- PR #276 fast-forwarded to `main` (`d41df59a`); CI (check, browser, admin-e2e) green on the same commit; `public-a11y` did not run (path filter: only a shared stylesheet changed). Production build `dpl_5Hyf56sdT6DEpWawZk6h1ok4SXYu` READY. No migration, no data change.
+- Open and not mine to merge without the owner's word: #277 (`p5/articles-receiver`, agent 4) and #278 (`p3/admin-menu-3bn`, CMS agent).
+- Not run: a look at the live pages after the build.
