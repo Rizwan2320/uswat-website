@@ -1981,3 +1981,8 @@ Method: every admin field of every collection and global dumped from the Payload
 - Verified after merge: Vercel production build READY for `85fff0a`; Neon unchanged (latest migration still `20261206_061327_faculty_articles`, batch 39); live `/articles` shows "No articles yet" (no approved article has come through from the portal yet, so the home band stays hidden).
 - Not run: the live portal-to-website check with the owner's `mranwar` account (steps are in `docs/briefs/p4p5-articles.md`); until it is done the band cannot be seen on the live home page.
 - Open and not merged: #285 (accounts own state), #286 (page colours), #287 (articles surfaces: author page, department page, sitemap, search). The owner has not been asked about these yet.
+
+## Slice 3bq: Accounts opens only when pressed (2026-12-06, owner report, draft PR)
+- Owner saw Accounts open itself when Special days was opened. Not reproduced on main (browser, soft and full navigation). Made it impossible instead: own markup and own state (this browser only), skipped by the NavHome helper. Brief: `docs/briefs/p3bq-accounts-own-state.md`.
+- Checked: 3 menu browser tests passed on a scratch site; `tsc` clean. Not run: full CI, the other Accounts specs after the change.
+- **Next:** lead reviews; owner confirms on the live site in a fresh tab (an old open tab still runs the old helper).

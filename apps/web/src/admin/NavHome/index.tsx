@@ -57,15 +57,13 @@ export default function NavHome(): React.ReactElement {
       }
       const queue: HTMLButtonElement[] = []
       groups.forEach((group) => {
+        // Accounts is not Payload's: it opens and closes only when the person presses it (slice 3bq).
+        if (group.closest('.accounts-nav')) return
         const folded = group.classList.contains('nav-group--collapsed')
         // The page you are on is drawn by Payload as a plain box (not a link), so a box counts as "here".
-        // Accounts is never "here": its links lead into the Users pages, and opening Users (or Administration, Users)
-        // used to throw Accounts open. It opens and closes only when the person presses it (slice 3bn).
-        const here =
-          !group.closest('.accounts-nav') &&
-          [...group.querySelectorAll<HTMLElement>('.nav__link')].some((el) =>
-            el instanceof HTMLAnchorElement ? inside(pathname, el) : true,
-          )
+        const here = [...group.querySelectorAll<HTMLElement>('.nav__link')].some((el) =>
+          el instanceof HTMLAnchorElement ? inside(pathname, el) : true,
+        )
         const toggle = group.querySelector<HTMLButtonElement>('.nav-group__toggle')
         if (!toggle) return
         if (here && folded) queue.push(toggle)
