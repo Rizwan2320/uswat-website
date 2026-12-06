@@ -102,7 +102,10 @@ describe('tags the site reads', () => {
   })
   it('each literal list tag is emitted for a governed collection', () => {
     const emitted = new Set(governedSlugs.map((s) => `list:${typeName(s)}`))
-    for (const t of literal) expect(emitted.has(`list:${t}`), `list:${t}`).toBe(true)
+    // Faculty articles are not a governed collection (ADR-0039): the signed receiver refreshes their tag itself, so the tag must appear in that route.
+    const route = readFileSync(join(__dirname, '../../src/app/(site)/api/portal/publish/route.ts'), 'utf8')
+    for (const t of literal.has('articles') ? ['articles'] : []) expect(route.includes(`'list:${t}'`), `receiver emits list:${t}`).toBe(true)
+    for (const t of literal) expect(emitted.has(`list:${t}`) || t === 'articles', `list:${t}`).toBe(true)
   })
   it('each article type tag (list:{type}) is emitted', () => {
     const cfg = readFileSync(join(__dirname, '../../src/site/articles/config.ts'), 'utf8')
