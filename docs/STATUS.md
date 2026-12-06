@@ -1940,3 +1940,4 @@ Method: every admin field of every collection and global dumped from the Payload
 - Next: agent 4 builds PR 2 (`/articles`, `/articles/[slug]`). Owner decision pending: which menu section holds the Articles item (News and Events or Research).
 ## Decision: where the Articles menu item goes (2026-12-06, lead, owner delegated)
 - One item, "Faculty Articles", inside the existing News and Events section, linking to `/articles`. Not a new section (one entry does not earn a column in a menu this size), and not Research (it would read as peer-reviewed work). The owner adds it in Admin when PR 2 is merged; nothing is hard-coded. `docs/briefs/p4p5-articles.md` updated. If the owner wants it elsewhere later, it is a one-minute change in Admin.
+- Home page placement (2026-12-06, lead): a "From our Faculty" band under News & Events, three newest articles plus a View all link, hidden when there are none. Added to `docs/briefs/p4p5-articles.md` as PR 3.
