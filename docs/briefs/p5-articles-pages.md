@@ -1,6 +1,6 @@
 # Brief: Articles, PR 2 of 3 (the public pages)
 
-Agent 4 (P4 and P5), 2026-12-06. Assignment: `docs/briefs/p4p5-articles.md`. Stacked on PR #277 (receiver and collection); retarget to `main` once #277 merges.
+Agent 4 (P4 and P5), 2026-12-06. Assignment: `docs/briefs/p4p5-articles.md`. Built on PR #277 (receiver and collection), merged into `main` by the lead.
 
 ## Objective
 `/articles` lists the published faculty articles, newest first, 12 to a page, filtered by department and by topic with both kept in the address; `/articles/[slug]` shows one article. An article that was taken down, or never existed, answers 404.
