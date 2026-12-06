@@ -13,6 +13,8 @@ import { GET as GET_CONTENT } from '../../src/app/(frontend)/(sitemaps)/content-
 import { GET as GET_POSTS } from '../../src/app/(frontend)/(sitemaps)/posts-sitemap.xml/route'
 import { GET } from '../../src/app/(frontend)/(sitemaps)/pages-sitemap.xml/route'
 import type { User } from '../../src/payload-types'
+import { parseMarkup } from '../../src/modules/portal/articles/markup'
+import { applyArticleMessage } from '../../src/modules/articleReceiver/applyArticle'
 import { as, getTestPayload, makeUser, pageData, uniq } from '../helpers/governance'
 
 let payload: Payload
@@ -93,5 +95,21 @@ describe('content and news sitemaps', () => {
     expect(news).toContain(`/news/${t}-story</loc>`)
     expect(news).not.toContain('/posts/')
   })
-})
 
+  it('lists /articles and a published faculty article, and drops it once it is taken down', async () => {
+    const t = uniq('smart').toLowerCase().replace(/[^a-z0-9]/g, '')
+    const person = (await payload.create({ collection: 'people', draft: true, data: { name: `${t} author`, slug: `${t}-author`, governance: { ownerOffice: 'Registrar', source: 'https://sample.invalid/p' } } as never, ...as(editor) })) as unknown as { id: number }
+    const gov = (u: User, g: Record<string, unknown>) => payload.update({ collection: 'people', id: person.id, draft: true, data: { governance: g } as never, ...as(u) })
+    await gov(editor, { status: 'in_review' })
+    await gov(approver, { status: 'approved', verificationStatus: 'verified', reviewDueAt: '2027-12-31T00:00:00.000Z' })
+    await payload.update({ collection: 'people', id: person.id, data: { _status: 'published', governance: {} } as never, ...as(approver) })
+    const blocks = parseMarkup('One paragraph.')
+    const m = { kind: 'article' as const, action: 'publish' as const, portalId: crypto.randomUUID(), slug: `${t}-story`, subject: `${t}-author`, title: 'A story', summary: 'Summary.', body: 'One paragraph.', blocks, language: 'en' as const, topic: 'research' as const, readingMinutes: 1, keywords: [], department: 'X', approvedAt: '2026-12-05T08:00:00.000Z' }
+    expect(await applyArticleMessage(payload, m)).toMatchObject({ ok: true })
+    const live = await (await GET_CONTENT()).text()
+    expect(live).toMatch(/<loc>https?:\/\/[^<]+\/articles<\/loc>/)
+    expect(live).toContain(`/articles/${t}-story</loc>`)
+    expect(await applyArticleMessage(payload, { ...m, action: 'unpublish' } as never)).toMatchObject({ ok: true })
+    expect(await (await GET_CONTENT()).text()).not.toContain(`${t}-story`)
+  })
+})

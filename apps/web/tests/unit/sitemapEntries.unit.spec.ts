@@ -21,7 +21,7 @@ describe('sitemap entries', () => {
     expect(e.map((x) => x.loc)).toEqual(['https://x.example/notices/sample', 'https://x.example/notices/real'])
   })
   it('covers every public record type and list page, each address without a trailing slash', () => {
-    expect(CONTENT_SOURCES.map((s) => s.collection)).toEqual(['notices', 'events', 'jobs', 'tenders', 'departments', 'programmes', 'offices'])
+    expect(CONTENT_SOURCES.map((s) => s.collection)).toEqual(['notices', 'events', 'jobs', 'tenders', 'departments', 'programmes', 'offices', 'articles'])
     for (const p of [...LIST_PAGES, ...CONTENT_SOURCES.map((s) => s.path)]) expect(p.startsWith('/') && !p.endsWith('/')).toBe(true)
     expect(listEntries('https://x.example', now)).toHaveLength(LIST_PAGES.length)
   })

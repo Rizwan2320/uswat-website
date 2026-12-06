@@ -15,10 +15,11 @@ export const CONTENT_SOURCES: Source[] = [
   { collection: 'departments', path: '/academics/departments' },
   { collection: 'programmes', path: '/academics/programmes' },
   { collection: 'offices', path: '/administration' },
+  { collection: 'articles', path: '/articles' }, // faculty articles; the collection's read rule hides unpublished rows
 ]
 
 /** The list pages themselves (News is `/news`). */
-export const LIST_PAGES = ['/news', '/notices', '/events', '/jobs', '/tenders', '/academics/departments', '/academics/programmes', '/academics/affiliated-colleges', '/academics/postgraduate', '/contact/directory', '/people', '/research', '/alumni/research', '/administration', '/about', '/about/vice-chancellors-message', '/faculties/allied-health-sciences', '/academics/departments/management-commerce', '/academics/departments/english-and-foreign-languages', '/academics/departments/geology', '/academics/departments/archaeology', '/academics/departments/environmental-sciences', '/academics/departments/economics-and-development-studies', '/academic-calendar', '/administration/central-library-office', '/administration/quality-enhancement-cell', '/research-group', '/campuses/main', '/campuses/women', '/campuses/sangota', '/red-crescent-building', '/convocation-2022', '/open-day', '/admissions', '/admissions/merit-lists', '/admissions/scholarships', '/admissions/calculators', '/downloads', ...ALUMNI_WORKS.map((w) => alumniHref(w.slug))]
+export const LIST_PAGES = ['/news', '/notices', '/events', '/jobs', '/tenders', '/academics/departments', '/academics/programmes', '/academics/affiliated-colleges', '/academics/postgraduate', '/contact/directory', '/people', '/articles', '/research', '/alumni/research', '/administration', '/about', '/about/vice-chancellors-message', '/faculties/allied-health-sciences', '/academics/departments/management-commerce', '/academics/departments/english-and-foreign-languages', '/academics/departments/geology', '/academics/departments/archaeology', '/academics/departments/environmental-sciences', '/academics/departments/economics-and-development-studies', '/academic-calendar', '/administration/central-library-office', '/administration/quality-enhancement-cell', '/research-group', '/campuses/main', '/campuses/women', '/campuses/sangota', '/red-crescent-building', '/convocation-2022', '/open-day', '/admissions', '/admissions/merit-lists', '/admissions/scholarships', '/admissions/calculators', '/downloads', ...ALUMNI_WORKS.map((w) => alumniHref(w.slug))]
 
 export const SITEMAP_REVALIDATE_SECONDS = 300
 
