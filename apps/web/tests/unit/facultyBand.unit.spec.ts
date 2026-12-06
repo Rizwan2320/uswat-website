@@ -1,0 +1,54 @@
+/**
+ * The home page band for faculty articles: nothing at all while there are no approved articles, and each card links to its
+ * article, reads right to left for an Urdu article, and says Sample when the author is a Sample person.
+ */
+import { renderToStaticMarkup } from 'react-dom/server'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import type { ArticleCard } from '../../src/site/facultyArticles/shape'
+
+const latest = vi.fn<(n?: number) => Promise<ArticleCard[]>>()
+vi.mock('../../src/site/facultyArticles/queries', () => ({ latestArticles: (n?: number) => latest(n) }))
+
+import FacultyBand from '../../src/site/facultyArticles/FacultyBand'
+
+const card = (o: Partial<ArticleCard> = {}): ArticleCard => ({
+  id: '1', slug: 'a-first-article', title: 'A first article', summary: 'A summary.', topic: 'research', topicLabel: 'Research', language: 'en',
+  readingMinutes: 3, approvedAt: '2026-12-01T00:00:00.000Z', authorName: 'Dr Example', authorSlug: 'dr-example', departmentName: 'Physics', departmentSlug: 'physics', sample: false, ...o,
+})
+const html = async () => renderToStaticMarkup(await FacultyBand())
+
+beforeEach(() => latest.mockReset())
+
+describe('FacultyBand', () => {
+  it('draws nothing when there are no approved articles', async () => {
+    latest.mockResolvedValue([])
+    expect(await html()).toBe('')
+  })
+
+  it('asks for three, links each card to its article and ends with one link to all articles', async () => {
+    latest.mockResolvedValue([card(), card({ id: '2', slug: 'second' })])
+    const out = await html()
+    expect(latest).toHaveBeenCalledWith(3)
+    expect(out).toContain('href="/articles/a-first-article"')
+    expect(out).toContain('href="/articles/second"')
+    expect(out).toContain('href="/articles"')
+    expect(out).toContain('Dr Example')
+    expect(out).toContain('Physics')
+    expect(out).not.toContain('Sample')
+  })
+
+  it('reads an Urdu article right to left, and labels a Sample author', async () => {
+    latest.mockResolvedValue([card({ language: 'ur', title: 'اردو مضمون', sample: true })])
+    const out = await html()
+    expect(out).toContain('lang="ur"')
+    expect(out).toContain('dir="rtl"')
+    expect(out).toContain('Sample')
+  })
+
+  it('does not put a link inside the card link (the byline is plain text)', async () => {
+    latest.mockResolvedValue([card()])
+    const out = await html()
+    expect(out.match(/<a /g)?.length).toBe(2) // the card's own link and "View all articles"
+  })
+})

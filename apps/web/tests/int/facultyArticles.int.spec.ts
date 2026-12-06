@@ -12,7 +12,7 @@ import type { ArticleMessage } from '../../src/modules/portal/bridge/articleCont
 import { parseMarkup } from '../../src/modules/portal/articles/markup'
 import { applyArticleMessage } from '../../src/modules/articleReceiver/applyArticle'
 import { PER_PAGE, parseFacultyParams } from '../../src/site/facultyArticles/params'
-import { filterChoices, getFacultyArticle, listFacultyArticles, recentArticles } from '../../src/site/facultyArticles/queries'
+import { filterChoices, getFacultyArticle, latestArticles, listFacultyArticles, recentArticles } from '../../src/site/facultyArticles/queries'
 import { as, getTestPayload, makeUser, uniq } from '../helpers/governance'
 
 let payload: Payload
@@ -123,5 +123,19 @@ describe('public reads of faculty articles', () => {
     const byDept = await recentArticles('department', deptSlug, 3)
     expect(byDept.items.length).toBeGreaterThan(0)
     expect(await recentArticles('author', 'no-such-person-xyz')).toEqual({ items: [], total: 0 })
+  })
+})
+
+describe('the newest articles for the home page band', () => {
+  it('returns the newest first, at most the limit, and leaves out a taken-down article', async () => {
+    // Far-future dates so these are the newest in the whole table, whatever other tests have added.
+    const a = msg(inDept, { title: 'Band A', approvedAt: '2099-03-01T00:00:00.000Z' })
+    const b = msg(inDept, { title: 'Band B', approvedAt: '2099-02-01T00:00:00.000Z' })
+    const c = msg(inDept, { title: 'Band C', approvedAt: '2099-01-01T00:00:00.000Z' })
+    const gone = msg(inDept, { title: 'Band gone', approvedAt: '2099-04-01T00:00:00.000Z' })
+    for (const m of [a, b, c, gone]) await send(m)
+    await send({ ...gone, action: 'unpublish' })
+    expect((await latestArticles(3)).map((x) => x.title)).toEqual(['Band A', 'Band B', 'Band C'])
+    expect((await latestArticles(2)).map((x) => x.title)).toEqual(['Band A', 'Band B'])
   })
 })

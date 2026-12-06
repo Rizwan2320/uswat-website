@@ -8,6 +8,7 @@ import PortalsGrid from '@/site/components/PortalsGrid'
 import StatsCard from '@/site/components/StatsCard'
 import { paletteCss, usableColours } from '@/governance/homePalette'
 import { site } from '@/site/content/site'
+import FacultyBand from '@/site/facultyArticles/FacultyBand'
 import { getHomeColours } from '@/site/lib/content'
 
 // The admissions open/closed state and "upcoming" events are decided on the server from the clock, so refresh every five minutes (the same bound as the CMS lists it reads).
@@ -43,6 +44,7 @@ export default async function HomePage() {
       <PortalsGrid />
       <FeedCards />
       <NewsEvents />
+      <FacultyBand />
       <AlumniShowcase />
     </>
   )
