@@ -1840,3 +1840,10 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - After the merge: production build `dpl_FcFhN767oYkLj7g65yvbrrvkwyWW` READY. Neon `main` has migration `20261205_071718_office_page_content` recorded (batch 37). `/academics/departments/dcst` loads on the live site.
 - Not run: a native Urdu read of the new lines; the Urdu toggle on the live site; the 3bk office-page editing in the live Admin.
 - No pull requests are open now.
+
+## Articles on the public site assigned to agent 4 (2026-12-06, lead, owner instruction)
+- The FP agent's handoff (`docs/handoff/articles-lead-spec.md`, updated 2026-12-06) says an approved faculty article cannot reach the site: `POST /api/portal/publish` accepts only profile messages and there is no `articles` collection. The owner asked for one page that keeps every article (`/articles`) and said to give the task to the phase 4 and 5 agent.
+- Assigned to agent 4 in `docs/briefs/p4p5-articles.md`: receiver, `articles` collection and migration (a lane exception for this task only, since the owner put all of Articles with agent 4), `/articles` and `/articles/[slug]`, author, department, sitemap and search entries, Urdu words, evidence. Decisions made for them: the department comes from the author's People record; the menu item is added by the owner in Admin, not hard-coded; branch from `main` and rebase over my open PR #272's migrations; look at the preview-build error `20261203_194100_accounts_pages` first.
+- I cannot message another session from here (none was reachable on this machine), so the brief and this entry are the assignment: agent 4 reads them at start-up. Nothing was built by me. Only the lead merges.
+- Not run: any live check of the bridge (the sandbox cannot reach the site).
+
