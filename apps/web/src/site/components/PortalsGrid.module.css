@@ -9,7 +9,7 @@
 .card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 18px 18px 16px; }
 /* Pure white cards with a soft shadow along the bottom edge (offset down, pulled in at the sides, so it reads as a
    glimmer under the card rather than a halo). Rest state only: the shared hover and focus glow is left as it was. */
-.grid .card { background: #fff; border-color: color-mix(in srgb, var(--forest) 7%, transparent); }
+.grid .card { background: var(--card); border-color: color-mix(in srgb, var(--forest) 7%, transparent); }
 .grid .card:not(:hover):not(:has(:focus-visible)) {
   box-shadow: 0 12px 16px -10px color-mix(in srgb, var(--forest-deep) 34%, transparent), 0 3px 6px color-mix(in srgb, var(--forest-deep) 7%, transparent);
 }

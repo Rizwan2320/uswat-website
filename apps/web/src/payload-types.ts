@@ -5694,6 +5694,14 @@ export interface HomeContent {
      * The crest maroon: the Apply button, dates and small accents. Use a dark colour.
      */
     maroon?: string | null;
+    /**
+     * The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. White cards and the menu bar keep their own colour. Pick a light colour; text on green keeps the same colour.
+     */
+    background?: string | null;
+    /**
+     * The white cards on the home page: the numbers strip, the portal cards, the news, notices, jobs and tenders cards, the news and events cards and the alumni cards. Text on them stays dark green, so pick a light colour.
+     */
+    card?: string | null;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -6125,6 +6133,8 @@ export interface HomeContentSelect<T extends boolean = true> {
         green?: T;
         yellow?: T;
         maroon?: T;
+        background?: T;
+        card?: T;
       };
   _status?: T;
   updatedAt?: T;

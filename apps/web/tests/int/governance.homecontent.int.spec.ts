@@ -70,7 +70,7 @@ const card = (over: Record<string, unknown> = {}) => ({
 
 // `colours` is cleared here so a colour saved by an earlier case never leaks into the next (the global is one row).
 const complete = () => ({
-  colours: { green: null, yellow: null, maroon: null },
+  colours: { green: null, yellow: null, maroon: null, background: null, card: null },
   admissions: { session: null, deadline: null, applyUrl: null, closedUrl: null },
   portals: [],
   navigation: {
@@ -288,10 +288,10 @@ describe('what must be true to publish', () => {
   it('any colour publishes, however pale or dark: the owner has the final say', async () => {
     const out = (await publish(approver, {
       ...complete(),
-      colours: { green: '#6b6b6b', yellow: '#b3a26f', maroon: '#e0a0a8' },
+      colours: { green: '#6b6b6b', yellow: '#b3a26f', maroon: '#e0a0a8', background: '#1a1a1a', card: '#222222' },
     })) as Home & { colours?: Record<string, string> }
     expect(out._status).toBe('published')
-    expect(out.colours).toMatchObject({ green: '#6b6b6b', yellow: '#b3a26f', maroon: '#e0a0a8' })
+    expect(out.colours).toMatchObject({ green: '#6b6b6b', yellow: '#b3a26f', maroon: '#e0a0a8', background: '#1a1a1a', card: '#222222' })
   })
 
   it.each(['red', '#fff', '#00;}body{display:none', 'url(x)'])(
