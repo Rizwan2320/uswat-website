@@ -1839,5 +1839,5 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Built (owner request): a fourth landing-page colour picker, "Background", next to green, yellow and maroon in Admin > Home page > Colours. It sets the light page background (standard warm ivory `#fcfaf4`) and its 5% darker tint for alternating sections. Empty means the standard look. Landing page only; white cards and the menu bar keep their colours (the menu has its own pickers).
 - Migration `20261205_185158_home_background_colour` (two nullable varchar columns). It runs on Neon when this reaches main (the Vercel build migrates).
 - Known consequence, recorded on purpose: no readability check (as for the other pickers), and text that uses ivory on green follows the chosen colour. Pick a light colour.
-- Seen locally: background `#dfeee3` gives a green-tinted page; other pages unchanged. Tests: unit 1 964 passed; the three colour integration files pass (68); full integration result below.
+- Seen locally: background `#dfeee3` gives a green-tinted page; other pages unchanged. Tests: unit 1 964 passed; the three colour integration files pass (68); integration 2 719 passed, 313 skipped (fresh migrated local database).
 - Not run: the live Admin picker; a native Urdu read of the two new Urdu admin lines.
