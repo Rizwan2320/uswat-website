@@ -8,11 +8,14 @@
 /* Self-hosted variable fonts (@fontsource-variable, imported in the layout): no build-time or runtime call to Google.
    The Urdu face is split into unicode-range subsets by fontsource, so English visitors never download it. */
 :root {
-  --font-serif: 'Playfair Display Variable';
   --font-sans: 'Lato';
   --font-nav: 'Poppins';
   --font-urdu: 'Noto Nastaliq Urdu Variable';
 }
+
+/* Headings use the simple body face (Lato) on every public page (owner request 2026-12-06). The token keeps its old name because
+   about 60 rules read it; tokens.css still lists the serif stack for the portal, which is a separate layout and keeps its own look. */
+:root { --stack-serif: var(--stack-sans); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

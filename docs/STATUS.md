@@ -1879,3 +1879,10 @@ Method: every admin field of every collection and global dumped from the Payload
 ### Follow-up: top bar ADMIN and CMS merged (2026-12-06, owner said "merge")
 - PR #274 fast-forwarded to `main` (`827fffa9`); CI (check, browser, axe, public-a11y, admin-e2e) had passed on the same commit. Production build `dpl_FFKvmBrcxaEf6VKvjsH1v47tyb78` READY. The live home page shows ADMIN (to `/admin`) then CMS (to https://cms1.uswat.edu.pk/), then Student Portal and Faculty Portal. No migration, no data change. No pull requests are open.
 - Not run: clicking the CMS link target; a native Urdu read of the ADMIN line.
+
+## Simple heading font on the public pages (2026-12-06, branch `feat/simple-heading-font`, owner request)
+- Headings on every public page (home, departments, programmes, news, offices, people, articles, search, style guide) now use the simple body font, Lato, instead of the Playfair Display serif. One override in `design/site.css` (`--stack-serif: var(--stack-sans)`), because about 60 rules read that token; the Playfair import is dropped from the public layout, so visitors download one font less. Headings that were weight 600 now render at Lato's bold (700); the Urdu face is unchanged.
+- Unchanged on purpose: the faculty portal (own layout, keeps its serif) and the Payload Admin (own styles). The Vice Chancellor's message window already used Arial by the owner's 2026-11-27 decision.
+- Seen locally: headings computed as Lato on `/`, a department page, `/posts` and `/design`; the home news and announcements sections look right. The package `@fontsource-variable/playfair-display` stays because the portal and Admin use it.
+- Visual baselines (`tests/e2e/visual.e2e.spec.ts-snapshots`) were not regenerated: that project does not run in CI and its home and news baselines were already stale (STATUS 2026-12-01). Regenerate with `pnpm test:visual --update-snapshots` when someone uses them.
+- Not run: a native Urdu check (no Urdu text changed); the live site.

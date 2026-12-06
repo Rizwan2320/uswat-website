@@ -7,7 +7,6 @@ import '@fontsource/lato/700.css'
 import '@fontsource/poppins/500.css'
 import '@fontsource/poppins/600.css'
 import '@fontsource-variable/noto-nastaliq-urdu'
-import '@fontsource-variable/playfair-display'
 
 import '../../design/tokens.css'
 import '../../design/site.css'

@@ -9,7 +9,7 @@
  * Everything else is a shade of those.
  *
  * tests/unit/tokens.contrast.unit.spec.ts reads this file, so a token edit that breaks a WCAG 2.2 AA pair fails CI.
- * Font families (--font-serif headings: Playfair Display, --font-sans body: Lato, --font-nav navigation: Poppins, --font-urdu) are set in site.css next to the @fontsource imports.
+ * Font families (--font-sans body and, since 2026-12-06, public-page headings: Lato; --font-nav navigation: Poppins; --font-urdu) are set in site.css next to the @fontsource imports. The faculty portal keeps its own serif headings (--font-serif in modules/portal/portal.css).
  */
 :root {
   /* The three brand colours */
