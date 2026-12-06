@@ -358,6 +358,9 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
     'سنہری پیلا: بٹن، نمایاں حصے اور سبز پر نمایاں الفاظ۔',
   'The crest maroon: the Apply button, dates and small accents. Use a dark colour.':
     'نشان کا عنابی رنگ: درخواست کا بٹن، تاریخیں اور چھوٹے نمایاں حصے۔ گہرا رنگ استعمال کریں۔',
+  Background: 'پس منظر',
+  'The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. White cards and the menu bar keep their own colour. Pick a light colour; text on green keeps the same colour.':
+    'صفحے کا ہلکا پس منظر (معیاری: گرم آئیوری) اور باری باری آنے والے حصوں کا ذرا گہرا رنگ۔ سفید کارڈ اور مینو پٹی اپنا رنگ رکھتے ہیں۔ ہلکا رنگ چنیں؛ سبز پر لکھا متن بھی یہی رنگ لیتا ہے۔',
   'The Vice Chancellor’s section on the home page and the full message in the window that opens from "Read Full Message". Leave a field empty to keep the standard text or photograph.':
     'ہوم پیج پر وائس چانسلر کا حصہ اور "مکمل پیغام پڑھیں" سے کھلنے والی کھڑکی میں پورا پیغام۔ معیاری متن یا تصویر رکھنے کے لیے خانہ خالی چھوڑ دیں۔',
   'For example: Prof. Dr. Husnul Amin.': 'مثال: پروفیسر ڈاکٹر حسنُ الامین۔',

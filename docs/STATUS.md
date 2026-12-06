@@ -1834,3 +1834,10 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - After the merge: production build `dpl_FcFhN767oYkLj7g65yvbrrvkwyWW` READY. Neon `main` has migration `20261205_071718_office_page_content` recorded (batch 37). `/academics/departments/dcst` loads on the live site.
 - Not run: a native Urdu read of the new lines; the Urdu toggle on the live site; the 3bk office-page editing in the live Admin.
 - No pull requests are open now.
+
+## Home page background colour picker (2026-12-06, branch `feat/home-background-colour`)
+- Built (owner request): a fourth landing-page colour picker, "Background", next to green, yellow and maroon in Admin > Home page > Colours. It sets the light page background (standard warm ivory `#fcfaf4`) and its 5% darker tint for alternating sections. Empty means the standard look. Landing page only; white cards and the menu bar keep their colours (the menu has its own pickers).
+- Migration `20261205_185158_home_background_colour` (two nullable varchar columns). It runs on Neon when this reaches main (the Vercel build migrates).
+- Known consequence, recorded on purpose: no readability check (as for the other pickers), and text that uses ivory on green follows the chosen colour. Pick a light colour.
+- Seen locally: background `#dfeee3` gives a green-tinted page; other pages unchanged. Tests: unit 1 964 passed; the three colour integration files pass (68); full integration result below.
+- Not run: the live Admin picker; a native Urdu read of the two new Urdu admin lines.

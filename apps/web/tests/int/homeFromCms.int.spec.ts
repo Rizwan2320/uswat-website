@@ -145,17 +145,20 @@ describe('home page reads the home-content global', () => {
   it('hands the home page the published colours, and never a draft colour', async () => {
     await publish({
       ...content('Col'),
-      colours: { green: '#10253f', yellow: '#f2b705', maroon: '#6b1a2b' },
+      colours: { green: '#10253f', yellow: '#f2b705', maroon: '#6b1a2b', background: '#eef3ee' },
     })
     expect(await getHomeColours()).toMatchObject({
       green: '#10253f',
       yellow: '#f2b705',
       maroon: '#6b1a2b',
+      background: '#eef3ee',
     })
-    await saveDraft({ ...content('Col'), colours: { green: '#0a3d2e' } })
+    await saveDraft({ ...content('Col'), colours: { green: '#0a3d2e', background: '#ffffff' } })
     expect((await getHomeColours())?.green).toBe('#10253f')
-    await publish({ ...content('Col'), colours: { green: null, yellow: null, maroon: null } })
+    expect((await getHomeColours())?.background).toBe('#eef3ee')
+    await publish({ ...content('Col'), colours: { green: null, yellow: null, maroon: null, background: null } })
     expect((await getHomeColours())?.green ?? null).toBeNull()
+    expect((await getHomeColours())?.background ?? null).toBeNull()
   })
 
   it('hands the home page the published admissions bar and portal cards, never the draft', async () => {

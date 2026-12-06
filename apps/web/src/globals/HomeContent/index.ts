@@ -781,6 +781,12 @@ export const HomeContent: GlobalConfig = {
           STANDARD.maroon,
           'The crest maroon: the Apply button, dates and small accents. Use a dark colour.',
         ),
+        colour(
+          'background',
+          'Background',
+          STANDARD.ivory,
+          'The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. White cards and the menu bar keep their own colour. Pick a light colour; text on green keeps the same colour.',
+        ),
       ],
     },
   ],

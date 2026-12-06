@@ -53,6 +53,25 @@ describe('home page colours: what is derived', () => {
   })
 })
 
+describe('home page colours: the light background', () => {
+  it('the tint derived from the standard ivory is close to the standard ivory tint', () => {
+    const v = paletteVars({ background: STANDARD.ivory })['--ivory-deep']!
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16))
+    expect(Math.abs(r! - 0xf3)).toBeLessThanOrEqual(10)
+    expect(Math.abs(g! - 0xef)).toBeLessThanOrEqual(10)
+    expect(Math.abs(b! - 0xe3)).toBeLessThanOrEqual(10)
+  })
+  it('a chosen background changes only the ivory and its tint, nothing else', () => {
+    const vars = paletteVars({ background: '#ffffff' })
+    expect(Object.keys(vars).sort()).toEqual(['--ivory', '--ivory-deep'])
+    expect(vars['--ivory']).toBe('#ffffff')
+  })
+  it('a bad background is ignored like any other bad colour', () => {
+    expect(paletteCss({ background: 'white' })).toBeNull()
+    expect(paletteCss({ background: '#fff;}body{display:none' })).toBeNull()
+  })
+})
+
 describe('home page colours: the editor has the final say', () => {
   it('any valid colour is used, however pale or dark (owner decision: no readability check)', () => {
     const css = paletteCss({ green: '#9bd1a8', yellow: '#5a4a00', maroon: '#e0a0a8' })!

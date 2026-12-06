@@ -1,5 +1,5 @@
 /**
- * The landing page's three editable colours: green, yellow and maroon (owner request 2026-11-27).
+ * The landing page's four editable colours: green, yellow, maroon (owner request 2026-11-27) and the light background (2026-12-05).
  *
  * Pure and shared: the home page uses it to build the style block. Anything that is not exactly `#rrggbb` is ignored, so a bad stored
  * value can never reach the page.
@@ -10,7 +10,13 @@
 
 export type Rgb = [number, number, number]
 
-export type HomeColours = { green?: string | null; yellow?: string | null; maroon?: string | null }
+export type HomeColours = {
+  green?: string | null
+  yellow?: string | null
+  maroon?: string | null
+  /** The light page background (standard: ivory). Owner request 2026-12-05. */
+  background?: string | null
+}
 
 export const STANDARD = {
   ivory: '#fcfaf4',
@@ -58,6 +64,7 @@ export function paletteVars(colours: HomeColours | null | undefined): Palette {
   const green = cleanHex(colours?.green)
   const yellow = cleanHex(colours?.yellow)
   const maroon = cleanHex(colours?.maroon)
+  const background = cleanHex(colours?.background)
   if (green) {
     const [r, g, b] = toRgb(green)
     out['--forest'] = green
@@ -72,6 +79,11 @@ export function paletteVars(colours: HomeColours | null | undefined): Palette {
   if (maroon) {
     out['--maroon'] = maroon
     out['--maroon-deep'] = darken(maroon, 0.24)
+  }
+  if (background) {
+    // the page background, and the slightly darker tint of the alternating sections and hairlines (0.05 turns ivory into about the standard tint)
+    out['--ivory'] = background
+    out['--ivory-deep'] = darken(background, 0.05)
   }
   return out
 }
@@ -88,4 +100,5 @@ export const usableColours = (c: HomeColours | null | undefined): HomeColours =>
   green: cleanHex(c?.green),
   yellow: cleanHex(c?.yellow),
   maroon: cleanHex(c?.maroon),
+  background: cleanHex(c?.background),
 })
