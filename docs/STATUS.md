@@ -1863,3 +1863,10 @@ Method: every admin field of every collection and global dumped from the Payload
 - Seen locally: background `#dfeee3` gives a green-tinted page; other pages unchanged. Tests: unit 1 964 passed; the three colour integration files pass (68); integration 2 723 passed, 313 skipped with both pickers (fresh migrated local database).
 - Added to the same PR on 2026-12-06 (owner: "add for them also"): a fifth picker, "Cards", for the white cards on the landing page (numbers strip, portal cards, news/notices/jobs/tenders, news and events, alumni). New token `--card`; migration `20261206_053337_home_card_colour`. Form inputs and other pages' cards are unchanged. Same no-readability-check decision: text on cards stays dark green, so pick a light colour.
 - Not run: the live Admin pickers; a native Urdu read of the new Urdu admin lines.
+
+### Follow-up: combined merge #271 and #272 (2026-12-06, owner said "merge that other as well")
+- Merged as PR #273 (fast-forward, main `10b4c821`): #271 (3bm, publishing a record refreshes its own page) and #272 (Background and Cards colour pickers on the landing page). Conflict: STATUS only (kept both).
+- Checks on the combined branch: tsc clean, unit 1 973 passed, integration 2 731 passed (313 skipped); CI (check, browser, axe, public-a11y, admin-e2e) passed.
+- After the merge: production build `dpl_9GvJLFPoep9FpBuGSQtSZ96jfnXZ` READY. Neon `main` has `20261205_185158_home_background_colour` and `20261206_053337_home_card_colour` (batch 38).
+- Not run: the two pickers in the live Admin; the 3bm refresh on a real publish (it only works inside a Next request, so a real publish on the live site is the proof); a native Urdu read of the new admin lines.
+- No pull requests are open now.
