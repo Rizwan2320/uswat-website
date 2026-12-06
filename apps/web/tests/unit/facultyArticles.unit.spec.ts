@@ -75,3 +75,14 @@ describe('ArticleBlocks', () => {
     expect(html(src, 1)).toContain('<h3>Two</h3><h4>Three</h4>')
   })
 })
+
+describe('the author photo on a card', () => {
+  const base = { id: 1, slug: 'a-1', title: 'T', summary: 'S', approvedAt: '2026-12-01T00:00:00.000Z', language: 'en', topic: 'research' }
+  const person = (extra: Record<string, unknown>) => ({ id: 9, name: 'Dr Example', slug: 'dr-example', ...extra })
+  it('uses the photo of the author when its rights allow, and none when the photo is absent or blocked', () => {
+    const ok = toCard({ ...base, author: person({ photo: { url: '/media/p.jpg', rightsStatus: 'owned', alt: 'Dr Example' } }) } as never)
+    expect(ok?.authorPhoto).toEqual({ src: '/media/p.jpg', alt: 'Dr Example' })
+    expect(toCard({ ...base, author: person({}) } as never)?.authorPhoto).toBeNull()
+    expect(toCard({ ...base, author: person({ photo: { url: '/media/p.jpg', rightsStatus: 'unknown' } }) } as never)?.authorPhoto).toBeNull()
+  })
+})

@@ -1,10 +1,13 @@
 import { T } from '../components/I18n'
 import { ArrowRightIcon, CalendarIcon } from '../components/icons'
 import { formatDate } from '../articles/format'
+import { initialsOf, toneOf } from '../people/browse'
 
 import styles from './FacultyBand.module.css'
 import { ARTICLES_PATH, articleHref } from './params'
 import { latestArticles } from './queries'
+
+const TONES = [styles.tone0, styles.tone1, styles.tone2] as const
 
 /* "From our Faculty": the three newest approved articles under News & Events. It draws nothing while there are none, so the
    page never shows an empty heading or a made-up card. The whole card is one link (the title's stretched link); the byline is
@@ -22,7 +25,15 @@ export default async function FacultyBand() {
             const date = formatDate(a.approvedAt)
             return (
               <li key={a.id} className={`pop ${styles.card}`}>
-                {a.topicLabel ? <span className={styles.topic}>{a.topicLabel}</span> : null}
+                {/* The picture slot: the author's initials on a brand colour, with the author's photo laid over them when there is one.
+                    If the photo is slow or fails to load, the initials show instead of an empty box. Decorative (the author's name is
+                    in the text below), so no alt text. */}
+                <div className={`media ${styles.photo} ${TONES[toneOf(a.authorSlug ?? a.slug)]}`} aria-hidden="true">
+                  <span className={styles.initials}>{initialsOf(a.authorName ?? '') || '·'}</span>
+                  {a.authorPhoto ? <img className={styles.img} src={a.authorPhoto.src} alt="" loading="lazy" decoding="async" /> : null}
+                  {a.topicLabel ? <span className={styles.topic}>{a.topicLabel}</span> : null}
+                </div>
+                <div className={styles.body}>
                 <h3 className={`card-title ${styles.title} ${ur ? styles.ur : ''}`} {...(ur ? { lang: 'ur', dir: 'rtl' } : {})}>
                   <a className="stretched" href={articleHref(a.slug)}>{a.title}</a>
                 </h3>
@@ -45,6 +56,7 @@ export default async function FacultyBand() {
                 <span className={styles.more}>
                   <T k="Read More" /> <ArrowRightIcon className="card-arrow flip" />
                 </span>
+                </div>
               </li>
             )
           })}

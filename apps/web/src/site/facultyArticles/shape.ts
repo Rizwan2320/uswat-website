@@ -8,6 +8,8 @@ import type { ArticleLanguage, ArticleTopic } from '@/modules/portal/articles/ty
 import { ARTICLE_TOPIC_LABELS } from '@/collections/articleTopics'
 
 import { isSample, rel, str, type Doc } from '../organisation/shape'
+import { samplePortraitOf } from '../people/samplePortraits'
+import { photoOf } from '../people/shape'
 
 export type ArticleCard = {
   id: string
@@ -21,6 +23,8 @@ export type ArticleCard = {
   approvedAt: string
   authorName: string | null
   authorSlug: string | null
+  /** The author's photo, only when the author made it public and its rights allow it; a Sample author may carry a stand-in portrait. */
+  authorPhoto: { src: string; alt: string } | null
   departmentName: string | null
   departmentSlug: string | null
   sample: boolean
@@ -52,6 +56,7 @@ export function toCard(d: Doc): ArticleCard | null {
     approvedAt,
     authorName: author ? str(author.name) : null,
     authorSlug: author ? str(author.slug) : null,
+    authorPhoto: author ? (photoOf(author, str(author.name) ?? '') ?? (isSample(author) && str(author.slug) ? samplePortraitOf(str(author.slug)!, str(author.name) ?? '') : null)) : null,
     // The department comes from the author's record. The message's own `department` text is only a fallback label.
     departmentName: str(dept?.name) ?? str(d.department),
     departmentSlug: str(dept?.slug),

@@ -14,7 +14,7 @@ import FacultyBand from '../../src/site/facultyArticles/FacultyBand'
 
 const card = (o: Partial<ArticleCard> = {}): ArticleCard => ({
   id: '1', slug: 'a-first-article', title: 'A first article', summary: 'A summary.', topic: 'research', topicLabel: 'Research', language: 'en',
-  readingMinutes: 3, approvedAt: '2026-12-01T00:00:00.000Z', authorName: 'Dr Example', authorSlug: 'dr-example', departmentName: 'Physics', departmentSlug: 'physics', sample: false, ...o,
+  readingMinutes: 3, approvedAt: '2026-12-01T00:00:00.000Z', authorName: 'Dr Example', authorSlug: 'dr-example', authorPhoto: null, departmentName: 'Physics', departmentSlug: 'physics', sample: false, ...o,
 })
 const html = async () => renderToStaticMarkup(await FacultyBand())
 
@@ -50,5 +50,13 @@ describe('FacultyBand', () => {
     latest.mockResolvedValue([card()])
     const out = await html()
     expect(out.match(/<a /g)?.length).toBe(2) // the card's own link and "View all articles"
+  })
+  it('shows the author photo when there is one, and the initials on a colour tile when there is not', async () => {
+    latest.mockResolvedValue([card({ authorPhoto: { src: '/media/dr-example.jpg', alt: 'Dr Example' } }), card({ id: '2', slug: 'second', authorPhoto: null, authorName: 'Dr Amina Khan' })])
+    const out = await html()
+    expect(out).toContain('src="/media/dr-example.jpg"')
+    expect(out).toContain('>AK<')
+    // The picture is decorative: the author's name is already in the text.
+    expect(out).not.toContain('alt="Dr Example"')
   })
 })
