@@ -2,6 +2,7 @@ import type { Access, CollectionConfig, Where } from 'payload'
 
 import { actorFromRequest } from '../governance/roles'
 import { LANGUAGES, LIMITS, TOPICS } from '../modules/portal/articles/types'
+import { ARTICLE_TOPIC_LABELS } from './articleTopics'
 
 /**
  * Faculty articles (FP-27, ADR-0032; this collection ADR-0039). An article arrives from the faculty portal already approved by a
@@ -21,19 +22,6 @@ const read: Access = ({ req }): boolean | Where => {
 }
 
 const readOnly = { readOnly: true } as const
-
-export const ARTICLE_TOPIC_LABELS: Record<(typeof TOPICS)[number], string> = {
-  research: 'Research',
-  teaching: 'Teaching',
-  community: 'Community',
-  environment: 'Environment',
-  technology: 'Technology',
-  health: 'Health',
-  culture: 'Culture',
-  policy: 'Policy',
-  students: 'Students',
-  other: 'Other',
-}
 
 export const Articles: CollectionConfig = {
   slug: 'articles',

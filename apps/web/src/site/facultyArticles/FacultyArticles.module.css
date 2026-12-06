@@ -1,0 +1,57 @@
+/* Faculty articles (T5/T6 style). Colours come from the tokens; spacing and direction are logical, so the page mirrors in Urdu. */
+.wrap { padding-block: var(--section-y); }
+.bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.filter { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 0.9rem; font-weight: 600; color: var(--forest); }
+.select { min-height: 44px; min-inline-size: 12rem; max-inline-size: 100%; padding-inline: 12px; border-radius: 10px; border: 1px solid rgb(0 59 23 / 0.35); background: rgb(255 255 255); color: var(--forest); font: inherit; }
+.go { min-height: 44px; padding-inline: 18px; border-radius: 10px; border: 1px solid var(--forest); background: var(--forest); color: var(--ivory); font: inherit; font-weight: 600; cursor: pointer; }
+.go:hover { background: var(--forest-soft); }
+.clear { display: inline-flex; align-items: center; min-height: 44px; color: var(--forest); font-weight: 600; text-underline-offset: 4px; }
+.count { margin: 0 0 16px; color: var(--text); }
+
+.list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.card { position: relative; display: grid; gap: 6px; padding: 18px 20px; background: rgb(255 255 255); border: 1px solid rgb(0 59 23 / 0.12); border-radius: var(--radius); box-shadow: 0 8px 14px -10px rgb(0 42 16 / 0.3); }
+.card:hover, .card:has(:focus-visible) { border-color: var(--forest); }
+.cardTitle { margin: 0; font-family: var(--stack-sans); font-size: 1.12rem; font-weight: 700; line-height: 1.35; }
+.cardLink { color: var(--forest); text-decoration: none; }
+.cardLink::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.cardLink:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: 0.88rem; font-weight: 600; color: var(--maroon); }
+.byline { margin: 0; color: var(--forest); font-size: 0.95rem; }
+.byline a { position: relative; z-index: 1; color: var(--forest); font-weight: 600; text-underline-offset: 4px; }
+.summary { margin: 0; color: var(--text); }
+.pill { justify-self: start; display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--maroon); background: var(--ivory-deep); border: 1px dashed var(--maroon); }
+.empty { padding: 36px 8px; text-align: center; color: var(--text); }
+
+/* An article written in Urdu: right to left, the Urdu typeface, and the room between lines that Nastaliq needs. */
+.ur { font-family: var(--stack-urdu); line-height: 1.95; }
+
+.article { max-inline-size: 760px; margin-inline: auto; padding-block: var(--section-y); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 18px; padding: 0; list-style: none; font-weight: 600; color: var(--maroon); }
+.author { margin: 0 0 18px; color: var(--forest); }
+.author a { color: var(--forest); font-weight: 600; text-underline-offset: 4px; }
+.sampleNote { margin: 0 0 20px; padding: 12px 16px; border-radius: 12px; background: var(--ivory-deep); border-inline-start: 4px solid var(--maroon); color: var(--forest); font-weight: 600; }
+.heading { margin: 28px 0 10px; font-family: var(--stack-serif); font-size: 1.25rem; color: var(--forest); }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.topic { padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; background: var(--ivory-deep); color: var(--forest); }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 24px; color: var(--forest); font-weight: 600; text-underline-offset: 4px; }
+
+/* The reading view: the same rules as the portal's `.article-prose`, as a module class. */
+.prose { line-height: 1.75; overflow-wrap: anywhere; color: var(--text); }
+.prose > :first-child { margin-block-start: 0; }
+.prose > :last-child { margin-block-end: 0; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1em; }
+.prose h2, .prose h3, .prose h4, .prose h5 { line-height: 1.3; margin: 1.4em 0 0.5em; color: var(--forest); font-weight: 700; }
+.prose h2 { font-size: 1.45rem; }
+.prose h3 { font-size: 1.2rem; }
+.prose h4, .prose h5 { font-size: 1.05rem; }
+.prose ul, .prose ol { padding-inline-start: 1.5rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin: 0.25em 0; }
+.prose blockquote { margin: 0 0 1em; padding: 0.2em 1em; border-inline-start: 4px solid var(--gold); background: rgb(0 0 0 / 0.03); }
+.prose blockquote p { margin: 0; }
+.prose a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 600px) { .bar { align-items: stretch; } .field { flex: 1 1 100%; } .select { inline-size: 100%; } }

@@ -123,6 +123,9 @@ export const ur: Record<string, string> = {
   Jobs: 'ملازمتیں',
   Tenders: 'ٹینڈرز',
   'Latest News': 'تازہ ترین خبریں',
+  'From our Faculty': 'ہمارے اساتذہ کی تحریریں',
+  Article: 'مضمون',
+  'View all articles': 'تمام مضامین دیکھیں',
   'Recent Events': 'حالیہ تقریبات',
   'Upcoming Events': 'آنے والی تقریبات',
   'University Portals and Services': 'جامعہ کے پورٹل اور خدمات',
@@ -369,4 +372,17 @@ export const ur: Record<string, string> = {
   '5 years': '5 سال',
   '4 to 5 years': '4 سے 5 سال',
   'Established in 2010': '2010 میں قائم',
+  // Faculty articles (ADR-0039). First draft, to be read by a native speaker like every line in this file.
+  Topic: 'موضوع',
+  By: 'از',
+  Articles: 'مضامین',
+  articles: 'مضامین',
+  article: 'مضمون',
+  'More articles': 'مزید مضامین',
+  'min read': 'منٹ کا مطالعہ',
+  'Show all articles': 'تمام مضامین دکھائیں',
+  'No articles yet': 'ابھی کوئی مضمون نہیں',
+  'No articles match these choices.': 'ان انتخابات سے کوئی مضمون مطابقت نہیں رکھتا۔',
+  'This page shows sample data for layout testing. It is not information about the university.':
+    'یہ صفحہ صرف ترتیب جانچنے کے لیے نمونہ ڈیٹا دکھاتا ہے۔ یہ جامعہ کے بارے میں معلومات نہیں ہیں۔',
 }
