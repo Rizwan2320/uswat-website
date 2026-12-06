@@ -282,7 +282,7 @@ export const SpecialDays: CollectionConfig = {
   slug: 'special-days',
   labels: { singular: 'Special day', plural: 'Special days' },
   admin: {
-    group: 'Globals',
+    group: 'Whole Site',
     useAsTitle: 'title',
     defaultColumns: ['title', 'level', 'repeats', 'tentative', '_status', 'updatedAt'],
     hidden: specialDaysHidden,
