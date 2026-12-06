@@ -14,6 +14,7 @@ const PATHS: Record<string, string | null> = {
   events: 'events',
   jobs: 'jobs',
   tenders: 'tenders',
+  articles: 'articles',
 }
 const LABELS: Record<string, string> = {
   pages: 'Page',
@@ -22,6 +23,7 @@ const LABELS: Record<string, string> = {
   events: 'Event',
   jobs: 'Job',
   tenders: 'Tender',
+  articles: 'Article',
   // not CMS search records: read from the people, department and programme readers and the office pages
   people: 'Person',
   departments: 'Department',
@@ -46,6 +48,7 @@ export const TYPE_PARAMS: Record<string, string[]> = {
   events: ['events'],
   jobs: ['jobs'],
   tenders: ['tenders'],
+  articles: ['articles'],
   pages: ['pages', 'sitepages'],
   people: ['people'],
   academics: ['departments', 'programmes'],
@@ -60,6 +63,7 @@ export const FILTERS: { key: string; label: string }[] = [
   { key: 'events', label: 'Events' },
   { key: 'jobs', label: 'Jobs' },
   { key: 'tenders', label: 'Tenders' },
+  { key: 'articles', label: 'Articles' },
   { key: 'pages', label: 'Pages' },
   { key: 'people', label: 'People' },
   { key: 'academics', label: 'Academics' },
