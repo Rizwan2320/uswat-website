@@ -145,9 +145,10 @@ const built = buildConfig({
   // A coordinator sees only their programme page(s), media, news, notices and events in the menu (slices 3am, 3at). A head's and a coordinator's own
   // page is a link at the top (slice 3as); the Department and Programme list entries are hidden by a style rule, not here.
   // The order here is the order of the menu sections: Payload lists a section where its first entry appears (slice 3bn).
-  // Globals (the built-in one: the header, footer and site-wide pages) comes first, then Content, Announcements,
+  // Whole Site (what shows on every page: header, footer, banner, special days) comes first, then Content, Announcements,
   // Organisation, Admissions, Administration; Accounts is drawn last by AccountsNav.
   collections: [
+    SpecialDays,
     Pages,
     Posts,
     Media,
@@ -166,7 +167,6 @@ const built = buildConfig({
     AffiliatedColleges,
     ContactDirectory,
     MeritLists,
-    SpecialDays,
     Users,
     Articles,
     AuditLogs,

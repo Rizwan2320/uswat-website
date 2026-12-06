@@ -84,7 +84,7 @@ describe('admin menu by role', () => {
     const english = (g: unknown): string =>
       typeof g === 'string' ? g : ((g as { en?: string } | undefined)?.en ?? '')
     // Payload lists a section where its first entry appears, collections before globals; an entry with no group goes
-    // to the built-in "Globals" (globals) or "Collections" (collections) section, which come first.
+    // to the built-in "Globals" (globals) or "Collections" (collections) section, which come first. None should.
     const sections = (): Map<string, string[]> => {
       const out = new Map<string, string[]>([
         ['Collections', []],
@@ -104,9 +104,9 @@ describe('admin menu by role', () => {
       return out
     }
 
-    it('lists the sections in the order Globals, Content, Announcements, Organisation, Admissions, Administration', () => {
+    it('lists the sections in the order Whole Site, Content, Announcements, Organisation, Admissions, Administration', () => {
       expect([...sections().keys()]).toEqual([
-        'Globals',
+        'Whole Site',
         'Content',
         'Announcements',
         'Organisation',
@@ -117,11 +117,11 @@ describe('admin menu by role', () => {
 
     it('puts the emergency banner and special days with the other site-wide settings, not under Content', () => {
       const s = sections()
-      expect(s.get('Globals')).toEqual(
+      expect(s.get('Whole Site')).toEqual(
         expect.arrayContaining(['special-days', 'emergency-banner', 'campus-status', 'header', 'footer']),
       )
-      // What Globals holds shows on every page of the site; the home page's own settings are not in it.
-      expect(s.get('Globals')).not.toContain('home-content')
+      // What Whole Site holds shows on every page of the site; the home page's own settings are not in it.
+      expect(s.get('Whole Site')).not.toContain('home-content')
       expect(s.get('Content')).toEqual(['pages', 'posts', 'media', 'categories', 'article-tags', 'articles'])
     })
 

@@ -40,8 +40,6 @@ export const urTranslations = {
     filters: 'فلٹر',
     columns: 'کالم',
     collections: 'مجموعے',
-    // The menu section for site-wide settings. Must read the same as `Globals` in urWords.ts (a unit test checks).
-    globals: 'پوری سائٹ',
     language: 'زبان',
   },
   version: {

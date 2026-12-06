@@ -27,7 +27,8 @@ export const CampusStatus: GlobalConfig = {
   slug: 'campus-status',
   label: 'Campus status',
   admin: {
-    // No group: the built-in "Globals" section, with the header and footer (slice 3bn).
+    // What shows on every page of the site (slice 3bn).
+    group: 'Whole Site',
     hidden: bannerHidden,
     description:
       'A quick switch for what is happening on campus today: closed, late start, classes online, exams, reduced services. Choose the status, optionally add a sentence and an end time, and publish. To clear it, choose "Open as usual" and publish. For security alerts and urgent news use the Emergency banner. Only an approver, site manager or platform admin can publish.',
