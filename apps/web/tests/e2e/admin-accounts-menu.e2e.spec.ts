@@ -52,16 +52,19 @@ async function createPublished(collection: string, body: Record<string, unknown>
   return id
 }
 
-async function signIn(page: Page, who: string, password: string) {
+async function signIn(page: Page, who: string, password: string, accountsOpen = true) {
   // The menu folds its sections the first time a browser opens the admin (NavHome). The flag below says that has
   // already happened, so a section keeps the state the person (or this test) left it in.
-  await page.addInitScript(() => {
+  // Accounts starts shut (slice 3bq). Most tests need its links, so they start with it open, once: a choice made
+  // later in the test (the key already set) is kept across reloads, as for a person.
+  await page.addInitScript((open: boolean) => {
     try {
       window.localStorage.setItem('uos-admin-menu-tidied-v1', '1')
+      if (open && window.localStorage.getItem('uos-accounts-open-v1') === null) window.localStorage.setItem('uos-accounts-open-v1', '1')
     } catch {
       /* the flag is optional */
     }
-  })
+  }, accountsOpen)
   await page.goto(`${BASE}/admin/login`)
   await page.fill('input[name=email]', who)
   await page.fill('input[name=password]', password)
@@ -229,48 +232,47 @@ test('"Accounts already created" opens each kind of account, in the same words a
   await expect(page.getByText(email('coord'))).toHaveCount(0)
 })
 
-test('the Accounts group folds away like the other menu groups, and stays folded after a reload', async ({ page }) => {
-  await signIn(page, fx.admin, fx.password)
+test('Accounts is shut until pressed, and keeps the choice after a reload (slice 3bq)', async ({ page }) => {
+  await signIn(page, fx.admin, fx.password, false)
   const nav = page.locator('aside.nav .accounts-nav')
-  const links = nav.locator('a[data-account=coordinator]')
-  await expect(links).toBeVisible()
+  const link = nav.locator('a[data-account=coordinator]')
   const toggle = nav.locator('.nav-group__toggle')
   await expect(toggle).toBeVisible()
-  await toggle.click()
-  await expect(links).toBeHidden()
-  await page.screenshot({ path: '/tmp/uswat-e2e/shots/3bf-accounts-folded.png' })
-  // The choice is kept in the person's preferences: after a reload the group is still closed ...
-  await expect
-    .poll(async () => {
-      await page.reload()
-      await expect(page.locator('aside.nav')).not.toHaveAttribute('inert', '', { timeout: 15_000 })
-      return nav.locator('a[data-account=coordinator]').isVisible()
-    }, { timeout: 30_000 })
-    .toBe(false)
-  // ... and opens again with one click, leaving the menu as it was found. A press made before the page has finished
-  // starting up does nothing, so the press is repeated only while the group is still shut.
+  await expect(link).toBeHidden()
+  // A press made before the page has finished starting up does nothing, so it is repeated only while the group is shut.
   await expect(async () => {
-    if (!(await nav.locator('a[data-account=coordinator]').isVisible())) await nav.locator('.nav-group__toggle').click()
-    await expect(nav.locator('a[data-account=coordinator]')).toBeVisible({ timeout: 2_000 })
+    if (!(await link.isVisible())) await toggle.click()
+    await expect(link).toBeVisible({ timeout: 2_000 })
   }).toPass({ timeout: 20_000 })
   await page.screenshot({ path: '/tmp/uswat-e2e/shots/3bf-accounts-open.png' })
+  await page.reload()
+  await expect(page.locator('aside.nav')).not.toHaveAttribute('inert', '', { timeout: 15_000 })
+  await expect(link).toBeVisible()
+  await toggle.click()
+  await expect(link).toBeHidden()
+  await page.reload()
+  await expect(page.locator('aside.nav')).not.toHaveAttribute('inert', '', { timeout: 15_000 })
+  await page.waitForTimeout(1500)
+  await expect(link).toBeHidden()
 })
 
-test('Accounts is the last section and stays shut when another page opens (slice 3bn)', async ({ page }) => {
-  await signIn(page, fx.admin, fx.password)
+test('Accounts is the last section and stays shut when other sections and pages are opened (slice 3bn, 3bq)', async ({ page }) => {
+  await signIn(page, fx.admin, fx.password, false)
   const groups = page.locator('aside.nav .nav-group')
   await expect(groups.last().locator('.nav-group__label')).toHaveText('Accounts')
-  const accounts = page.locator('aside.nav .accounts-nav')
-  await accounts.locator('.nav-group__toggle').click()
-  await expect(accounts.locator('a[data-account=coordinator]')).toBeHidden()
-  // Opening the Users list used to throw Accounts open again, because its links lead into the Users pages.
+  const link = page.locator('aside.nav .accounts-nav a[data-account=coordinator]')
+  await expect(link).toBeHidden()
+  // Close and open another section, then open the Special days list and the Users list: Accounts stays as it was.
+  const other = page.locator('aside.nav .nav-group').nth(1).locator('.nav-group__toggle')
+  await other.click()
+  await other.click()
+  await page.locator('aside.nav a[href$="/collections/special-days"]').first().click()
+  await page.waitForTimeout(4000)
+  await expect(link).toBeHidden()
   await page.goto(`${BASE}/admin/collections/users`)
   await expect(page.locator('aside.nav')).not.toHaveAttribute('inert', '', { timeout: 15_000 })
   await page.waitForTimeout(3000)
-  await expect(accounts.locator('a[data-account=coordinator]')).toBeHidden()
-  // Leave the menu as it was found.
-  await accounts.locator('.nav-group__toggle').click()
-  await expect(accounts.locator('a[data-account=coordinator]')).toBeVisible()
+  await expect(link).toBeHidden()
 })
 
 test('the head dropdown lists real department names and leaves the Sample ones out (slice 3bh)', async ({ page }) => {

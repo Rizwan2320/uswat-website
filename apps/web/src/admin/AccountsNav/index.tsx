@@ -1,9 +1,8 @@
-import { NavGroup } from '@payloadcms/ui'
 import type { ServerProps } from 'payload'
 import React from 'react'
 
 import { newAccountHref } from '../../governance/accounts'
-import { navGroupIsOpen } from '../navPrefs'
+import AccountsGroup from './AccountsGroup'
 
 import './index.scss'
 
@@ -39,19 +38,16 @@ export const existingAccountsHref = (adminRoute: string, role: string): string =
 export function AccountsNavView({
   adminRoute,
   forHead = false,
-  isOpen = true,
 }: {
   adminRoute: string
   forHead?: boolean
-  /** Whether the group starts open; the person's last choice, kept in their preferences. */
-  isOpen?: boolean
 }): React.ReactElement {
   const createLinks = ACCOUNT_LINKS.filter((l) => !forHead || l.kind !== 'head')
   const existingLinks = EXISTING_LINKS.filter((l) => !forHead || l.kind !== 'head')
   return (
     <nav className="accounts-nav" aria-label="Accounts">
-      {/* The same collapsible group as Content and Administration, drawn after them (slice 3bn); it remembers open or closed. */}
-      <NavGroup label="Accounts" isOpen={isOpen}>
+      {/* Looks like the other sections but is shut until pressed and remembers its state on its own (slice 3bq). */}
+      <AccountsGroup label="Accounts">
         <p className="accounts-nav__lead">Create an account for:</p>
         <ul className="accounts-nav__list">
           {createLinks.map((l) => (
@@ -81,7 +77,7 @@ export function AccountsNavView({
             </li>
           ))}
         </ul>
-      </NavGroup>
+      </AccountsGroup>
     </nav>
   )
 }
@@ -92,13 +88,12 @@ export function AccountsNavView({
  * office, who is offered coordinators and contributors only. The limits stay on the server.
  */
 export default async function AccountsNav({ payload, user }: ServerProps) {
-  const u = user as { id?: unknown; role?: string; offices?: unknown } | null
+  const u = user as { role?: string; offices?: unknown } | null
   if (!u) return null
   const adminRoute = payload.config.routes.admin
   const holdsOffice = Array.isArray(u.offices) && u.offices.length > 0
   const forAdmin = u.role === 'platformAdmin'
   const forHead = u.role === 'approver' && holdsOffice
   if (!forAdmin && !forHead) return null
-  const isOpen = await navGroupIsOpen(payload, u.id, 'Accounts')
-  return <AccountsNavView adminRoute={adminRoute} forHead={forHead} isOpen={isOpen} />
+  return <AccountsNavView adminRoute={adminRoute} forHead={forHead} />
 }

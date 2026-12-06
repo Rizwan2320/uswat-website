@@ -51,16 +51,19 @@ async function createPublished(collection: string, body: Record<string, unknown>
   return id
 }
 
-async function signIn(page: Page, who: string, password: string) {
+async function signIn(page: Page, who: string, password: string, accountsOpen = true) {
   // The menu folds its sections the first time a browser opens the admin (NavHome). The flag below says that has
   // already happened, so a section keeps the state the person (or this test) left it in.
-  await page.addInitScript(() => {
+  // Accounts starts shut (slice 3bq). Most tests need its links, so they start with it open, once: a choice made
+  // later in the test (the key already set) is kept across reloads, as for a person.
+  await page.addInitScript((open: boolean) => {
     try {
       window.localStorage.setItem('uos-admin-menu-tidied-v1', '1')
+      if (open && window.localStorage.getItem('uos-accounts-open-v1') === null) window.localStorage.setItem('uos-accounts-open-v1', '1')
     } catch {
       /* the flag is optional */
     }
-  })
+  }, accountsOpen)
   await page.goto(`${BASE}/admin/login`)
   await page.fill('input[name=email]', who)
   await page.fill('input[name=password]', password)
