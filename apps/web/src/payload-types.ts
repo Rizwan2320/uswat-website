@@ -3479,6 +3479,10 @@ export interface Search {
     | {
         relationTo: 'tenders';
         value: number | Tender;
+      }
+    | {
+        relationTo: 'articles';
+        value: number | Article;
       };
   slug?: string | null;
   meta?: {

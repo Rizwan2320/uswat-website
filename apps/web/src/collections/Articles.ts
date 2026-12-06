@@ -34,6 +34,18 @@ export const Articles: CollectionConfig = {
       'Articles sent from the faculty portal after a reviewer approved them. They cannot be edited here: the author changes the text in the portal and sends it again. To take one down, use Take down in the portal.',
   },
   access: { create: none, update: none, delete: none, read },
+  hooks: {
+    // A taken-down article must leave site search at once. The search plugin only drops an entry when a draft is unpublished, and an
+    // article has no drafts, so the entry is deleted here (and `skipSync` in the plugin config stops it coming back until a new publish).
+    afterChange: [
+      async ({ doc, req }) => {
+        if (doc?.status === 'unpublished') {
+          await req.payload.delete({ collection: 'search', where: { and: [{ 'doc.relationTo': { equals: 'articles' } }, { 'doc.value': { equals: doc.id } }] }, req, overrideAccess: true })
+        }
+        return doc
+      },
+    ],
+  },
   defaultSort: '-approvedAt',
   fields: [
     {

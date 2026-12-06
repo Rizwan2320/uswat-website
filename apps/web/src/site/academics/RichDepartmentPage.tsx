@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import ArticlesStrip from '../facultyArticles/ArticlesStrip'
+
 import { admissions } from '../content/admissions'
 import {
   DEPARTMENTS_PATH,
@@ -379,6 +381,10 @@ export default function RichDepartmentPage({
           <Sources sources={ref.sources} verifiedAt={ref.verifiedAt} openPoints={ref.openPoints} />
         </Band>
       ) : null}
+
+      <div className="container">
+        <ArticlesStrip kind="department" slug={profile.slug} />
+      </div>
 
       <div className="container">
         <Cta

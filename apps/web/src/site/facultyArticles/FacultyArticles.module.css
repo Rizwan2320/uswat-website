@@ -55,3 +55,7 @@
 .prose a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 600px) { .bar { align-items: stretch; } .field { flex: 1 1 100%; } .select { inline-size: 100%; } }
+
+/* Strip on the person and department pages: the same cards, a little tighter. */
+.strip { margin-block: 28px 8px; }
+.strip .heading { margin-block-start: 0; }

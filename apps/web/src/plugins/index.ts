@@ -32,7 +32,7 @@ const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
 /** Public content that can be a redirect target. */
 export const REDIRECT_TARGETS = ['pages', 'posts', 'notices', 'events', 'jobs', 'tenders']
 /** Public content that appears in site search (FR-09). People and offices are left out until P5 decides. */
-export const SEARCH_COLLECTIONS = ['pages', 'posts', 'notices', 'events', 'jobs', 'tenders']
+export const SEARCH_COLLECTIONS = ['pages', 'posts', 'notices', 'events', 'jobs', 'tenders', 'articles']
 
 export const plugins: Plugin[] = [
   redirectsPlugin({
@@ -105,6 +105,8 @@ export const plugins: Plugin[] = [
   searchPlugin({
     // Drafts are not synced and unpublishing deletes the entry (plugin defaults, tested).
     collections: SEARCH_COLLECTIONS,
+    // A faculty article taken down in the portal is not synced (the `articles` collection also deletes its entry, ADR-0039).
+    skipSync: ({ collectionSlug, doc }) => collectionSlug === 'articles' && (doc as { status?: string } | undefined)?.status === 'unpublished',
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
       admin: { hidden: hiddenFromEditors, group: 'Administration' },
