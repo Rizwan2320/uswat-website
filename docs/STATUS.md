@@ -1938,3 +1938,5 @@ Method: every admin field of every collection and global dumped from the Payload
 - Verified after merge: Vercel production build READY for `e7d2aa3`; Neon records `20261206_061327_faculty_articles` as batch 39.
 - Not run: the live portal-to-CMS article bridge (needs the owner's `mranwar` account), and the old preview-build error that agent 4 diagnosed (previews branch has `20261203_021155_accounts_pages` recorded as applied; nothing changed there).
 - Next: agent 4 builds PR 2 (`/articles`, `/articles/[slug]`). Owner decision pending: which menu section holds the Articles item (News and Events or Research).
+## Decision: where the Articles menu item goes (2026-12-06, lead, owner delegated)
+- One item, "Faculty Articles", inside the existing News and Events section, linking to `/articles`. Not a new section (one entry does not earn a column in a menu this size), and not Research (it would read as peer-reviewed work). The owner adds it in Admin when PR 2 is merged; nothing is hard-coded. `docs/briefs/p4p5-articles.md` updated. If the owner wants it elsewhere later, it is a one-minute change in Admin.
