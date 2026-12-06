@@ -1890,3 +1890,9 @@ Method: every admin field of every collection and global dumped from the Payload
 ### Follow-up: simple heading font merged (2026-12-06, owner said "merge")
 - PR #275 fast-forwarded to `main` (`2d72bee2`); CI (check, browser, axe, public-a11y, admin-e2e) had passed on the same commit. Production build `dpl_EBM1XbaTQFbkzrwp5fXKneM8pHqz` READY. No migration, no data change. No pull requests are open.
 - Not run: a look at the live pages in a browser after the build.
+
+## Headings in the button font (2026-12-06, branch `feat/heading-font-poppins`, owner request after the Lato change)
+- The owner did not like the Lato headings (merged earlier today) and asked for the font the buttons use. That is Poppins (`--font-nav`, the face of the Apply button, the menu and the top bar). `design/site.css` now reads `--stack-serif: var(--stack-nav)`. Poppins is loaded at 500 and 600, so bold headings show at 600.
+- Seen locally (1440 and 390 px, home, a department, a programme, news): headings compute as Poppins, no sideways overflow. Some small card titles and the big stat numbers keep their own Lato rules; they were not touched.
+- The faculty portal and Payload Admin keep their own fonts. No migration, no data. Visual baselines still not regenerated (project not in CI).
+- Not run: the live site; a native check of Urdu (no Urdu text changed).
