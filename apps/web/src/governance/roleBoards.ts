@@ -9,6 +9,7 @@ import type { Payload, Where } from 'payload'
 
 import { departmentHref, programmeHref } from '../site/organisation/shape'
 
+import { pageKeysOf } from './assignedPages'
 import { describeParts, type PartStatus } from './pageSections'
 import { actorFromUser } from './roles'
 
@@ -147,7 +148,7 @@ export async function loadBoard(payload: Payload, user: UserLike): Promise<Board
 
 /** One link in the left menu to a page the person runs (slice 3as). */
 export interface PageLink {
-  collection: 'departments' | 'programmes'
+  collection: string
   id: string | number
   name: string
   href: string
@@ -185,6 +186,41 @@ export async function loadPageLinks(payload: Payload, user: UserLike): Promise<P
     payload.logger.error({ err: e, collection }, 'page links query failed')
     return []
   }
+}
+
+/**
+ * A contributor's menu link block (slice 3bn): the pages a platform admin or a head gave them, read with their own
+ * access, so a page they cannot open is not listed. At most 25, named as the page is named (a name or a title).
+ */
+export async function loadAssignedPageLinks(
+  payload: Payload,
+  user: UserLike & { pages?: unknown },
+): Promise<PageLink[]> {
+  if (deskFor(user as never) !== 'contributor') return []
+  const adminRoute = payload.config.routes?.admin ?? '/admin'
+  const links: PageLink[] = []
+  for (const key of pageKeysOf(user.pages).slice(0, 25)) {
+    const [collection, id] = key.split(':') as [string, string]
+    try {
+      const doc = (await payload.findByID({
+        collection: collection as 'pages',
+        id,
+        depth: 0,
+        draft: true,
+        user: { ...user, collection: 'users' } as never,
+        overrideAccess: false,
+      })) as unknown as { name?: unknown; title?: unknown }
+      links.push({
+        collection,
+        id,
+        name: text(doc.name) ?? text(doc.title) ?? `Untitled (#${id})`,
+        href: `${adminRoute}/collections/${collection}/${id}`,
+      })
+    } catch {
+      // Not readable by this person (removed, or out of their access): not listed.
+    }
+  }
+  return links.sort((a, b) => a.name.localeCompare(b.name))
 }
 
 /** Which dashboard a person gets. They differ in layout, not only in what they list. */

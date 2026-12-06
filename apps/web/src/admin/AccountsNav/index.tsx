@@ -49,7 +49,7 @@ export function AccountsNavView({
   const existingLinks = EXISTING_LINKS.filter((l) => !forHead || l.kind !== 'head')
   return (
     <nav className="accounts-nav" aria-label="Accounts">
-      {/* The same collapsible group as Collections, Content and Administration; it remembers open or closed. */}
+      {/* The same collapsible group as Content and Administration, drawn after them (slice 3bn); it remembers open or closed. */}
       <NavGroup label="Accounts" isOpen={isOpen}>
         <p className="accounts-nav__lead">Create an account for:</p>
         <ul className="accounts-nav__list">

@@ -1,7 +1,9 @@
 import type { Config } from 'payload'
 import { describe, expect, it } from 'vitest'
 
+import { urTranslations } from '@/i18n/ur'
 import { applyUrduLabels, wrap } from '@/i18n/urLabels'
+import { URDU_WORDS } from '@/i18n/urWords'
 
 const words = {
   Title: 'عنوان',
@@ -115,5 +117,13 @@ describe('urduLabels', () => {
     const before = JSON.stringify(input)
     applyUrduLabels(input, words)
     expect(JSON.stringify(input)).toBe(before)
+  })
+})
+
+describe('the Globals menu section reads the same in Urdu wherever it is named (slice 3bn)', () => {
+  it('uses one Urdu word for the built-in section and for the Special days group that joins it', () => {
+    // Payload puts a group into the built-in section only when the two labels are equal, so they must not drift.
+    expect(URDU_WORDS.Globals).toBeTruthy()
+    expect(urTranslations.general.globals).toBe(URDU_WORDS.Globals)
   })
 })

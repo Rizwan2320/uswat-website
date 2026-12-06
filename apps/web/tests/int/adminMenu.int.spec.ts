@@ -78,4 +78,68 @@ describe('admin menu by role', () => {
       }),
     ).rejects.toThrow()
   })
+
+  describe('the sections of the menu and their order (slice 3bn)', () => {
+    type Entity = { slug: string; admin?: { group?: unknown } }
+    const english = (g: unknown): string =>
+      typeof g === 'string' ? g : ((g as { en?: string } | undefined)?.en ?? '')
+    // Payload lists a section where its first entry appears, collections before globals; an entry with no group goes
+    // to the built-in "Globals" (globals) or "Collections" (collections) section, which come first.
+    const sections = (): Map<string, string[]> => {
+      const out = new Map<string, string[]>([
+        ['Collections', []],
+        ['Globals', []],
+      ])
+      const all: [string, Entity][] = [
+        ...payload.config.collections.map((c): [string, Entity] => ['c', c as Entity]),
+        ...payload.config.globals.map((g): [string, Entity] => ['g', g as Entity]),
+      ]
+      for (const [kind, e] of all) {
+        if (e.slug.startsWith('payload-')) continue
+        const name = english(e.admin?.group) || (kind === 'c' ? 'Collections' : 'Globals')
+        out.set(name, [...(out.get(name) ?? []), e.slug])
+      }
+      for (const [k, v] of out) if (v.length === 0) out.delete(k)
+      return out
+    }
+
+    it('lists the sections in the order Globals, Content, Announcements, Organisation, Admissions, Administration', () => {
+      expect([...sections().keys()]).toEqual([
+        'Globals',
+        'Content',
+        'Announcements',
+        'Organisation',
+        'Admissions',
+        'Administration',
+      ])
+    })
+
+    it('puts the emergency banner and special days with the other site-wide settings, not under Content', () => {
+      const s = sections()
+      expect(s.get('Globals')).toEqual(
+        expect.arrayContaining(['special-days', 'home-content', 'emergency-banner', 'campus-status', 'header', 'footer']),
+      )
+      expect(s.get('Content')).toEqual(['pages', 'posts', 'media', 'categories', 'article-tags'])
+    })
+
+    it('leaves no one-entry sections and no plugin collection in an unnamed one', () => {
+      const s = sections()
+      expect(s.has('Collections')).toBe(false)
+      expect(s.has('Academics')).toBe(false)
+      expect(s.has('Directory')).toBe(false)
+      expect(s.get('Administration')).toEqual(
+        expect.arrayContaining(['users', 'audit-logs', 'redirects', 'forms', 'form-submissions', 'search']),
+      )
+      expect(s.get('Organisation')).toEqual(expect.arrayContaining(['affiliated-colleges', 'contact-directory']))
+      expect(s.get('Admissions')).toEqual(
+        expect.arrayContaining(['merit-lists', 'admissions-contact', 'admission-calculators']),
+      )
+    })
+
+    it('draws Accounts after the sections, not before them', () => {
+      const c = payload.config.admin.components
+      expect(c?.beforeNavLinks).not.toContain('@/admin/AccountsNav')
+      expect(c?.afterNavLinks).toEqual(['@/admin/AccountsNav', '@/admin/NavFoot'])
+    })
+  })
 })

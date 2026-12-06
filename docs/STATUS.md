@@ -1886,3 +1886,10 @@ Method: every admin field of every collection and global dumped from the Payload
 - Seen locally: headings computed as Lato on `/`, a department page, `/posts` and `/design`; the home news and announcements sections look right. The package `@fontsource-variable/playfair-display` stays because the portal and Admin use it.
 - Visual baselines (`tests/e2e/visual.e2e.spec.ts-snapshots`) were not regenerated: that project does not run in CI and its home and news baselines were already stale (STATUS 2026-12-01). Regenerate with `pnpm test:visual --update-snapshots` when someone uses them.
 - Not run: a native Urdu check (no Urdu text changed); the live site.
+
+## Admin menu regrouped, Accounts last (2026-12-06, owner request, slice 3bn, branch `p3/admin-menu-3bn`, draft PR)
+- Brief: `docs/briefs/p3bn-admin-menu.md`. No migration, no data change, access rules untouched.
+- **Accounts problem, cause found by reproducing it:** `NavHome` opens the section that holds a link to the current page; Accounts links into the Users pages, so opening Users re-opened it. Fixed; Accounts is drawn after all other sections and opens only when pressed.
+- **Sections now:** Globals, Content, Announcements, Organisation, Admissions, Administration, Accounts. Emergency banner and Special days are under Globals. Contributors get a "Your pages" block and a short menu; a head no longer sees the two admissions settings.
+- Checked: full unit run 2002 passed; menu, Urdu and access integration tests passed; `tsc` clean; generated types and import map regenerated and stable; 3 menu browser tests passed on a scratch site; the four role menus screenshotted. Not run: full CI, the rest of the browser suite.
+- **Next:** lead reviews; owner to confirm the word "Globals" (Urdu draft `پوری سائٹ`) and that Globals sits first.

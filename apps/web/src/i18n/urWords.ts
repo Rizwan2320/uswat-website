@@ -87,11 +87,10 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   Footer: 'فوٹر',
   Content: 'مواد',
   Announcements: 'اعلانات',
-  Academics: 'تعلیمی امور',
   Admissions: 'داخلے',
-  Directory: 'ڈائریکٹری',
   Organisation: 'تنظیم',
   Administration: 'انتظامیہ',
+  Globals: 'پوری سائٹ',
 
   // --- Common field labels
   Title: 'عنوان',
