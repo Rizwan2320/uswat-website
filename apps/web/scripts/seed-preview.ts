@@ -14,6 +14,7 @@ import { assertSeedTarget, type Cms } from '../../../scripts/import/writer'
 
 import { ACCOUNTS, ensureAccounts, resetPasswords } from './seed-accounts'
 import { applyPageContent } from './seed-page-content'
+import { applySampleArticles } from './seed-sample-articles'
 import { renderPng } from './renderPng'
 
 async function main(): Promise<void> {
@@ -41,7 +42,9 @@ async function main(): Promise<void> {
     // Slice 3ar: the department and programme pages start from what they already show, so a head can edit it.
     // Idempotent; a section someone has edited is never overwritten.
     const pageContent = await applyPageContent(payload, { publishAs: user })
-    console.log(JSON.stringify({ seeded: true, route, accounts, passwordReset, seeds, pageContent }))
+    // Faculty articles (ADR-0039): three invented ones through the real receiver, so the Articles pages have something to show.
+    const articles = pageContentOnly ? 'skipped (SEED_PAGE_CONTENT_ONLY)' : await applySampleArticles(payload)
+    console.log(JSON.stringify({ seeded: true, route, accounts, passwordReset, seeds, pageContent, articles }))
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e)
     if (route === 'preview') {
