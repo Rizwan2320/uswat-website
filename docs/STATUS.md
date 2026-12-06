@@ -1901,3 +1901,9 @@ Method: every admin field of every collection and global dumped from the Payload
 - PR #276 fast-forwarded to `main` (`d41df59a`); CI (check, browser, admin-e2e) green on the same commit; `public-a11y` did not run (path filter: only a shared stylesheet changed). Production build `dpl_5Hyf56sdT6DEpWawZk6h1ok4SXYu` READY. No migration, no data change.
 - Open and not mine to merge without the owner's word: #277 (`p5/articles-receiver`, agent 4) and #278 (`p3/admin-menu-3bn`, CMS agent).
 - Not run: a look at the live pages after the build.
+
+## Fonts: Playfair Display for headings, Lato for everything else (2026-12-06, branch `feat/fonts-playfair-lato`, owner request: "try")
+- After trying Lato (merged, rejected) and Poppins (merged), the owner asked to try Playfair Display for headings and Lato for everything else. This is the original heading face back, with one change from the original look: buttons, menus and the top bar, which used Poppins, now use Lato too (`--font-nav: 'Lato'` in `design/site.css`); the two Poppins imports are dropped from the public layout, so visitors download two font files fewer. Playfair import restored in the public layout.
+- Seen locally (1440 and 390 px, home, a department, a programme, news): headings compute as Playfair Display, body, buttons and menu as Lato, no sideways overflow. Menu items are Lato regular and buttons Lato bold (Lato is loaded at 400 and 700). Accordion and tab buttons that were already set in the serif keep it.
+- The faculty portal and Payload Admin keep their own fonts (they import Poppins and Playfair themselves). To go back to Poppins headings or Lato headings, revert this one PR or the two earlier font PRs (#275, #276). No migration, no data.
+- Not run: the live site; visual baselines are still stale (project not in CI).
