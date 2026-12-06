@@ -13,9 +13,10 @@
   --font-urdu: 'Noto Nastaliq Urdu Variable';
 }
 
-/* Headings use the simple body face (Lato) on every public page (owner request 2026-12-06). The token keeps its old name because
-   about 60 rules read it; tokens.css still lists the serif stack for the portal, which is a separate layout and keeps its own look. */
-:root { --stack-serif: var(--stack-sans); }
+/* Headings use the button and menu face (Poppins) on every public page (owner request 2026-12-06; the first try, Lato, was
+   rejected). The token keeps its old name because about 60 rules read it; tokens.css still lists the serif stack for the
+   portal, which is a separate layout and keeps its own look. Poppins is loaded at 500 and 600, so bold headings show at 600. */
+:root { --stack-serif: var(--stack-nav); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
