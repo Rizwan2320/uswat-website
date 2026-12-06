@@ -1886,3 +1886,7 @@ Method: every admin field of every collection and global dumped from the Payload
 - Seen locally: headings computed as Lato on `/`, a department page, `/posts` and `/design`; the home news and announcements sections look right. The package `@fontsource-variable/playfair-display` stays because the portal and Admin use it.
 - Visual baselines (`tests/e2e/visual.e2e.spec.ts-snapshots`) were not regenerated: that project does not run in CI and its home and news baselines were already stale (STATUS 2026-12-01). Regenerate with `pnpm test:visual --update-snapshots` when someone uses them.
 - Not run: a native Urdu check (no Urdu text changed); the live site.
+
+### Follow-up: simple heading font merged (2026-12-06, owner said "merge")
+- PR #275 fast-forwarded to `main` (`2d72bee2`); CI (check, browser, axe, public-a11y, admin-e2e) had passed on the same commit. Production build `dpl_EBM1XbaTQFbkzrwp5fXKneM8pHqz` READY. No migration, no data change. No pull requests are open.
+- Not run: a look at the live pages in a browser after the build.
