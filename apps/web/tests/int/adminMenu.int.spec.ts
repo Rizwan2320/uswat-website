@@ -122,7 +122,7 @@ describe('admin menu by role', () => {
       )
       // What Globals holds shows on every page of the site; the home page's own settings are not in it.
       expect(s.get('Globals')).not.toContain('home-content')
-      expect(s.get('Content')).toEqual(['pages', 'posts', 'media', 'categories', 'article-tags'])
+      expect(s.get('Content')).toEqual(['pages', 'posts', 'media', 'categories', 'article-tags', 'articles'])
     })
 
     it('leaves no one-entry sections and no plugin collection in an unnamed one', () => {
