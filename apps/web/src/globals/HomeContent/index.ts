@@ -1,5 +1,6 @@
 import type { Access, GlobalConfig } from 'payload'
 
+import { colourField as colour } from '../../collections/colourField'
 import { hiddenFromEditors } from '../../governance/adminMenu'
 import {
   ALUMNI_WORKS,
@@ -11,7 +12,6 @@ import {
   HOME_PORTALS,
   HOME_SLIDES,
   HOME_STATS,
-  colourValidate,
   portalsCountValidate,
   FOOTER_LINKS,
   NAV_CHILDREN,
@@ -71,24 +71,6 @@ const button = (name: 'primary' | 'secondary', label: string): GlobalConfig['fie
       admin: { description: 'Optional. A small picture beside the button text.' },
     },
   ],
-})
-
-const colour = (
-  name: string,
-  label: string,
-  standard: string,
-  description: string,
-): GlobalConfig['fields'][number] => ({
-  name,
-  label,
-  type: 'text',
-  validate: colourValidate,
-  admin: {
-    description,
-    components: {
-      Field: { path: '@/admin/ColourPicker', clientProps: { standard, label, description } },
-    },
-  },
 })
 
 /**

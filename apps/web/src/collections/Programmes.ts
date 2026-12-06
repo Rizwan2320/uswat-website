@@ -13,6 +13,7 @@ import {
   pictureField,
   shortListField,
 } from './academics/pageFields'
+import { pageColoursField } from './academics/pageColours'
 import { governedCollection, legacyUrlField } from './governedCollection'
 import { inheritDepartmentOffice } from './academics/programmeOwner'
 
@@ -210,6 +211,7 @@ export const Programmes = governedCollection({
         }),
         alumniField,
         faqField,
+        pageColoursField,
       ],
     },
   ],

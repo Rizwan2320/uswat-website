@@ -34,6 +34,7 @@ import { InlineCodeFeatureClient as InlineCodeFeatureClient_e70f5e05f09f93e00b99
 import { SuperscriptFeatureClient as SuperscriptFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { SubscriptFeatureClient as SubscriptFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_51cf3d439d0369f4cb0521b99f973237 } from '@/admin/ColourPicker'
 import { default as default_cdf4f91719cd2476a0def2d765521116 } from '@/admin/AccountFor'
 import { default as default_46bf13c63fa405478e119500dd62d9b5 } from '@/admin/RoleField'
 import { default as default_3a7689a765a9ad94afe1017dcb5756e1 } from '@/admin/PagePicker'
@@ -41,7 +42,6 @@ import { default as default_8044617a42a40e490c44558ca91d3456 } from '@/admin/Off
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
-import { default as default_51cf3d439d0369f4cb0521b99f973237 } from '@/admin/ColourPicker'
 import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/RowLabel'
 import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/RowLabel'
 import { default as default_234f0394bb53ea743a1ddf5fe7c28c2d } from '@/admin/TopBar'
@@ -98,6 +98,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#SuperscriptFeatureClient": SuperscriptFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#SubscriptFeatureClient": SubscriptFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#StrikethroughFeatureClient": StrikethroughFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/admin/ColourPicker#default": default_51cf3d439d0369f4cb0521b99f973237,
   "@/admin/AccountFor#default": default_cdf4f91719cd2476a0def2d765521116,
   "@/admin/RoleField#default": default_46bf13c63fa405478e119500dd62d9b5,
   "@/admin/PagePicker#default": default_3a7689a765a9ad94afe1017dcb5756e1,
@@ -105,7 +106,6 @@ export const importMap = {
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/next/client#FolderTypeField": FolderTypeField_2b8867833a34864a02ddf429b0728a40,
-  "@/admin/ColourPicker#default": default_51cf3d439d0369f4cb0521b99f973237,
   "@/Header/RowLabel#RowLabel": RowLabel_ec255a65fa6fa8d1faeb09cf35284224,
   "@/Footer/RowLabel#RowLabel": RowLabel_1f6ff6ff633e3695d348f4f3c58f1466,
   "@/admin/TopBar#default": default_234f0394bb53ea743a1ddf5fe7c28c2d,
