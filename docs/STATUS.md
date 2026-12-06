@@ -1875,3 +1875,7 @@ Method: every admin field of every collection and global dumped from the Payload
 - The top-bar link that said "CMS" and went to this site's own `/admin` now says **ADMIN** (same address). A new **CMS** link beside it goes to https://cms1.uswat.edu.pk/ (the university's Campus Management System home page; Student Portal still goes to its sign-in page). Order: Departments, ADMIN, CMS, Student Portal, Faculty Portal. Config: `site.portalLinks.admin` and `.cms` in `site/content/site.ts`; one Urdu line added (`ADMIN`: ایڈمن, draft).
 - Seen locally at 1440, 900 and 390 px: no sideways overflow. e2e `topbar.e2e.spec.ts` updated for both links (runs in CI).
 - Not run: the link target itself (the sandbox does not touch the university's systems; I only link to it); a native Urdu read.
+
+### Follow-up: top bar ADMIN and CMS merged (2026-12-06, owner said "merge")
+- PR #274 fast-forwarded to `main` (`827fffa9`); CI (check, browser, axe, public-a11y, admin-e2e) had passed on the same commit. Production build `dpl_FFKvmBrcxaEf6VKvjsH1v47tyb78` READY. The live home page shows ADMIN (to `/admin`) then CMS (to https://cms1.uswat.edu.pk/), then Student Portal and Faculty Portal. No migration, no data change. No pull requests are open.
+- Not run: clicking the CMS link target; a native Urdu read of the ADMIN line.
