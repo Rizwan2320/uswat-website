@@ -2,6 +2,40 @@
 
 The portal will send approved articles to the public site. Everything below is on the public side and in the lead's area: I have not touched it. The portal side is in `docs/briefs/fp27-faculty-articles.md`.
 
+## Update 2026-12-06 (owner request, after the first live test): what is blocked on the public site, and the one page for all articles
+
+**For the lead. Nothing in this section has been built; all of it is in the public site's area.**
+
+### Where things stand (live, 2026-12-05)
+- The bridge works for profiles. Both Vercel projects now have `PORTAL_BRIDGE_SECRET` (same value), the portal has `PORTAL_BRIDGE_SITE_URL=https://uswat-website.vercel.app`, and both were redeployed. The owner approved a profile in the portal and its biography, research interests, office location and office hours appeared on `/people/mranwar`.
+- A head approved a first article in the portal (faculty account `mranwar`, department DCST). It cannot reach the site: `POST /api/portal/publish` only accepts profile messages (`parseMessage`), there is no `articles` collection, and nothing calls `parseArticleMessage` or `applyArticleMessage` on the site side. The route answers every failure with the same empty 404, so the portal can only show "Waiting to reach the website" or "The website did not accept it yet" with a Send again button. The approval itself is kept; sending again later will deliver it.
+- So today there is no place on the site where an approved article can be seen.
+
+### What the owner asked for: one page that keeps every article from every department
+Build `/articles` as the single list of all published faculty articles across all departments (this was already in section 2; the owner has now asked for it by name). Acceptance:
+1. Lists every article with `status = published`, newest first, from all departments, paginated.
+2. Each entry shows title, summary, author (linked to `/people/<slug>`), department, topic, date and reading time. Urdu articles use `dir="rtl"` and the Urdu font.
+3. Filter by department and by topic, and the filter is in the address (so a filtered list can be shared). Show an empty state when nothing matches ("No articles yet").
+4. `/articles/[slug]` shows the whole article from `blocks`, using `ArticleBlocks.tsx` as in section 3.
+5. Reachable from the main menu (your choice where; News and Events or Research seem natural), included in the site search and the sitemap, and labelled Sample while the data is Sample.
+6. Each person's page `/people/[slug]` and each department's page can list their own articles with a link to `/articles` filtered to them.
+
+### One design point: take the department from the author's People record
+The portal sends `department` as text, but the two lists name departments differently. For DCST the portal says "DCST" and the site says "Computer and Software Technology (DCST)" (this broke a head's invitation on 2026-12-05 until I matched on the department slug, `dcst`, which both sides share). So for filtering and for the department shown, **use the author's People record's department (a relationship) and ignore the message's `department` text**. That cannot drift. Keep the text only as a fallback label. If you would rather receive the slug, tell me and I will add `departmentKey` to `articleContract.ts` (portal lane) in one small change.
+
+### What to change on the receiving side
+- In `app/(site)/api/portal/publish/route.ts`: after the signature check, if `isArticleBody(raw)` then `parseArticleMessage` then `applyArticleMessage` (spec in section 3); otherwise keep the existing `parseMessage` path unchanged. Same empty 404 on any failure.
+- Add the `articles` collection (section 1) and its Payload migration. Note: the site's build runs `payload migrate`, and preview builds currently fail on `20261203_194100_accounts_pages` ("column already exists"). Production builds from `main` have been fine; please look at it before adding another migration.
+- `POST /api/portal/person` already exists (mine, merged) and answers "does this People page exist, and in which department", with the department slug. Reuse `personRecord.ts` for the author lookup if useful.
+
+### How to check it, live, once built
+1. In the portal, sign in as the faculty account `mranwar` (the owner's test account; ask the owner), open My records, Articles, open the approved article and press **Send again**. The row should change to **On the website** with an address.
+2. Open `/articles`: the article is listed. Open its address: the whole article shows, with the byline linking to `/people/mranwar`.
+3. Take it down in the portal: it disappears from `/articles` and its address answers not found.
+4. Refuse test: an article message for a person with no People page is refused and nothing is created.
+
+I have not been able to reach the public site from my sandbox, so none of the live checks above were run by me.
+
 ## 1. Collection `articles` (Payload)
 | Field | Type | Notes |
 | --- | --- | --- |
