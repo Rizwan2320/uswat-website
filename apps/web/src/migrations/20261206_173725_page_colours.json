@@ -2,6 +2,882 @@
   "version": "7",
   "dialect": "postgresql",
   "tables": {
+    "public.special_days": {
+      "name": "special_days",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "level": {
+          "name": "level",
+          "type": "enum_special_days_level",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'standard'"
+        },
+        "repeats": {
+          "name": "repeats",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "month": {
+          "name": "month",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "day": {
+          "name": "day",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "length_days": {
+          "name": "length_days",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 1
+        },
+        "starts_at": {
+          "name": "starts_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ends_at": {
+          "name": "ends_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tentative": {
+          "name": "tentative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "headline": {
+          "name": "headline",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "message": {
+          "name": "message",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "photo_id": {
+          "name": "photo_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "theme": {
+          "name": "theme",
+          "type": "enum_special_days_theme",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'none'"
+        },
+        "logo_style": {
+          "name": "logo_style",
+          "type": "enum_special_days_logo_style",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'none'"
+        },
+        "logo_image_id": {
+          "name": "logo_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ribbon_text": {
+          "name": "ribbon_text",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "link_label": {
+          "name": "link_label",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "link_url": {
+          "name": "link_url",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "news_post_id": {
+          "name": "news_post_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "popup_enabled": {
+          "name": "popup_enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "splash_image_id": {
+          "name": "splash_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "splash_seconds": {
+          "name": "splash_seconds",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 5
+        },
+        "popup_title": {
+          "name": "popup_title",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "popup_message": {
+          "name": "popup_message",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "greeting_only": {
+          "name": "greeting_only",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "footer_line": {
+          "name": "footer_line",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "_status": {
+          "name": "_status",
+          "type": "enum_special_days_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'draft'"
+        }
+      },
+      "indexes": {
+        "special_days_photo_idx": {
+          "name": "special_days_photo_idx",
+          "columns": [
+            {
+              "expression": "photo_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "special_days_logo_image_idx": {
+          "name": "special_days_logo_image_idx",
+          "columns": [
+            {
+              "expression": "logo_image_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "special_days_news_post_idx": {
+          "name": "special_days_news_post_idx",
+          "columns": [
+            {
+              "expression": "news_post_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "special_days_splash_image_idx": {
+          "name": "special_days_splash_image_idx",
+          "columns": [
+            {
+              "expression": "splash_image_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "special_days_updated_at_idx": {
+          "name": "special_days_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "special_days_created_at_idx": {
+          "name": "special_days_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "special_days__status_idx": {
+          "name": "special_days__status_idx",
+          "columns": [
+            {
+              "expression": "_status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "special_days_photo_id_media_id_fk": {
+          "name": "special_days_photo_id_media_id_fk",
+          "tableFrom": "special_days",
+          "tableTo": "media",
+          "columnsFrom": [
+            "photo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "special_days_logo_image_id_media_id_fk": {
+          "name": "special_days_logo_image_id_media_id_fk",
+          "tableFrom": "special_days",
+          "tableTo": "media",
+          "columnsFrom": [
+            "logo_image_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "special_days_news_post_id_posts_id_fk": {
+          "name": "special_days_news_post_id_posts_id_fk",
+          "tableFrom": "special_days",
+          "tableTo": "posts",
+          "columnsFrom": [
+            "news_post_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "special_days_splash_image_id_media_id_fk": {
+          "name": "special_days_splash_image_id_media_id_fk",
+          "tableFrom": "special_days",
+          "tableTo": "media",
+          "columnsFrom": [
+            "splash_image_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public._special_days_v": {
+      "name": "_special_days_v",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_title": {
+          "name": "version_title",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_level": {
+          "name": "version_level",
+          "type": "enum__special_days_v_version_level",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'standard'"
+        },
+        "version_repeats": {
+          "name": "version_repeats",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "version_month": {
+          "name": "version_month",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_day": {
+          "name": "version_day",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_length_days": {
+          "name": "version_length_days",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 1
+        },
+        "version_starts_at": {
+          "name": "version_starts_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_ends_at": {
+          "name": "version_ends_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_tentative": {
+          "name": "version_tentative",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "version_headline": {
+          "name": "version_headline",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_message": {
+          "name": "version_message",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_photo_id": {
+          "name": "version_photo_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_theme": {
+          "name": "version_theme",
+          "type": "enum__special_days_v_version_theme",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'none'"
+        },
+        "version_logo_style": {
+          "name": "version_logo_style",
+          "type": "enum__special_days_v_version_logo_style",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'none'"
+        },
+        "version_logo_image_id": {
+          "name": "version_logo_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_ribbon_text": {
+          "name": "version_ribbon_text",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_link_label": {
+          "name": "version_link_label",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_link_url": {
+          "name": "version_link_url",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_news_post_id": {
+          "name": "version_news_post_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_popup_enabled": {
+          "name": "version_popup_enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "version_splash_image_id": {
+          "name": "version_splash_image_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_splash_seconds": {
+          "name": "version_splash_seconds",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 5
+        },
+        "version_popup_title": {
+          "name": "version_popup_title",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_popup_message": {
+          "name": "version_popup_message",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_greeting_only": {
+          "name": "version_greeting_only",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "version_footer_line": {
+          "name": "version_footer_line",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_updated_at": {
+          "name": "version_updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_created_at": {
+          "name": "version_created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version__status": {
+          "name": "version__status",
+          "type": "enum__special_days_v_version_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'draft'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_locale": {
+          "name": "published_locale",
+          "type": "enum__special_days_v_published_locale",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latest": {
+          "name": "latest",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "_special_days_v_parent_idx": {
+          "name": "_special_days_v_parent_idx",
+          "columns": [
+            {
+              "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_photo_idx": {
+          "name": "_special_days_v_version_version_photo_idx",
+          "columns": [
+            {
+              "expression": "version_photo_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_logo_image_idx": {
+          "name": "_special_days_v_version_version_logo_image_idx",
+          "columns": [
+            {
+              "expression": "version_logo_image_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_news_post_idx": {
+          "name": "_special_days_v_version_version_news_post_idx",
+          "columns": [
+            {
+              "expression": "version_news_post_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_splash_image_idx": {
+          "name": "_special_days_v_version_version_splash_image_idx",
+          "columns": [
+            {
+              "expression": "version_splash_image_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_updated_at_idx": {
+          "name": "_special_days_v_version_version_updated_at_idx",
+          "columns": [
+            {
+              "expression": "version_updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version_created_at_idx": {
+          "name": "_special_days_v_version_version_created_at_idx",
+          "columns": [
+            {
+              "expression": "version_created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_version_version__status_idx": {
+          "name": "_special_days_v_version_version__status_idx",
+          "columns": [
+            {
+              "expression": "version__status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_created_at_idx": {
+          "name": "_special_days_v_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_updated_at_idx": {
+          "name": "_special_days_v_updated_at_idx",
+          "columns": [
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_snapshot_idx": {
+          "name": "_special_days_v_snapshot_idx",
+          "columns": [
+            {
+              "expression": "snapshot",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_published_locale_idx": {
+          "name": "_special_days_v_published_locale_idx",
+          "columns": [
+            {
+              "expression": "published_locale",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "_special_days_v_latest_idx": {
+          "name": "_special_days_v_latest_idx",
+          "columns": [
+            {
+              "expression": "latest",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "_special_days_v_parent_id_special_days_id_fk": {
+          "name": "_special_days_v_parent_id_special_days_id_fk",
+          "tableFrom": "_special_days_v",
+          "tableTo": "special_days",
+          "columnsFrom": [
+            "parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_special_days_v_version_photo_id_media_id_fk": {
+          "name": "_special_days_v_version_photo_id_media_id_fk",
+          "tableFrom": "_special_days_v",
+          "tableTo": "media",
+          "columnsFrom": [
+            "version_photo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_special_days_v_version_logo_image_id_media_id_fk": {
+          "name": "_special_days_v_version_logo_image_id_media_id_fk",
+          "tableFrom": "_special_days_v",
+          "tableTo": "media",
+          "columnsFrom": [
+            "version_logo_image_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_special_days_v_version_news_post_id_posts_id_fk": {
+          "name": "_special_days_v_version_news_post_id_posts_id_fk",
+          "tableFrom": "_special_days_v",
+          "tableTo": "posts",
+          "columnsFrom": [
+            "version_news_post_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "_special_days_v_version_splash_image_id_media_id_fk": {
+          "name": "_special_days_v_version_splash_image_id_media_id_fk",
+          "tableFrom": "_special_days_v",
+          "tableTo": "media",
+          "columnsFrom": [
+            "version_splash_image_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.pages_hero_links": {
       "name": "pages_hero_links",
       "schema": "",
@@ -38545,882 +39421,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.special_days": {
-      "name": "special_days",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "title": {
-          "name": "title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "level": {
-          "name": "level",
-          "type": "enum_special_days_level",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'standard'"
-        },
-        "repeats": {
-          "name": "repeats",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "month": {
-          "name": "month",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "day": {
-          "name": "day",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "length_days": {
-          "name": "length_days",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false,
-          "default": 1
-        },
-        "starts_at": {
-          "name": "starts_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "ends_at": {
-          "name": "ends_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "tentative": {
-          "name": "tentative",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "headline": {
-          "name": "headline",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "message": {
-          "name": "message",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "photo_id": {
-          "name": "photo_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "theme": {
-          "name": "theme",
-          "type": "enum_special_days_theme",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'none'"
-        },
-        "logo_style": {
-          "name": "logo_style",
-          "type": "enum_special_days_logo_style",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'none'"
-        },
-        "logo_image_id": {
-          "name": "logo_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "ribbon_text": {
-          "name": "ribbon_text",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "link_label": {
-          "name": "link_label",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "link_url": {
-          "name": "link_url",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "news_post_id": {
-          "name": "news_post_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "popup_enabled": {
-          "name": "popup_enabled",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "splash_image_id": {
-          "name": "splash_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "splash_seconds": {
-          "name": "splash_seconds",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false,
-          "default": 5
-        },
-        "popup_title": {
-          "name": "popup_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "popup_message": {
-          "name": "popup_message",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "greeting_only": {
-          "name": "greeting_only",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "footer_line": {
-          "name": "footer_line",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "_status": {
-          "name": "_status",
-          "type": "enum_special_days_status",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'draft'"
-        }
-      },
-      "indexes": {
-        "special_days_photo_idx": {
-          "name": "special_days_photo_idx",
-          "columns": [
-            {
-              "expression": "photo_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "special_days_logo_image_idx": {
-          "name": "special_days_logo_image_idx",
-          "columns": [
-            {
-              "expression": "logo_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "special_days_news_post_idx": {
-          "name": "special_days_news_post_idx",
-          "columns": [
-            {
-              "expression": "news_post_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "special_days_splash_image_idx": {
-          "name": "special_days_splash_image_idx",
-          "columns": [
-            {
-              "expression": "splash_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "special_days_updated_at_idx": {
-          "name": "special_days_updated_at_idx",
-          "columns": [
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "special_days_created_at_idx": {
-          "name": "special_days_created_at_idx",
-          "columns": [
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "special_days__status_idx": {
-          "name": "special_days__status_idx",
-          "columns": [
-            {
-              "expression": "_status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "special_days_photo_id_media_id_fk": {
-          "name": "special_days_photo_id_media_id_fk",
-          "tableFrom": "special_days",
-          "tableTo": "media",
-          "columnsFrom": [
-            "photo_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "special_days_logo_image_id_media_id_fk": {
-          "name": "special_days_logo_image_id_media_id_fk",
-          "tableFrom": "special_days",
-          "tableTo": "media",
-          "columnsFrom": [
-            "logo_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "special_days_news_post_id_posts_id_fk": {
-          "name": "special_days_news_post_id_posts_id_fk",
-          "tableFrom": "special_days",
-          "tableTo": "posts",
-          "columnsFrom": [
-            "news_post_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "special_days_splash_image_id_media_id_fk": {
-          "name": "special_days_splash_image_id_media_id_fk",
-          "tableFrom": "special_days",
-          "tableTo": "media",
-          "columnsFrom": [
-            "splash_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public._special_days_v": {
-      "name": "_special_days_v",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "parent_id": {
-          "name": "parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_title": {
-          "name": "version_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_level": {
-          "name": "version_level",
-          "type": "enum__special_days_v_version_level",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'standard'"
-        },
-        "version_repeats": {
-          "name": "version_repeats",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "version_month": {
-          "name": "version_month",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_day": {
-          "name": "version_day",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_length_days": {
-          "name": "version_length_days",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false,
-          "default": 1
-        },
-        "version_starts_at": {
-          "name": "version_starts_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_ends_at": {
-          "name": "version_ends_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_tentative": {
-          "name": "version_tentative",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "version_headline": {
-          "name": "version_headline",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_message": {
-          "name": "version_message",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_photo_id": {
-          "name": "version_photo_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_theme": {
-          "name": "version_theme",
-          "type": "enum__special_days_v_version_theme",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'none'"
-        },
-        "version_logo_style": {
-          "name": "version_logo_style",
-          "type": "enum__special_days_v_version_logo_style",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'none'"
-        },
-        "version_logo_image_id": {
-          "name": "version_logo_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_ribbon_text": {
-          "name": "version_ribbon_text",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_link_label": {
-          "name": "version_link_label",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_link_url": {
-          "name": "version_link_url",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_news_post_id": {
-          "name": "version_news_post_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_popup_enabled": {
-          "name": "version_popup_enabled",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "version_splash_image_id": {
-          "name": "version_splash_image_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_splash_seconds": {
-          "name": "version_splash_seconds",
-          "type": "numeric",
-          "primaryKey": false,
-          "notNull": false,
-          "default": 5
-        },
-        "version_popup_title": {
-          "name": "version_popup_title",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_popup_message": {
-          "name": "version_popup_message",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_greeting_only": {
-          "name": "version_greeting_only",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false,
-          "default": false
-        },
-        "version_footer_line": {
-          "name": "version_footer_line",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_updated_at": {
-          "name": "version_updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_created_at": {
-          "name": "version_created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version__status": {
-          "name": "version__status",
-          "type": "enum__special_days_v_version_status",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "'draft'"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "snapshot": {
-          "name": "snapshot",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "published_locale": {
-          "name": "published_locale",
-          "type": "enum__special_days_v_published_locale",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "latest": {
-          "name": "latest",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "_special_days_v_parent_idx": {
-          "name": "_special_days_v_parent_idx",
-          "columns": [
-            {
-              "expression": "parent_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_version_version_photo_idx": {
-          "name": "_special_days_v_version_version_photo_idx",
-          "columns": [
-            {
-              "expression": "version_photo_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_version_version_logo_image_idx": {
-          "name": "_special_days_v_version_version_logo_image_idx",
-          "columns": [
-            {
-              "expression": "version_logo_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_version_version_news_post_idx": {
-          "name": "_special_days_v_version_version_news_post_idx",
-          "columns": [
-            {
-              "expression": "version_news_post_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_version_version_splash_image_idx": {
-          "name": "_special_days_v_version_version_splash_image_idx",
-          "columns": [
-            {
-              "expression": "version_splash_image_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_version_version_updated_at_idx": {
-          "name": "_special_days_v_version_version_updated_at_idx",
-          "columns": [
-            {
-              "expression": "version_updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_version_version_created_at_idx": {
-          "name": "_special_days_v_version_version_created_at_idx",
-          "columns": [
-            {
-              "expression": "version_created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_version_version__status_idx": {
-          "name": "_special_days_v_version_version__status_idx",
-          "columns": [
-            {
-              "expression": "version__status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_created_at_idx": {
-          "name": "_special_days_v_created_at_idx",
-          "columns": [
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_updated_at_idx": {
-          "name": "_special_days_v_updated_at_idx",
-          "columns": [
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_snapshot_idx": {
-          "name": "_special_days_v_snapshot_idx",
-          "columns": [
-            {
-              "expression": "snapshot",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_published_locale_idx": {
-          "name": "_special_days_v_published_locale_idx",
-          "columns": [
-            {
-              "expression": "published_locale",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "_special_days_v_latest_idx": {
-          "name": "_special_days_v_latest_idx",
-          "columns": [
-            {
-              "expression": "latest",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "_special_days_v_parent_id_special_days_id_fk": {
-          "name": "_special_days_v_parent_id_special_days_id_fk",
-          "tableFrom": "_special_days_v",
-          "tableTo": "special_days",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "_special_days_v_version_photo_id_media_id_fk": {
-          "name": "_special_days_v_version_photo_id_media_id_fk",
-          "tableFrom": "_special_days_v",
-          "tableTo": "media",
-          "columnsFrom": [
-            "version_photo_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "_special_days_v_version_logo_image_id_media_id_fk": {
-          "name": "_special_days_v_version_logo_image_id_media_id_fk",
-          "tableFrom": "_special_days_v",
-          "tableTo": "media",
-          "columnsFrom": [
-            "version_logo_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "_special_days_v_version_news_post_id_posts_id_fk": {
-          "name": "_special_days_v_version_news_post_id_posts_id_fk",
-          "tableFrom": "_special_days_v",
-          "tableTo": "posts",
-          "columnsFrom": [
-            "version_news_post_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
-        "_special_days_v_version_splash_image_id_media_id_fk": {
-          "name": "_special_days_v_version_splash_image_id_media_id_fk",
-          "tableFrom": "_special_days_v",
-          "tableTo": "media",
-          "columnsFrom": [
-            "version_splash_image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.users_sessions": {
       "name": "users_sessions",
       "schema": "",
@@ -44101,6 +44101,12 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "articles_id": {
+          "name": "articles_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -44238,6 +44244,21 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "search_rels_articles_id_idx": {
+          "name": "search_rels_articles_id_idx",
+          "columns": [
+            {
+              "expression": "articles_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
@@ -44325,6 +44346,19 @@
           "tableTo": "tenders",
           "columnsFrom": [
             "tenders_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "search_rels_articles_fk": {
+          "name": "search_rels_articles_fk",
+          "tableFrom": "search_rels",
+          "tableTo": "articles",
+          "columnsFrom": [
+            "articles_id"
           ],
           "columnsTo": [
             "id"
@@ -45062,6 +45096,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "special_days_id": {
+          "name": "special_days_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "pages_id": {
           "name": "pages_id",
           "type": "integer",
@@ -45170,12 +45210,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "special_days_id": {
-          "name": "special_days_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "users_id": {
           "name": "users_id",
           "type": "integer",
@@ -45261,6 +45295,21 @@
           "columns": [
             {
               "expression": "path",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "payload_locked_documents_rels_special_days_id_idx": {
+          "name": "payload_locked_documents_rels_special_days_id_idx",
+          "columns": [
+            {
+              "expression": "special_days_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -45541,21 +45590,6 @@
           "method": "btree",
           "with": {}
         },
-        "payload_locked_documents_rels_special_days_id_idx": {
-          "name": "payload_locked_documents_rels_special_days_id_idx",
-          "columns": [
-            {
-              "expression": "special_days_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "payload_locked_documents_rels_users_id_idx": {
           "name": "payload_locked_documents_rels_users_id_idx",
           "columns": [
@@ -45684,6 +45718,19 @@
           "tableTo": "payload_locked_documents",
           "columnsFrom": [
             "parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "payload_locked_documents_rels_special_days_fk": {
+          "name": "payload_locked_documents_rels_special_days_fk",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "special_days",
+          "columnsFrom": [
+            "special_days_id"
           ],
           "columnsTo": [
             "id"
@@ -45918,19 +45965,6 @@
           "tableTo": "merit_lists",
           "columnsFrom": [
             "merit_lists_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "payload_locked_documents_rels_special_days_fk": {
-          "name": "payload_locked_documents_rels_special_days_fk",
-          "tableFrom": "payload_locked_documents_rels",
-          "tableTo": "special_days",
-          "columnsFrom": [
-            "special_days_id"
           ],
           "columnsTo": [
             "id"
@@ -52376,6 +52410,90 @@
         "ur"
       ]
     },
+    "public.enum_special_days_level": {
+      "name": "enum_special_days_level",
+      "schema": "public",
+      "values": [
+        "major",
+        "standard",
+        "quiet"
+      ]
+    },
+    "public.enum_special_days_theme": {
+      "name": "enum_special_days_theme",
+      "schema": "public",
+      "values": [
+        "none",
+        "crescent",
+        "national",
+        "sparkle",
+        "learning",
+        "nature"
+      ]
+    },
+    "public.enum_special_days_logo_style": {
+      "name": "enum_special_days_logo_style",
+      "schema": "public",
+      "values": [
+        "none",
+        "badge",
+        "custom"
+      ]
+    },
+    "public.enum_special_days_status": {
+      "name": "enum_special_days_status",
+      "schema": "public",
+      "values": [
+        "draft",
+        "published"
+      ]
+    },
+    "public.enum__special_days_v_version_level": {
+      "name": "enum__special_days_v_version_level",
+      "schema": "public",
+      "values": [
+        "major",
+        "standard",
+        "quiet"
+      ]
+    },
+    "public.enum__special_days_v_version_theme": {
+      "name": "enum__special_days_v_version_theme",
+      "schema": "public",
+      "values": [
+        "none",
+        "crescent",
+        "national",
+        "sparkle",
+        "learning",
+        "nature"
+      ]
+    },
+    "public.enum__special_days_v_version_logo_style": {
+      "name": "enum__special_days_v_version_logo_style",
+      "schema": "public",
+      "values": [
+        "none",
+        "badge",
+        "custom"
+      ]
+    },
+    "public.enum__special_days_v_version_status": {
+      "name": "enum__special_days_v_version_status",
+      "schema": "public",
+      "values": [
+        "draft",
+        "published"
+      ]
+    },
+    "public.enum__special_days_v_published_locale": {
+      "name": "enum__special_days_v_published_locale",
+      "schema": "public",
+      "values": [
+        "en",
+        "ur"
+      ]
+    },
     "public.enum_pages_hero_links_link_type": {
       "name": "enum_pages_hero_links_link_type",
       "schema": "public",
@@ -54777,90 +54895,6 @@
     },
     "public.enum__merit_lists_v_published_locale": {
       "name": "enum__merit_lists_v_published_locale",
-      "schema": "public",
-      "values": [
-        "en",
-        "ur"
-      ]
-    },
-    "public.enum_special_days_level": {
-      "name": "enum_special_days_level",
-      "schema": "public",
-      "values": [
-        "major",
-        "standard",
-        "quiet"
-      ]
-    },
-    "public.enum_special_days_theme": {
-      "name": "enum_special_days_theme",
-      "schema": "public",
-      "values": [
-        "none",
-        "crescent",
-        "national",
-        "sparkle",
-        "learning",
-        "nature"
-      ]
-    },
-    "public.enum_special_days_logo_style": {
-      "name": "enum_special_days_logo_style",
-      "schema": "public",
-      "values": [
-        "none",
-        "badge",
-        "custom"
-      ]
-    },
-    "public.enum_special_days_status": {
-      "name": "enum_special_days_status",
-      "schema": "public",
-      "values": [
-        "draft",
-        "published"
-      ]
-    },
-    "public.enum__special_days_v_version_level": {
-      "name": "enum__special_days_v_version_level",
-      "schema": "public",
-      "values": [
-        "major",
-        "standard",
-        "quiet"
-      ]
-    },
-    "public.enum__special_days_v_version_theme": {
-      "name": "enum__special_days_v_version_theme",
-      "schema": "public",
-      "values": [
-        "none",
-        "crescent",
-        "national",
-        "sparkle",
-        "learning",
-        "nature"
-      ]
-    },
-    "public.enum__special_days_v_version_logo_style": {
-      "name": "enum__special_days_v_version_logo_style",
-      "schema": "public",
-      "values": [
-        "none",
-        "badge",
-        "custom"
-      ]
-    },
-    "public.enum__special_days_v_version_status": {
-      "name": "enum__special_days_v_version_status",
-      "schema": "public",
-      "values": [
-        "draft",
-        "published"
-      ]
-    },
-    "public.enum__special_days_v_published_locale": {
-      "name": "enum__special_days_v_published_locale",
       "schema": "public",
       "values": [
         "en",
