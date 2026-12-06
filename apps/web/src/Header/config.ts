@@ -6,7 +6,7 @@ import { revalidateHeader } from './hooks/revalidateHeader'
 
 export const Header: GlobalConfig = {
   slug: 'header',
-  admin: { hidden: hiddenFromEditors },
+  admin: { hidden: hiddenFromEditors, group: 'Whole Site' },
   access: {
     read: () => true,
   },

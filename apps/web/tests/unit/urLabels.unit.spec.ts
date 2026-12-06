@@ -1,7 +1,6 @@
 import type { Config } from 'payload'
 import { describe, expect, it } from 'vitest'
 
-import { urTranslations } from '@/i18n/ur'
 import { applyUrduLabels, wrap } from '@/i18n/urLabels'
 import { HOME_COPY } from '@/admin/HomeNav/copy'
 import { URDU_WORDS } from '@/i18n/urWords'
@@ -121,11 +120,9 @@ describe('urduLabels', () => {
   })
 })
 
-describe('the Globals menu section reads the same in Urdu wherever it is named (slice 3bn)', () => {
-  it('uses one Urdu word for the built-in section and for the Special days group that joins it', () => {
-    // Payload puts a group into the built-in section only when the two labels are equal, so they must not drift.
-    expect(URDU_WORDS.Globals).toBeTruthy()
-    expect(urTranslations.general.globals).toBe(URDU_WORDS.Globals)
+describe('the Whole Site menu section (slice 3bn)', () => {
+  it('has an Urdu name for the menu', () => {
+    expect(URDU_WORDS['Whole Site']).toBeTruthy()
   })
 })
 

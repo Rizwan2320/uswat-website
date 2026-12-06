@@ -90,7 +90,7 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   Admissions: 'داخلے',
   Organisation: 'تنظیم',
   Administration: 'انتظامیہ',
-  Globals: 'پوری سائٹ',
+  'Whole Site': 'پوری سائٹ',
 
   // --- Common field labels
   Title: 'عنوان',

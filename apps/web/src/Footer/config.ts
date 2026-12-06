@@ -6,7 +6,7 @@ import { revalidateFooter } from './hooks/revalidateFooter'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
-  admin: { hidden: hiddenFromEditors },
+  admin: { hidden: hiddenFromEditors, group: 'Whole Site' },
   access: {
     read: () => true,
   },

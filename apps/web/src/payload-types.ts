@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    'special-days': SpecialDay;
     pages: Page;
     posts: Post;
     media: Media;
@@ -85,7 +86,6 @@ export interface Config {
     'affiliated-colleges': AffiliatedCollege;
     'contact-directory': ContactDirectory;
     'merit-lists': MeritList;
-    'special-days': SpecialDay;
     users: User;
     articles: Article;
     'audit-logs': AuditLog;
@@ -106,6 +106,7 @@ export interface Config {
     };
   };
   collectionsSelect: {
+    'special-days': SpecialDaysSelect<false> | SpecialDaysSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -124,7 +125,6 @@ export interface Config {
     'affiliated-colleges': AffiliatedCollegesSelect<false> | AffiliatedCollegesSelect<true>;
     'contact-directory': ContactDirectorySelect<false> | ContactDirectorySelect<true>;
     'merit-lists': MeritListsSelect<false> | MeritListsSelect<true>;
-    'special-days': SpecialDaysSelect<false> | SpecialDaysSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
@@ -199,270 +199,105 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Greetings for national and religious days, and calm notes for solemn ones. They show on the site only between their dates and then go away by themselves.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages".
+ * via the `definition` "special-days".
  */
-export interface Page {
+export interface SpecialDay {
   id: number;
+  /**
+   * For staff only, to find it in the list. For example: Independence Day.
+   */
   title: string;
-  hero: {
-    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
-    richText?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-    links?:
-      | {
-          link: {
-            type?: ('reference' | 'custom') | null;
-            newTab?: boolean | null;
-            reference?:
-              | ({
-                  relationTo: 'pages';
-                  value: number | Page;
-                } | null)
-              | ({
-                  relationTo: 'posts';
-                  value: number | Post;
-                } | null);
-            url?: string | null;
-            label: string;
-            /**
-             * Choose how the link should be rendered.
-             */
-            appearance?: ('default' | 'outline') | null;
-          };
-          id?: string | null;
-        }[]
-      | null;
-    media?: (number | null) | Media;
-  };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
-  meta?: {
-    title?: string | null;
-    /**
-     * Shown when the page is shared. JPEG, PNG, WebP or AVIF, up to 8 MB. Like any image it needs alt text and a recorded permission to use.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
   /**
-   * The date printed on the page. It does not publish it; use "Go live on" under Ownership and approval for that.
+   * Major: greeting slide first, a ribbon, an optional full-screen greeting and a footer line. Standard: one greeting slide. Quiet: a calm message and a muted look with nothing festive; it wins if it overlaps another day.
    */
-  publishedAt?: string | null;
+  level: 'major' | 'standard' | 'quiet';
   /**
-   * Leave ticked and the address follows the title. Untick it to type your own.
+   * Switch on for a fixed date such as 14 August. Leave off for a day that moves, such as Eid: enter its own start and end instead.
    */
-  generateSlug?: boolean | null;
+  repeats?: boolean | null;
+  month?: number | null;
+  day?: number | null;
   /**
-   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   * How many days it runs, starting on that date.
    */
-  slug: string;
-  governance?: {
-    /**
-     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
-     */
-    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
-    /**
-     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
-     */
-    reviewNote?: string | null;
-    /**
-     * The office accountable for this record (for example "Registrar"). Required to publish.
-     */
-    ownerOffice?: string | null;
-    /**
-     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
-     */
-    source?: string | null;
-    /**
-     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
-     */
-    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
-    verifiedAt?: string | null;
-    verifiedBy?: (number | null) | User;
-    /**
-     * The date someone should re-check this. Needed to publish a high-impact record.
-     */
-    reviewDueAt?: string | null;
-    /**
-     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
-     */
-    riskClass?: ('low' | 'standard' | 'high_impact') | null;
-    /**
-     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
-     */
-    publishAt?: string | null;
-    /**
-     * Optional. After this time the item is archived and no longer shown.
-     */
-    expireAt?: string | null;
-    origin?: ('editor' | 'importer' | 'watcher') | null;
-    contentHash?: string | null;
-    sourceContentHash?: string | null;
-    collectedAt?: string | null;
-    /**
-     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
-     */
-    pinned?: boolean | null;
-    createdBy?: (number | null) | User;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
- */
-export interface Post {
-  id: number;
-  title: string;
-  heroImage?: (number | null) | Media;
+  lengthDays?: number | null;
   /**
-   * One or two sentences shown in lists.
+   * Pakistan time.
    */
-  excerpt?: string | null;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
+  startsAt?: string | null;
   /**
-   * PDFs and other files, added as links.
+   * The day goes back to normal by itself after this time.
    */
-  attachments?:
-    | {
-        /**
-         * Say what the file is, for example "Fee schedule 2026 (PDF)".
-         */
-        label: string;
-        /**
-         * Where the file is, starting with https://
-         */
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
+  endsAt?: string | null;
   /**
-   * Set this when the news belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide news.
+   * Tick it while the date is not confirmed, and untick it when it is. Staff see this in the list; visitors are not told.
    */
-  department?: (number | null) | Department;
+  tentative?: boolean | null;
   /**
-   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   * Required to publish. For example: Happy Independence Day.
    */
-  programme?: (number | null) | Programme;
+  headline?: string | null;
   /**
-   * The address of the page on the old site. Used to match records on re-import and to redirect.
+   * Required to publish. One or two sentences, shown on the greeting slide.
    */
-  legacyUrl?: string | null;
+  message?: string | null;
   /**
-   * Other posts readers may want next.
+   * Optional. Without one the slide is plain navy with the greeting. Quiet days ignore festive pictures: choose a calm one.
    */
-  relatedPosts?: (number | Post)[] | null;
-  categories?: (number | Category)[] | null;
+  photo?: (number | null) | Media;
   /**
-   * Secondary topics. The first category is the main type; other old categories become tags.
+   * Optional decoration on the greeting slide and the ribbon: lanterns, bunting, sparkles and so on. Quiet days ignore it and stay plain.
    */
-  tags?: (number | ArticleTag)[] | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Shown when the page is shared. JPEG, PNG, WebP or AVIF, up to 8 MB. Like any image it needs alt text and a recorded permission to use.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
+  theme?: ('none' | 'crescent' | 'national' | 'sparkle' | 'learning' | 'nature') | null;
   /**
-   * The date printed on the post. It does not publish it; use "Go live on" under Ownership and approval for that.
+   * The official crest is never edited. A badge sits beside it for the day (a quiet day gets a black mourning ribbon). A special logo picture replaces it for the day only.
    */
-  publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  bodyStatus?: ('full' | 'stub') | null;
+  logoStyle?: ('none' | 'badge' | 'custom') | null;
   /**
-   * Leave ticked and the address follows the title. Untick it to type your own.
+   * Square or round, on a transparent or plain background. Used instead of the crest while the day lasts.
    */
-  generateSlug?: boolean | null;
+  logoImage?: (number | null) | Media;
   /**
-   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   * The thin line under the top bar. Required for Major and Quiet days; for a Standard day, leave empty to show no ribbon.
    */
-  slug: string;
-  governance?: {
-    /**
-     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
-     */
-    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
-    /**
-     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
-     */
-    reviewNote?: string | null;
-    /**
-     * The office accountable for this record (for example "Registrar"). Required to publish.
-     */
-    ownerOffice?: string | null;
-    /**
-     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
-     */
-    source?: string | null;
-    /**
-     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
-     */
-    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
-    verifiedAt?: string | null;
-    verifiedBy?: (number | null) | User;
-    /**
-     * The date someone should re-check this. Needed to publish a high-impact record.
-     */
-    reviewDueAt?: string | null;
-    /**
-     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
-     */
-    riskClass?: ('low' | 'standard' | 'high_impact') | null;
-    /**
-     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
-     */
-    publishAt?: string | null;
-    /**
-     * Optional. After this time the item is archived and no longer shown.
-     */
-    expireAt?: string | null;
-    origin?: ('editor' | 'importer' | 'watcher') | null;
-    contentHash?: string | null;
-    sourceContentHash?: string | null;
-    collectedAt?: string | null;
-    /**
-     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
-     */
-    pinned?: boolean | null;
-    createdBy?: (number | null) | User;
-  };
+  ribbonText?: string | null;
+  /**
+   * Optional. For example: Read the message.
+   */
+  linkLabel?: string | null;
+  /**
+   * A page on this site (/…) or an address (https://…). Needed if there is button text.
+   */
+  linkUrl?: string | null;
+  /**
+   * Optional. When there is no button link, the slide links to this news post.
+   */
+  newsPost?: (number | null) | Post;
+  /**
+   * A picture covers the whole screen for a few seconds, then fades away by itself. Shown once to each visitor on their first visit during the day; a Skip button is always there.
+   */
+  popupEnabled?: boolean | null;
+  /**
+   * Design it with the greeting written on it, wide (16:9, for example 1920 by 1080), keeping the words near the centre. On a phone the picture is shown whole over a soft blurred copy of itself, so nothing is cut off. Leave empty to show the title and message below on a plain, decorated screen.
+   */
+  splashImage?: (number | null) | Media;
+  /**
+   * Between 3 and 10. Five is a good length.
+   */
+  splashSeconds?: number | null;
+  popupTitle?: string | null;
+  popupMessage?: string | null;
+  /**
+   * Switch on to show only the greeting in the hero for the day (the normal slides come back by themselves when the day ends). Leave off to keep the normal slides after the greeting.
+   */
+  greetingOnly?: boolean | null;
+  /**
+   * One short line at the bottom of every page during the day.
+   */
+  footerLine?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -610,6 +445,151 @@ export interface FolderInterface {
   folderType?: 'media'[] | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  heroImage?: (number | null) | Media;
+  /**
+   * One or two sentences shown in lists.
+   */
+  excerpt?: string | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * PDFs and other files, added as links.
+   */
+  attachments?:
+    | {
+        /**
+         * Say what the file is, for example "Fee schedule 2026 (PDF)".
+         */
+        label: string;
+        /**
+         * Where the file is, starting with https://
+         */
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Set this when the news belongs to one department, so it shows on that department’s page. Filled in for you when you are a head of department or a programme coordinator. Leave empty for university-wide news.
+   */
+  department?: (number | null) | Department;
+  /**
+   * Set this when the item is about one programme, so it shows on that programme’s page. Filled in for you when you coordinate one programme.
+   */
+  programme?: (number | null) | Programme;
+  /**
+   * The address of the page on the old site. Used to match records on re-import and to redirect.
+   */
+  legacyUrl?: string | null;
+  /**
+   * Other posts readers may want next.
+   */
+  relatedPosts?: (number | Post)[] | null;
+  categories?: (number | Category)[] | null;
+  /**
+   * Secondary topics. The first category is the main type; other old categories become tags.
+   */
+  tags?: (number | ArticleTag)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Shown when the page is shared. JPEG, PNG, WebP or AVIF, up to 8 MB. Like any image it needs alt text and a recorded permission to use.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * The date printed on the post. It does not publish it; use "Go live on" under Ownership and approval for that.
+   */
+  publishedAt?: string | null;
+  authors?: (number | User)[] | null;
+  populatedAuthors?:
+    | {
+        id?: string | null;
+        name?: string | null;
+      }[]
+    | null;
+  bodyStatus?: ('full' | 'stub') | null;
+  /**
+   * Leave ticked and the address follows the title. Untick it to type your own.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   */
+  slug: string;
+  governance?: {
+    /**
+     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
+     */
+    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
+    /**
+     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
+     */
+    reviewNote?: string | null;
+    /**
+     * The office accountable for this record (for example "Registrar"). Required to publish.
+     */
+    ownerOffice?: string | null;
+    /**
+     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
+     */
+    source?: string | null;
+    /**
+     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
+     */
+    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
+    verifiedAt?: string | null;
+    verifiedBy?: (number | null) | User;
+    /**
+     * The date someone should re-check this. Needed to publish a high-impact record.
+     */
+    reviewDueAt?: string | null;
+    /**
+     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
+     */
+    riskClass?: ('low' | 'standard' | 'high_impact') | null;
+    /**
+     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
+     */
+    publishAt?: string | null;
+    /**
+     * Optional. After this time the item is archived and no longer shown.
+     */
+    expireAt?: string | null;
+    origin?: ('editor' | 'importer' | 'watcher') | null;
+    contentHash?: string | null;
+    sourceContentHash?: string | null;
+    collectedAt?: string | null;
+    /**
+     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
+     */
+    pinned?: boolean | null;
+    createdBy?: (number | null) | User;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1867,6 +1847,490 @@ export interface Person {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  hero: {
+    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
+    richText?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    links?:
+      | {
+          link: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: number | Post;
+                } | null);
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
+    media?: (number | null) | Media;
+  };
+  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  meta?: {
+    title?: string | null;
+    /**
+     * Shown when the page is shared. JPEG, PNG, WebP or AVIF, up to 8 MB. Like any image it needs alt text and a recorded permission to use.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * The date printed on the page. It does not publish it; use "Go live on" under Ownership and approval for that.
+   */
+  publishedAt?: string | null;
+  /**
+   * Leave ticked and the address follows the title. Untick it to type your own.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   */
+  slug: string;
+  governance?: {
+    /**
+     * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
+     */
+    status?: ('draft' | 'in_review' | 'approved' | 'published' | 'archived') | null;
+    /**
+     * Filled in by the Send back button. The editor sees it on the draft. It is cleared when the item is sent for review again.
+     */
+    reviewNote?: string | null;
+    /**
+     * The office accountable for this record (for example "Registrar"). Required to publish.
+     */
+    ownerOffice?: string | null;
+    /**
+     * A web address or the name of a document, for example "Notification no. 123, dated 3 March". Needed before this can be published.
+     */
+    source?: string | null;
+    /**
+     * Only a reviewer can mark a record Verified. A record that is not verified cannot be published.
+     */
+    verificationStatus?: ('unverified' | 'verified' | 'stale') | null;
+    verifiedAt?: string | null;
+    verifiedBy?: (number | null) | User;
+    /**
+     * The date someone should re-check this. Needed to publish a high-impact record.
+     */
+    reviewDueAt?: string | null;
+    /**
+     * Choose High impact for fees, admissions, deadlines, merit lists and legal notices. An approver must publish these.
+     */
+    riskClass?: ('low' | 'standard' | 'high_impact') | null;
+    /**
+     * Optional. Set the Stage to Approved and this item goes live by itself at this time.
+     */
+    publishAt?: string | null;
+    /**
+     * Optional. After this time the item is archived and no longer shown.
+     */
+    expireAt?: string | null;
+    origin?: ('editor' | 'importer' | 'watcher') | null;
+    contentHash?: string | null;
+    sourceContentHash?: string | null;
+    collectedAt?: string | null;
+    /**
+     * Notices drop out of the current list after 90 days unless this is ticked and there is no take-down date. Reviewers only.
+     */
+    pinned?: boolean | null;
+    createdBy?: (number | null) | User;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallToActionBlock".
+ */
+export interface CallToActionBlock {
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContentBlock".
+ */
+export interface ContentBlock {
+  columns?:
+    | {
+        size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
+        richText?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        enableLink?: boolean | null;
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'content';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaBlock".
+ */
+export interface MediaBlock {
+  media: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediaBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArchiveBlock".
+ */
+export interface ArchiveBlock {
+  introContent?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  populateBy?: ('collection' | 'selection') | null;
+  relationTo?: 'posts' | null;
+  categories?: (number | Category)[] | null;
+  limit?: number | null;
+  selectedDocs?:
+    | {
+        relationTo: 'posts';
+        value: number | Post;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'archive';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  /**
+   * Leave ticked and the address follows the title. Untick it to type your own.
+   */
+  generateSlug?: boolean | null;
+  /**
+   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
+   */
+  slug: string;
+  parent?: (number | null) | Category;
+  breadcrumbs?:
+    | {
+        doc?: (number | null) | Category;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FormBlock".
+ */
+export interface FormBlock {
+  form: number | Form;
+  enableIntro?: boolean | null;
+  introContent?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'formBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms".
+ */
+export interface Form {
+  id: number;
+  title: string;
+  fields?:
+    | (
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            defaultValue?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'checkbox';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'country';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'email';
+          }
+        | {
+            message?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'message';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'number';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            placeholder?: string | null;
+            options?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'select';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'state';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textarea';
+          }
+      )[]
+    | null;
+  submitButtonLabel?: string | null;
+  confirmationType?: ('message' | 'redirect') | null;
+  confirmationMessage?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  redirect?: {
+    url: string;
+  };
+  emails?:
+    | {
+        emailTo?: string | null;
+        cc?: string | null;
+        bcc?: string | null;
+        replyTo?: string | null;
+        emailFrom?: string | null;
+        subject: string;
+        message?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "notices".
  */
 export interface Notice {
@@ -2518,366 +2982,6 @@ export interface Tender {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: number;
-  title: string;
-  /**
-   * Leave ticked and the address follows the title. Untick it to type your own.
-   */
-  generateSlug?: boolean | null;
-  /**
-   * The last part of this page’s web address, for example "admission-notice". Use lower-case words joined by dashes.
-   */
-  slug: string;
-  parent?: (number | null) | Category;
-  breadcrumbs?:
-    | {
-        doc?: (number | null) | Category;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CallToActionBlock".
- */
-export interface CallToActionBlock {
-  richText?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  links?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: number | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: number | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-          /**
-           * Choose how the link should be rendered.
-           */
-          appearance?: ('default' | 'outline') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'cta';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContentBlock".
- */
-export interface ContentBlock {
-  columns?:
-    | {
-        size?: ('oneThird' | 'half' | 'twoThirds' | 'full') | null;
-        richText?: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
-              [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        } | null;
-        enableLink?: boolean | null;
-        link?: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: number | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: number | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-          /**
-           * Choose how the link should be rendered.
-           */
-          appearance?: ('default' | 'outline') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'content';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "MediaBlock".
- */
-export interface MediaBlock {
-  media: number | Media;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'mediaBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ArchiveBlock".
- */
-export interface ArchiveBlock {
-  introContent?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  populateBy?: ('collection' | 'selection') | null;
-  relationTo?: 'posts' | null;
-  categories?: (number | Category)[] | null;
-  limit?: number | null;
-  selectedDocs?:
-    | {
-        relationTo: 'posts';
-        value: number | Post;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'archive';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FormBlock".
- */
-export interface FormBlock {
-  form: number | Form;
-  enableIntro?: boolean | null;
-  introContent?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'formBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "forms".
- */
-export interface Form {
-  id: number;
-  title: string;
-  fields?:
-    | (
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            required?: boolean | null;
-            defaultValue?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'checkbox';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'country';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'email';
-          }
-        | {
-            message?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'message';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            defaultValue?: number | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'number';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            defaultValue?: string | null;
-            placeholder?: string | null;
-            options?:
-              | {
-                  label: string;
-                  value: string;
-                  id?: string | null;
-                }[]
-              | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'select';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'state';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            defaultValue?: string | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'text';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            defaultValue?: string | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'textarea';
-          }
-      )[]
-    | null;
-  submitButtonLabel?: string | null;
-  confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  redirect?: {
-    url: string;
-  };
-  emails?:
-    | {
-        emailTo?: string | null;
-        cc?: string | null;
-        bcc?: string | null;
-        replyTo?: string | null;
-        emailFrom?: string | null;
-        subject: string;
-        message?: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
-              [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        } | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "affiliated-colleges".
  */
 export interface AffiliatedCollege {
@@ -3109,110 +3213,6 @@ export interface MeritList {
     pinned?: boolean | null;
     createdBy?: (number | null) | User;
   };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Greetings for national and religious days, and calm notes for solemn ones. They show on the site only between their dates and then go away by themselves.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "special-days".
- */
-export interface SpecialDay {
-  id: number;
-  /**
-   * For staff only, to find it in the list. For example: Independence Day.
-   */
-  title: string;
-  /**
-   * Major: greeting slide first, a ribbon, an optional full-screen greeting and a footer line. Standard: one greeting slide. Quiet: a calm message and a muted look with nothing festive; it wins if it overlaps another day.
-   */
-  level: 'major' | 'standard' | 'quiet';
-  /**
-   * Switch on for a fixed date such as 14 August. Leave off for a day that moves, such as Eid: enter its own start and end instead.
-   */
-  repeats?: boolean | null;
-  month?: number | null;
-  day?: number | null;
-  /**
-   * How many days it runs, starting on that date.
-   */
-  lengthDays?: number | null;
-  /**
-   * Pakistan time.
-   */
-  startsAt?: string | null;
-  /**
-   * The day goes back to normal by itself after this time.
-   */
-  endsAt?: string | null;
-  /**
-   * Tick it while the date is not confirmed, and untick it when it is. Staff see this in the list; visitors are not told.
-   */
-  tentative?: boolean | null;
-  /**
-   * Required to publish. For example: Happy Independence Day.
-   */
-  headline?: string | null;
-  /**
-   * Required to publish. One or two sentences, shown on the greeting slide.
-   */
-  message?: string | null;
-  /**
-   * Optional. Without one the slide is plain navy with the greeting. Quiet days ignore festive pictures: choose a calm one.
-   */
-  photo?: (number | null) | Media;
-  /**
-   * Optional decoration on the greeting slide and the ribbon: lanterns, bunting, sparkles and so on. Quiet days ignore it and stay plain.
-   */
-  theme?: ('none' | 'crescent' | 'national' | 'sparkle' | 'learning' | 'nature') | null;
-  /**
-   * The official crest is never edited. A badge sits beside it for the day (a quiet day gets a black mourning ribbon). A special logo picture replaces it for the day only.
-   */
-  logoStyle?: ('none' | 'badge' | 'custom') | null;
-  /**
-   * Square or round, on a transparent or plain background. Used instead of the crest while the day lasts.
-   */
-  logoImage?: (number | null) | Media;
-  /**
-   * The thin line under the top bar. Required for Major and Quiet days; for a Standard day, leave empty to show no ribbon.
-   */
-  ribbonText?: string | null;
-  /**
-   * Optional. For example: Read the message.
-   */
-  linkLabel?: string | null;
-  /**
-   * A page on this site (/…) or an address (https://…). Needed if there is button text.
-   */
-  linkUrl?: string | null;
-  /**
-   * Optional. When there is no button link, the slide links to this news post.
-   */
-  newsPost?: (number | null) | Post;
-  /**
-   * A picture covers the whole screen for a few seconds, then fades away by itself. Shown once to each visitor on their first visit during the day; a Skip button is always there.
-   */
-  popupEnabled?: boolean | null;
-  /**
-   * Design it with the greeting written on it, wide (16:9, for example 1920 by 1080), keeping the words near the centre. On a phone the picture is shown whole over a soft blurred copy of itself, so nothing is cut off. Leave empty to show the title and message below on a plain, decorated screen.
-   */
-  splashImage?: (number | null) | Media;
-  /**
-   * Between 3 and 10. Five is a good length.
-   */
-  splashSeconds?: number | null;
-  popupTitle?: string | null;
-  popupMessage?: string | null;
-  /**
-   * Switch on to show only the greeting in the hero for the day (the normal slides come back by themselves when the day ends). Leave off to keep the normal slides after the greeting.
-   */
-  greetingOnly?: boolean | null;
-  /**
-   * One short line at the bottom of every page during the day.
-   */
-  footerLine?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -3550,6 +3550,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'special-days';
+        value: number | SpecialDay;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -3620,10 +3624,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'merit-lists';
         value: number | MeritList;
-      } | null)
-    | ({
-        relationTo: 'special-days';
-        value: number | SpecialDay;
       } | null)
     | ({
         relationTo: 'users';
@@ -3698,6 +3698,41 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "special-days_select".
+ */
+export interface SpecialDaysSelect<T extends boolean = true> {
+  title?: T;
+  level?: T;
+  repeats?: T;
+  month?: T;
+  day?: T;
+  lengthDays?: T;
+  startsAt?: T;
+  endsAt?: T;
+  tentative?: T;
+  headline?: T;
+  message?: T;
+  photo?: T;
+  theme?: T;
+  logoStyle?: T;
+  logoImage?: T;
+  ribbonText?: T;
+  linkLabel?: T;
+  linkUrl?: T;
+  newsPost?: T;
+  popupEnabled?: T;
+  splashImage?: T;
+  splashSeconds?: T;
+  popupTitle?: T;
+  popupMessage?: T;
+  greetingOnly?: T;
+  footerLine?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4943,41 +4978,6 @@ export interface MeritListsSelect<T extends boolean = true> {
         pinned?: T;
         createdBy?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "special-days_select".
- */
-export interface SpecialDaysSelect<T extends boolean = true> {
-  title?: T;
-  level?: T;
-  repeats?: T;
-  month?: T;
-  day?: T;
-  lengthDays?: T;
-  startsAt?: T;
-  endsAt?: T;
-  tentative?: T;
-  headline?: T;
-  message?: T;
-  photo?: T;
-  theme?: T;
-  logoStyle?: T;
-  logoImage?: T;
-  ribbonText?: T;
-  linkLabel?: T;
-  linkUrl?: T;
-  newsPost?: T;
-  popupEnabled?: T;
-  splashImage?: T;
-  splashSeconds?: T;
-  popupTitle?: T;
-  popupMessage?: T;
-  greetingOnly?: T;
-  footerLine?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

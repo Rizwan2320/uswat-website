@@ -27,7 +27,8 @@ export const EmergencyBanner: GlobalConfig = {
   slug: 'emergency-banner',
   label: 'Emergency banner',
   admin: {
-    // No group: the built-in "Globals" section, with the header and footer (slice 3bn).
+    // What shows on every page of the site (slice 3bn).
+    group: 'Whole Site',
     hidden: bannerHidden,
     description:
       'A notice shown above the top bar of every page, for closures, security alerts and other urgent news. Switch it on, write the message and publish; to take it down, switch it off and publish again. Only an approver, site manager or platform admin can publish.',
