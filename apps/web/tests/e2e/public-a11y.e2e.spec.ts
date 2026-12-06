@@ -38,6 +38,8 @@ const PAGES = [
   '/articles?topic=research',
   '/articles/sample-article-research',
   '/articles/sample-article-urdu',
+  '/people/sample-person-03', // its author: carries the "Articles by this person" strip
+  '/academics/departments/sample-department-of-english', // a department whose member has an article
   '/contact/directory',
   '/alumni/research',
   '/search',
