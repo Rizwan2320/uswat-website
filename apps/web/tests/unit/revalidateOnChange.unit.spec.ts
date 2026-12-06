@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import {
   affectsPublic,
   hasGovernance,
+  OFFICE_PAGE_ADDRESSES,
   revalidateGoverned,
   pathsFor,
   patternsFor,
@@ -48,6 +49,29 @@ describe('pathsFor (journey findings F-3 and F-4)', () => {
   it('skips the record page when there is no slug', () => {
     expect(pathsFor('departments', undefined)).toEqual(['/academics/departments'])
     expect(pathsFor('offices', '')).toEqual([])
+  })
+
+  it('refreshes a service page at its own fixed address as well as under /administration', () => {
+    expect(pathsFor('offices', 'downloads')).toEqual(['/administration/downloads', '/downloads'])
+    expect(pathsFor('offices', 'maincampus')).toEqual(['/administration/maincampus', '/campuses/main'])
+    expect(pathsFor('offices', 'merit-list')).toContain('/admissions/merit-lists')
+  })
+  it('knows the address of every page file that shows an office record (so a new one is not forgotten)', () => {
+    const root = join(process.cwd(), 'src/app/(site)/(cms)')
+    const found: string[] = []
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name)
+        if (entry.isDirectory()) walk(full)
+        else if (entry.name === 'page.tsx') {
+          const m = /<PageProfileRoute slug="([^"]+)"/.exec(readFileSync(full, 'utf8'))
+          if (m?.[1] && !full.includes(`${sep}administration${sep}`)) found.push(m[1])
+        }
+      }
+    }
+    walk(root)
+    expect(found.length).toBeGreaterThan(5)
+    for (const slug of found) expect(OFFICE_PAGE_ADDRESSES[slug], slug).toBeTruthy()
   })
   it('a programme also drops every department page, which shows its card; nothing else does', () => {
     expect(patternsFor('programmes')).toEqual(['/academics/departments/[slug]'])

@@ -59,13 +59,38 @@ const itemPath = (base: string, itemSlug: unknown): string[] =>
 const RECORD_PAGES: Record<string, { list?: string; base: string }> = {
   departments: { list: '/academics/departments', base: '/academics/departments' },
   programmes: { list: '/academics/programmes', base: '/academics/programmes' },
-  offices: { base: '/administration' },
   campuses: { base: '/campuses' },
   people: { list: '/people', base: '/people' },
 }
 
+/**
+ * Service and information pages that are office records but live at their own fixed address, not under
+ * /administration (the page's file names the record: `<PageProfileRoute slug="…" />`). Keep in step with those files.
+ */
+export const OFFICE_PAGE_ADDRESSES: Record<string, string> = {
+  'open-day': '/open-day',
+  'red-crescent-building': '/red-crescent-building',
+  downloads: '/downloads',
+  'research-group': '/research-group',
+  'affiliated-colleges': '/academics/affiliated-colleges',
+  'postgraduate-programmes': '/academics/postgraduate',
+  'academic-calendar': '/academic-calendar',
+  'sangota-campus': '/campuses/sangota',
+  'women-campus': '/campuses/women',
+  maincampus: '/campuses/main',
+  'convocation-2022': '/convocation-2022',
+  admissions: '/admissions',
+  'merit-list': '/admissions/merit-lists',
+}
+
+const officePaths = (itemSlug: unknown): string[] => {
+  const own = typeof itemSlug === 'string' ? OFFICE_PAGE_ADDRESSES[itemSlug] : undefined
+  return [...itemPath('/administration', itemSlug), ...(own ? [own] : [])]
+}
+
 export const pathsFor = (slug: string, itemSlug: unknown): string[] => {
   const type = typeName(slug)
+  if (type === 'offices') return officePaths(itemSlug)
   const record = RECORD_PAGES[type]
   if (record) return [...(record.list ? [record.list] : []), ...itemPath(record.base, itemSlug)]
   if (!ARTICLE_PATHS.has(type)) return []
