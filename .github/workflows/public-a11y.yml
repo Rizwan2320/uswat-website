@@ -1,6 +1,6 @@
 # Axe accessibility check of the public pages (ADR-0033, prediction A4-z40).
 # Builds the site against a throwaway database with the preview data seeded, then runs one Playwright spec
-# (tests/e2e/public-a11y.e2e.spec.ts): 25 pages and the 404 page at 1366 and 390 px, zero violations allowed.
+# (tests/e2e/public-a11y.e2e.spec.ts): 29 pages and the 404 page at 1366 and 390 px, zero violations allowed.
 # Runs only when a change can affect a public page, so admin-only pull requests do not pay for it.
 # Order matters: seed BEFORE the build. Pages are pre-rendered at build time and revalidated every minute, so a
 # build made on an empty database would serve empty department and programme pages for the first minute.
