@@ -1,0 +1,446 @@
+[
+  {
+    "id": "A1",
+    "label": "CSV export has rows from the hostile works and the imported file",
+    "pass": true,
+    "detail": "6 rows"
+  },
+  {
+    "id": "A2",
+    "label": "No exported CSV cell starts with = + - @ tab or return (incl. after a CSV import)",
+    "pass": true,
+    "detail": "54 cells checked, import accepted: true"
+  },
+  {
+    "id": "A3",
+    "label": "BibTeX: a title cannot close its entry and start another",
+    "pass": true,
+    "detail": "accepted: true"
+  },
+  {
+    "id": "A4",
+    "label": "RIS: an author cannot end the record early",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"javascript:alert(1)\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"JaVaScRiPt:alert(1)\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \" javascript:alert(1)\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"java\\tscript:alert(1)\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"data:text/html,<script>alert(1)</script>\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"vbscript:x\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"//evil.invalid/x\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"http://user:pw@evil.invalid/\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"ftp://x.invalid/f\" -> refused or empty",
+    "pass": true,
+    "detail": "ok:false stored:\"\""
+  },
+  {
+    "id": "B1",
+    "label": "work link \"https://ok.invalid/p?q=1\" -> kept",
+    "pass": true,
+    "detail": "ok:true stored:\"https://ok.invalid/p?q=1\""
+  },
+  {
+    "id": "B2",
+    "label": "profile cvLink javascript:alert(1) refused",
+    "pass": true,
+    "detail": "answer {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"cvLink\":\"invalid\"}} stored-hits 0"
+  },
+  {
+    "id": "B2",
+    "label": "profile cvLink data:text/html,x refused",
+    "pass": true,
+    "detail": "answer {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"cvLink\":\"invalid\"}} stored-hits 0"
+  },
+  {
+    "id": "B2",
+    "label": "profile cvLink //evil.invalid refused",
+    "pass": true,
+    "detail": "answer {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"cvLink\":\"invalid\"}} stored-hits 0"
+  },
+  {
+    "id": "B2",
+    "label": "profile scholarUrl javascript:alert(1) refused",
+    "pass": true,
+    "detail": "answer {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"scholarUrl\":\"invalid\"}} stored-hits 0"
+  },
+  {
+    "id": "B2",
+    "label": "profile scholarUrl https://evil.invalid/x refused",
+    "pass": true,
+    "detail": "answer {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"scholarUrl\":\"invalid\"}} stored-hits 0"
+  },
+  {
+    "id": "B2",
+    "label": "profile scholarUrl http://user:pw@scholar.google.com/x refused",
+    "pass": true,
+    "detail": "answer {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"scholarUrl\":\"invalid\"}} stored-hits 0"
+  },
+  {
+    "id": "C0",
+    "label": "article saved with markup (so the pages have something to show)",
+    "pass": true,
+    "detail": "{\"ok\":true,\"id\":\"b9bc9cd9-e1f2-4d97-af78-b3ca374a7e06\",\"rev\":2}"
+  },
+  {
+    "id": "C1",
+    "label": "FP /portal/profile shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":false,\"status\":\"/portal/profile\"}"
+  },
+  {
+    "id": "C1",
+    "label": "FP /portal/publications shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":true,\"status\":\"/portal/publications\"}"
+  },
+  {
+    "id": "C1",
+    "label": "FP /portal/courses shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":true,\"status\":\"/portal/courses\"}"
+  },
+  {
+    "id": "C1",
+    "label": "FP /portal/articles shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":true,\"status\":\"/portal/articles\"}"
+  },
+  {
+    "id": "C1",
+    "label": "FP /portal/articles/:id shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":true,\"status\":\"/portal/articles/b9bc9cd9-e1f2-4d97-af78-b3ca374a7e06\"}"
+  },
+  {
+    "id": "C1",
+    "label": "FP /portal/articles/:id/history shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":true,\"status\":\"/portal/articles/b9bc9cd9-e1f2-4d97-af78-b3ca374a7e06/history\"}"
+  },
+  {
+    "id": "C1",
+    "label": "HP /portal/review/:id shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":false,\"status\":\"/portal/review/dQYWh5ni6MfabuqZ7ABiOGzL74SGzkQX\"}"
+  },
+  {
+    "id": "C1",
+    "label": "HP /portal/review shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":false,\"status\":\"/portal/review\"}"
+  },
+  {
+    "id": "C1",
+    "label": "HP /portal/articles/review shows markup as text only",
+    "pass": true,
+    "detail": "{\"dialogs\":0,\"scriptsWithAlert\":0,\"iframes\":0,\"onerror\":0,\"onclick\":0,\"jsLinks\":0,\"imgBad\":0,\"shown\":false,\"status\":\"/portal/articles/review\"}"
+  },
+  {
+    "id": "D1",
+    "label": "addWork title 501 refused",
+    "pass": true,
+    "detail": "http 200 19 ms {\"ok\":false,\"error\":\"invalid\",\"field\":\"title\",\"fields\":[\"title\"]} control accepted"
+  },
+  {
+    "id": "D1",
+    "label": "addWork venue 201 refused",
+    "pass": true,
+    "detail": "http 200 22 ms {\"ok\":false,\"error\":\"invalid\",\"field\":\"venue\",\"fields\":[\"venue\"]} control accepted"
+  },
+  {
+    "id": "D1",
+    "label": "addWork 101 authors refused",
+    "pass": true,
+    "detail": "http 200 19 ms {\"ok\":false,\"error\":\"invalid\",\"field\":\"authors\",\"fields\":[\"authors\"]} control accepted"
+  },
+  {
+    "id": "D1",
+    "label": "addWork title 200 KB refused",
+    "pass": true,
+    "detail": "http 200 19 ms {\"ok\":false,\"error\":\"invalid\",\"field\":\"title\",\"fields\":[\"title\"]}"
+  },
+  {
+    "id": "D1",
+    "label": "addWork doi 5 KB refused",
+    "pass": true,
+    "detail": "http 200 18 ms {\"ok\":false,\"error\":\"invalid\",\"field\":\"doi\",\"fields\":[\"doi\"]}"
+  },
+  {
+    "id": "D1",
+    "label": "saveProfile bio 1 MB refused",
+    "pass": true,
+    "detail": "http 200 40 ms {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"bio\":\"too-long\"}} control accepted"
+  },
+  {
+    "id": "D1",
+    "label": "saveProfile interests 500 refused",
+    "pass": true,
+    "detail": "http 200 15 ms {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"researchInterests\":\"too-many\""
+  },
+  {
+    "id": "D1",
+    "label": "addCourse title 10 KB refused",
+    "pass": true,
+    "detail": "http 200 11 ms {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"title\":\"too-long\"}}"
+  },
+  {
+    "id": "D1",
+    "label": "saveArticle body 3 MB refused",
+    "pass": true,
+    "detail": "http 500 27 ms \"E{\\\"digest\\\":\\\"3579429515@E394\\\"}\""
+  },
+  {
+    "id": "D1",
+    "label": "saveArticle keywords 1000 refused",
+    "pass": true,
+    "detail": "http 200 30 ms {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"keywords\":\"tooMany\"}}"
+  },
+  {
+    "id": "D1",
+    "label": "grantDelegation days 99999 refused",
+    "pass": true,
+    "detail": "http 200 22 ms {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"days\":\"invalid\"}}"
+  },
+  {
+    "id": "D1",
+    "label": "saveCadence nonsense refused",
+    "pass": true,
+    "detail": "http 200 17 ms {\"ok\":false,\"error\":\"invalid\",\"errors\":{\"cadence\":\"invalid\"}}"
+  },
+  {
+    "id": "E1",
+    "label": "control: 3 BibTeX records",
+    "pass": true,
+    "detail": "http 200 17 ms ok:true added:3 {\"ok\":true,\"counts\":{\"added\":3,\"alreadyKnown\":0,\"invalid\":0}"
+  },
+  {
+    "id": "E1",
+    "label": "BibTeX over 200 KB",
+    "pass": true,
+    "detail": "http 200 17 ms ok:false added:0 {\"ok\":false,\"error\":\"size\"}"
+  },
+  {
+    "id": "E1",
+    "label": "CSV with 501 records",
+    "pass": true,
+    "detail": "http 200 155 ms ok:true added:500 {\"ok\":true,\"counts\":{\"added\":500,\"alreadyKnown\":0,\"invalid\":"
+  },
+  {
+    "id": "E1",
+    "label": "binary data as .bib",
+    "pass": true,
+    "detail": "http 200 15 ms ok:false added:0 {\"ok\":false,\"error\":\"format\"}"
+  },
+  {
+    "id": "E1",
+    "label": "one 150 KB line",
+    "pass": true,
+    "detail": "http 200 28 ms ok:true added:0 {\"ok\":true,\"counts\":{\"added\":0,\"alreadyKnown\":0,\"invalid\":1}"
+  },
+  {
+    "id": "E1",
+    "label": "50,000 nested braces",
+    "pass": true,
+    "detail": "http 200 21 ms ok:true added:0 {\"ok\":true,\"counts\":{\"added\":0,\"alreadyKnown\":0,\"invalid\":1}"
+  },
+  {
+    "id": "E1",
+    "label": "20,000 RIS lines",
+    "pass": true,
+    "detail": "http 200 23 ms ok:true added:0 {\"ok\":true,\"counts\":{\"added\":0,\"alreadyKnown\":0,\"invalid\":1}"
+  },
+  {
+    "id": "E1",
+    "label": "10,000-column CSV header",
+    "pass": true,
+    "detail": "http 200 19 ms ok:false added:0 {\"ok\":false,\"error\":\"format\"}"
+  },
+  {
+    "id": "E1",
+    "label": "wrong file type name",
+    "pass": true,
+    "detail": "http 200 14 ms ok:true added:1 {\"ok\":true,\"counts\":{\"added\":1,\"alreadyKnown\":0,\"invalid\":0}"
+  },
+  {
+    "id": "E1",
+    "label": "path in the file name",
+    "pass": true,
+    "detail": "http 200 16 ms ok:true added:1 {\"ok\":true,\"counts\":{\"added\":1,\"alreadyKnown\":0,\"invalid\":0}"
+  },
+  {
+    "id": "F0",
+    "label": "control: a correctly signed lookup of an existing People page is answered",
+    "pass": true,
+    "detail": "slug bridge-person-mx8cpssid9z076-1 -> 200 {\"found\":true,\"department\":null,\"departmentKey\":null}"
+  },
+  {
+    "id": "F1",
+    "label": "no headers -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 10 ms"
+  },
+  {
+    "id": "F1",
+    "label": "wrong signature -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 13 ms"
+  },
+  {
+    "id": "F1",
+    "label": "signature of another body -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 4 ms"
+  },
+  {
+    "id": "F1",
+    "label": "10 minutes old -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 4 ms"
+  },
+  {
+    "id": "F1",
+    "label": "10 minutes in the future -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 4 ms"
+  },
+  {
+    "id": "F1",
+    "label": "not JSON -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 3 ms"
+  },
+  {
+    "id": "F1",
+    "label": "JSON array -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 4 ms"
+  },
+  {
+    "id": "F1",
+    "label": "missing subject -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 5 ms"
+  },
+  {
+    "id": "F1",
+    "label": "subject with a path in it -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 4 ms"
+  },
+  {
+    "id": "F1",
+    "label": "publications is a string -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 3 ms"
+  },
+  {
+    "id": "F1",
+    "label": "work title is a number -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 11 ms"
+  },
+  {
+    "id": "F1",
+    "label": "work type not on the list -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 3 ms"
+  },
+  {
+    "id": "F1",
+    "label": "201 works -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 3 ms"
+  },
+  {
+    "id": "F1",
+    "label": "title 100 KB -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 3 ms"
+  },
+  {
+    "id": "F1",
+    "label": "body 500 KB (over the limit) -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 5 ms"
+  },
+  {
+    "id": "F1",
+    "label": "work link javascript: -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 3 ms"
+  },
+  {
+    "id": "F1",
+    "label": "CV link javascript: -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 3 ms"
+  },
+  {
+    "id": "F1",
+    "label": "unknown extra field -> ignored, nothing written",
+    "pass": true,
+    "detail": "status 200 body 27 bytes 9 ms"
+  },
+  {
+    "id": "F1",
+    "label": "a person who does not exist -> same empty 404",
+    "pass": true,
+    "detail": "status 404 body 0 bytes 7 ms"
+  },
+  {
+    "id": "F2",
+    "label": "control: a correctly signed message for an existing People page is accepted",
+    "pass": false,
+    "detail": "status 404 "
+  },
+  {
+    "id": "F3",
+    "label": "the same message sent again within five minutes (recorded: replay is allowed, the message is idempotent)",
+    "pass": null,
+    "detail": "status 200 {\"ok\":true,\"changed\":false}"
+  }
+]
