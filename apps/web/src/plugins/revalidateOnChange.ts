@@ -47,15 +47,61 @@ const ARTICLE_PATHS = new Set(['news', 'notices', 'events', 'jobs', 'tenders'])
  * publication kept answering 404 after the notice was published, and an unpublished or deleted notice stayed
  * linked from the home page. Only the five article types have pages of this shape.
  */
+const itemPath = (base: string, itemSlug: unknown): string[] =>
+  typeof itemSlug === 'string' && itemSlug !== '' ? [`${base}/${encodeURIComponent(itemSlug)}`] : []
+
+/**
+ * Pages of a record that is not an article (slice 3bm). These pages are cached under their address for 5 minutes and
+ * read their record without a cache tag, so a published change waited for the timer: the first visit after it still
+ * showed the old page and only the next showed the new one. A head who published a picture and looked again saw nothing.
+ * The list page (where there is one) and the record's own page are dropped when the record changes.
+ */
+const RECORD_PAGES: Record<string, { list?: string; base: string }> = {
+  departments: { list: '/academics/departments', base: '/academics/departments' },
+  programmes: { list: '/academics/programmes', base: '/academics/programmes' },
+  campuses: { base: '/campuses' },
+  people: { list: '/people', base: '/people' },
+}
+
+/**
+ * Service and information pages that are office records but live at their own fixed address, not under
+ * /administration (the page's file names the record: `<PageProfileRoute slug="…" />`). Keep in step with those files.
+ */
+export const OFFICE_PAGE_ADDRESSES: Record<string, string> = {
+  'open-day': '/open-day',
+  'red-crescent-building': '/red-crescent-building',
+  downloads: '/downloads',
+  'research-group': '/research-group',
+  'affiliated-colleges': '/academics/affiliated-colleges',
+  'postgraduate-programmes': '/academics/postgraduate',
+  'academic-calendar': '/academic-calendar',
+  'sangota-campus': '/campuses/sangota',
+  'women-campus': '/campuses/women',
+  maincampus: '/campuses/main',
+  'convocation-2022': '/convocation-2022',
+  admissions: '/admissions',
+  'merit-list': '/admissions/merit-lists',
+}
+
+const officePaths = (itemSlug: unknown): string[] => {
+  const own = typeof itemSlug === 'string' ? OFFICE_PAGE_ADDRESSES[itemSlug] : undefined
+  return [...itemPath('/administration', itemSlug), ...(own ? [own] : [])]
+}
+
 export const pathsFor = (slug: string, itemSlug: unknown): string[] => {
   const type = typeName(slug)
+  if (type === 'offices') return officePaths(itemSlug)
+  const record = RECORD_PAGES[type]
+  if (record) return [...(record.list ? [record.list] : []), ...itemPath(record.base, itemSlug)]
   if (!ARTICLE_PATHS.has(type)) return []
-  return [
-    '/',
-    `/${type}`,
-    ...(typeof itemSlug === 'string' && itemSlug !== '' ? [`/${type}/${encodeURIComponent(itemSlug)}`] : []),
-  ]
+  return ['/', `/${type}`, ...itemPath(`/${type}`, itemSlug)]
 }
+
+/**
+ * Pages of one kind, all at once, for a change that shows on many of them. A programme's picture and name are on its
+ * card on its department's page, and the record does not say which department page that is without a lookup.
+ */
+export const patternsFor = (slug: string): string[] => (typeName(slug) === 'programmes' ? ['/academics/departments/[slug]'] : [])
 
 type Versioned = { _status?: string | null } | null | undefined
 
@@ -82,6 +128,7 @@ export function refreshPublic(
   try {
     for (const tag of tagsFor(slug, id)) revalidateTag(tag, 'max')
     for (const path of pathsFor(slug, itemSlug)) revalidatePath(path)
+    for (const pattern of patternsFor(slug)) revalidatePath(pattern, 'page')
   } catch (error) {
     // Outside a Next request (a script) there is nothing to refresh. Never fail the save for this.
     log.warn({ err: error, collection: slug }, 'Could not refresh the public site cache')
