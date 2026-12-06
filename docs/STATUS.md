@@ -1870,3 +1870,8 @@ Method: every admin field of every collection and global dumped from the Payload
 - After the merge: production build `dpl_9GvJLFPoep9FpBuGSQtSZ96jfnXZ` READY. Neon `main` has `20261205_185158_home_background_colour` and `20261206_053337_home_card_colour` (batch 38).
 - Not run: the two pickers in the live Admin; the 3bm refresh on a real publish (it only works inside a Next request, so a real publish on the live site is the proof); a native Urdu read of the new admin lines.
 - No pull requests are open now.
+
+## Top bar: ADMIN and CMS links (2026-12-06, branch `feat/topbar-admin-cms`, owner request)
+- The top-bar link that said "CMS" and went to this site's own `/admin` now says **ADMIN** (same address). A new **CMS** link beside it goes to https://cms1.uswat.edu.pk/ (the university's Campus Management System home page; Student Portal still goes to its sign-in page). Order: Departments, ADMIN, CMS, Student Portal, Faculty Portal. Config: `site.portalLinks.admin` and `.cms` in `site/content/site.ts`; one Urdu line added (`ADMIN`: ایڈمن, draft).
+- Seen locally at 1440, 900 and 390 px: no sideways overflow. e2e `topbar.e2e.spec.ts` updated for both links (runs in CI).
+- Not run: the link target itself (the sandbox does not touch the university's systems; I only link to it); a native Urdu read.

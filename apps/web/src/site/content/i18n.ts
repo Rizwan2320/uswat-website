@@ -7,6 +7,7 @@ export const ur: Record<string, string> = {
   'Faculty Portal': 'فیکلٹی پورٹل',
   Search: 'تلاش',
   CMS: 'سی ایم ایس',
+  ADMIN: 'ایڈمن',
   Departments: 'شعبہ جات',
   'Find a department': 'شعبہ تلاش کریں',
   'Type a department name': 'شعبے کا نام لکھیں',

@@ -26,6 +26,12 @@ export default async function TopBar() {
           <span aria-hidden="true" className={styles.sep}>
             |
           </span>
+          <SiteLink href={site.portalLinks.admin}>
+            <T k="ADMIN" />
+          </SiteLink>
+          <span aria-hidden="true" className={styles.sep}>
+            |
+          </span>
           <SiteLink href={site.portalLinks.cms}>
             <T k="CMS" />
           </SiteLink>
