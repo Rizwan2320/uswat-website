@@ -1907,3 +1907,8 @@ Method: every admin field of every collection and global dumped from the Payload
 - Seen locally (1440 and 390 px, home, a department, a programme, news): headings compute as Playfair Display, body, buttons and menu as Lato, no sideways overflow. Menu items are Lato regular and buttons Lato bold (Lato is loaded at 400 and 700). Accordion and tab buttons that were already set in the serif keep it.
 - The faculty portal and Payload Admin keep their own fonts (they import Poppins and Playfair themselves). To go back to Poppins headings or Lato headings, revert this one PR or the two earlier font PRs (#275, #276). No migration, no data.
 - Not run: the live site; visual baselines are still stale (project not in CI).
+
+### Follow-up: Playfair headings and Lato elsewhere merged (2026-12-06, owner said "merge")
+- PR #279 fast-forwarded to `main` (`d1bec4cd`); CI (check, browser, axe, public-a11y, admin-e2e) green on the same commit. Production build `dpl_D5AUmGFxUTuRtcZ3WRGgMfJZWPmR` READY. No migration, no data change.
+- Open and waiting for the owner's word: #277 (`p5/articles-receiver`, agent 4), #278 (`p3/admin-menu-3bn`, CMS agent), #280 (`fp/p6-portal-hardening`, portal agent).
+- Not run: a look at the live pages after the build.
