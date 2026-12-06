@@ -15,6 +15,7 @@ import { SpecialDays } from './collections/SpecialDays'
 import { Departments } from './collections/Departments'
 import { FacultyGroups } from './collections/FacultyGroups'
 import { Offices } from './collections/Offices'
+import { Articles } from './collections/Articles'
 import { People } from './collections/People'
 import { Programmes } from './collections/Programmes'
 import { ContactDirectory } from './collections/ContactDirectory'
@@ -163,6 +164,7 @@ const built = buildConfig({
     Offices,
     Campuses,
     People,
+    Articles,
     AuditLogs,
   ].map(forCoordinators),
   cors: [getServerSideURL()].filter(Boolean),

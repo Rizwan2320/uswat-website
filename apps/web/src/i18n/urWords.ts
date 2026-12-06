@@ -877,6 +877,44 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   'Hide it after': 'اس کے بعد چھپا دیں',
   'Optional. The banner hides itself after this time without anyone publishing again. Leave empty to keep it until you switch it off.':
     'اختیاری۔ اس وقت کے بعد بینر خود چھپ جاتا ہے، دوبارہ شائع کرنے کی ضرورت نہیں۔ خالی چھوڑیں تو آپ کے بند کرنے تک رہے گا۔',
+  // --- Faculty articles (ADR-0039). Draft Urdu, same status as the rest of this file; a native reader should check the wording.
+  'Faculty article': 'فیکلٹی مضمون',
+  'Faculty articles': 'فیکلٹی مضامین',
+  'Articles sent from the faculty portal after a reviewer approved them. They cannot be edited here: the author changes the text in the portal and sends it again. To take one down, use Take down in the portal.':
+    'فیکلٹی پورٹل سے بھیجے گئے مضامین، جائزہ لینے والے کی منظوری کے بعد۔ انہیں یہاں تبدیل نہیں کیا جا سکتا: مصنف پورٹل میں متن بدل کر دوبارہ بھیجتا ہے۔ کسی کو ہٹانے کے لیے پورٹل میں "ہٹائیں" استعمال کریں۔',
+  'Portal article number': 'پورٹل میں مضمون کا نمبر',
+  'The article number in the faculty portal. A message with the same number replaces this row.':
+    'فیکلٹی پورٹل میں مضمون کا نمبر۔ اسی نمبر کا پیغام اس قطار کو بدل دیتا ہے۔',
+  'Address name': 'پتے کا نام',
+  'Fixed at the first approval; the article is at /articles/ followed by this.':
+    'پہلی منظوری پر طے ہو جاتا ہے؛ مضمون /articles/ کے بعد اس نام پر ہوتا ہے۔',
+  'Text as the author wrote it': 'متن جیسا مصنف نے لکھا',
+  'Kept for the record. The public page draws the checked blocks below, never this text.':
+    'ریکارڈ کے لیے محفوظ۔ عوامی صفحہ نیچے والے جانچے ہوئے حصے دکھاتا ہے، یہ متن کبھی نہیں۔',
+  'Checked content blocks': 'جانچے ہوئے مواد کے حصے',
+  'The block tree the reviewer approved. The only content the public page shows.':
+    'جائزہ لینے والے کا منظور کردہ ڈھانچہ۔ عوامی صفحے پر یہی مواد دکھایا جاتا ہے۔',
+  Topic: 'موضوع',
+  Research: 'تحقیق',
+  Teaching: 'تدریس',
+  Community: 'برادری',
+  Environment: 'ماحول',
+  Technology: 'ٹیکنالوجی',
+  Health: 'صحت',
+  Culture: 'ثقافت',
+  Policy: 'پالیسی',
+  Students: 'طلبہ',
+  'Minutes to read': 'پڑھنے کے منٹ',
+  'Language of the article': 'مضمون کی زبان',
+  English: 'انگریزی',
+  Urdu: 'اردو',
+  'Department as the portal named it': 'شعبہ جیسا پورٹل نے لکھا',
+  'A fallback name only. The department shown on the site is the author\u2019s department.':
+    'صرف متبادل نام۔ سائٹ پر دکھایا جانے والا شعبہ مصنف کا شعبہ ہے۔',
+  Author: 'مصنف',
+  'Approved on': 'منظوری کی تاریخ',
+  'On the website': 'ویب سائٹ پر',
+  'Taken down': 'ہٹایا گیا',
   // --- Offices: page content group (slice 3bk). Draft Urdu, same status as the rest of this file.
   'The sections of the office page. Plain text only: no links in sentences, no formatting. A part left empty shows the standard text for that section.':
     'دفتر کے صفحے کے حصے۔ صرف سادہ متن: جملوں میں لنک نہیں، کوئی فارمیٹنگ نہیں۔ جو حصہ خالی چھوڑا جائے اس میں اس حصے کا معیاری متن نظر آتا ہے۔',
