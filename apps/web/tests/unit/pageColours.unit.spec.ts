@@ -44,7 +44,7 @@ describe('pageColourStyle', () => {
 })
 
 describe('PageColours', () => {
-  const html = (d: unknown) => renderToStaticMarkup(createElement(PageColours, { doc: d, children: createElement('p', null, 'body') }))
+  const html = (d: unknown) => renderToStaticMarkup(createElement(PageColours, { doc: d }, createElement('p', null, 'body')))
   it('adds no wrapper when nothing is chosen', () => {
     expect(html(doc(null))).toBe('<p>body</p>')
     expect(html({})).toBe('<p>body</p>')
