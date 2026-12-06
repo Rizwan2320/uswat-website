@@ -1941,3 +1941,11 @@ Method: every admin field of every collection and global dumped from the Payload
 ## Decision: where the Articles menu item goes (2026-12-06, lead, owner delegated)
 - One item, "Faculty Articles", inside the existing News and Events section, linking to `/articles`. Not a new section (one entry does not earn a column in a menu this size), and not Research (it would read as peer-reviewed work). The owner adds it in Admin when PR 2 is merged; nothing is hard-coded. `docs/briefs/p4p5-articles.md` updated. If the owner wants it elsewhere later, it is a one-minute change in Admin.
 - Home page placement (2026-12-06, lead): a "From our Faculty" band under News & Events, three newest articles plus a View all link, hidden when there are none. Added to `docs/briefs/p4p5-articles.md` as PR 3.
+
+## Page colours for department, programme and office pages (2026-12-06, owner request, slice 3bp, branch `p3/page-colours-3bp`, draft PR)
+- Owner: the home page's colour picker, exactly, for the head and coordinator dashboards. Done: a Colours group (Green, Yellow, Maroon, Background, Cards) at the end of the page content of departments, programmes and offices, using the same picker component as the home page. Brief `docs/briefs/p3bp-page-colours.md`.
+- Public side: chosen colours become CSS variables on a wrapper round the page body; nothing chosen adds nothing. Menu bar and footer keep their colours. Page cards now read `var(--card)` (standard `#ffffff`) instead of a hard-coded white.
+- Migration `20261206_173725_page_colours`: 30 columns, as predicted (`docs/predictions.md` PAGE-COLOURS-a). Not yet applied to Neon; the lead's merge runs it with the deploy.
+- Run: tsc, 1,989 unit tests, 800 integration tests, browser check on the scratch database (picker on the department form; coloured page served; header and footer unchanged).
+- Not run: a coordinator or head logged in to the picker (access follows the existing page content group, tested only as admin in the browser); a side-by-side screenshot of a default page before and after the `#fff` change; every page type with colours set; a native Urdu read of the four new help texts.
+- Next: lead reviews the draft PR; the owner looks at one coloured page.
