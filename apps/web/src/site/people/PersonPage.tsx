@@ -1,6 +1,7 @@
 import { site } from '../content/site'
 import PageHeader from '../components/kit/PageHeader'
 import { T } from '../components/I18n'
+import ArticlesStrip from '../facultyArticles/ArticlesStrip'
 import { departmentHref } from '../organisation/shape'
 import { SampleNote } from '../organisation/SamplePill'
 
@@ -123,6 +124,7 @@ export default function PersonPage({ person: p }: { person: PersonProfile }) {
                 </ol>
               </section>
             ) : null}
+            <ArticlesStrip kind="author" slug={p.slug} />
             {p.status === 'current' ? (
               <aside className={styles.strip} aria-label="Sign in">
                 <p><T k="Is this your profile? Sign in to the faculty portal to update it." /></p>

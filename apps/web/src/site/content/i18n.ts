@@ -378,6 +378,7 @@ export const ur: Record<string, string> = {
   'More articles': 'مزید مضامین',
   'min read': 'منٹ کا مطالعہ',
   'Show all articles': 'تمام مضامین دکھائیں',
+  'Articles by this person': 'اس شخص کے مضامین',
   'No articles yet': 'ابھی کوئی مضمون نہیں',
   'No articles match these choices.': 'ان انتخابات سے کوئی مضمون مطابقت نہیں رکھتا۔',
   'This page shows sample data for layout testing. It is not information about the university.':

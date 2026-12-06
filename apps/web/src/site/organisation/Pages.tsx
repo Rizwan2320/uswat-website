@@ -1,6 +1,7 @@
 import { safeHref } from '@/utilities/safeHref'
 
 import { T } from '../components/I18n'
+import ArticlesStrip from '../facultyArticles/ArticlesStrip'
 import PageHeader from '../components/kit/PageHeader'
 
 import { ProgrammeMeta } from './Lists'
@@ -112,6 +113,7 @@ export function DepartmentPage({ doc, programmes, people }: { doc: Doc; programm
               <p className={styles.empty}><T k="No people are listed for this department yet." /></p>
             )}
           </Section>
+          <ArticlesStrip kind="department" slug={str(doc.slug) ?? ''} />
           {emails.length || documents.length ? (
             <Section id="contact" title="Contact and documents">
               <ul className={styles.links}>
