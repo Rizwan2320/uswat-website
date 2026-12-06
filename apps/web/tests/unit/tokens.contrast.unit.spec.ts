@@ -50,6 +50,8 @@ const pairs: Array<[string, Rgb, Rgb, number]> = [
   ['body text on ivory-deep', textOnIvoryDeep, c('ivory-deep'), 4.5],
   ['forest headings on ivory', c('forest'), c('ivory'), 4.5],
   ['forest headings on ivory-deep', c('forest'), c('ivory-deep'), 4.5],
+  ['forest text on the standard white card', c('forest'), c('card'), 4.5],
+  ['maroon dates on the standard white card', c('maroon'), c('card'), 4.5],
   ['forest-soft hover title on ivory', c('forest-soft'), c('ivory'), 4.5],
   ['ivory on forest (active nav, badges)', c('ivory'), c('forest'), 4.5],
   ['ivory on forest-deep (top bar, footer)', c('ivory'), c('forest-deep'), 4.5],
@@ -70,7 +72,7 @@ const pairs: Array<[string, Rgb, Rgb, number]> = [
 describe('design tokens: WCAG 2.2 contrast', () => {
   it('parses every hex token', () => {
     expect(Object.keys(tokens).sort()).toEqual(
-      ['forest', 'forest-deep', 'forest-soft', 'gold', 'gold-light', 'ivory', 'ivory-deep', 'maroon', 'maroon-deep'].sort(),
+      ['card', 'forest', 'forest-deep', 'forest-soft', 'gold', 'gold-light', 'ivory', 'ivory-deep', 'maroon', 'maroon-deep'].sort(),
     )
   })
   it('finds the body text alpha', () => {

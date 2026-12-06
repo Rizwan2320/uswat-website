@@ -9,7 +9,7 @@
  * Everything else is a shade of those.
  *
  * tests/unit/tokens.contrast.unit.spec.ts reads this file, so a token edit that breaks a WCAG 2.2 AA pair fails CI.
- * Font families (--font-serif headings: Playfair Display, --font-sans body: Lato, --font-nav navigation: Poppins, --font-urdu) are set in site.css next to the @fontsource imports.
+ * Font families (--font-serif headings: Playfair Display; --font-sans body and, on the public pages since 2026-12-06, buttons and menus too (--font-nav is set to Lato in site.css): Lato; --font-urdu) are set in site.css next to the @fontsource imports. The faculty portal keeps its own serif headings (--font-serif in modules/portal/portal.css).
  */
 :root {
   /* The three brand colours */
@@ -21,6 +21,7 @@
   --forest-deep: #002a10; /* top bar, footer base */
   --forest-soft: #0b5a27; /* hover, gradient ends */
   --ivory-deep: #f3efe3; /* hairlines, alternating section tints */
+  --card: #ffffff; /* the white cards on the landing page; the home page can change it (Admin > Home page > Colours > Cards) */
   --gold-light: #ffd84d; /* glow highlights */
   --maroon: #7a1f26; /* the crest's maroon: buttons, rings, dates and small accents on LIGHT surfaces (9.8:1 on ivory) */
   --maroon-deep: #5e171c; /* maroon hover */

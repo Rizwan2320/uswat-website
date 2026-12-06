@@ -6,9 +6,11 @@
 import type { Payload } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const tags = vi.hoisted(() => ({ calls: [] as string[] }))
+const tags = vi.hoisted(() => ({ calls: [] as string[], paths: [] as string[] }))
 vi.mock('next/cache', () => ({
-  revalidatePath: vi.fn(),
+  revalidatePath: (path: string, type?: string) => {
+    tags.paths.push(type ? `${path} (${type})` : path)
+  },
   revalidateTag: (tag: string) => {
     tags.calls.push(tag)
   },
@@ -53,6 +55,7 @@ beforeAll(async () => {
 }, 120_000)
 beforeEach(() => {
   tags.calls.length = 0
+  tags.paths.length = 0
 })
 
 describe('every governed collection is covered', () => {
@@ -154,4 +157,42 @@ describe('the lifecycle sweep refreshes the public lists itself (P3w-b)', () => 
     })
     expect(tags.calls).toEqual([])
   })
+})
+
+describe('a published department or programme refreshes its own page (slice 3bm)', () => {
+  let admin: User
+  const gov = { ownerOffice: 'Registrar', source: 'https://example.test/source' }
+  async function publishRecord(collection: 'departments' | 'programmes', extra: Record<string, unknown>) {
+    admin ??= await makeUser(payload, 'platformAdmin')
+    const slug = uniq(collection === 'departments' ? 'dept' : 'prog').toLowerCase()
+    const rec = (await payload.create({ collection, draft: true, data: { name: slug, slug, governance: gov, ...extra } as never, ...live(admin) })) as { id: number }
+    const step = (user: User, governance: Record<string, unknown>) =>
+      payload.update({ collection, id: rec.id, draft: true, data: { governance } as never, ...live(user) })
+    await step(editor, { status: 'in_review' })
+    await step(approver, { status: 'approved', verificationStatus: 'verified' })
+    tags.paths.length = 0
+    await payload.update({ collection, id: rec.id, data: { _status: 'published', governance: {} } as never, ...live(approver) })
+    return slug
+  }
+
+  it('a department: its list page and its own page', async () => {
+    const slug = await publishRecord('departments', {})
+    expect(tags.paths).toContain('/academics/departments')
+    expect(tags.paths).toContain(`/academics/departments/${slug}`)
+  }, 60_000)
+
+  it('a programme: its list page, its own page, and every department page (the card)', async () => {
+    const slug = await publishRecord('programmes', {})
+    expect(tags.paths).toContain('/academics/programmes')
+    expect(tags.paths).toContain(`/academics/programmes/${slug}`)
+    expect(tags.paths).toContain('/academics/departments/[slug] (page)')
+  }, 60_000)
+
+  it('a draft save refreshes nothing', async () => {
+    admin ??= await makeUser(payload, 'platformAdmin')
+    const slug = uniq('dept').toLowerCase()
+    tags.paths.length = 0
+    await payload.create({ collection: 'departments', draft: true, data: { name: slug, slug, governance: gov } as never, ...live(admin) })
+    expect(tags.paths).toEqual([])
+  }, 60_000)
 })

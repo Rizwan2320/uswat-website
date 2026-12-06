@@ -100,7 +100,9 @@ export const HomeContent: GlobalConfig = {
   slug: 'home-content',
   label: 'Home page content',
   admin: {
-    group: 'Content',
+    // Not in a section of the menu: it has its own "Home Page" section, drawn by admin/HomeNav (slice 3bn). `false`
+    // only keeps it out of Payload's list; the screen and its address are unchanged.
+    group: false,
     // The home page is the web team's work, so heads, coordinators, editors and contributors do not see it in the
     // menu (slice 3as); admin, site manager and auditor do. Access rules are unchanged.
     hidden: hiddenFromEditors,
@@ -780,6 +782,18 @@ export const HomeContent: GlobalConfig = {
           'Maroon',
           STANDARD.maroon,
           'The crest maroon: the Apply button, dates and small accents. Use a dark colour.',
+        ),
+        colour(
+          'background',
+          'Background',
+          STANDARD.ivory,
+          'The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. White cards and the menu bar keep their own colour. Pick a light colour; text on green keeps the same colour.',
+        ),
+        colour(
+          'card',
+          'Cards',
+          STANDARD.card,
+          'The white cards on the home page: the numbers strip, the portal cards, the news, notices, jobs and tenders cards, the news and events cards and the alumni cards. Text on them stays dark green, so pick a light colour.',
         ),
       ],
     },

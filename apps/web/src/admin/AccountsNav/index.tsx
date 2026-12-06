@@ -3,6 +3,7 @@ import type { ServerProps } from 'payload'
 import React from 'react'
 
 import { newAccountHref } from '../../governance/accounts'
+import { navGroupIsOpen } from '../navPrefs'
 
 import './index.scss'
 
@@ -49,7 +50,7 @@ export function AccountsNavView({
   const existingLinks = EXISTING_LINKS.filter((l) => !forHead || l.kind !== 'head')
   return (
     <nav className="accounts-nav" aria-label="Accounts">
-      {/* The same collapsible group as Collections, Content and Administration; it remembers open or closed. */}
+      {/* The same collapsible group as Content and Administration, drawn after them (slice 3bn); it remembers open or closed. */}
       <NavGroup label="Accounts" isOpen={isOpen}>
         <p className="accounts-nav__lead">Create an account for:</p>
         <ul className="accounts-nav__list">
@@ -85,35 +86,6 @@ export function AccountsNavView({
   )
 }
 
-/** Was the Accounts group left closed? Payload keeps this under the "nav" preference, per group label. */
-async function accountsGroupIsOpen(
-  payload: ServerProps['payload'],
-  userId: unknown,
-): Promise<boolean> {
-  try {
-    const found = await payload.find({
-      collection: 'payload-preferences',
-      where: {
-        and: [
-          { key: { equals: 'nav' } },
-          { 'user.value': { equals: userId as string | number } },
-          { 'user.relationTo': { equals: 'users' } },
-        ],
-      },
-      limit: 1,
-      depth: 0,
-      pagination: false,
-      overrideAccess: true,
-    })
-    const value = (
-      found.docs[0] as { value?: { groups?: Record<string, { open?: boolean }> } } | undefined
-    )?.value
-    return value?.groups?.Accounts?.open ?? true
-  } catch {
-    return true
-  }
-}
-
 /**
  * The Accounts section of the left menu (slice 3bd): ways to create an account, each opening the new-account form
  * with a dropdown of the pages it can be given. For a platform admin, and (slice 3bf) for a head of department or
@@ -127,6 +99,6 @@ export default async function AccountsNav({ payload, user }: ServerProps) {
   const forAdmin = u.role === 'platformAdmin'
   const forHead = u.role === 'approver' && holdsOffice
   if (!forAdmin && !forHead) return null
-  const isOpen = await accountsGroupIsOpen(payload, u.id)
+  const isOpen = await navGroupIsOpen(payload, u.id, 'Accounts')
   return <AccountsNavView adminRoute={adminRoute} forHead={forHead} isOpen={isOpen} />
 }

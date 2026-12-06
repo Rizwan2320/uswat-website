@@ -71,22 +71,22 @@ export interface Config {
     posts: Post;
     media: Media;
     categories: Category;
-    users: User;
-    'affiliated-colleges': AffiliatedCollege;
     'article-tags': ArticleTag;
-    'contact-directory': ContactDirectory;
-    'merit-lists': MeritList;
     notices: Notice;
-    'special-days': SpecialDay;
     events: Event;
     jobs: Job;
     tenders: Tender;
-    faculties: Faculty;
     departments: Department;
     programmes: Programme;
+    faculties: Faculty;
     offices: Office;
     campuses: Campus;
     people: Person;
+    'affiliated-colleges': AffiliatedCollege;
+    'contact-directory': ContactDirectory;
+    'merit-lists': MeritList;
+    'special-days': SpecialDay;
+    users: User;
     articles: Article;
     'audit-logs': AuditLog;
     redirects: Redirect;
@@ -110,22 +110,22 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
-    users: UsersSelect<false> | UsersSelect<true>;
-    'affiliated-colleges': AffiliatedCollegesSelect<false> | AffiliatedCollegesSelect<true>;
     'article-tags': ArticleTagsSelect<false> | ArticleTagsSelect<true>;
-    'contact-directory': ContactDirectorySelect<false> | ContactDirectorySelect<true>;
-    'merit-lists': MeritListsSelect<false> | MeritListsSelect<true>;
     notices: NoticesSelect<false> | NoticesSelect<true>;
-    'special-days': SpecialDaysSelect<false> | SpecialDaysSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
     tenders: TendersSelect<false> | TendersSelect<true>;
-    faculties: FacultiesSelect<false> | FacultiesSelect<true>;
     departments: DepartmentsSelect<false> | DepartmentsSelect<true>;
     programmes: ProgrammesSelect<false> | ProgrammesSelect<true>;
+    faculties: FacultiesSelect<false> | FacultiesSelect<true>;
     offices: OfficesSelect<false> | OfficesSelect<true>;
     campuses: CampusesSelect<false> | CampusesSelect<true>;
     people: PeopleSelect<false> | PeopleSelect<true>;
+    'affiliated-colleges': AffiliatedCollegesSelect<false> | AffiliatedCollegesSelect<true>;
+    'contact-directory': ContactDirectorySelect<false> | ContactDirectorySelect<true>;
+    'merit-lists': MeritListsSelect<false> | MeritListsSelect<true>;
+    'special-days': SpecialDaysSelect<false> | SpecialDaysSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -144,21 +144,21 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ur') | ('en' | 'ur')[];
   globals: {
-    header: Header;
-    footer: Footer;
     'home-content': HomeContent;
     'emergency-banner': EmergencyBanner;
     'campus-status': CampusStatus;
+    header: Header;
+    footer: Footer;
     'admissions-contact': AdmissionsContact;
     'admission-calculators': AdmissionCalculator;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
-    header: HeaderSelect<false> | HeaderSelect<true>;
-    footer: FooterSelect<false> | FooterSelect<true>;
     'home-content': HomeContentSelect<false> | HomeContentSelect<true>;
     'emergency-banner': EmergencyBannerSelect<false> | EmergencyBannerSelect<true>;
     'campus-status': CampusStatusSelect<false> | CampusStatusSelect<true>;
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
     'admissions-contact': AdmissionsContactSelect<false> | AdmissionsContactSelect<true>;
     'admission-calculators': AdmissionCalculatorsSelect<false> | AdmissionCalculatorsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
@@ -3566,32 +3566,12 @@ export interface PayloadLockedDocument {
         value: number | Category;
       } | null)
     | ({
-        relationTo: 'users';
-        value: number | User;
-      } | null)
-    | ({
-        relationTo: 'affiliated-colleges';
-        value: number | AffiliatedCollege;
-      } | null)
-    | ({
         relationTo: 'article-tags';
         value: number | ArticleTag;
       } | null)
     | ({
-        relationTo: 'contact-directory';
-        value: number | ContactDirectory;
-      } | null)
-    | ({
-        relationTo: 'merit-lists';
-        value: number | MeritList;
-      } | null)
-    | ({
         relationTo: 'notices';
         value: number | Notice;
-      } | null)
-    | ({
-        relationTo: 'special-days';
-        value: number | SpecialDay;
       } | null)
     | ({
         relationTo: 'events';
@@ -3606,16 +3586,16 @@ export interface PayloadLockedDocument {
         value: number | Tender;
       } | null)
     | ({
-        relationTo: 'faculties';
-        value: number | Faculty;
-      } | null)
-    | ({
         relationTo: 'departments';
         value: number | Department;
       } | null)
     | ({
         relationTo: 'programmes';
         value: number | Programme;
+      } | null)
+    | ({
+        relationTo: 'faculties';
+        value: number | Faculty;
       } | null)
     | ({
         relationTo: 'offices';
@@ -3628,6 +3608,26 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'people';
         value: number | Person;
+      } | null)
+    | ({
+        relationTo: 'affiliated-colleges';
+        value: number | AffiliatedCollege;
+      } | null)
+    | ({
+        relationTo: 'contact-directory';
+        value: number | ContactDirectory;
+      } | null)
+    | ({
+        relationTo: 'merit-lists';
+        value: number | MeritList;
+      } | null)
+    | ({
+        relationTo: 'special-days';
+        value: number | SpecialDay;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null)
     | ({
         relationTo: 'articles';
@@ -4043,76 +4043,6 @@ export interface CategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
- */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  role?: T;
-  pages?: T;
-  offices?: T;
-  programmes?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "affiliated-colleges_select".
- */
-export interface AffiliatedCollegesSelect<T extends boolean = true> {
-  name?: T;
-  sector?: T;
-  number?: T;
-  affiliationYear?: T;
-  programmes?:
-    | T
-    | {
-        name?: T;
-        id?: T;
-      };
-  address?: T;
-  link?: T;
-  governance?:
-    | T
-    | {
-        status?: T;
-        reviewNote?: T;
-        ownerOffice?: T;
-        source?: T;
-        verificationStatus?: T;
-        verifiedAt?: T;
-        verifiedBy?: T;
-        reviewDueAt?: T;
-        riskClass?: T;
-        publishAt?: T;
-        expireAt?: T;
-        origin?: T;
-        contentHash?: T;
-        sourceContentHash?: T;
-        collectedAt?: T;
-        pinned?: T;
-        createdBy?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "article-tags_select".
  */
 export interface ArticleTagsSelect<T extends boolean = true> {
@@ -4123,87 +4053,6 @@ export interface ArticleTagsSelect<T extends boolean = true> {
     | T
     | {
         alias?: T;
-        id?: T;
-      };
-  governance?:
-    | T
-    | {
-        status?: T;
-        reviewNote?: T;
-        ownerOffice?: T;
-        source?: T;
-        verificationStatus?: T;
-        verifiedAt?: T;
-        verifiedBy?: T;
-        reviewDueAt?: T;
-        riskClass?: T;
-        publishAt?: T;
-        expireAt?: T;
-        origin?: T;
-        contentHash?: T;
-        sourceContentHash?: T;
-        collectedAt?: T;
-        pinned?: T;
-        createdBy?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact-directory_select".
- */
-export interface ContactDirectorySelect<T extends boolean = true> {
-  section?: T;
-  name?: T;
-  phones?:
-    | T
-    | {
-        number?: T;
-        id?: T;
-      };
-  email?: T;
-  hours?: T;
-  governance?:
-    | T
-    | {
-        status?: T;
-        reviewNote?: T;
-        ownerOffice?: T;
-        source?: T;
-        verificationStatus?: T;
-        verifiedAt?: T;
-        verifiedBy?: T;
-        reviewDueAt?: T;
-        riskClass?: T;
-        publishAt?: T;
-        expireAt?: T;
-        origin?: T;
-        contentHash?: T;
-        sourceContentHash?: T;
-        collectedAt?: T;
-        pinned?: T;
-        createdBy?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "merit-lists_select".
- */
-export interface MeritListsSelect<T extends boolean = true> {
-  title?: T;
-  legacyUrl?: T;
-  admissionCycle?: T;
-  programme?: T;
-  documents?:
-    | T
-    | {
-        label?: T;
-        url?: T;
         id?: T;
       };
   governance?:
@@ -4285,41 +4134,6 @@ export interface NoticesSelect<T extends boolean = true> {
         pinned?: T;
         createdBy?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "special-days_select".
- */
-export interface SpecialDaysSelect<T extends boolean = true> {
-  title?: T;
-  level?: T;
-  repeats?: T;
-  month?: T;
-  day?: T;
-  lengthDays?: T;
-  startsAt?: T;
-  endsAt?: T;
-  tentative?: T;
-  headline?: T;
-  message?: T;
-  photo?: T;
-  theme?: T;
-  logoStyle?: T;
-  logoImage?: T;
-  ribbonText?: T;
-  linkLabel?: T;
-  linkUrl?: T;
-  newsPost?: T;
-  popupEnabled?: T;
-  splashImage?: T;
-  splashSeconds?: T;
-  popupTitle?: T;
-  popupMessage?: T;
-  greetingOnly?: T;
-  footerLine?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -4465,40 +4279,6 @@ export interface TendersSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
-  governance?:
-    | T
-    | {
-        status?: T;
-        reviewNote?: T;
-        ownerOffice?: T;
-        source?: T;
-        verificationStatus?: T;
-        verifiedAt?: T;
-        verifiedBy?: T;
-        reviewDueAt?: T;
-        riskClass?: T;
-        publishAt?: T;
-        expireAt?: T;
-        origin?: T;
-        contentHash?: T;
-        sourceContentHash?: T;
-        collectedAt?: T;
-        pinned?: T;
-        createdBy?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "faculties_select".
- */
-export interface FacultiesSelect<T extends boolean = true> {
-  name?: T;
-  generateSlug?: T;
-  slug?: T;
-  legacyKey?: T;
   governance?:
     | T
     | {
@@ -4780,6 +4560,40 @@ export interface ProgrammesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faculties_select".
+ */
+export interface FacultiesSelect<T extends boolean = true> {
+  name?: T;
+  generateSlug?: T;
+  slug?: T;
+  legacyKey?: T;
+  governance?:
+    | T
+    | {
+        status?: T;
+        reviewNote?: T;
+        ownerOffice?: T;
+        source?: T;
+        verificationStatus?: T;
+        verifiedAt?: T;
+        verifiedBy?: T;
+        reviewDueAt?: T;
+        riskClass?: T;
+        publishAt?: T;
+        expireAt?: T;
+        origin?: T;
+        contentHash?: T;
+        sourceContentHash?: T;
+        collectedAt?: T;
+        pinned?: T;
+        createdBy?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "offices_select".
  */
 export interface OfficesSelect<T extends boolean = true> {
@@ -5009,6 +4823,192 @@ export interface PeopleSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "affiliated-colleges_select".
+ */
+export interface AffiliatedCollegesSelect<T extends boolean = true> {
+  name?: T;
+  sector?: T;
+  number?: T;
+  affiliationYear?: T;
+  programmes?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  address?: T;
+  link?: T;
+  governance?:
+    | T
+    | {
+        status?: T;
+        reviewNote?: T;
+        ownerOffice?: T;
+        source?: T;
+        verificationStatus?: T;
+        verifiedAt?: T;
+        verifiedBy?: T;
+        reviewDueAt?: T;
+        riskClass?: T;
+        publishAt?: T;
+        expireAt?: T;
+        origin?: T;
+        contentHash?: T;
+        sourceContentHash?: T;
+        collectedAt?: T;
+        pinned?: T;
+        createdBy?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-directory_select".
+ */
+export interface ContactDirectorySelect<T extends boolean = true> {
+  section?: T;
+  name?: T;
+  phones?:
+    | T
+    | {
+        number?: T;
+        id?: T;
+      };
+  email?: T;
+  hours?: T;
+  governance?:
+    | T
+    | {
+        status?: T;
+        reviewNote?: T;
+        ownerOffice?: T;
+        source?: T;
+        verificationStatus?: T;
+        verifiedAt?: T;
+        verifiedBy?: T;
+        reviewDueAt?: T;
+        riskClass?: T;
+        publishAt?: T;
+        expireAt?: T;
+        origin?: T;
+        contentHash?: T;
+        sourceContentHash?: T;
+        collectedAt?: T;
+        pinned?: T;
+        createdBy?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "merit-lists_select".
+ */
+export interface MeritListsSelect<T extends boolean = true> {
+  title?: T;
+  legacyUrl?: T;
+  admissionCycle?: T;
+  programme?: T;
+  documents?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  governance?:
+    | T
+    | {
+        status?: T;
+        reviewNote?: T;
+        ownerOffice?: T;
+        source?: T;
+        verificationStatus?: T;
+        verifiedAt?: T;
+        verifiedBy?: T;
+        reviewDueAt?: T;
+        riskClass?: T;
+        publishAt?: T;
+        expireAt?: T;
+        origin?: T;
+        contentHash?: T;
+        sourceContentHash?: T;
+        collectedAt?: T;
+        pinned?: T;
+        createdBy?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "special-days_select".
+ */
+export interface SpecialDaysSelect<T extends boolean = true> {
+  title?: T;
+  level?: T;
+  repeats?: T;
+  month?: T;
+  day?: T;
+  lengthDays?: T;
+  startsAt?: T;
+  endsAt?: T;
+  tentative?: T;
+  headline?: T;
+  message?: T;
+  photo?: T;
+  theme?: T;
+  logoStyle?: T;
+  logoImage?: T;
+  ribbonText?: T;
+  linkLabel?: T;
+  linkUrl?: T;
+  newsPost?: T;
+  popupEnabled?: T;
+  splashImage?: T;
+  splashSeconds?: T;
+  popupTitle?: T;
+  popupMessage?: T;
+  greetingOnly?: T;
+  footerLine?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  pages?: T;
+  offices?: T;
+  programmes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -5333,64 +5333,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header".
- */
-export interface Header {
-  id: number;
-  navItems?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: number | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: number | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer".
- */
-export interface Footer {
-  id: number;
-  navItems?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: number | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: number | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
 }
 /**
  * The home page: photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text, the navigation menu, the top bar and footer (shown on every page) and colours.
@@ -5793,6 +5735,14 @@ export interface HomeContent {
      * The crest maroon: the Apply button, dates and small accents. Use a dark colour.
      */
     maroon?: string | null;
+    /**
+     * The light page background (standard: warm ivory) and the slightly darker tint of the alternating sections. White cards and the menu bar keep their own colour. Pick a light colour; text on green keeps the same colour.
+     */
+    background?: string | null;
+    /**
+     * The white cards on the home page: the numbers strip, the portal cards, the news, notices, jobs and tenders cards, the news and events cards and the alumni cards. Text on them stays dark green, so pick a light colour.
+     */
+    card?: string | null;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -5871,6 +5821,64 @@ export interface CampusStatus {
    */
   linkUrl?: string | null;
   _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  navItems?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  navItems?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -5997,52 +6005,6 @@ export interface PayloadJobsStat {
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header_select".
- */
-export interface HeaderSelect<T extends boolean = true> {
-  navItems?:
-    | T
-    | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-            };
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer_select".
- */
-export interface FooterSelect<T extends boolean = true> {
-  navItems?:
-    | T
-    | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-            };
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6224,6 +6186,8 @@ export interface HomeContentSelect<T extends boolean = true> {
         green?: T;
         yellow?: T;
         maroon?: T;
+        background?: T;
+        card?: T;
       };
   _status?: T;
   updatedAt?: T;
@@ -6259,6 +6223,52 @@ export interface CampusStatusSelect<T extends boolean = true> {
   linkLabel?: T;
   linkUrl?: T;
   _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  navItems?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  navItems?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -44,8 +44,10 @@ export const site = {
   mapHref: 'https://www.openstreetmap.org/search?query=University%20of%20Swat',
   portalLinks: {
     /** Campus Management System (host crawled 2026-11-06, see portals.ts). TODO(content): confirm the landing page the university wants here. */
-    /** This site's own CMS (Payload admin sign-in). The old campus system stays behind the Student Portal link. */
-    cms: '/admin',
+    /** This site's own admin (Payload sign-in). Shown as "ADMIN" in the top bar (owner, 2026-12-06). */
+    admin: '/admin',
+    /** The university's Campus Management System home page (owner, 2026-12-06). The Student Portal link goes to its sign-in page. */
+    cms: 'https://cms1.uswat.edu.pk/',
     student: 'https://cms1.uswat.edu.pk/web/login',
     /** The Faculty Portal link opens the public people directory, which carries the sign-in button (owner, 2026-11-24). */
     faculty: '/people',

@@ -51,9 +51,14 @@
  * (the Registrar, say) has no `data-head` and keeps them all. A group left empty goes with them.
  */
 $head-hidden: pages, affiliated-colleges, contact-directory, merit-lists, jobs, tenders, faculties, offices, campuses;
+// The admissions page settings belong to the Admissions office, not to a department (slice 3bn).
+$head-hidden-globals: admissions-contact, admission-calculators;
 $head-not-hidden: '';
 @each $slug in $head-hidden {
   $head-not-hidden: $head-not-hidden + ':not([href$="/collections/#{$slug}"])';
+}
+@each $slug in $head-hidden-globals {
+  $head-not-hidden: $head-not-hidden + ':not([href$="/globals/#{$slug}"])';
 }
 
 .nav:has(.page-nav[data-head]) {
@@ -62,8 +67,44 @@ $head-not-hidden: '';
       display: none;
     }
   }
+  @each $slug in $head-hidden-globals {
+    a[href$='/globals/#{$slug}'] {
+      display: none;
+    }
+  }
 
   .nav-group:not(:has(a#{$head-not-hidden}:not([href$='/collections/departments']):not([href$='/collections/programmes']))) {
+    display: none;
+  }
+}
+
+.page-nav__empty {
+  margin: 0 0 0.35rem;
+  color: var(--adm-on-navy-quiet, var(--theme-elevation-500));
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+/*
+ * A contributor works on the pages they were given (the links above) and on their own drafts of news, notices, events,
+ * jobs and tenders. The lists of the page types themselves, and the directories behind them, are not theirs to browse
+ * (slice 3bn). Menu entries only, like the rules above: the areas stay routable because the links above open inside
+ * them, and access is unchanged. A group left empty goes with them.
+ */
+$contributor-hidden: pages, departments, programmes, offices, campuses, faculties, people, affiliated-colleges, contact-directory, merit-lists;
+$contributor-not-hidden: '';
+@each $slug in $contributor-hidden {
+  $contributor-not-hidden: $contributor-not-hidden + ':not([href$="/collections/#{$slug}"])';
+}
+
+.nav:has(.page-nav[data-contributor]) {
+  @each $slug in $contributor-hidden {
+    a[href$='/collections/#{$slug}'] {
+      display: none;
+    }
+  }
+
+  .nav-group:not(:has(a#{$contributor-not-hidden})) {
     display: none;
   }
 }

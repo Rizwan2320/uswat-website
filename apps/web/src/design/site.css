@@ -10,7 +10,8 @@
 :root {
   --font-serif: 'Playfair Display Variable';
   --font-sans: 'Lato';
-  --font-nav: 'Poppins';
+  /* Buttons, menus and the top bar use Lato too (owner request 2026-12-06: Playfair Display for headings, Lato for everything else). */
+  --font-nav: 'Lato';
   --font-urdu: 'Noto Nastaliq Urdu Variable';
 }
 

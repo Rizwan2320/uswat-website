@@ -19,7 +19,7 @@ export const ContactDirectory: CollectionConfig = withGovernance(
     admin: {
       useAsTitle: 'name',
       defaultColumns: ['name', 'section', 'updatedAt'],
-      group: 'Directory',
+      group: 'Organisation',
     },
     access: {
       create: governedCreate,
