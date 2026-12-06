@@ -87,6 +87,7 @@ export interface Config {
     offices: Office;
     campuses: Campus;
     people: Person;
+    articles: Article;
     'audit-logs': AuditLog;
     redirects: Redirect;
     forms: Form;
@@ -125,6 +126,7 @@ export interface Config {
     offices: OfficesSelect<false> | OfficesSelect<true>;
     campuses: CampusesSelect<false> | CampusesSelect<true>;
     people: PeopleSelect<false> | PeopleSelect<true>;
+    articles: ArticlesSelect<false> | ArticlesSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
@@ -3216,6 +3218,72 @@ export interface SpecialDay {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Articles sent from the faculty portal after a reviewer approved them. They cannot be edited here: the author changes the text in the portal and sends it again. To take one down, use Take down in the portal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles".
+ */
+export interface Article {
+  id: number;
+  /**
+   * The article number in the faculty portal. A message with the same number replaces this row.
+   */
+  portalId: string;
+  /**
+   * Fixed at the first approval; the article is at /articles/ followed by this.
+   */
+  slug: string;
+  title: string;
+  summary: string;
+  /**
+   * Kept for the record. The public page draws the checked blocks below, never this text.
+   */
+  body: string;
+  /**
+   * The block tree the reviewer approved. The only content the public page shows.
+   */
+  blocks:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  topic?:
+    | (
+        | 'research'
+        | 'teaching'
+        | 'community'
+        | 'environment'
+        | 'technology'
+        | 'health'
+        | 'culture'
+        | 'policy'
+        | 'students'
+        | 'other'
+      )
+    | null;
+  readingMinutes: number;
+  language: 'en' | 'ur';
+  keywords?:
+    | {
+        keyword: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A fallback name only. The department shown on the site is the author’s department.
+   */
+  department: string;
+  author: number | Person;
+  approvedAt: string;
+  status: 'published' | 'unpublished';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "audit-logs".
  */
@@ -3560,6 +3628,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'people';
         value: number | Person;
+      } | null)
+    | ({
+        relationTo: 'articles';
+        value: number | Article;
       } | null)
     | ({
         relationTo: 'audit-logs';
@@ -4937,6 +5009,33 @@ export interface PeopleSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles_select".
+ */
+export interface ArticlesSelect<T extends boolean = true> {
+  portalId?: T;
+  slug?: T;
+  title?: T;
+  summary?: T;
+  body?: T;
+  blocks?: T;
+  topic?: T;
+  readingMinutes?: T;
+  language?: T;
+  keywords?:
+    | T
+    | {
+        keyword?: T;
+        id?: T;
+      };
+  department?: T;
+  author?: T;
+  approvedAt?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
