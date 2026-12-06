@@ -32,3 +32,7 @@ The owner said the colour choice must always work, with no check. The WCAG AA pu
 The owner asked for a colour picker for the white (ivory) background next to green, yellow and maroon. `colours.background` (Admin label "Background", standard `#fcfaf4`) sets `--ivory` and, 5% darker, `--ivory-deep` (the alternating section tint and hairlines) on the landing page only. Left empty, nothing is emitted and the page is unchanged. Migration `20261205_185158_home_background_colour` adds `colours_background` and `version_colours_background`.
 - What it does not change: the white cards and the menu bar (the menu has its own colour pickers), and other pages.
 - Known consequence, same decision as 2026-11-27 (no readability check): text that uses `--ivory` on green surfaces follows the chosen colour, so a dark background makes that text dark. The Admin description says to pick a light colour.
+
+## Update 2026-12-06: a fifth picker, the white cards (owner request, same PR)
+`colours.card` (Admin label "Cards", standard `#ffffff`) sets a new token `--card` on the landing page. The five landing-page card surfaces now read it instead of a literal white: numbers strip (`StatsCard`), portal cards, news/notice/job/tender cards (`FeedCards`), news and events cards (`NewsEvents`), alumni cards (`AlumniShowcase`). Empty emits nothing. Not changed: form inputs, the menu bar (own pickers), cards on other pages (the override is emitted on the home page only). Migration `20261206_053337_home_card_colour`. `tokens.contrast` now also checks forest and maroon on the standard card.
+

@@ -21,6 +21,7 @@
   --forest-deep: #002a10; /* top bar, footer base */
   --forest-soft: #0b5a27; /* hover, gradient ends */
   --ivory-deep: #f3efe3; /* hairlines, alternating section tints */
+  --card: #ffffff; /* the white cards on the landing page; the home page can change it (Admin > Home page > Colours > Cards) */
   --gold-light: #ffd84d; /* glow highlights */
   --maroon: #7a1f26; /* the crest's maroon: buttons, rings, dates and small accents on LIGHT surfaces (9.8:1 on ivory) */
   --maroon-deep: #5e171c; /* maroon hover */

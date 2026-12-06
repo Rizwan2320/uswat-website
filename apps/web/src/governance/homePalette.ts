@@ -16,6 +16,8 @@ export type HomeColours = {
   maroon?: string | null
   /** The light page background (standard: ivory). Owner request 2026-12-05. */
   background?: string | null
+  /** The white cards (stats, portals, news, notices, alumni). Standard: white. Owner request 2026-12-06. */
+  card?: string | null
 }
 
 export const STANDARD = {
@@ -23,6 +25,7 @@ export const STANDARD = {
   green: '#003b17',
   yellow: '#f2b705',
   maroon: '#7a1f26',
+  card: '#ffffff',
 } as const
 
 const HEX = /^#[0-9a-fA-F]{6}$/
@@ -65,6 +68,7 @@ export function paletteVars(colours: HomeColours | null | undefined): Palette {
   const yellow = cleanHex(colours?.yellow)
   const maroon = cleanHex(colours?.maroon)
   const background = cleanHex(colours?.background)
+  const card = cleanHex(colours?.card)
   if (green) {
     const [r, g, b] = toRgb(green)
     out['--forest'] = green
@@ -85,6 +89,7 @@ export function paletteVars(colours: HomeColours | null | undefined): Palette {
     out['--ivory'] = background
     out['--ivory-deep'] = darken(background, 0.05)
   }
+  if (card) out['--card'] = card
   return out
 }
 
@@ -101,4 +106,5 @@ export const usableColours = (c: HomeColours | null | undefined): HomeColours =>
   yellow: cleanHex(c?.yellow),
   maroon: cleanHex(c?.maroon),
   background: cleanHex(c?.background),
+  card: cleanHex(c?.card),
 })

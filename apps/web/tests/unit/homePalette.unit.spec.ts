@@ -72,6 +72,17 @@ describe('home page colours: the light background', () => {
   })
 })
 
+describe('home page colours: the cards', () => {
+  it('a chosen card colour sets only --card', () => {
+    expect(paletteVars({ card: '#f4f9f4' })).toEqual({ '--card': '#f4f9f4' })
+    expect(paletteCss({ card: '#f4f9f4' })).toBe(':root{--card:#f4f9f4}')
+  })
+  it('a bad card colour is ignored, and the standard card colour is white', () => {
+    expect(paletteCss({ card: 'white' })).toBeNull()
+    expect(STANDARD.card).toBe('#ffffff')
+  })
+})
+
 describe('home page colours: the editor has the final say', () => {
   it('any valid colour is used, however pale or dark (owner decision: no readability check)', () => {
     const css = paletteCss({ green: '#9bd1a8', yellow: '#5a4a00', maroon: '#e0a0a8' })!

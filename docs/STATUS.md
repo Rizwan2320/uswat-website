@@ -1840,4 +1840,5 @@ Event pages show a countdown line (Starts in N days / tomorrow / today / in N mi
 - Migration `20261205_185158_home_background_colour` (two nullable varchar columns). It runs on Neon when this reaches main (the Vercel build migrates).
 - Known consequence, recorded on purpose: no readability check (as for the other pickers), and text that uses ivory on green follows the chosen colour. Pick a light colour.
 - Seen locally: background `#dfeee3` gives a green-tinted page; other pages unchanged. Tests: unit 1 964 passed; the three colour integration files pass (68); integration 2 719 passed, 313 skipped (fresh migrated local database).
-- Not run: the live Admin picker; a native Urdu read of the two new Urdu admin lines.
+- Added to the same PR on 2026-12-06 (owner: "add for them also"): a fifth picker, "Cards", for the white cards on the landing page (numbers strip, portal cards, news/notices/jobs/tenders, news and events, alumni). New token `--card`; migration `20261206_053337_home_card_colour`. Form inputs and other pages' cards are unchanged. Same no-readability-check decision: text on cards stays dark green, so pick a light colour.
+- Not run: the live Admin pickers; a native Urdu read of the new Urdu admin lines.

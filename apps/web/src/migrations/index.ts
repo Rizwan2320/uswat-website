@@ -39,6 +39,7 @@ import * as migration_20261204_124118_calculators from './20261204_124118_calcul
 import * as migration_20261205_071006_search_body_text from './20261205_071006_search_body_text';
 import * as migration_20261205_071718_office_page_content from './20261205_071718_office_page_content';
 import * as migration_20261205_185158_home_background_colour from './20261205_185158_home_background_colour';
+import * as migration_20261206_053337_home_card_colour from './20261206_053337_home_card_colour';
 
 export const migrations = [
   {
@@ -244,6 +245,11 @@ export const migrations = [
   {
     up: migration_20261205_185158_home_background_colour.up,
     down: migration_20261205_185158_home_background_colour.down,
-    name: '20261205_185158_home_background_colour'
+    name: '20261205_185158_home_background_colour',
+  },
+  {
+    up: migration_20261206_053337_home_card_colour.up,
+    down: migration_20261206_053337_home_card_colour.down,
+    name: '20261206_053337_home_card_colour'
   },
 ];

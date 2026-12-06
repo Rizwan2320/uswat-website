@@ -1,7 +1,7 @@
 .wrap { position: relative; z-index: 3; margin-top: calc(-1 * (clamp(26px, 2.8vw, 40px) + var(--stats-lift))); }
 @media (min-width: 768px) { .wrap { margin-bottom: calc(var(--stats-lift) - 34px); } }
 .card {
-  display: grid; grid-template-columns: repeat(4, 1fr); padding: 12px 6px; border-radius: var(--radius); background: #fff;
+  display: grid; grid-template-columns: repeat(4, 1fr); padding: 12px 6px; border-radius: var(--radius); background: var(--card);
   max-width: 1040px; margin-inline: auto;
   box-shadow: 0 12px 16px -10px color-mix(in srgb, var(--forest-deep) 34%, transparent), 0 3px 6px color-mix(in srgb, var(--forest-deep) 7%, transparent);
 }
