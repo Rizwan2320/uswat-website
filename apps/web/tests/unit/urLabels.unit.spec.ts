@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { urTranslations } from '@/i18n/ur'
 import { applyUrduLabels, wrap } from '@/i18n/urLabels'
+import { HOME_COPY } from '@/admin/HomeNav/copy'
 import { URDU_WORDS } from '@/i18n/urWords'
 
 const words = {
@@ -125,5 +126,12 @@ describe('the Globals menu section reads the same in Urdu wherever it is named (
     // Payload puts a group into the built-in section only when the two labels are equal, so they must not drift.
     expect(URDU_WORDS.Globals).toBeTruthy()
     expect(urTranslations.general.globals).toBe(URDU_WORDS.Globals)
+  })
+})
+
+describe('the Home Page menu section (slice 3bn)', () => {
+  it('names its link as the screen is named, in both languages', () => {
+    expect(HOME_COPY.ur.link).toBe(URDU_WORDS['Home page content'])
+    expect(HOME_COPY.en.link).toBe('Home page content')
   })
 })

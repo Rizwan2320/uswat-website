@@ -58,7 +58,7 @@ const built = buildConfig({
       // Operations (3v): sweep status and work by office, for admin, site manager and auditor only.
       beforeDashboard: ['@/admin/EditorDashboard', '@/admin/OperationsPanel'],
       // The crest and name (slice 3aw), then your own page: one link at the top of the menu for a head and a coordinator (slice 3as).
-      beforeNavLinks: ['@/admin/NavBrand', '@/admin/NavHome', '@/admin/PageNav'],
+      beforeNavLinks: ['@/admin/NavBrand', '@/admin/NavHome', '@/admin/PageNav', '@/admin/HomeNav'],
       // Accounts is the last section, after all the others (slice 3bn).
       afterNavLinks: ['@/admin/AccountsNav', '@/admin/NavFoot'],
       // "You are...": who you are and what that means, on every screen (slice 3ai).

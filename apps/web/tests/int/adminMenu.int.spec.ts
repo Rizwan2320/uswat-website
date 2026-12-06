@@ -96,6 +96,7 @@ describe('admin menu by role', () => {
       ]
       for (const [kind, e] of all) {
         if (e.slug.startsWith('payload-')) continue
+        if (e.admin?.group === false) continue
         const name = english(e.admin?.group) || (kind === 'c' ? 'Collections' : 'Globals')
         out.set(name, [...(out.get(name) ?? []), e.slug])
       }
@@ -117,8 +118,10 @@ describe('admin menu by role', () => {
     it('puts the emergency banner and special days with the other site-wide settings, not under Content', () => {
       const s = sections()
       expect(s.get('Globals')).toEqual(
-        expect.arrayContaining(['special-days', 'home-content', 'emergency-banner', 'campus-status', 'header', 'footer']),
+        expect.arrayContaining(['special-days', 'emergency-banner', 'campus-status', 'header', 'footer']),
       )
+      // What Globals holds shows on every page of the site; the home page's own settings are not in it.
+      expect(s.get('Globals')).not.toContain('home-content')
       expect(s.get('Content')).toEqual(['pages', 'posts', 'media', 'categories', 'article-tags'])
     })
 
@@ -134,6 +137,13 @@ describe('admin menu by role', () => {
       expect(s.get('Admissions')).toEqual(
         expect.arrayContaining(['merit-lists', 'admissions-contact', 'admission-calculators']),
       )
+    })
+
+    it('gives the home page its own section, drawn by HomeNav, and keeps it out of every other one (slice 3bn)', () => {
+      const home = payload.config.globals.find((g) => g.slug === 'home-content')
+      expect(home?.admin?.group).toBe(false)
+      for (const members of sections().values()) expect(members).not.toContain('home-content')
+      expect(payload.config.admin.components?.beforeNavLinks).toContain('@/admin/HomeNav')
     })
 
     it('draws Accounts after the sections, not before them', () => {
