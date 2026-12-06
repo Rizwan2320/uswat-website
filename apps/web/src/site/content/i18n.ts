@@ -123,6 +123,8 @@ export const ur: Record<string, string> = {
   Jobs: 'ملازمتیں',
   Tenders: 'ٹینڈرز',
   'Latest News': 'تازہ ترین خبریں',
+  'From our Faculty': 'ہمارے اساتذہ کی تحریریں',
+  'View all articles': 'تمام مضامین دیکھیں',
   'Recent Events': 'حالیہ تقریبات',
   'Upcoming Events': 'آنے والی تقریبات',
   'University Portals and Services': 'جامعہ کے پورٹل اور خدمات',

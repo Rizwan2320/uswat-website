@@ -109,6 +109,19 @@ async function recentUncached(kind: 'author' | 'department', slug: string, limit
 export const recentArticles = (kind: 'author' | 'department', slug: string, limit = 3) =>
   unstable_cache(recentUncached, ['faculty-articles', 'recent', kind, slug, String(limit)], { revalidate: REVALIDATE_SECONDS, tags: [TAG] })(kind, slug, limit)
 
+/** The newest few approved articles across the university, for the home page band. An unreachable database is an empty list, never a broken home page. */
+async function latestUncached(limit: number): Promise<ArticleCard[]> {
+  try {
+    const payload = await getPayload({ config: configPromise })
+    const res = await payload.find({ ...read, limit, page: 1, sort: ['-approvedAt', '-id'], where: published })
+    return (res.docs as unknown as Doc[]).flatMap((d) => toCard(d) ?? [])
+  } catch {
+    return []
+  }
+}
+export const latestArticles = (limit = 3): Promise<ArticleCard[]> =>
+  unstable_cache(latestUncached, ['faculty-articles', 'latest', String(limit)], { revalidate: REVALIDATE_SECONDS, tags: [TAG] })(limit)
+
 /** Slugs to prebuild: the newest few. Empty if the database cannot be reached at build time. */
 export async function newestFacultySlugs(): Promise<{ slug: string }[]> {
   try {
