@@ -31,7 +31,7 @@ export default async function FacultyBand() {
                 <div className={`media ${styles.photo} ${TONES[toneOf(a.authorSlug ?? a.slug)]}`} aria-hidden="true">
                   <span className={styles.initials}>{initialsOf(a.authorName ?? '') || '·'}</span>
                   {a.authorPhoto ? <img className={styles.img} src={a.authorPhoto.src} alt="" loading="lazy" decoding="async" /> : null}
-                  {a.topicLabel ? <span className={styles.topic}>{a.topicLabel}</span> : null}
+                  <span className={styles.topic}><T k="Article" /></span>
                 </div>
                 <div className={styles.body}>
                 <h3 className={`card-title ${styles.title} ${ur ? styles.ur : ''}`} {...(ur ? { lang: 'ur', dir: 'rtl' } : {})}>
@@ -40,8 +40,8 @@ export default async function FacultyBand() {
                 <p className={`${styles.summary} ${ur ? styles.ur : ''}`} {...(ur ? { lang: 'ur', dir: 'rtl' } : {})}>{a.summary}</p>
                 {a.authorName ? (
                   <p className={styles.byline}>
-                    {a.authorName}
-                    {a.departmentName ? <span className={styles.dept}> · {a.departmentName}</span> : null}
+                    <span className={styles.by}><T k="By" /></span> {a.authorName}
+                    {a.departmentName ? <span className={styles.dept}>{a.departmentName}</span> : null}
                   </p>
                 ) : null}
                 <p className={styles.meta}>

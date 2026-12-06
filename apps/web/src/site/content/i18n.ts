@@ -124,6 +124,7 @@ export const ur: Record<string, string> = {
   Tenders: 'ٹینڈرز',
   'Latest News': 'تازہ ترین خبریں',
   'From our Faculty': 'ہمارے اساتذہ کی تحریریں',
+  Article: 'مضمون',
   'View all articles': 'تمام مضامین دیکھیں',
   'Recent Events': 'حالیہ تقریبات',
   'Upcoming Events': 'آنے والی تقریبات',
