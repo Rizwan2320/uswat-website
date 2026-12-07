@@ -894,8 +894,34 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   // --- Faculty articles (ADR-0039). Draft Urdu, same status as the rest of this file; a native reader should check the wording.
   'Faculty article': 'فیکلٹی مضمون',
   'Faculty articles': 'فیکلٹی مضامین',
-  'Articles sent from the faculty portal after a reviewer approved them. They cannot be edited here: the author changes the text in the portal and sends it again. To take one down, use Take down in the portal.':
-    'فیکلٹی پورٹل سے بھیجے گئے مضامین، جائزہ لینے والے کی منظوری کے بعد۔ انہیں یہاں تبدیل نہیں کیا جا سکتا: مصنف پورٹل میں متن بدل کر دوبارہ بھیجتا ہے۔ کسی کو ہٹانے کے لیے پورٹل میں "ہٹائیں" استعمال کریں۔',
+  'Articles sent from the faculty portal after a reviewer approved them. The text cannot be edited here: the author changes it in the portal and sends it again, and takes one down there with Take down. What the website team can do here is hide an article from the public site (Platform Admin and Site Manager), and show it again. Hiding does not change the portal.':
+    'فیکلٹی پورٹل سے بھیجے گئے مضامین، جائزہ لینے والے کی منظوری کے بعد۔ متن یہاں تبدیل نہیں کیا جا سکتا: مصنف پورٹل میں بدل کر دوبارہ بھیجتا ہے اور وہیں "Take down" سے ہٹاتا ہے۔ ویب سائٹ ٹیم یہاں صرف مضمون کو عوامی سائٹ سے چھپا سکتی ہے (پلیٹ فارم ایڈمن اور سائٹ مینیجر) اور دوبارہ دکھا سکتی ہے۔ چھپانے سے پورٹل میں کچھ نہیں بدلتا۔',
+  'Hide from the website':
+    'ویب سائٹ سے چھپائیں',
+  'Tick to take this article off every public page and out of site search, for example while a problem is looked into. The author and the text are not touched. Untick to show it again. The author sees nothing change in the portal.':
+    'نشان لگائیں تو یہ مضمون ہر عوامی صفحے اور سائٹ کی تلاش سے ہٹ جاتا ہے، مثلاً جب کسی مسئلے کی جانچ ہو رہی ہو۔ مصنف اور متن کو چھوا نہیں جاتا۔ نشان ہٹائیں تو دوبارہ دکھائی دے گا۔ مصنف کو پورٹل میں کوئی تبدیلی نظر نہیں آتی۔',
+  'Why it is hidden (internal note, never shown on the site)':
+    'چھپانے کی وجہ (اندرونی نوٹ، سائٹ پر کبھی نہیں دکھایا جاتا)',
+  'Faculty articles wording':
+    'فیکلٹی مضامین کے الفاظ',
+  'The words around faculty articles: the heading of the band on the home page and the heading and sentence at the top of the Articles page. Leave a box empty to keep the standard words. The articles themselves are written and approved in the faculty portal.':
+    'فیکلٹی مضامین کے گرد الفاظ: ہوم پیج پر پٹی کا عنوان اور مضامین کے صفحے کے اوپر کا عنوان اور جملہ۔ معیاری الفاظ رکھنے کے لیے خانہ خالی چھوڑیں۔ مضامین خود فیکلٹی پورٹل میں لکھے اور منظور کیے جاتے ہیں۔',
+  'Home page band heading':
+    'ہوم پیج پٹی کا عنوان',
+  'Standard: From our Faculty.':
+    'معیاری: From our Faculty۔',
+  'Home page band heading (Urdu)':
+    'ہوم پیج پٹی کا عنوان (اردو)',
+  'Shown when a visitor switches the site to Urdu. Empty: the standard Urdu words.':
+    'جب زائر سائٹ کو اردو پر کرے تو دکھایا جاتا ہے۔ خالی ہو تو معیاری اردو الفاظ۔',
+  'Articles page heading':
+    'مضامین کے صفحے کا عنوان',
+  'Standard: Articles.':
+    'معیاری: Articles۔',
+  'Articles page sentence':
+    'مضامین کے صفحے کا جملہ',
+  'Standard: Articles by the university\'s faculty, read and approved before they appear here. If you change it, keep it true: articles are approved before they appear.':
+    'معیاری: Articles by the university\'s faculty, read and approved before they appear here۔ بدلیں تو اسے درست رکھیں: مضامین ظاہر ہونے سے پہلے منظور ہوتے ہیں۔',
   'Portal article number': 'پورٹل میں مضمون کا نمبر',
   'The article number in the faculty portal. A message with the same number replaces this row.':
     'فیکلٹی پورٹل میں مضمون کا نمبر۔ اسی نمبر کا پیغام اس قطار کو بدل دیتا ہے۔',

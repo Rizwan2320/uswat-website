@@ -7,17 +7,18 @@ import { departmentHref } from '../organisation/shape'
 import { personHref } from '../people/browse'
 
 import styles from './FacultyArticles.module.css'
+import { DEFAULT_WORDING } from './wording'
 import { ARTICLES_PATH, articleHref, facultyHref, type FacultyParams } from './params'
 import type { FacultyListing as Listing, FilterChoices } from './queries'
 
 /* T6 list of faculty articles: newest first, a GET form for the two filters (works without JavaScript), numbered pages. */
 
-export default function FacultyListing({ params, listing, choices }: { params: FacultyParams; listing: Listing; choices: FilterChoices }) {
+export default function FacultyListing({ params, listing, choices, wording }: { params: FacultyParams; listing: Listing; choices: FilterChoices; wording?: { pageTitle: string; pageIntro: string } }) {
   const filtered = Boolean(params.department || params.topic || params.author)
   const deptName = params.department ? choices.departments.find((d) => d.slug === params.department)?.name : undefined
   return (
     <>
-      <PageHeader title="Articles" lede="Articles by the university's faculty, read and approved before they appear here." crumbs={[{ label: 'Home', href: '/' }, { label: 'Articles' }]} />
+      <PageHeader title={wording?.pageTitle ?? DEFAULT_WORDING.pageTitle} lede={wording?.pageIntro ?? DEFAULT_WORDING.pageIntro} crumbs={[{ label: 'Home', href: '/' }, { label: wording?.pageTitle ?? DEFAULT_WORDING.pageTitle }]} />
       <div className="container">
         <div className={styles.wrap}>
           {choices.departments.length > 0 || choices.topics.length > 0 || filtered ? (

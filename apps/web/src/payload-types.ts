@@ -3293,7 +3293,7 @@ export interface MeritList {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Articles sent from the faculty portal after a reviewer approved them. They cannot be edited here: the author changes the text in the portal and sends it again. To take one down, use Take down in the portal.
+ * Articles sent from the faculty portal after a reviewer approved them. The text cannot be edited here: the author changes it in the portal and sends it again, and takes one down there with Take down. What the website team can do here is hide an article from the public site (Platform Admin and Site Manager), and show it again. Hiding does not change the portal.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "articles".
@@ -3355,6 +3355,11 @@ export interface Article {
   author: number | Person;
   approvedAt: string;
   status: 'published' | 'unpublished';
+  /**
+   * Tick to take this article off every public page and out of site search, for example while a problem is looked into. The author and the text are not touched. Untick to show it again. The author sees nothing change in the portal.
+   */
+  hiddenOnSite?: boolean | null;
+  hiddenNote?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -5140,6 +5145,8 @@ export interface ArticlesSelect<T extends boolean = true> {
   author?: T;
   approvedAt?: T;
   status?: T;
+  hiddenOnSite?: T;
+  hiddenNote?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -5826,6 +5833,27 @@ export interface HomeContent {
       | null;
   };
   /**
+   * The words around faculty articles: the heading of the band on the home page and the heading and sentence at the top of the Articles page. Leave a box empty to keep the standard words. The articles themselves are written and approved in the faculty portal.
+   */
+  facultyArticles?: {
+    /**
+     * Standard: From our Faculty.
+     */
+    bandTitle?: string | null;
+    /**
+     * Shown when a visitor switches the site to Urdu. Empty: the standard Urdu words.
+     */
+    bandTitleUr?: string | null;
+    /**
+     * Standard: Articles.
+     */
+    pageTitle?: string | null;
+    /**
+     * Standard: Articles by the university's faculty, read and approved before they appear here. If you change it, keep it true: articles are approved before they appear.
+     */
+    pageIntro?: string | null;
+  };
+  /**
    * Change the colours of the home page only. Leave a colour empty to keep the standard one. The darker and lighter shades are worked out for you.
    */
   colours?: {
@@ -6285,6 +6313,14 @@ export interface HomeContentSelect<T extends boolean = true> {
               slug?: T;
               id?: T;
             };
+      };
+  facultyArticles?:
+    | T
+    | {
+        bandTitle?: T;
+        bandTitleUr?: T;
+        pageTitle?: T;
+        pageIntro?: T;
       };
   colours?:
     | T

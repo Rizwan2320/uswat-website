@@ -126,7 +126,7 @@ describe('applyArticleMessage', () => {
     expect(await rows(clash.portalId)).toHaveLength(0)
   })
 
-  it.each([...ROLES, 'anonymous'] as const)('nobody can create, change or delete an article through access rules (%s)', async (who) => {
+  it.each([...ROLES, 'anonymous'] as const)('nobody can create or delete an article, and nobody can change its text, through access rules (%s)', async (who) => {
     const m = msg()
     await applyArticleMessage(payload, m)
     const [row] = await rows(m.portalId)
@@ -134,9 +134,64 @@ describe('applyArticleMessage', () => {
     const call = (fn: () => Promise<unknown>) => refusal(fn)
     const base = { overrideAccess: false as const, ...actor }
     expect(await call(() => payload.create({ collection: 'articles', data: { ...msg(), author: row.author, keywords: [], status: 'published' } as never, ...base }))).not.toBeNull()
-    expect(await call(() => payload.update({ collection: 'articles', id: row.id, data: { title: 'Edited' } as never, ...base }))).not.toBeNull()
     expect(await call(() => payload.delete({ collection: 'articles', id: row.id, ...base }))).not.toBeNull()
-    expect((await rows(m.portalId))[0].title).toBe(m.title)
+    // The text is the faculty portal's. Even an admin's attempt to edit it changes nothing (the field is locked, or the whole update is refused).
+    await call(() => payload.update({ collection: 'articles', id: row.id, data: { title: 'Edited', status: 'unpublished' } as never, ...base }))
+    const [after] = await rows(m.portalId)
+    expect(after.title).toBe(m.title)
+    expect(after.status).toBe('published')
+  })
+
+  describe('the hide switch', () => {
+    const hide = (id: unknown, who: Record<string, unknown>, hidden: boolean, note?: string) =>
+      payload.update({ collection: 'articles', id: id as never, data: { hiddenOnSite: hidden, hiddenNote: note } as never, overrideAccess: false, ...who })
+
+    it.each(['platformAdmin', 'siteManager'] as const)('%s can hide and show an article, with a reason, and the text stays', async (who) => {
+      const m = msg()
+      await applyArticleMessage(payload, m)
+      const [row] = await rows(m.portalId)
+      const actor = as(await makeUser(payload, who, ['Registrar']))
+      await hide(row.id, actor, true, 'Wrong department on the byline')
+      const [hidden] = await rows(m.portalId)
+      expect(hidden.hiddenOnSite).toBe(true)
+      expect(hidden.hiddenNote).toBe('Wrong department on the byline')
+      expect(hidden.title).toBe(m.title)
+      expect(hidden.status).toBe('published')
+      await hide(row.id, actor, false)
+      expect((await rows(m.portalId))[0].hiddenOnSite).toBe(false)
+    })
+
+    it('hiding needs a reason', async () => {
+      const m = msg()
+      await applyArticleMessage(payload, m)
+      const [row] = await rows(m.portalId)
+      const actor = as(await makeUser(payload, 'platformAdmin', ['Registrar']))
+      expect(await refusal(() => hide(row.id, actor, true))).not.toBeNull()
+      expect((await rows(m.portalId))[0].hiddenOnSite).toBeFalsy()
+    })
+
+    it.each(['approver', 'editor', 'contributor', 'auditor', 'anonymous'] as const)('%s cannot hide an article', async (who) => {
+      const m = msg()
+      await applyArticleMessage(payload, m)
+      const [row] = await rows(m.portalId)
+      const actor = who === 'anonymous' ? {} : as(await makeUser(payload, who, ['Registrar']))
+      expect(await refusal(() => hide(row.id, actor, true, 'Not mine to hide'))).not.toBeNull()
+      expect((await rows(m.portalId))[0].hiddenOnSite).toBeFalsy()
+    })
+
+    it('a hidden article is out of the public list, the public read and the search, and a portal re-send does not show it again', async () => {
+      const m = msg()
+      await applyArticleMessage(payload, m)
+      const [row] = await rows(m.portalId)
+      const publicFind = async () => (await payload.find({ collection: 'articles', where: { portalId: { equals: m.portalId } }, overrideAccess: false, limit: 5, depth: 0 })).docs.length
+      expect(await publicFind()).toBe(1)
+      await hide(row.id, as(await makeUser(payload, 'siteManager', ['Registrar'])), true, 'Under review')
+      expect(await publicFind()).toBe(0)
+      await applyArticleMessage(payload, { ...m, summary: 'A newer summary of the same article.' })
+      const [again] = await rows(m.portalId)
+      expect(again.hiddenOnSite).toBe(true)
+      expect(await publicFind()).toBe(0)
+    })
   })
 })
 

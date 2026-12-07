@@ -105,8 +105,11 @@ export const plugins: Plugin[] = [
   searchPlugin({
     // Drafts are not synced and unpublishing deletes the entry (plugin defaults, tested).
     collections: SEARCH_COLLECTIONS,
-    // A faculty article taken down in the portal is not synced (the `articles` collection also deletes its entry, ADR-0039).
-    skipSync: ({ collectionSlug, doc }) => collectionSlug === 'articles' && (doc as { status?: string } | undefined)?.status === 'unpublished',
+    // A faculty article taken down in the portal, or hidden by staff, is not synced (the `articles` collection also deletes its entry, ADR-0039).
+    skipSync: ({ collectionSlug, doc }) => {
+      const a = doc as { status?: string; hiddenOnSite?: boolean } | undefined
+      return collectionSlug === 'articles' && (a?.status === 'unpublished' || a?.hiddenOnSite === true)
+    },
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
       admin: { hidden: hiddenFromEditors, group: 'Administration' },

@@ -16,7 +16,7 @@ import { toCard, toView, type ArticleCard, type ArticleView } from './shape'
  */
 const REVALIDATE_SECONDS = 300
 const TAG = 'list:articles'
-const published: Where = { status: { equals: 'published' } }
+const published: Where = { and: [{ status: { equals: 'published' } }, { hiddenOnSite: { not_equals: true } }] }
 const read = { collection: 'articles', draft: false, overrideAccess: false, depth: 2 } as const
 
 export type FacultyListing = { items: ArticleCard[]; page: number; totalPages: number; totalDocs: number; unknownFilter: boolean }

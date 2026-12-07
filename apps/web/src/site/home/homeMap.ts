@@ -115,6 +115,12 @@ export type HomeDoc = {
       }[]
     | null
   colours?: HomeColours | null
+  facultyArticles?: {
+    bandTitle?: string | null
+    bandTitleUr?: string | null
+    pageTitle?: string | null
+    pageIntro?: string | null
+  } | null
   slides?:
     | { image?: number | MediaLike | null; primary?: CtaDoc | null; secondary?: CtaDoc | null }[]
     | null
@@ -525,4 +531,17 @@ export function toAlumni(doc: HomeDoc | null | undefined, fallback: AlumniWork[]
   return works.length > 0
     ? { heading, intro, fromCms: true, works }
     : { heading, intro, fromCms: false, works: fallback }
+}
+
+/** The words around faculty articles. A box left empty keeps the standard words; Urdu is only used when it was typed. */
+export type FacultyWording = { bandTitle: string; bandTitleUr: string | null; pageTitle: string; pageIntro: string }
+
+export function toFacultyWording(doc: HomeDoc | null | undefined, fallback: Omit<FacultyWording, 'bandTitleUr'>): FacultyWording {
+  const w = doc?.facultyArticles
+  return {
+    bandTitle: filled(w?.bandTitle) ? w.bandTitle.trim() : fallback.bandTitle,
+    bandTitleUr: filled(w?.bandTitleUr) ? w.bandTitleUr.trim() : null,
+    pageTitle: filled(w?.pageTitle) ? w.pageTitle.trim() : fallback.pageTitle,
+    pageIntro: filled(w?.pageIntro) ? w.pageIntro.trim() : fallback.pageIntro,
+  }
 }

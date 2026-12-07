@@ -1,3 +1,4 @@
+import { getFacultyWording } from '../lib/content'
 import { T } from '../components/I18n'
 import { ArrowRightIcon, CalendarIcon } from '../components/icons'
 import { formatDate } from '../articles/format'
@@ -5,6 +6,7 @@ import { initialsOf, toneOf } from '../people/browse'
 
 import styles from './FacultyBand.module.css'
 import { ARTICLES_PATH, articleHref } from './params'
+import BandTitle from './BandTitle'
 import { latestArticles } from './queries'
 
 const TONES = [styles.tone0, styles.tone1, styles.tone2] as const
@@ -13,12 +15,12 @@ const TONES = [styles.tone0, styles.tone1, styles.tone2] as const
    page never shows an empty heading or a made-up card. The whole card is one link (the title's stretched link); the byline is
    plain text so no link sits inside another. An article written in Urdu reads right to left inside its own card. */
 export default async function FacultyBand() {
-  const items = await latestArticles(3)
+  const [items, wording] = await Promise.all([latestArticles(3), getFacultyWording()])
   if (items.length === 0) return null
   return (
     <section className={`${styles.section} on-light`} aria-labelledby="faculty-title">
       <div className="container">
-        <h2 id="faculty-title" className="section-title"><T k="From our Faculty" /></h2>
+        <h2 id="faculty-title" className="section-title"><BandTitle en={wording.bandTitle} ur={wording.bandTitleUr} /></h2>
         <ul className={`${styles.grid} pop-grid`}>
           {items.map((a) => {
             const ur = a.language === 'ur'

@@ -52,8 +52,8 @@ const COLLECTIONS: Record<string, Rule> = {
   offices: governed,
   campuses: governed,
   people: governed,
-  // Faculty articles (ADR-0039): written only by the signed receiver; everyone may read (the public sees published rows only, tests/int/portalArticles.int.spec.ts).
-  articles: { read: ALL, create: NOBODY, update: NOBODY, delete: NOBODY },
+  // Faculty articles (ADR-0039): written only by the signed receiver; everyone may read (the public sees published, not hidden rows only, tests/int/portalArticles.int.spec.ts). The admins may update, but only the hide switch and its reason (field-level locks, same spec).
+  articles: { read: ALL, create: NOBODY, update: ADMINS, delete: NOBODY },
   // A head (approver) may create and delete within their own team: the hooks hold the limits (slice 3hod,
   // tests/int/governance.team.int.spec.ts).
   users: {

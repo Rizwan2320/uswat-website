@@ -139,3 +139,26 @@ describe('the newest articles for the home page band', () => {
     expect((await latestArticles(2)).map((x) => x.title)).toEqual(['Band A', 'Band B'])
   })
 })
+
+describe('an article the website team hid', () => {
+  it('leaves the list, the band, the author strip and its own page, and comes back when shown again', async () => {
+    const m = msg(inDept, { title: 'Hidden one', approvedAt: '2100-01-01T00:00:00.000Z' })
+    await send(m)
+    const admin = as(await makeUser(payload, 'siteManager', ['Registrar']))
+    const found = await payload.find({ collection: 'articles', where: { portalId: { equals: m.portalId } }, limit: 1, depth: 0, overrideAccess: true })
+    const id = found.docs[0]!.id
+    const titles = async () => (await listFacultyArticles(parseFacultyParams({ author: inDept }))).items.map((x) => x.title)
+    expect((await latestArticles(1)).map((x) => x.title)).toEqual(['Hidden one'])
+
+    await payload.update({ collection: 'articles', id, data: { hiddenOnSite: true, hiddenNote: 'Under review' } as never, ...admin })
+    expect(await titles()).not.toContain('Hidden one')
+    expect((await latestArticles(3)).map((x) => x.title)).not.toContain('Hidden one')
+    expect((await recentArticles('author', inDept, 50)).items.map((x) => x.title)).not.toContain('Hidden one')
+    expect(await getFacultyArticle(m.slug)).toBeNull()
+
+    await payload.update({ collection: 'articles', id, data: { hiddenOnSite: false } as never, ...admin })
+    expect(await titles()).toContain('Hidden one')
+    expect((await latestArticles(1)).map((x) => x.title)).toEqual(['Hidden one'])
+    expect(await getFacultyArticle(m.slug)).not.toBeNull()
+  })
+})

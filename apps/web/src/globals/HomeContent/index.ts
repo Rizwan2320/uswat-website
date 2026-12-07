@@ -739,6 +739,48 @@ export const HomeContent: GlobalConfig = {
       ],
     },
     {
+      name: 'facultyArticles',
+      label: 'Faculty articles wording',
+      type: 'group',
+      admin: {
+        description:
+          'The words around faculty articles: the heading of the band on the home page and the heading and sentence at the top of the Articles page. Leave a box empty to keep the standard words. The articles themselves are written and approved in the faculty portal.',
+      },
+      fields: [
+        {
+          name: 'bandTitle',
+          label: 'Home page band heading',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'Standard: From our Faculty.' },
+        },
+        {
+          name: 'bandTitleUr',
+          label: 'Home page band heading (Urdu)',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'Shown when a visitor switches the site to Urdu. Empty: the standard Urdu words.' },
+        },
+        {
+          name: 'pageTitle',
+          label: 'Articles page heading',
+          type: 'text',
+          maxLength: 60,
+          admin: { description: 'Standard: Articles.' },
+        },
+        {
+          name: 'pageIntro',
+          label: 'Articles page sentence',
+          type: 'text',
+          maxLength: 200,
+          admin: {
+            description:
+              "Standard: Articles by the university's faculty, read and approved before they appear here. If you change it, keep it true: articles are approved before they appear.",
+          },
+        },
+      ],
+    },
+    {
       name: 'colours',
       label: 'Colours',
       type: 'group',

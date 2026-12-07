@@ -1,4 +1,5 @@
-import type { Access, CollectionConfig, Where } from 'payload'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import type { Access, CollectionConfig, Field, Where } from 'payload'
 
 import { actorFromRequest } from '../governance/roles'
 import { LANGUAGES, LIMITS, TOPICS } from '../modules/portal/articles/types'
@@ -15,10 +16,37 @@ import { ARTICLE_TOPIC_LABELS } from './articleTopics'
  */
 const none: Access = () => false
 
-/** Staff (any signed-in role, the auditor included) see every row; everyone else sees published rows only. */
+/** The public sees an article that is on the website and has not been hidden by staff (ADR-0039, amended 2026-12-07). */
+const PUBLIC_ROW: Where = { and: [{ status: { equals: 'published' } }, { hiddenOnSite: { not_equals: true } }] }
+
+/** Staff (any signed-in role, the auditor included) see every row; everyone else sees visible rows only. */
 const read: Access = ({ req }): boolean | Where => {
   if (actorFromRequest(req).kind === 'user') return true
-  return { status: { equals: 'published' } }
+  return PUBLIC_ROW
+}
+
+/**
+ * The one thing the site can do to an article: hide it from the public pages, and bring it back. Platform Admin and Site Manager
+ * only. Every other field is locked at field level below, so a request that tries to change the text, the author or the status
+ * is refused; the author still corrects an article in the portal and sends it again.
+ */
+const canHide: Access = ({ req }) => {
+  const actor = actorFromRequest(req)
+  return actor.kind === 'user' && (actor.role === 'platformAdmin' || actor.role === 'siteManager')
+}
+
+/** Drop the cached public pages that show an article, so a hide or an unhide is visible at once. Never throws. */
+function refreshArticlePages(slug: unknown, authorId: unknown, log: { warn: (o: unknown, m: string) => void }): void {
+  try {
+    revalidateTag('list:articles', 'max')
+    revalidateTag('content-sitemap', 'max')
+    revalidatePath('/')
+    revalidatePath('/articles')
+    if (typeof slug === 'string') revalidatePath(`/articles/${slug}`)
+    if (typeof authorId === 'string' || typeof authorId === 'number') revalidatePath('/people', 'layout')
+  } catch (error) {
+    log.warn({ err: error }, 'Could not refresh the public site cache after hiding or showing an article')
+  }
 }
 
 const readOnly = { readOnly: true } as const
@@ -28,26 +56,30 @@ export const Articles: CollectionConfig = {
   labels: { singular: 'Faculty article', plural: 'Faculty articles' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'author', 'status', 'approvedAt'],
+    defaultColumns: ['title', 'author', 'status', 'hiddenOnSite', 'approvedAt'],
     group: 'Content',
     description:
-      'Articles sent from the faculty portal after a reviewer approved them. They cannot be edited here: the author changes the text in the portal and sends it again. To take one down, use Take down in the portal.',
+      'Articles sent from the faculty portal after a reviewer approved them. The text cannot be edited here: the author changes it in the portal and sends it again, and takes one down there with Take down. What the website team can do here is hide an article from the public site (Platform Admin and Site Manager), and show it again. Hiding does not change the portal.',
   },
-  access: { create: none, update: none, delete: none, read },
+  access: { create: none, update: canHide, delete: none, read },
   hooks: {
-    // A taken-down article must leave site search at once. The search plugin only drops an entry when a draft is unpublished, and an
-    // article has no drafts, so the entry is deleted here (and `skipSync` in the plugin config stops it coming back until a new publish).
+    // A taken-down or hidden article must leave site search at once. The search plugin only drops an entry when a draft is unpublished,
+    // and an article has no drafts, so the entry is deleted here (and `skipSync` in the plugin config stops it coming back while it is
+    // down or hidden; showing it again syncs it afresh).
     afterChange: [
-      async ({ doc, req }) => {
-        if (doc?.status === 'unpublished') {
+      async ({ doc, previousDoc, req }) => {
+        if (doc?.status === 'unpublished' || doc?.hiddenOnSite === true) {
           await req.payload.delete({ collection: 'search', where: { and: [{ 'doc.relationTo': { equals: 'articles' } }, { 'doc.value': { equals: doc.id } }] }, req, overrideAccess: true })
+        }
+        if (previousDoc && Boolean(previousDoc.hiddenOnSite) !== Boolean(doc?.hiddenOnSite)) {
+          refreshArticlePages(doc?.slug, typeof doc?.author === 'object' ? doc.author?.id : doc?.author, req.payload.logger)
         }
         return doc
       },
     ],
   },
   defaultSort: '-approvedAt',
-  fields: [
+  fields: ([
     {
       name: 'portalId',
       label: 'Portal article number',
@@ -141,5 +173,26 @@ export const Articles: CollectionConfig = {
       ],
       admin: readOnly,
     },
-  ],
+    {
+      name: 'hiddenOnSite',
+      label: 'Hide from the website',
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Tick to take this article off every public page and out of site search, for example while a problem is looked into. The author and the text are not touched. Untick to show it again. The author sees nothing change in the portal.',
+      },
+    },
+    {
+      name: 'hiddenNote',
+      label: 'Why it is hidden (internal note, never shown on the site)',
+      type: 'textarea',
+      maxLength: 300,
+      admin: { position: 'sidebar', condition: (data) => data?.hiddenOnSite === true },
+      validate: (value: unknown, { siblingData }: { siblingData?: { hiddenOnSite?: boolean } }) =>
+        siblingData?.hiddenOnSite && !String(value ?? '').trim() ? 'Write a short reason, so the next person knows why it is hidden.' : true,
+    },
+  ] as Field[]).map((f) => (!('name' in f) || f.name === 'hiddenOnSite' || f.name === 'hiddenNote' ? f : { ...f, access: { ...('access' in f ? f.access : {}), update: none } } as Field)),
 }

@@ -10,6 +10,9 @@ import type { ArticleCard } from '../../src/site/facultyArticles/shape'
 const latest = vi.fn<(n?: number) => Promise<ArticleCard[]>>()
 vi.mock('../../src/site/facultyArticles/queries', () => ({ latestArticles: (n?: number) => latest(n) }))
 
+const wording = vi.fn()
+vi.mock('../../src/site/lib/content', () => ({ getFacultyWording: () => wording() }))
+
 import FacultyBand from '../../src/site/facultyArticles/FacultyBand'
 
 const card = (o: Partial<ArticleCard> = {}): ArticleCard => ({
@@ -18,7 +21,11 @@ const card = (o: Partial<ArticleCard> = {}): ArticleCard => ({
 })
 const html = async () => renderToStaticMarkup(await FacultyBand())
 
-beforeEach(() => latest.mockReset())
+beforeEach(() => {
+  latest.mockReset()
+  wording.mockReset()
+  wording.mockResolvedValue({ bandTitle: 'From our Faculty', bandTitleUr: null, pageTitle: 'Articles', pageIntro: 'x' })
+})
 
 describe('FacultyBand', () => {
   it('draws nothing when there are no approved articles', async () => {
@@ -61,5 +68,14 @@ describe('FacultyBand', () => {
     expect(out).toContain('>AK<')
     // The picture is decorative: the author's name is already in the text.
     expect(out).not.toContain('alt="Dr Example"')
+  })
+
+  it('uses the heading the website team typed, and the standard one while the box is empty', async () => {
+    latest.mockResolvedValue([card()])
+    expect(await html()).toContain('>From our Faculty<')
+    wording.mockResolvedValue({ bandTitle: 'Voices of Swat', bandTitleUr: null, pageTitle: 'Articles', pageIntro: 'x' })
+    const out = await html()
+    expect(out).toContain('>Voices of Swat<')
+    expect(out).not.toContain('From our Faculty')
   })
 })

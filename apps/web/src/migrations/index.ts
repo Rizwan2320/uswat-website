@@ -43,6 +43,7 @@ import * as migration_20261206_053337_home_card_colour from './20261206_053337_h
 import * as migration_20261206_061327_faculty_articles from './20261206_061327_faculty_articles';
 import * as migration_20261206_123632_articles_search from './20261206_123632_articles_search';
 import * as migration_20261206_173725_page_colours from './20261206_173725_page_colours';
+import * as migration_20261207_071420_articles_cms_controls from './20261207_071420_articles_cms_controls';
 
 export const migrations = [
   {
@@ -269,5 +270,10 @@ export const migrations = [
     up: migration_20261206_173725_page_colours.up,
     down: migration_20261206_173725_page_colours.down,
     name: '20261206_173725_page_colours',
+  },
+  {
+    up: migration_20261207_071420_articles_cms_controls.up,
+    down: migration_20261207_071420_articles_cms_controls.down,
+    name: '20261207_071420_articles_cms_controls'
   },
 ];
