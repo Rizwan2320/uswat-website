@@ -2010,3 +2010,7 @@ Method: every admin field of every collection and global dumped from the Payload
 - Verified after merge: Vercel production build READY for `72f3152`; Neon records `20261206_123632_articles_search` and `20261206_173725_page_colours` in batch 40, in order.
 - Not run: the live portal-to-website article check with the owner's `mranwar` account; a live look at the new page colour pickers and the Accounts menu in Admin; a native Urdu read of the new draft lines.
 - Open PRs: none. Owner-side items unchanged (see earlier entries).
+## Top bar and navbar back in the original font (2026-12-07, branch `feat/nav-font-poppins`, owner request)
+- The owner asked for the navbar and the bar above it to use the font they had from the start. That was Poppins (`--font-nav`). `--font-nav` is Poppins again with Poppins 500 and 600 imported in the public layout; it covers the top bar, navbar and mobile menu, the occasion ribbon and the Apply Here button. Headings stay Playfair Display and body text stays Lato. CSS and imports only.
+- Checked: tsc clean, unit 151 files passed; on a scratch site the computed font of the nav items is Poppins, the body Lato, the headings Playfair; looked at the header at 1366 wide. Not run: the e2e and axe suites (CI does) and a look at the mobile menu.
+- Waiting for the owner's "merge".
