@@ -29,3 +29,12 @@ Per slice: the matrix or script, run on a production build with a scratch databa
 
 ## Not in scope
 Third-party penetration test, malware scanning, row-level security (all tier P), real devices, the live deployment, real email, screen-reader runs (no tool here; listed as not run).
+
+## Slice 3 follow-up (2026-12-07): limits on "Update my public page" and the lookups
+- **Objective.** Close observation 1 of slice 3: one signed-in person can press "Update my public page" or the lookup buttons without limit. The owner left the call to me.
+- **Paths touched.** `modules/portal/bridge/{service,wiring}.ts`, `modules/portal/publications/{service,actions}.ts`, one new pure file `modules/portal/publications/lookupLimit.ts`, one line of copy (`copy.ts`, error `busy`), their unit tests, `docs/evidence/FP37/**`, `predictions.md`, `STATUS.md`. No migration, no table, no dependency, no route, no schema.
+- **Design.** (a) The public-page button: a forced send is skipped (answers `unchanged`) when the stored last send succeeded with the same message less than 10 s ago. It reuses `public_sync`, so it holds across servers. Sends after an approval and sends after a change are not affected. (b) Harvest and DOI lookup: at most 30 a minute for each person, one shared count, answer `busy`. It is kept in the server's memory, so it limits a loop on one warm server, not the sum over several; a stored counter would need a migration on the live database, which I am not doing without the owner. Said plainly in the results.
+- **Three-in, two-out.** Nothing is added that has to be run or kept (no table, no job, no package). It lets us drop two open items: observation 1 of slice 3 and the "no limit" line in the threat model.
+- **Risks.** A person who really presses twice gets `unchanged`, which is true (the same message was just sent). A person with a legitimate burst of lookups (30 in a minute is far above hand use) sees "busy". The memory limiter resets when the server restarts.
+- **Tests and gate.** Unit tests for the window, the gap and both actions; then the slice 3 script rerun on a production build to see the loops stop. Gate: type check, lint and unit tests green; slice 3 groups 3a, 3b, 3c unchanged except 3c2.
+
