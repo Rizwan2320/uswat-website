@@ -1,0 +1,364 @@
+{
+ "at": "2026-12-07T02:21:40.100Z",
+ "summary": {
+  "pass": 51,
+  "fail": 2,
+  "recorded": 6
+ },
+ "results": [
+  {
+   "id": "3b1",
+   "label": "Session cookie: __Host- name, HttpOnly, Secure, SameSite=Lax, Path=/, no Domain",
+   "pass": true,
+   "detail": "{\"httpOnly\":true,\"secure\":true,\"sameSite\":\"Lax\",\"path\":\"/\",\"domain\":false} __Host-portal.session_token=<value>; Max-Age=43200; Path=/; HttpOnly; Secure; SameSite=Lax"
+  },
+  {
+   "id": "3b1b",
+   "label": "Cookie value is an opaque random id, not readable data (no @, no name, no JSON)",
+   "pass": true,
+   "detail": "token length 32"
+  },
+  {
+   "id": "3b1c",
+   "label": "Signed-in page says no-store or private (recorded, not judged)",
+   "pass": null,
+   "detail": "portal: private, no-cache, no-store, max-age=0, must-revalidate | sign-in: private, no-cache, no-store, max-age=0, must-revalidate"
+  },
+  {
+   "id": "3b1d",
+   "label": "get-session answer carries no-store",
+   "pass": true,
+   "detail": "no-store"
+  },
+  {
+   "id": "3b2.0",
+   "label": "Control: the same server action with the portal origin works",
+   "pass": true,
+   "detail": "addWork ok"
+  },
+  {
+   "id": "3b2.1",
+   "label": "Server action with Origin https://evil.example is refused and changes nothing",
+   "pass": true,
+   "detail": "http 500 http500 featured=f"
+  },
+  {
+   "id": "3b2.2",
+   "label": "Server action with Origin: null is refused and changes nothing",
+   "pass": true,
+   "detail": "http 500 http500 featured=f"
+  },
+  {
+   "id": "3b2.3",
+   "label": "Server action with no Origin header at all (recorded: a browser always sends one on a cross-site POST)",
+   "pass": null,
+   "detail": "http 200 ok featured=t"
+  },
+  {
+   "id": "3b2.4",
+   "label": "Control: with the portal origin the same call works",
+   "pass": true,
+   "detail": "ok featured=t"
+  },
+  {
+   "id": "3b2.5",
+   "label": "Auth API: revoke-other-sessions with a foreign Origin answers 4xx and ends nothing",
+   "pass": true,
+   "detail": "http 403 sessions 4->4 {\"message\":\"Invalid origin\",\"code\":\"INVALID_ORIGIN\"}"
+  },
+  {
+   "id": "3b2.6",
+   "label": "Auth API: sign-out with a foreign Origin answers 4xx and the session survives",
+   "pass": true,
+   "detail": "http 403 state signed-in"
+  },
+  {
+   "id": "3b2.7",
+   "label": "Auth API: sign-out with a cookie and no Origin (recorded)",
+   "pass": null,
+   "detail": "http 403 state after signed-in"
+  },
+  {
+   "id": "3b2.8",
+   "label": "No Access-Control-Allow-Origin for a foreign origin (get-session, preflight, page)",
+   "pass": true,
+   "detail": "[null,null,null] statuses 200/204/200"
+  },
+  {
+   "id": "3b3.1",
+   "label": "Idle 29 minutes: still signed in",
+   "pass": true,
+   "detail": "page signed-in, get-session 200:session, row 1, action ok"
+  },
+  {
+   "id": "3b3.2",
+   "label": "Idle 31 minutes: ended on the next request, row deleted",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, row 0, action session"
+  },
+  {
+   "id": "3b3.3",
+   "label": "Absolute 11 h 59 min (active now): still signed in",
+   "pass": true,
+   "detail": "page signed-in, get-session 200:session, row 1, action ok"
+  },
+  {
+   "id": "3b3.4",
+   "label": "Absolute 12 h 01 min (active now): ended, row deleted",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, row 0, action session"
+  },
+  {
+   "id": "3b3.5.s",
+   "label": "Shared-computer flag recorded for the session",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "3b3.5",
+   "label": "Shared computer, idle 14 minutes: still signed in",
+   "pass": true,
+   "detail": "page signed-in, get-session 200:session, row 1, action ok"
+  },
+  {
+   "id": "3b3.6.s",
+   "label": "Shared-computer flag recorded for the session",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "3b3.6",
+   "label": "Shared computer, idle 16 minutes: ended, row deleted",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, row 0, action session"
+  },
+  {
+   "id": "3b3.7",
+   "label": "Not shared, idle 16 minutes: still signed in (the flag shortens only its own sessions)",
+   "pass": true,
+   "detail": "page signed-in, get-session 200:session, row 1, action ok"
+  },
+  {
+   "id": "3b3.8",
+   "label": "Head of department, idle 31 minutes: ended (same rule for every role)",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, row 0, action session"
+  },
+  {
+   "id": "3b4.1",
+   "label": "Sign this device out (revoke-session): the other device is signed out on its next request",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, read session, write session, rows written 0 (call http 200; caller still signed-in)"
+  },
+  {
+   "id": "3b4.2",
+   "label": "Sign out every other device: the other device is signed out on its next request",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, read session, write session, rows written 0 (call http 200; caller still signed-in)"
+  },
+  {
+   "id": "3b4.3a",
+   "label": "Sign out everywhere: the other device is signed out on its next request",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, read session, write session, rows written 0 (call http 200)"
+  },
+  {
+   "id": "3b4.3b",
+   "label": "Sign out everywhere: the caller itself is signed out too",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, read session, write session, rows written 0 "
+  },
+  {
+   "id": "3b4.4a",
+   "label": "This wasn't me: the other device is signed out on its next request",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, read session, write session, rows written 0 (call http 200 {\"ok\":true,\"alerted\":true})"
+  },
+  {
+   "id": "3b4.4b",
+   "label": "This wasn't me: the caller itself is signed out too",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, read session, write session, rows written 0 "
+  },
+  {
+   "id": "3b4.4c",
+   "label": "This wasn't me writes a security alert for the administrator",
+   "pass": true,
+   "detail": "alerts 1"
+  },
+  {
+   "id": "3b4.6",
+   "label": "Session row deleted in the database: the cookie stops working at once",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, read session, write session, rows written 0 "
+  },
+  {
+   "id": "3b4.7",
+   "label": "Account suspended: the cookie stops working on the next request (before: signed-in)",
+   "pass": true,
+   "detail": "page signed-out, get-session 401, read session, write session, rows written 0 "
+  },
+  {
+   "id": "3b4.7b",
+   "label": "Suspended account: its session row was ended",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "3a1",
+   "label": "Burst of 6 wrong passwords from one address: 401s first, then 429 with Retry-After",
+   "pass": false,
+   "detail": "statuses 401,401,401,429,429,429 | first 429 body {\"message\":\"Too many requests. Please try again later.\"} | retry-after null | speaker: library limiter"
+  },
+  {
+   "id": "3a2",
+   "label": "Different address for every attempt does not lift the per-account delay",
+   "pass": true,
+   "detail": "statuses 401,401,401,401,429,429,429,429 | body at first 429: {\"error\":\"too many attempts, wait and try again\"}"
+  },
+  {
+   "id": "3a4",
+   "label": "The RIGHT password sent during the delay is refused with 429 as well",
+   "pass": true,
+   "detail": "http 429 {\"error\":\"too many attempts, wait and try again\"}"
+  },
+  {
+   "id": "3a5",
+   "label": "Passkey sign-in still works while the password is in delay",
+   "pass": true,
+   "detail": "ok"
+  },
+  {
+   "id": "3a3",
+   "label": "Unknown email: the same statuses and the same bodies as a known email",
+   "pass": true,
+   "detail": "known 401,401,401,401,429,429,429,429 | unknown 401,401,401,401,429,429,429,429 | body known[0] {\"message\":\"Invalid email or password\",\"code\":\"INVALID_EMAIL_OR_PASSWORD\"} | unknown[0] {\"message\":\"Invalid email or password\",\"code\":\"INVALID_EMAIL_OR_PASSWORD\"}"
+  },
+  {
+   "id": "3a7",
+   "label": "One address, a different unknown email each time: our per-address delay answers 429 by the 26th attempt",
+   "pass": false,
+   "detail": "26 attempts, statuses 401,401,401,429,429,401,401,401,429,429,401,401,401,429,429,401,401,401,429,429,401,401,401,429,429,401"
+  },
+  {
+   "id": "3a6.0",
+   "label": "Recovery codes were read from the screen (10) and are all unused",
+   "pass": true,
+   "detail": "codes 10, unused 10"
+  },
+  {
+   "id": "3a6.1",
+   "label": "Right code but WRONG password, four times: always 401, and nothing is added to the recovery lock",
+   "pass": true,
+   "detail": "statuses 401,401,401,401 lock counter 0 codes unused 10"
+  },
+  {
+   "id": "3a6.2",
+   "label": "Right password, five wrong codes: the account locks; the correct code is then refused with the same 401",
+   "pass": true,
+   "detail": "statuses 401,401,401,401,401,401 lock counter 5, codes unused 10"
+  },
+  {
+   "id": "3a6.2b",
+   "label": "Every failure (wrong code, locked, wrong password) has the same body",
+   "pass": true,
+   "detail": "{\"message\":\"Invalid credentials\"}"
+  },
+  {
+   "id": "3a6.3",
+   "label": "Lock back-dated 20 minutes: the correct code works, uses one code, and ends every older session",
+   "pass": true,
+   "detail": "http 200, codes unused 9, sessions 3->1"
+  },
+  {
+   "id": "3b1e",
+   "label": "Recovery sign-in cookie has the same flags (HttpOnly, Secure, SameSite=Lax, Path=/, no Domain)",
+   "pass": true,
+   "detail": "__Host-portal.session_token=<value>; Max-Age=43200; Path=/; HttpOnly; Secure; SameSite=Lax"
+  },
+  {
+   "id": "3a6.4",
+   "label": "The same recovery code a second time is refused",
+   "pass": true,
+   "detail": "http 401"
+  },
+  {
+   "id": "3b4.5",
+   "label": "Recovery sign-in ended the browser session made before it (the old cookie is signed out) and the new cookie works",
+   "pass": true,
+   "detail": "old signed-out, new signed-in"
+  },
+  {
+   "id": "3c1.0",
+   "label": "Control: the delegate acts for the grantor while the grant is open",
+   "pass": true,
+   "detail": "grant ok, act ok"
+  },
+  {
+   "id": "3c1.1",
+   "label": "Grant expired a minute ago: the delegate is refused on the next request, same answer as no grant",
+   "pass": true,
+   "detail": "act session, page 404"
+  },
+  {
+   "id": "3c1.2",
+   "label": "Grantor withdraws: the delegate is refused on the very next request",
+   "pass": true,
+   "detail": "grant ok, before ok, revoke ok, after session"
+  },
+  {
+   "id": "3c1.3",
+   "label": "Grantor suspended: the delegate loses access while it lasts (and gets it back when the account is active again)",
+   "pass": true,
+   "detail": "before ok, suspended session, active again ok"
+  },
+  {
+   "id": "3c1.4",
+   "label": "Grant to oneself, to an unknown address, or for 91 days: refused (recorded answers)",
+   "pass": true,
+   "detail": "self self, unknown unavailable (ok means it says yes), 91 days invalid"
+  },
+  {
+   "id": "3c2.1",
+   "label": "DOI lookup called 41 times in a burst: is any call stopped for being too many? (no internet here, so each answers its own failure)",
+   "pass": null,
+   "detail": "source:41; first call 29 ms, burst 332 ms; any 429/too-many: false"
+  },
+  {
+   "id": "3c2.2",
+   "label": "ORCID search (\"find works\") called 40 times in a row: no call stopped for being too many, and rows do not multiply",
+   "pass": null,
+   "detail": "orcid:40; candidate rows 1->1; any 429/too-many: false"
+  },
+  {
+   "id": "3c2.3",
+   "label": "\"Update my public page\" called 30 times in a row: how many reach the public site, and is any stopped?",
+   "pass": null,
+   "detail": "setup: submit ok, decide ok; results sent:30; 319 ms; stand-in site log lines 3->33"
+  },
+  {
+   "id": "3c3.1",
+   "label": "100 random well-formed tokens and a used, a withdrawn and an expired one all get the same page",
+   "pass": true,
+   "detail": "distinct answers 1: 200:9c1d508be5b7; slowest 59 ms"
+  },
+  {
+   "id": "3c3.2",
+   "label": "12 malformed tokens (empty, short, long, traversal, SQL, markup, bad encoding) never answer 5xx and never create an account",
+   "pass": true,
+   "detail": "answers 308:3193b4270022 | 200:9c1d508be5b7"
+  },
+  {
+   "id": "3c3.3",
+   "label": "Control: the open invitation shows a different page (the claim form)",
+   "pass": true,
+   "detail": "open page text starts: Claim your faculty account | University of Swat faculty portal Skip to the main content Sample porta"
+  },
+  {
+   "id": "3c3.4",
+   "label": "The claim action gives the same answer for used, withdrawn, expired and unknown tokens, and creates no account",
+   "pass": true,
+   "detail": "used:unavailable, revoked:unavailable, expired:unavailable, random:unavailable; users 5->5"
+  }
+ ]
+}
