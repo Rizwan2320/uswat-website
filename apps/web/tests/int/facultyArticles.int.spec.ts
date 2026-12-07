@@ -3,8 +3,11 @@
  * The public reads for faculty articles on a real database (ADR-0039, prediction ART-PAGES-a): newest first, filters by
  * department, topic and author, paging, a taken-down article gone, the department read from the author. Needs a migrated database.
  */
+import { randomBytes } from 'node:crypto'
+
 import type { Payload } from 'payload'
-import { beforeAll, describe, expect, it, vi } from 'vitest'
+import sharp from 'sharp'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn(), unstable_cache: (fn: unknown) => fn }))
 
@@ -13,7 +16,7 @@ import { parseMarkup } from '../../src/modules/portal/articles/markup'
 import { applyArticleMessage } from '../../src/modules/articleReceiver/applyArticle'
 import { PER_PAGE, parseFacultyParams } from '../../src/site/facultyArticles/params'
 import { filterChoices, getFacultyArticle, latestArticles, listFacultyArticles, recentArticles } from '../../src/site/facultyArticles/queries'
-import { as, getTestPayload, makeUser, uniq } from '../helpers/governance'
+import { as, getTestPayload, makeUser, system, uniq } from '../helpers/governance'
 
 let payload: Payload
 const deptSlug = uniq('art-dept').toLowerCase()
@@ -160,5 +163,57 @@ describe('an article the website team hid', () => {
     expect(await titles()).toContain('Hidden one')
     expect((await latestArticles(1)).map((x) => x.title)).toEqual(['Hidden one'])
     expect(await getFacultyArticle(m.slug)).not.toBeNull()
+  })
+})
+
+describe('a pinned article and an article picture', () => {
+  // Nothing stays pinned after a test: later tests in this file read the band. Only this file's own rows are touched.
+  const mine: string[] = []
+  afterEach(async () => {
+    if (mine.length === 0) return
+    await payload.update({ collection: 'articles', where: { portalId: { in: mine } }, data: { pinnedToHome: false } as never, overrideAccess: true })
+  })
+  const media = async (extra: Record<string, unknown>) => {
+    const data = await sharp(randomBytes(40 * 30 * 3), { raw: { width: 40, height: 30, channels: 3 } }).png().toBuffer()
+    return (await payload.create({ collection: 'media', data: extra as never, file: { data, mimetype: 'image/png', name: `${uniq('img')}.png`, size: data.length }, ...system })) as unknown as { id: number }
+  }
+  const idOf = async (portalId: string) => (await payload.find({ collection: 'articles', where: { portalId: { equals: portalId } }, limit: 1, depth: 0, overrideAccess: true })).docs[0]!.id
+
+  it('puts pinned articles first in the band, newest pinned first, then the newest others, and never a hidden one', async () => {
+    const admin = as(await makeUser(payload, 'siteManager', ['Registrar']))
+    // Dates far in the future so these rows are the newest in the database, whatever else the suite created.
+    const a = msg(inDept, { title: 'Newest', approvedAt: '2200-03-01T00:00:00.000Z' })
+    const b = msg(inDept, { title: 'Older pinned', approvedAt: '2200-01-01T00:00:00.000Z' })
+    const c = msg(inDept, { title: 'Second pinned', approvedAt: '2200-02-01T00:00:00.000Z' })
+    const d = msg(inDept, { title: 'Pinned but hidden', approvedAt: '2200-04-01T00:00:00.000Z' })
+    for (const m of [a, b, c, d]) {
+      await send(m)
+      mine.push(m.portalId)
+    }
+    await payload.update({ collection: 'articles', id: await idOf(b.portalId), data: { pinnedToHome: true } as never, ...admin })
+    await payload.update({ collection: 'articles', id: await idOf(c.portalId), data: { pinnedToHome: true } as never, ...admin })
+    await payload.update({ collection: 'articles', id: await idOf(d.portalId), data: { pinnedToHome: true, hiddenOnSite: true, hiddenNote: 'Under review' } as never, ...admin })
+    const titles = (await latestArticles(3)).map((x) => x.title)
+    expect(titles).toEqual(['Second pinned', 'Older pinned', 'Newest'])
+    expect((await latestArticles(1)).map((x) => x.title)).toEqual(['Second pinned'])
+    expect((await latestArticles(3)).map((x) => x.pinned)).toEqual([true, true, false])
+  })
+
+  it('carries the picture when its rights allow it, and drops it when they do not', async () => {
+    const admin = as(await makeUser(payload, 'siteManager', ['Registrar']))
+    const m = msg(inDept, { title: 'With a picture', approvedAt: '2201-01-01T00:00:00.000Z' })
+    await send(m)
+    const id = await idOf(m.portalId)
+    const ok = await media({ alt: 'A lecture hall', rightsStatus: 'licensed' })
+    await payload.update({ collection: 'articles', id, data: { picture: ok.id } as never, ...admin })
+    const card = (await latestArticles(1))[0]!
+    expect(card.title).toBe('With a picture')
+    expect(card.picture?.alt).toBe('A lecture hall')
+    expect(card.picture?.src).toMatch(/^\/|^https:\/\//)
+    expect((await getFacultyArticle(m.slug))?.picture?.alt).toBe('A lecture hall')
+
+    const blocked = await media({ alt: 'Unknown rights', rightsStatus: 'unknown' })
+    await payload.update({ collection: 'articles', id, data: { picture: blocked.id } as never, ...admin })
+    expect((await latestArticles(1))[0]!.picture).toBeNull()
   })
 })

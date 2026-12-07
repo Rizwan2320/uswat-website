@@ -109,12 +109,17 @@ async function recentUncached(kind: 'author' | 'department', slug: string, limit
 export const recentArticles = (kind: 'author' | 'department', slug: string, limit = 3) =>
   unstable_cache(recentUncached, ['faculty-articles', 'recent', kind, slug, String(limit)], { revalidate: REVALIDATE_SECONDS, tags: [TAG] })(kind, slug, limit)
 
-/** The newest few approved articles across the university, for the home page band. An unreachable database is an empty list, never a broken home page. */
+/** The few articles for the home page band: pinned ones first (newest first), then the newest others. Hidden and taken-down rows are never here.
+    An unreachable database is an empty list, never a broken home page. */
 async function latestUncached(limit: number): Promise<ArticleCard[]> {
   try {
     const payload = await getPayload({ config: configPromise })
-    const res = await payload.find({ ...read, limit, page: 1, sort: ['-approvedAt', '-id'], where: published })
-    return (res.docs as unknown as Doc[]).flatMap((d) => toCard(d) ?? [])
+    const pinnedRes = await payload.find({ ...read, limit, page: 1, sort: ['-approvedAt', '-id'], where: { and: [...(published.and ?? []), { pinnedToHome: { equals: true } }] } })
+    const pinned = (pinnedRes.docs as unknown as Doc[]).flatMap((d) => toCard(d) ?? [])
+    if (pinned.length >= limit) return pinned.slice(0, limit)
+    const rest = await payload.find({ ...read, limit: limit, page: 1, sort: ['-approvedAt', '-id'], where: { and: [...(published.and ?? []), { pinnedToHome: { not_equals: true } }] } })
+    const others = (rest.docs as unknown as Doc[]).flatMap((d) => toCard(d) ?? [])
+    return [...pinned, ...others].slice(0, limit)
   } catch {
     return []
   }

@@ -3360,6 +3360,14 @@ export interface Article {
    */
   hiddenOnSite?: boolean | null;
   hiddenNote?: string | null;
+  /**
+   * Tick to put this article first in the "From our Faculty" band on the home page. The band shows three cards: pinned articles first (newest first), then the newest others. A hidden or taken-down article is never shown, pinned or not.
+   */
+  pinnedToHome?: boolean | null;
+  /**
+   * Optional. Shown on the home band, the Articles list and the article page. Without one the band shows the author's public photo, then their initials. The picture needs its rights status and a description (alt text) in Media; one with blocked rights is not shown.
+   */
+  picture?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -5147,6 +5155,8 @@ export interface ArticlesSelect<T extends boolean = true> {
   status?: T;
   hiddenOnSite?: T;
   hiddenNote?: T;
+  pinnedToHome?: T;
+  picture?: T;
   updatedAt?: T;
   createdAt?: T;
 }

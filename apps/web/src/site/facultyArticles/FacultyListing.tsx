@@ -62,6 +62,7 @@ export default function FacultyListing({ params, listing, choices, wording }: { 
                   const ur = a.language === 'ur'
                   return (
                     <li key={a.id} className={styles.card}>
+                      {a.picture ? <img className={styles.cardPicture} src={a.picture.src} alt="" loading="lazy" decoding="async" /> : null}
                       <h2 className={`${styles.cardTitle} ${ur ? styles.ur : ''}`} {...(ur ? { lang: 'ur', dir: 'rtl' } : {})}>
                         <a className={styles.cardLink} href={articleHref(a.slug)}>{a.title}</a>
                       </h2>

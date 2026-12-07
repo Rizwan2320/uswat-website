@@ -19,4 +19,16 @@
 - Wording: a group `facultyArticles` on the `home-content` global (band heading with an Urdu line, Articles page heading, Articles page sentence). An empty box keeps the standard words. The Urdu line is only for the band heading: inner-page banners are drawn by the server in English on every page of the site today, so an Urdu page heading would be stored and never shown.
 - Three-in, two-out (rule 9): this adds two fields on one collection and four on an existing global (no new collection, route or dependency). It removes the need for a SQL change to hide a mistaken article (the way the Sample articles would otherwise have to go) and the need for a code change to reword the band or page heading. A separate global was not added.
 - Cost of reversal: Low: drop the six columns; nothing else depends on them.
-- Prediction: ART-CMS-a. Not built, not approved: pinning an article to the home page; an article picture.
+- Prediction: ART-CMS-a. (Pinning and the picture were built later the same day, see the second amendment.)
+
+## Amendment 2026-12-07 (second): pin to the home page, an article picture, a menu item
+
+- The owner approved the two items left out above ("do theses") and the menu item. The portal and the receiver are unchanged: the portal still sends no picture and no pin, and a portal re-send never writes these fields.
+- `articles.pinnedToHome` (default false): the website team ticks it and the article goes first in the home band. The band shows three cards: pinned articles first (newest pinned first), then the newest others. A hidden or taken-down article is never shown, pinned or not.
+- `articles.picture` (upload to Media): shown on the band card (over the author's photo and initials), the Articles list card and the article page. The picture follows the Media rules already used for people photos: a safe address, a rights status that is not blocking (`unknown` is blocking), and the Media alt text (the article title when there is none). Without a picture the band shows the author's public photo, then initials, as before.
+- Both fields are in the same staff-only set as the hide switch (Platform Admin and Site Manager; every other field stays locked). Changing either refreshes the public pages.
+- Menu: "Faculty Articles" (`/articles`) is added under News and Events in the standard menu in `site/content/nav.ts`, with a draft Urdu label. Production has no saved Admin menu, so the standard menu is what shows. If the website team ever saves their own menu in Admin, that menu replaces the standard one and they would add the item there.
+- Three-in, two-out (rule 9): two fields on one collection and one menu line; no new collection, route or dependency. It removes the need for a code change to feature an article and for a SQL change to give one a picture.
+- Cost of reversal: Low: drop two columns and one menu line.
+- Prediction: ART-CMS-b.
+

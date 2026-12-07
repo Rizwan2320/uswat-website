@@ -12,6 +12,7 @@
 }
 .photo { position: relative; flex: none; height: 168px; overflow: hidden; display: grid; place-items: center; }
 .img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+.imgPicture { object-position: 50% 50%; }
 .tone0 { background: var(--forest); color: var(--gold); }
 .tone1 { background: var(--maroon); color: #fff; }
 .tone2 { background: var(--gold); color: var(--forest); }

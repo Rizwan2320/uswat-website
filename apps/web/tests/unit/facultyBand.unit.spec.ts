@@ -17,7 +17,7 @@ import FacultyBand from '../../src/site/facultyArticles/FacultyBand'
 
 const card = (o: Partial<ArticleCard> = {}): ArticleCard => ({
   id: '1', slug: 'a-first-article', title: 'A first article', summary: 'A summary.', topic: 'research', topicLabel: 'Research', language: 'en',
-  readingMinutes: 3, approvedAt: '2026-12-01T00:00:00.000Z', authorName: 'Dr Example', authorSlug: 'dr-example', authorPhoto: null, departmentName: 'Physics', departmentSlug: 'physics', sample: false, ...o,
+  readingMinutes: 3, approvedAt: '2026-12-01T00:00:00.000Z', authorName: 'Dr Example', authorSlug: 'dr-example', authorPhoto: null, picture: null, pinned: false, departmentName: 'Physics', departmentSlug: 'physics', sample: false, ...o,
 })
 const html = async () => renderToStaticMarkup(await FacultyBand())
 

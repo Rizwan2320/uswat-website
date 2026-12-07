@@ -94,3 +94,10 @@ describe('header menu and footer links', () => {
     }
   })
 })
+
+describe('Faculty Articles in the menu', () => {
+  it('sits under News & Events and points at the Articles page', () => {
+    const news = nav.find((n) => n.label === 'News & Events')
+    expect(news?.children).toContainEqual(expect.objectContaining({ label: 'Faculty Articles', href: '/articles' }))
+  })
+})

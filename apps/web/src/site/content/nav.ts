@@ -82,6 +82,7 @@ export const nav: NavItem[] = [
     children: [
       { label: 'Latest News', href: '/news', icon: 'newspaper' },
       { label: 'Announcements', href: '/notices', icon: 'megaphone' },
+      { label: 'Faculty Articles', href: '/articles', icon: 'document' },
       { label: 'Events', href: '/events', icon: 'calendar' },
       { label: 'Jobs', href: '/jobs', icon: 'clipboard' },
       { label: 'Tenders', href: '/tenders', icon: 'document' },

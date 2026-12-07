@@ -27,12 +27,12 @@ export default async function FacultyBand() {
             const date = formatDate(a.approvedAt)
             return (
               <li key={a.id} className={`pop ${styles.card}`}>
-                {/* The picture slot: the author's initials on a brand colour, with the author's photo laid over them when there is one.
+                {/* The picture slot: the author's initials on a brand colour, with the article's own picture (or, without one, the author's photo) laid over them when there is one.
                     If the photo is slow or fails to load, the initials show instead of an empty box. Decorative (the author's name is
                     in the text below), so no alt text. */}
                 <div className={`media ${styles.photo} ${TONES[toneOf(a.authorSlug ?? a.slug)]}`} aria-hidden="true">
                   <span className={styles.initials}>{initialsOf(a.authorName ?? '') || '·'}</span>
-                  {a.authorPhoto ? <img className={styles.img} src={a.authorPhoto.src} alt="" loading="lazy" decoding="async" /> : null}
+                  {a.picture || a.authorPhoto ? <img className={`${styles.img} ${a.picture ? styles.imgPicture : ''}`} src={(a.picture ?? a.authorPhoto)!.src} alt="" loading="lazy" decoding="async" /> : null}
                   <span className={styles.topic}><T k="Article" /></span>
                 </div>
                 <div className={styles.body}>

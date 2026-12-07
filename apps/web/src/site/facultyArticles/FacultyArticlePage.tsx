@@ -27,6 +27,11 @@ export default function FacultyArticlePage({ article: a }: { article: ArticleVie
               <T k="This page shows sample data for layout testing. It is not information about the university." />
             </p>
           ) : null}
+          {a.picture ? (
+            <figure className={styles.figure}>
+              <img src={a.picture.src} alt={a.picture.alt} decoding="async" />
+            </figure>
+          ) : null}
           <ul className={styles.facts}>
             {date ? <li>{date}</li> : null}
             <li>

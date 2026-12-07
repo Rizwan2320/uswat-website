@@ -26,11 +26,11 @@ const read: Access = ({ req }): boolean | Where => {
 }
 
 /**
- * The one thing the site can do to an article: hide it from the public pages, and bring it back. Platform Admin and Site Manager
- * only. Every other field is locked at field level below, so a request that tries to change the text, the author or the status
+ * What the website team can do to an article: hide it from the public pages and bring it back, pin it to the home page band,
+ * and give it a picture. Platform Admin and Site Manager only. Every other field is locked at field level below, so a request that tries to change the text, the author or the status
  * is refused; the author still corrects an article in the portal and sends it again.
  */
-const canHide: Access = ({ req }) => {
+const canManage: Access = ({ req }) => {
   const actor = actorFromRequest(req)
   return actor.kind === 'user' && (actor.role === 'platformAdmin' || actor.role === 'siteManager')
 }
@@ -45,23 +45,25 @@ function refreshArticlePages(slug: unknown, authorId: unknown, log: { warn: (o: 
     if (typeof slug === 'string') revalidatePath(`/articles/${slug}`)
     if (typeof authorId === 'string' || typeof authorId === 'number') revalidatePath('/people', 'layout')
   } catch (error) {
-    log.warn({ err: error }, 'Could not refresh the public site cache after hiding or showing an article')
+    log.warn({ err: error }, 'Could not refresh the public site cache after hiding, showing, pinning or changing the picture of an article')
   }
 }
 
 const readOnly = { readOnly: true } as const
+/** The only fields the website team may change; every other field is locked below. */
+const STAFF_FIELDS = ['hiddenOnSite', 'hiddenNote', 'pinnedToHome', 'picture']
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
   labels: { singular: 'Faculty article', plural: 'Faculty articles' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'author', 'status', 'hiddenOnSite', 'approvedAt'],
+    defaultColumns: ['title', 'author', 'status', 'hiddenOnSite', 'pinnedToHome', 'approvedAt'],
     group: 'Content',
     description:
       'Articles sent from the faculty portal after a reviewer approved them. The text cannot be edited here: the author changes it in the portal and sends it again, and takes one down there with Take down. What the website team can do here is hide an article from the public site (Platform Admin and Site Manager), and show it again. Hiding does not change the portal.',
   },
-  access: { create: none, update: canHide, delete: none, read },
+  access: { create: none, update: canManage, delete: none, read },
   hooks: {
     // A taken-down or hidden article must leave site search at once. The search plugin only drops an entry when a draft is unpublished,
     // and an article has no drafts, so the entry is deleted here (and `skipSync` in the plugin config stops it coming back while it is
@@ -71,7 +73,12 @@ export const Articles: CollectionConfig = {
         if (doc?.status === 'unpublished' || doc?.hiddenOnSite === true) {
           await req.payload.delete({ collection: 'search', where: { and: [{ 'doc.relationTo': { equals: 'articles' } }, { 'doc.value': { equals: doc.id } }] }, req, overrideAccess: true })
         }
-        if (previousDoc && Boolean(previousDoc.hiddenOnSite) !== Boolean(doc?.hiddenOnSite)) {
+        const mediaId = (v: unknown) => (v && typeof v === 'object' ? (v as { id?: unknown }).id : v) ?? null
+        const changed =
+          Boolean(previousDoc?.hiddenOnSite) !== Boolean(doc?.hiddenOnSite) ||
+          Boolean(previousDoc?.pinnedToHome) !== Boolean(doc?.pinnedToHome) ||
+          mediaId(previousDoc?.picture) !== mediaId(doc?.picture)
+        if (previousDoc && changed) {
           refreshArticlePages(doc?.slug, typeof doc?.author === 'object' ? doc.author?.id : doc?.author, req.payload.logger)
         }
         return doc
@@ -194,5 +201,28 @@ export const Articles: CollectionConfig = {
       validate: (value: unknown, { siblingData }: { siblingData?: { hiddenOnSite?: boolean } }) =>
         siblingData?.hiddenOnSite && !String(value ?? '').trim() ? 'Write a short reason, so the next person knows why it is hidden.' : true,
     },
-  ] as Field[]).map((f) => (!('name' in f) || f.name === 'hiddenOnSite' || f.name === 'hiddenNote' ? f : { ...f, access: { ...('access' in f ? f.access : {}), update: none } } as Field)),
+    {
+      name: 'pinnedToHome',
+      label: 'Pin to the home page',
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Tick to put this article first in the "From our Faculty" band on the home page. The band shows three cards: pinned articles first (newest first), then the newest others. A hidden or taken-down article is never shown, pinned or not.',
+      },
+    },
+    {
+      name: 'picture',
+      label: 'Article picture',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        position: 'sidebar',
+        description:
+          'Optional. Shown on the home band, the Articles list and the article page. Without one the band shows the author\'s public photo, then their initials. The picture needs its rights status and a description (alt text) in Media; one with blocked rights is not shown.',
+      },
+    },
+  ] as Field[]).map((f) => (!('name' in f) || STAFF_FIELDS.includes(f.name) ? f : { ...f, access: { ...('access' in f ? f.access : {}), update: none } } as Field)),
 }

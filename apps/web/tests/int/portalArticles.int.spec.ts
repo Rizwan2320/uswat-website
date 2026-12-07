@@ -3,7 +3,10 @@
  * The faculty portal's article message, received and stored (FP-27, ADR-0039; prediction ART-RECV-a).
  * Real Payload on a local PostgreSQL: the receiver function, then the signed route. Needs a migrated database.
  */
+import { randomBytes } from 'node:crypto'
+
 import type { Payload } from 'payload'
+import sharp from 'sharp'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const { revalidatePath, revalidateTag } = vi.hoisted(() => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn() }))
@@ -15,7 +18,7 @@ import { signRequest } from '../../src/modules/portal/bridge/signing'
 import { parseMarkup } from '../../src/modules/portal/articles/markup'
 import { applyArticleMessage } from '../../src/modules/articleReceiver/applyArticle'
 import { ROLES } from '../../src/governance/roles'
-import { as, getTestPayload, makeUser, refusal, uniq } from '../helpers/governance'
+import { as, getTestPayload, makeUser, refusal, system, uniq } from '../helpers/governance'
 
 let payload: Payload
 const SECRET = 'article-test-secret-0123456789-abcdefghij'
@@ -264,5 +267,67 @@ describe('POST /api/portal/publish with an article', () => {
       process.env.PORTAL_BRIDGE_SECRET = saved
     }
     expect(await rows(m.portalId)).toHaveLength(0)
+  })
+})
+
+describe('pin to the home page and the article picture', () => {
+  // The database is shared with other test files that read the home band, so each article here is hidden at once: the fields under
+  // test are still stored and checked, but nothing pinned can show up in another file's band.
+  const fresh = async () => {
+    const m = msg()
+    await applyArticleMessage(payload, m)
+    const [row] = await rows(m.portalId)
+    await payload.update({ collection: 'articles', id: row.id, data: { hiddenOnSite: true, hiddenNote: 'test row' } as never, overrideAccess: true })
+    return { m, row }
+  }
+  const picture = async (extra: Record<string, unknown> = { alt: 'A lecture hall', rightsStatus: 'licensed' }) => {
+    const data = await sharp(randomBytes(40 * 30 * 3), { raw: { width: 40, height: 30, channels: 3 } }).png().toBuffer()
+    return (await payload.create({ collection: 'media', data: extra as never, file: { data, mimetype: 'image/png', name: `${uniq('img')}.png`, size: data.length }, ...system })) as unknown as { id: number }
+  }
+  const change = (id: unknown, who: Record<string, unknown>, data: Record<string, unknown>) =>
+    payload.update({ collection: 'articles', id: id as never, data: data as never, overrideAccess: false, ...who })
+
+  it.each(['platformAdmin', 'siteManager'] as const)('%s can pin an article and give it a picture, and the text stays', async (who) => {
+    const { m, row } = await fresh()
+    const pic = await picture()
+    await change(row.id, as(await makeUser(payload, who, ['Registrar'])), { pinnedToHome: true, picture: pic.id })
+    const [after] = await rows(m.portalId)
+    expect(after.pinnedToHome).toBe(true)
+    expect(after.picture).toBe(pic.id)
+    expect(after.title).toBe(m.title)
+    expect(after.status).toBe('published')
+  })
+
+  it.each(['approver', 'editor', 'contributor', 'auditor', 'anonymous'] as const)('%s cannot pin an article or set its picture', async (who) => {
+    const { m, row } = await fresh()
+    const actor = who === 'anonymous' ? {} : as(await makeUser(payload, who, ['Registrar']))
+    expect(await refusal(() => change(row.id, actor, { pinnedToHome: true }))).not.toBeNull()
+    const pic = await picture()
+    expect(await refusal(() => change(row.id, actor, { picture: pic.id }))).not.toBeNull()
+    const [after] = await rows(m.portalId)
+    expect(after.pinnedToHome).toBeFalsy()
+    expect(after.picture).toBeFalsy()
+  })
+
+  it('a portal re-send keeps the pin and the picture', async () => {
+    const { m, row } = await fresh()
+    const pic = await picture()
+    await change(row.id, as(await makeUser(payload, 'siteManager', ['Registrar'])), { pinnedToHome: true, picture: pic.id })
+    await applyArticleMessage(payload, { ...m, summary: 'A newer summary of the same article.' })
+    const [again] = await rows(m.portalId)
+    expect(again.summary).toBe('A newer summary of the same article.')
+    expect(again.pinnedToHome).toBe(true)
+    expect(again.picture).toBe(pic.id)
+  })
+
+  it('pinning, un-pinning or changing the picture refreshes the public pages', async () => {
+    const { m, row } = await fresh()
+    const actor = as(await makeUser(payload, 'siteManager', ['Registrar']))
+    revalidateTag.mockClear()
+    await change(row.id, actor, { pinnedToHome: true })
+    expect(revalidateTag).toHaveBeenCalledWith('list:articles', 'max')
+    revalidateTag.mockClear()
+    await change(row.id, actor, { pinnedToHome: true })
+    expect(revalidateTag).not.toHaveBeenCalled()
   })
 })

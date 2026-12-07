@@ -44,6 +44,7 @@ import * as migration_20261206_061327_faculty_articles from './20261206_061327_f
 import * as migration_20261206_123632_articles_search from './20261206_123632_articles_search';
 import * as migration_20261206_173725_page_colours from './20261206_173725_page_colours';
 import * as migration_20261207_071420_articles_cms_controls from './20261207_071420_articles_cms_controls';
+import * as migration_20261207_122726_articles_pin_picture from './20261207_122726_articles_pin_picture';
 
 export const migrations = [
   {
@@ -274,6 +275,11 @@ export const migrations = [
   {
     up: migration_20261207_071420_articles_cms_controls.up,
     down: migration_20261207_071420_articles_cms_controls.down,
-    name: '20261207_071420_articles_cms_controls'
+    name: '20261207_071420_articles_cms_controls',
+  },
+  {
+    up: migration_20261207_122726_articles_pin_picture.up,
+    down: migration_20261207_122726_articles_pin_picture.down,
+    name: '20261207_122726_articles_pin_picture'
   },
 ];

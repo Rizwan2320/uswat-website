@@ -922,6 +922,14 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
     'مضامین کے صفحے کا جملہ',
   'Standard: Articles by the university\'s faculty, read and approved before they appear here. If you change it, keep it true: articles are approved before they appear.':
     'معیاری: Articles by the university\'s faculty, read and approved before they appear here۔ بدلیں تو اسے درست رکھیں: مضامین ظاہر ہونے سے پہلے منظور ہوتے ہیں۔',
+  'Pin to the home page':
+    'ہوم پیج پر نمایاں کریں',
+  'Tick to put this article first in the "From our Faculty" band on the home page. The band shows three cards: pinned articles first (newest first), then the newest others. A hidden or taken-down article is never shown, pinned or not.':
+    'نشان لگائیں تو یہ مضمون ہوم پیج کی "From our Faculty" پٹی میں سب سے پہلے آئے گا۔ پٹی میں تین کارڈ ہوتے ہیں: پہلے نمایاں کیے گئے مضامین (نئے پہلے)، پھر باقی نئے مضامین۔ چھپایا گیا یا ہٹایا گیا مضمون نمایاں ہو تب بھی نہیں دکھایا جاتا۔',
+  'Article picture':
+    'مضمون کی تصویر',
+  'Optional. Shown on the home band, the Articles list and the article page. Without one the band shows the author\'s public photo, then their initials. The picture needs its rights status and a description (alt text) in Media; one with blocked rights is not shown.':
+    'اختیاری۔ ہوم پیج کی پٹی، مضامین کی فہرست اور مضمون کے صفحے پر دکھائی جاتی ہے۔ نہ ہو تو پٹی میں مصنف کی عوامی تصویر، پھر ان کے ابتدائی حروف دکھائے جاتے ہیں۔ تصویر کے لیے میڈیا میں حقوق کی حیثیت اور وضاحت (alt متن) ضروری ہے؛ جس کے حقوق بند ہوں وہ نہیں دکھائی جاتی۔',
   'Portal article number': 'پورٹل میں مضمون کا نمبر',
   'The article number in the faculty portal. A message with the same number replaces this row.':
     'فیکلٹی پورٹل میں مضمون کا نمبر۔ اسی نمبر کا پیغام اس قطار کو بدل دیتا ہے۔',

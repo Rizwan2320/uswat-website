@@ -25,6 +25,10 @@ export type ArticleCard = {
   authorSlug: string | null
   /** The author's photo, only when the author made it public and its rights allow it; a Sample author may carry a stand-in portrait. */
   authorPhoto: { src: string; alt: string } | null
+  /** The picture the website team added to the article, drawn only with a safe address and rights that are not blocking. */
+  picture: { src: string; alt: string } | null
+  /** Pinned to the home band by the website team. */
+  pinned: boolean
   departmentName: string | null
   departmentSlug: string | null
   sample: boolean
@@ -57,6 +61,8 @@ export function toCard(d: Doc): ArticleCard | null {
     authorName: author ? str(author.name) : null,
     authorSlug: author ? str(author.slug) : null,
     authorPhoto: author ? (photoOf(author, str(author.name) ?? '') ?? (isSample(author) && str(author.slug) ? samplePortraitOf(str(author.slug)!, str(author.name) ?? '') : null)) : null,
+    picture: photoOf({ id: d.id, photo: d.picture }, title),
+    pinned: d.pinnedToHome === true,
     // The department comes from the author's record. The message's own `department` text is only a fallback label.
     departmentName: str(dept?.name) ?? str(d.department),
     departmentSlug: str(dept?.slug),
