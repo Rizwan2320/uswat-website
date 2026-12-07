@@ -342,7 +342,9 @@ const dois = []
   const t0 = performance.now(); const rs = [t, ...(await Promise.all(batch))]; const total = Math.round(performance.now() - t0)
   const codes = rs.map((r) => (r.value && typeof r.value === 'object' ? r.value.error ?? 'ok' : `http${r.status}`)); dois.push(...codes)
   const tally = Object.entries(codes.reduce((m, c) => ((m[c] = (m[c] ?? 0) + 1), m), {})).map(([k, v]) => `${k}:${v}`).join(' ')
-  log('3c2.1', `DOI lookup called ${rs.length} times in a burst: is any call stopped for being too many? (no internet here, so each answers its own failure)`, null, `${tally}; first call ${t.ms} ms, burst ${total} ms; any 429/too-many: ${codes.some((c) => /many|429|rate|limit/i.test(c))}`)
+  const nBusy = codes.filter((c) => c === 'busy').length, nSrc = codes.filter((c) => c === 'source').length
+  const wantBusy = Math.max(0, rs.length - 30)
+  log('3c2.1', `DOI lookup called ${rs.length} times in a burst: the first 30 reach the service (no internet here, so each answers its own failure), the rest answer busy`, nSrc === Math.min(30, rs.length) && nBusy === wantBusy, `${tally}; first call ${t.ms} ms, burst ${total} ms`)
 }
 { // approve a profile so "Update my public page" has something to send
   const slug = sql(`select slug from people where slug like 'bridge-sqlfill-%' order by slug limit 1`, process.env.CMSDB)
@@ -352,19 +354,31 @@ const dois = []
   const rev = sql(`select rev from identity.profile_draft where "userId"='${uid.FP}'`)
   const dec = await act('decideProfile', [{ subjectId: uid.FP, rev: Number(rev), decision: 'approved' }], sHP.cookie)
   
+  { // one shared count for both lookups: right after the DOI burst the ORCID search is busy too
+    const r = await act('harvestWorks', [], sFP.cookie)
+    log('3c2.2a', 'Harvest and DOI lookup share one count: right after the DOI burst, the ORCID search answers busy', r.value && r.value.error === 'busy', `answer ${r.value ? (r.value.ok ? 'ok' : r.value.error) : 'http' + r.status}`)
+    await new Promise((res) => setTimeout(res, 61000)) // the one-minute window clears
+  }
   const hbefore = Number(sql(`select count(*) from identity.publication_candidate where "userId"='${uid.FP}'`))
   const hrs = []; for (let i = 0; i < 40; i++) hrs.push(await act('harvestWorks', [], sFP.cookie))
   const hcodes = hrs.map((r) => (r.value && typeof r.value === 'object' ? (r.value.ok ? 'ok' : r.value.error ?? '?') : `http${r.status}`))
   const hafter = Number(sql(`select count(*) from identity.publication_candidate where "userId"='${uid.FP}'`))
   const htally = Object.entries(hcodes.reduce((m, c) => ((m[c] = (m[c] ?? 0) + 1), m), {})).map(([k, v]) => `${k}:${v}`).join(' ')
-  log('3c2.2', 'ORCID search ("find works") called 40 times in a row: no call stopped for being too many, and rows do not multiply', null, `${htally}; candidate rows ${hbefore}->${hafter}; any 429/too-many: ${hcodes.some((c) => /many|429|rate|limit/i.test(c))}`)
+  const hOk = hcodes.filter((c) => c === 'ok').length, hBusy = hcodes.filter((c) => c === 'busy').length
+  log('3c2.2', 'ORCID search called 40 times in a row after the window cleared: 30 answer ok, 10 answer busy, and candidate rows do not multiply', hOk === 30 && hBusy === 10 && hafter <= hbefore + 6, `${htally}; candidate rows ${hbefore}->${hafter}`)
 
   const siteBefore = fs.existsSync(SITELOG) ? fs.readFileSync(SITELOG, 'utf8').split('\n').filter(Boolean).length : 0
   const rs = []; const t0 = performance.now(); for (let i = 0; i < 30; i++) rs.push(await act('updatePublicPage', [], sFP.cookie)); const total = Math.round(performance.now() - t0)
   const siteAfter = fs.existsSync(SITELOG) ? fs.readFileSync(SITELOG, 'utf8').split('\n').filter(Boolean).length : 0
   const codes = rs.map((r) => (r.value && typeof r.value === 'object' ? (r.value.ok ? r.value.status : r.value.error ?? '?') : `http${r.status}`))
   const tally = Object.entries(codes.reduce((m, c) => ((m[c] = (m[c] ?? 0) + 1), m), {})).map(([k, v]) => `${k}:${v}`).join(' ')
-  log('3c2.3', '"Update my public page" called 30 times in a row: how many reach the public site, and is any stopped?', null, `setup: submit ${errv(sub)}, decide ${errv(dec)}; results ${tally}; ${total} ms; stand-in site log lines ${siteBefore}->${siteAfter}`)
+  const sent = codes.filter((c) => c === 'sent').length, unch = codes.filter((c) => c === 'unchanged').length, grew = siteAfter - siteBefore
+  log('3c2.3', '"Update my public page" pressed 30 times in a row: at most one reaches the public site, the rest answer unchanged', sent <= 1 && sent + unch === 30 && grew <= 1, `setup: submit ${errv(sub)}, decide ${errv(dec)}; results ${tally}; ${total} ms; stand-in site log lines ${siteBefore}->${siteAfter}`)
+  { // after the gap, a press goes through again
+    await new Promise((res) => setTimeout(res, 10500))
+    const r = await act('updatePublicPage', [], sFP.cookie)
+    log('3c2.4', 'Control: after the 10 s gap the button sends again', r.value && r.value.ok && r.value.status === 'sent', `answer ${r.value ? (r.value.ok ? r.value.status : r.value.error) : 'http' + r.status}`)
+  }
 }
 
 // ======================================================= FP37-3c invitation and claim-link guessing
