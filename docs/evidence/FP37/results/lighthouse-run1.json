@@ -1,0 +1,120 @@
+{
+  "tool": "lighthouse 12 (mobile emulation, simulated throttling), local production build, scratch data",
+  "pages": [
+    {
+      "page": "sign-in",
+      "finalUrl": "/portal/sign-in",
+      "form": "mobile",
+      "throttling": "simulate",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1982,
+      "lcpMs": 2597,
+      "tbtMs": 132,
+      "cls": 0.015,
+      "speedIndexMs": 1982,
+      "ttfbMs": 8,
+      "transferKB": 405,
+      "runWarnings": [],
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "max-potential-fid",
+        "network-dependency-tree-insight"
+      ]
+    },
+    {
+      "page": "home",
+      "finalUrl": "/portal",
+      "form": "mobile",
+      "throttling": "simulate",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1672,
+      "lcpMs": 2987,
+      "tbtMs": 45,
+      "cls": 0.002,
+      "speedIndexMs": 1672,
+      "ttfbMs": 23,
+      "transferKB": 383,
+      "runWarnings": [],
+      "failedAudits": [
+        "largest-contentful-paint",
+        "max-potential-fid",
+        "network-dependency-tree-insight"
+      ]
+    },
+    {
+      "page": "publications",
+      "finalUrl": "/portal/publications",
+      "form": "mobile",
+      "throttling": "simulate",
+      "performance": 92,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1833,
+      "lcpMs": 3155,
+      "tbtMs": 58,
+      "cls": 0.053,
+      "speedIndexMs": 1833,
+      "ttfbMs": 34,
+      "transferKB": 404,
+      "runWarnings": [],
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "max-potential-fid",
+        "forced-reflow-insight",
+        "network-dependency-tree-insight"
+      ]
+    },
+    {
+      "page": "article-editor",
+      "finalUrl": "/portal/articles/cdc2a9e6-1aee-4f66-83f7-6a989670572a",
+      "form": "mobile",
+      "throttling": "simulate",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1817,
+      "lcpMs": 2509,
+      "tbtMs": 105,
+      "cls": 0.056,
+      "speedIndexMs": 1817,
+      "ttfbMs": 44,
+      "transferKB": 406,
+      "runWarnings": [],
+      "failedAudits": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "max-potential-fid",
+        "network-dependency-tree-insight"
+      ]
+    },
+    {
+      "page": "registrar-departments",
+      "finalUrl": "/portal/registrar/departments",
+      "form": "mobile",
+      "throttling": "simulate",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1671,
+      "lcpMs": 2716,
+      "tbtMs": 105,
+      "cls": 0.016,
+      "speedIndexMs": 1671,
+      "ttfbMs": 72,
+      "transferKB": 377,
+      "runWarnings": [],
+      "failedAudits": [
+        "largest-contentful-paint",
+        "max-potential-fid",
+        "forced-reflow-insight",
+        "network-dependency-tree-insight"
+      ]
+    }
+  ]
+}

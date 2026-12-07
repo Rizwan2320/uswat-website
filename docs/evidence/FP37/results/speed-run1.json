@@ -1,0 +1,175 @@
+{
+  "ttfb": [
+    {
+      "who": "visitor",
+      "page": "sign-in",
+      "path": "/portal/sign-in",
+      "status": 200,
+      "bytes": 32494,
+      "coldMs": 50,
+      "warmMedianMs": 9,
+      "warmP95Ms": 15,
+      "warmMaxMs": 23,
+      "totalMedianMs": 11
+    },
+    {
+      "who": "faculty",
+      "page": "home",
+      "path": "/portal",
+      "status": 200,
+      "bytes": 36265,
+      "coldMs": 20,
+      "warmMedianMs": 16,
+      "warmP95Ms": 19,
+      "warmMaxMs": 22,
+      "totalMedianMs": 18
+    },
+    {
+      "who": "faculty",
+      "page": "profile",
+      "path": "/portal/profile",
+      "status": 200,
+      "bytes": 19216,
+      "coldMs": 15,
+      "warmMedianMs": 13,
+      "warmP95Ms": 17,
+      "warmMaxMs": 19,
+      "totalMedianMs": 14
+    },
+    {
+      "who": "faculty",
+      "page": "publications",
+      "path": "/portal/publications",
+      "status": 200,
+      "bytes": 17948,
+      "coldMs": 22,
+      "warmMedianMs": 17,
+      "warmP95Ms": 23,
+      "warmMaxMs": 24,
+      "totalMedianMs": 18
+    },
+    {
+      "who": "faculty",
+      "page": "courses",
+      "path": "/portal/courses",
+      "status": 200,
+      "bytes": 15473,
+      "coldMs": 17,
+      "warmMedianMs": 16,
+      "warmP95Ms": 22,
+      "warmMaxMs": 36,
+      "totalMedianMs": 17
+    },
+    {
+      "who": "faculty",
+      "page": "articles list",
+      "path": "/portal/articles",
+      "status": 200,
+      "bytes": 18662,
+      "coldMs": 23,
+      "warmMedianMs": 17,
+      "warmP95Ms": 37,
+      "warmMaxMs": 43,
+      "totalMedianMs": 19
+    },
+    {
+      "who": "faculty",
+      "page": "article editor",
+      "path": "/portal/articles/cdc2a9e6-1aee-4f66-83f7-6a989670572a",
+      "status": 200,
+      "bytes": 21960,
+      "coldMs": 23,
+      "warmMedianMs": 19,
+      "warmP95Ms": 31,
+      "warmMaxMs": 45,
+      "totalMedianMs": 21
+    },
+    {
+      "who": "faculty",
+      "page": "security",
+      "path": "/portal/security",
+      "status": 200,
+      "bytes": 16457,
+      "coldMs": 17,
+      "warmMedianMs": 15,
+      "warmP95Ms": 23,
+      "warmMaxMs": 25,
+      "totalMedianMs": 16
+    },
+    {
+      "who": "faculty",
+      "page": "delegation",
+      "path": "/portal/delegation",
+      "status": 200,
+      "bytes": 16169,
+      "coldMs": 25,
+      "warmMedianMs": 15,
+      "warmP95Ms": 27,
+      "warmMaxMs": 56,
+      "totalMedianMs": 16
+    },
+    {
+      "who": "faculty",
+      "page": "notifications",
+      "path": "/portal/notifications",
+      "status": 200,
+      "bytes": 17497,
+      "coldMs": 25,
+      "warmMedianMs": 16,
+      "warmP95Ms": 21,
+      "warmMaxMs": 24,
+      "totalMedianMs": 17
+    },
+    {
+      "who": "head",
+      "page": "my department",
+      "path": "/portal/department",
+      "status": 200,
+      "bytes": 16809,
+      "coldMs": 16,
+      "warmMedianMs": 15,
+      "warmP95Ms": 20,
+      "warmMaxMs": 22,
+      "totalMedianMs": 16
+    },
+    {
+      "who": "head",
+      "page": "access review",
+      "path": "/portal/department/review",
+      "status": 200,
+      "bytes": 17931,
+      "coldMs": 20,
+      "warmMedianMs": 18,
+      "warmP95Ms": 51,
+      "warmMaxMs": 54,
+      "totalMedianMs": 19
+    },
+    {
+      "who": "registrar",
+      "page": "registrar",
+      "path": "/portal/registrar",
+      "status": 200,
+      "bytes": 16565,
+      "coldMs": 17,
+      "warmMedianMs": 15,
+      "warmP95Ms": 18,
+      "warmMaxMs": 19,
+      "totalMedianMs": 16
+    },
+    {
+      "who": "registrar",
+      "page": "departments",
+      "path": "/portal/registrar/departments",
+      "status": 200,
+      "bytes": 54033,
+      "coldMs": 81,
+      "warmMedianMs": 58,
+      "warmP95Ms": 73,
+      "warmMaxMs": 79,
+      "totalMedianMs": 60
+    }
+  ],
+  "notRun": [
+    "k6 load run: k6 is not installed on this machine and the brief says only if present"
+  ]
+}
