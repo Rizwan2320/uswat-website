@@ -13,9 +13,13 @@ import { sendPublicPage } from '../bridge/wiring'
 import { accountFor } from '../delegation/wiring'
 import { createPgPublicationStore } from './pgStore'
 import { resolveLookup, resolveSource } from './sources'
+import { createWindowLimiter, LOOKUPS_PER_MINUTE } from './lookupLimit'
 import { createPublicationService, type ExportResult, type LookupResult, type PubResult } from './service'
 
 const PATH = '/portal/publications'
+/** The button's gap and the lookup cap (FP-37 slice 3 follow-up). The cap is per server process. */
+const PUBLIC_PAGE_GAP_MS = 10_000
+const lookups = createWindowLimiter({ max: LOOKUPS_PER_MINUTE, windowMs: 60_000 })
 
 function service(action: string, forId?: unknown, onAccount?: (id: string) => void) {
   const config = readPortalConfig(process.env)
@@ -26,6 +30,7 @@ function service(action: string, forId?: unknown, onAccount?: (id: string) => vo
     profiles: createSampleProfileStore(pool),
     source: resolveSource(process.env),
     lookup: resolveLookup(process.env),
+    allowLookup: (id) => lookups.allow(id),
     getAccount: async () => {
       const a = await accountFor(PATH, 'publications', action, forId)
       if (a) onAccount?.(a.id)
@@ -96,7 +101,7 @@ export type UpdatePublicPageResult = { ok: true; status: 'sent' | 'unchanged' } 
 export async function updatePublicPage(forId?: unknown): Promise<UpdatePublicPageResult> {
   const account = await accountFor(PATH, 'publications', 'updatePublicPage', forId)
   if (!account) return { ok: false, error: 'session' }
-  const r = await sendPublicPage(account.id, true)
+  const r = await sendPublicPage(account.id, true, PUBLIC_PAGE_GAP_MS)
   if (r.status === 'sent' || r.status === 'unchanged') return { ok: true, status: r.status }
   return { ok: false, error: r.status === 'failed' ? 'failed' : r.status }
 }

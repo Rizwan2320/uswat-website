@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
+import { createWindowLimiter } from '@/modules/portal/publications/lookupLimit'
 import { createPublicationService } from '@/modules/portal/publications/service'
 import type { CandidateSource, PublicationStore } from '@/modules/portal/publications/types'
 import type { ProfileStore } from '@/modules/portal/profile/types'
@@ -217,5 +218,34 @@ describe('publication service: intake, details, featured, export (FP-19)', () =>
     expect(t.store.list).toHaveBeenCalledWith('u1')
     expect(await t.service.exportWorks('pdf')).toEqual({ ok: false, error: 'invalid' })
     expect(await t.service.exportWorks(undefined)).toEqual({ ok: false, error: 'invalid' })
+  })
+})
+
+describe('lookup cap (FP37-3d)', () => {
+  it('the window: 30 pass, the 31st is refused, the window slides, people are counted apart', () => {
+    let t = 0
+    const l = createWindowLimiter({ max: 30, windowMs: 60_000, now: () => t })
+    for (let i = 0; i < 30; i++) expect(l.allow('a')).toBe(true)
+    expect(l.allow('a')).toBe(false)
+    expect(l.allow('b')).toBe(true)
+    t = 59_999
+    expect(l.allow('a')).toBe(false)
+    t = 60_001
+    expect(l.allow('a')).toBe(true)
+  })
+
+  it('harvest and DOI lookup answer busy past the cap, before calling any outside service', async () => {
+    const lookup = vi.fn(async () => ({ ok: true as const, record: { title: 'Found', year: 2020, venue: 'V', doi: 'https://doi.org/10.5555/F', authors: ['A'], workType: 'chapter', url: '' } }))
+    const t = setup({ raw: [] })
+    const lim = createWindowLimiter({ max: 2, windowMs: 60_000, now: () => NOW })
+    const service = createPublicationService({ store: t.store, profiles: t.profiles, source: t.source, lookup: lookup as never, getAccount: async () => ({ id: 'u1', email: 'a@example.invalid' }), allowLookup: (id) => lim.allow(id), now: () => NOW })
+    expect((await service.harvest()).ok).toBe(true)
+    expect((await service.lookupDoi('10.5555/a')).ok).toBe(true)
+    expect(await service.harvest()).toEqual({ ok: false, error: 'busy' })
+    expect(await service.lookupDoi('10.5555/a')).toEqual({ ok: false, error: 'busy' })
+    expect(t.source.fetch).toHaveBeenCalledTimes(1)
+    expect(lookup).toHaveBeenCalledTimes(1)
+    // A bad DOI never reaches the service and is not counted.
+    expect(await service.lookupDoi('nonsense')).toEqual({ ok: false, error: 'invalid', field: 'doi' })
   })
 })

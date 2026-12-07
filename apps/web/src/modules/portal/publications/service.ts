@@ -10,7 +10,7 @@ import { isWorkId, normaliseDoi, validateCandidate, validateWorkInput, type Work
 import { MAX_FEATURED, type Candidate, type CandidateSource, type HarvestCounts, type PublicationStore } from './types'
 
 export type Account = { id: string; email: string }
-export type PubError = 'session' | 'orcid' | 'source' | 'invalid' | 'nothing' | 'exists' | 'notfound' | 'incomplete' | 'format' | 'size' | 'limit' | 'off'
+export type PubError = 'session' | 'orcid' | 'source' | 'invalid' | 'nothing' | 'exists' | 'notfound' | 'incomplete' | 'format' | 'size' | 'limit' | 'off' | 'busy'
 export type PubResult = { ok: true; counts?: HarvestCounts; truncated?: boolean } | { ok: false; error: PubError; field?: WorkField; fields?: WorkField[] }
 export type LookupResult = { ok: true; work: Candidate } | { ok: false; error: PubError; field?: WorkField }
 export type ExportResult = ({ ok: true } & ExportFile) | { ok: false; error: PubError }
@@ -22,6 +22,8 @@ export function createPublicationService(deps: {
   /** null when the DOI lookup is switched off. */
   lookup?: DoiLookup | null
   getAccount: () => Promise<Account | null>
+  /** Per-person cap for the lookups that call outside services. Omitted in tests that do not need it. */
+  allowLookup?: (accountId: string) => boolean
   now?: () => number
 }) {
   const now = deps.now ?? Date.now
@@ -31,6 +33,7 @@ export function createPublicationService(deps: {
       if (!account) return { ok: false, error: 'session' }
       const { profile } = await deps.profiles.load(account)
       if (!profile.orcid) return { ok: false, error: 'orcid' }
+      if (deps.allowLookup && !deps.allowLookup(account.id)) return { ok: false, error: 'busy' }
       let raw: unknown[]
       try {
         raw = await deps.source.fetch(profile.orcid)
@@ -69,6 +72,7 @@ export function createPublicationService(deps: {
       if (!account) return { ok: false, error: 'session' }
       if (typeof doi !== 'string' || normaliseDoi(doi) === null) return { ok: false, error: 'invalid', field: 'doi' }
       if (!deps.lookup) return { ok: false, error: 'off' }
+      if (deps.allowLookup && !deps.allowLookup(account.id)) return { ok: false, error: 'busy' }
       const r = await deps.lookup(doi)
       if (!r.ok) return { ok: false, error: r.error }
       const work = validateCandidate(r.record, now())

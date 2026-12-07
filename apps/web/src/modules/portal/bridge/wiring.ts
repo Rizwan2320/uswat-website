@@ -13,9 +13,9 @@ function deps() {
   return { store: createPgBridgeStore(pool), publications: createPgPublicationStore(pool), config: readBridgeConfig(process.env) }
 }
 
-export async function sendPublicPage(accountId: string, force = false): Promise<SyncOutcome> {
+export async function sendPublicPage(accountId: string, force = false, minGapMs?: number): Promise<SyncOutcome> {
   const d = deps()
-  return d ? syncPublicPage(d, accountId, { force }) : { status: 'off' }
+  return d ? syncPublicPage(d, accountId, { force, minGapMs }) : { status: 'off' }
 }
 
 /** After an approval: never throws and never blocks the approval, whatever happens. */

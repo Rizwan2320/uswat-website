@@ -175,6 +175,23 @@ describe('sync service', () => {
     expect(again.send).not.toHaveBeenCalled()
     expect(await syncPublicPage(again.deps as any, 'u1', { force: true })).toEqual({ status: 'sent' })
   })
+  it('the button\'s gap: a forced send of the same message just sent is skipped; after the gap, a changed message, an error or no gap it goes (FP37-3d)', async () => {
+    const first = mk()
+    await syncPublicPage(first.deps as any, 'u1')
+    const hash = (first.record.mock.calls as any[][])[0][1].hash as string
+    const at = (msAgo: number) => new Date(NOW - msAgo)
+    const just = mk({ state: { lastAttemptAt: at(5_000), lastOkAt: at(5_000), lastHash: hash, lastError: null } })
+    expect(await syncPublicPage(just.deps as any, 'u1', { force: true, minGapMs: 10_000 })).toEqual({ status: 'unchanged' })
+    expect(just.send).not.toHaveBeenCalled()
+    const old = mk({ state: { lastAttemptAt: at(11_000), lastOkAt: at(11_000), lastHash: hash, lastError: null } })
+    expect(await syncPublicPage(old.deps as any, 'u1', { force: true, minGapMs: 10_000 })).toEqual({ status: 'sent' })
+    const changed = mk({ state: { lastAttemptAt: at(5_000), lastOkAt: at(5_000), lastHash: 'other', lastError: null } })
+    expect(await syncPublicPage(changed.deps as any, 'u1', { force: true, minGapMs: 10_000 })).toEqual({ status: 'sent' })
+    const failedLast = mk({ state: { lastAttemptAt: at(5_000), lastOkAt: at(20_000), lastHash: hash, lastError: 'site not reachable' } })
+    expect(await syncPublicPage(failedLast.deps as any, 'u1', { force: true, minGapMs: 10_000 })).toEqual({ status: 'sent' })
+    const afterApproval = mk({ state: { lastAttemptAt: at(1_000), lastOkAt: at(1_000), lastHash: hash, lastError: null } })
+    expect(await syncPublicPage(afterApproval.deps as any, 'u1', { force: true })).toEqual({ status: 'sent' })
+  })
   it('stores a short failure and does not throw', async () => {
     const t = mk({ send: vi.fn(async () => ({ ok: false, reason: 'network' })) })
     expect(await syncPublicPage(t.deps as any, 'u1')).toEqual({ status: 'failed', reason: 'network' })

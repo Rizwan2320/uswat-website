@@ -353,6 +353,7 @@ export const COPY = {
       size: 'This file is too large. The limit is 200 KB. Split it and import the parts.',
       limit: 'You can feature up to five works. Remove one feature first.',
       off: 'DOI lookup is switched off. Type the work in instead.',
+      busy: 'Too many lookups in a short time. Wait a minute, then try again.',
       generic: 'Something went wrong. Please try again in a moment.',
     } as Record<string, string>,
   },

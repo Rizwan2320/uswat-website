@@ -26,7 +26,11 @@ export type BridgeDeps = {
 
 const FAILURE_TEXT: Record<string, string> = { config: 'not set up', network: 'site not reachable', rejected: 'site refused it', server: 'site error' }
 
-export async function syncPublicPage(deps: BridgeDeps, accountId: string, opts: { force?: boolean } = {}): Promise<SyncOutcome> {
+/**
+ * `minGapMs` is for the person's button only: a forced send is skipped when the stored last send worked, carried the same
+ * message and was less than that long ago. A send after an approval gives no gap and always goes.
+ */
+export async function syncPublicPage(deps: BridgeDeps, accountId: string, opts: { force?: boolean; minGapMs?: number } = {}): Promise<SyncOutcome> {
   if (!deps.config) return { status: 'off' }
   const now = (deps.now ?? (() => new Date()))()
   const src = await deps.store.source(accountId)
@@ -37,6 +41,7 @@ export async function syncPublicPage(deps: BridgeDeps, accountId: string, opts: 
   const hash = createHash('sha256').update(JSON.stringify(message)).digest('hex')
   const state = await deps.store.state(accountId)
   if (!opts.force && state?.lastOkAt && state.lastHash === hash) return { status: 'unchanged' }
+  if (opts.force && opts.minGapMs && state?.lastOkAt && state.lastHash === hash && state.lastError === null && now.getTime() - state.lastAttemptAt.getTime() < opts.minGapMs) return { status: 'unchanged' }
   const result = await (deps.send ?? sendMessage)(deps.config, message)
   if (result.ok) {
     await deps.store.record(accountId, { ok: true, hash, at: now })
