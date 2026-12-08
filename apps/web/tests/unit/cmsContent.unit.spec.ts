@@ -10,9 +10,13 @@ import {
   applyDepartmentContent,
   alumniCardsOf,
   applyProgrammeContent,
+  defaultDepartmentStats,
+  defaultProgrammeStats,
+  headOf,
   pictureOf,
+  statsOf,
 } from '../../src/site/academics/cmsContent'
-import { departmentProfiles, disciplineProfiles } from '../../src/site/academics/profiles'
+import { departmentProfiles, disciplineProfiles, disciplinesOf } from '../../src/site/academics/profiles'
 
 const dcst = departmentProfiles.find((p) => p.slug === 'dcst')!
 const cs = disciplineProfiles.find((p) => p.slug === 'bs-computer-science')!
@@ -26,7 +30,10 @@ describe('the CMS drives the rich pages (slice 3ar)', () => {
     'department %s: the profile seeded into the CMS and merged back is the same page',
     (_slug, profile) => {
       const doc = { id: 1, pageContent: departmentPageContent(profile) }
-      expect(applyDepartmentContent(profile, doc)).toEqual(profile)
+      const merged = applyDepartmentContent(profile, doc)
+      // the statistics bar is the one addition: the seed writes the figures the page counted, so they must read the same
+      expect(merged.stats).toEqual(defaultDepartmentStats(profile, disciplinesOf(profile.slug).length))
+      expect({ ...merged, stats: undefined }).toEqual(profile)
     },
   )
 
@@ -34,7 +41,9 @@ describe('the CMS drives the rich pages (slice 3ar)', () => {
     'programme %s: the profile seeded into the CMS and merged back is the same page',
     (_slug, profile) => {
       const doc = { id: 1, pageContent: programmePageContent(profile) }
-      expect(applyProgrammeContent(profile, doc)).toEqual(profile)
+      const merged = applyProgrammeContent(profile, doc)
+      expect(merged.stats).toEqual(defaultProgrammeStats(profile))
+      expect({ ...merged, stats: undefined }).toEqual(profile)
     },
   )
 
@@ -56,7 +65,7 @@ describe('the CMS drives the rich pages (slice 3ar)', () => {
     expect(out.labs.map((l) => l.title)).toEqual(['New lab'])
     expect(out.labs[0]!.art).toEqual(dcst.labs[0]!.art)
     expect(out.labs[0]!.tools).toEqual(['Linux'])
-    expect({ ...out, labs: dcst.labs }).toEqual(dcst)
+    expect({ ...out, labs: dcst.labs, stats: undefined }).toEqual(dcst)
   })
 
   it('an emptied section falls back to the profile', () => {
@@ -220,5 +229,104 @@ describe('alumni on the rich pages (slice 3at)', () => {
     const empty = { id: 1, pageContent: { alumni: [] } }
     expect(applyDepartmentContent(dcst, empty).alumniCards).toBeUndefined()
     expect(applyProgrammeContent(cs, empty).alumniCards).toBeUndefined()
+  })
+})
+
+describe('the statistics bar and the head card are editable (slice 3br)', () => {
+  const row = (icon: string, value: string, label: string) => ({ icon, value, label })
+
+  it('a page nobody edited has no stats of its own, so it counts its own figures', () => {
+    expect(applyDepartmentContent(dcst, { id: 1 }).stats).toBeUndefined()
+    expect(applyProgrammeContent(cs, { id: 1, pageContent: {} }).stats).toBeUndefined()
+  })
+
+  it('the counted figures are the ones the page showed before: programmes, duration, labs, research areas', () => {
+    const d = defaultDepartmentStats(dcst, 5)
+    expect(d.map((s) => s.label)).toEqual([
+      'degree programmes',
+      dcst.durationNote ?? 'eight semesters each',
+      'laboratories',
+      'research areas',
+    ])
+    expect(d.map((s) => s.value)).toEqual(['5', dcst.durationText ?? '4 years', String(dcst.labs.length), String(dcst.research.length)])
+    expect(defaultProgrammeStats(cs).map((s) => s.label)).toEqual(['years', 'semesters', 'courses in the plan', 'elective tracks'])
+  })
+
+  it('the head’s rows replace the counted figures, on a department and on a programme', () => {
+    const rows = [row('cap', '7', 'degree programmes'), row('trophy', '120+', 'graduates a year')]
+    const dept = applyDepartmentContent(dcst, { id: 1, pageContent: { stats: rows } })
+    expect(dept.stats).toEqual(rows)
+    const prog = applyProgrammeContent(cs, { id: 1, pageContent: { stats: rows } })
+    expect(prog.stats).toEqual(rows)
+  })
+
+  it('drops half-filled rows, keeps at most five, and turns an unknown icon into a safe one', () => {
+    const out = statsOf([
+      row('cap', '1', 'one'),
+      row('cap', '  ', 'no figure'),
+      row('cap', '2', ''),
+      row('not-an-icon', '3', 'three'),
+      row('book', '4', 'four'),
+      row('flask', '5', 'five'),
+      row('search', '6', 'six'),
+      row('code', '7', 'seven'),
+    ])
+    expect(out.map((s) => s.value)).toEqual(['1', '3', '4', '5', '6'])
+    expect(out[1]!.icon).toBe('spark')
+    expect(statsOf(null)).toEqual([])
+  })
+
+  const head = dcst.team.find((m) => m.role === 'head')!
+  const others = dcst.team.filter((m) => m.role !== 'head')
+
+  it('an empty head card changes nothing', () => {
+    expect(headOf(dcst.team, undefined)).toBe(dcst.team)
+    expect(headOf(dcst.team, { name: '  ', qualifications: [] })).toBe(dcst.team)
+  })
+
+  it('each part the CMS holds replaces that part of the head, and the rest stays', () => {
+    const team = headOf(dcst.team, {
+      title: 'Associate Professor and Chairman',
+      qualifications: [{ text: 'PhD, an example university' }, { text: ' ' }, { text: 'Twelve years of teaching' }],
+    })
+    const h = team.find((m) => m.role === 'head')!
+    expect(h.name).toBe(head.name)
+    expect(h.title).toBe('Associate Professor and Chairman')
+    expect(h.qualifications).toEqual(['PhD, an example university', 'Twelve years of teaching'])
+    expect(h.photo).toBe(head.photo)
+    expect(team.filter((m) => m.role !== 'head')).toEqual(others)
+    expect(team.indexOf(h)).toBe(dcst.team.indexOf(head))
+  })
+
+  it('a portrait from the media library and a new name and role tag reach the one head entry both cards read', () => {
+    const out = applyDepartmentContent(dcst, {
+      id: 1,
+      pageContent: {
+        headCard: {
+          name: 'Dr Example Head',
+          roleLabel: 'Chairperson',
+          photo: { url: '/m/head.webp', alt: 'Portrait of Dr Example Head', width: 800, height: 1000 },
+        },
+      },
+    })
+    const h = out.team.find((m) => m.role === 'head')!
+    expect(h).toMatchObject({ name: 'Dr Example Head', roleLabel: 'Chairperson', photo: '/m/head.webp', role: 'head' })
+    expect(out.team.filter((m) => m.role === 'head')).toHaveLength(1)
+  })
+
+  it('a department with no head in code gets one from the CMS card, when the card has a name', () => {
+    const noHead = { ...dcst, team: others }
+    expect(headOf(noHead.team, { title: 'Only a title' })).toBe(noHead.team)
+    const made = headOf(noHead.team, { name: 'Dr New Head', title: 'Chairman' })
+    expect(made[0]).toMatchObject({ role: 'head', name: 'Dr New Head', title: 'Chairman' })
+    expect(made.slice(1)).toEqual(others)
+  })
+
+  it('the seed fills an empty head card (a group reads back as an object of nulls) but never one a head has started', async () => {
+    const { missingSections } = await import('../../scripts/seed-page-content')
+    const wanted = { headCard: { name: 'Dr A', qualifications: [{ text: 'PhD' }] } }
+    const empty = { headCard: { name: null, roleLabel: null, title: null, photo: null, qualifications: [] } }
+    expect(missingSections(empty, wanted)).toEqual(wanted)
+    expect(missingSections({ headCard: { name: 'Mine' } }, wanted)).toEqual({})
   })
 })

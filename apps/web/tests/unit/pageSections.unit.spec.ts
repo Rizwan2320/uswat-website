@@ -10,11 +10,11 @@ import { departmentPageContent, programmePageContent } from '../../src/collectio
 import { departmentProfiles, disciplineProfiles } from '../../src/site/academics/profiles'
 
 describe('the parts of a department or programme page (slice 3ar)', () => {
-  it('lists 12 parts for a department and 11 for a programme, all empty on a new record', () => {
-    expect(describeParts('departments', {})).toHaveLength(12)
-    expect(describeParts('programmes', {})).toHaveLength(11)
+  it('lists 14 parts for a department and 12 for a programme, all empty on a new record', () => {
+    expect(describeParts('departments', {})).toHaveLength(14)
+    expect(describeParts('programmes', {})).toHaveLength(12)
     expect(describeParts('departments', null).every((p) => !p.filled)).toBe(true)
-    expect(partsSummary(describeParts('programmes', {}))).toBe('0 of 11 parts filled')
+    expect(partsSummary(describeParts('programmes', {}))).toBe('0 of 12 parts filled')
   })
 
   it('counts text as filled, rows by length, pictures by how many are chosen', () => {
@@ -42,6 +42,26 @@ describe('the parts of a department or programme page (slice 3ar)', () => {
     expect(partCountText(by.faq!)).toContain('standard text')
     expect(partCountText(by.alumni!)).toBe('Empty: the page shows example entries')
     expect(partCountText({ ...by.pictures!, count: 0, filled: false })).toContain('artwork')
+  })
+
+  it('the statistics bar counts as rows and the head card as how many of its five parts are filled', () => {
+    const by = (c: Record<string, unknown>) =>
+      Object.fromEntries(describeParts('departments', { pageContent: c }).map((p) => [p.key, p]))
+    const parts = by({
+      stats: [{}, {}],
+      headCard: { name: 'Dr A', roleLabel: '', title: 'Chairman', photo: 4, qualifications: [{ text: 'PhD' }] },
+    })
+    expect(parts.stats!.count).toBe(2)
+    expect(partCountText(parts.stats!)).toBe('2 rows')
+    expect(parts.headCard!.count).toBe(4)
+    expect(partCountText(parts.headCard!)).toBe('4 parts filled')
+    const empty = by({ stats: [], headCard: {} })
+    expect(empty.stats!.filled).toBe(false)
+    expect(partCountText(empty.stats!)).toBe('Empty: the page counts its own figures')
+    expect(empty.headCard!.filled).toBe(false)
+    expect(by({ headCard: { name: 'Dr A' } }).headCard!.count).toBe(1)
+    expect(partCountText(by({ headCard: { name: 'Dr A' } }).headCard!)).toBe('1 part filled')
+    expect(describeParts('programmes', { pageContent: { stats: [{}] } }).find((p) => p.key === 'stats')!.filled).toBe(true)
   })
 
   it('does not list fields the public page does not show', () => {
