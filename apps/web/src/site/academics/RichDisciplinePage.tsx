@@ -13,6 +13,7 @@ import {
 import styles from './Academics.module.css'
 import AlumniShowcase from './Alumni'
 import { alumniForProgramme, cardOfWork } from './alumni'
+import { defaultProgrammeStats } from './cmsContent'
 import {
   Band,
   Chips,
@@ -73,10 +74,6 @@ export default function RichDisciplinePage({
   const applyHref = safeHref(str(doc.applyUrl)) ?? admissions.applyUrl
   const curriculumHref = safeHref(str(doc.curriculumUrl))
   const feeHref = safeHref(str(doc.feeLink))
-  const courseCount = profile.years.reduce(
-    (n, y) => n + y.semesters.reduce((m, s) => m + s.courses.length, 0),
-    0,
-  )
   const coordinator = coordinatorOf(profile.department, profile.slug)
   const department = profileForDepartment(profile.department)
   const deptHref = department ? departmentPath(department) : null
@@ -130,12 +127,7 @@ export default function RichDisciplinePage({
           { label: 'See the curriculum', href: '#curriculum' },
           { label: 'How to apply', href: '#admission', ghost: true },
         ]}
-        stats={[
-          { value: profile.years.length, label: 'years', icon: 'cap' },
-          { value: profile.years.length * 2, label: 'semesters', icon: 'book' },
-          { value: courseCount, label: 'courses in the plan', icon: 'layers' },
-          { value: profile.tracks.length, label: 'elective tracks', icon: 'spark' },
-        ]}
+        stats={profile.stats ?? defaultProgrammeStats(profile)}
         campus={department?.campusPhoto ?? DEFAULT_STRIP_PHOTO}
       />
       <SectionNav items={nav} />

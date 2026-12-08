@@ -37,14 +37,14 @@ import { T } from '../components/I18n'
 import { ContactList, Sources } from '../offices/blocks'
 
 import AlumniShowcase from './Alumni'
-import { contactOf } from './cmsContent'
+import { contactOf, defaultDepartmentStats } from './cmsContent'
 import { alumniBySlugs, cardOfWork } from './alumni'
 import { art } from './profiles/art'
 import { disciplinesOf } from './profiles'
 import { PG_STATUS_LABEL, POSTGRADUATE, postgraduateOf } from './profiles/postgraduate'
 import { departmentNav } from './sectionSet'
 import type { DepartmentFeed } from './feed'
-import type { DepartmentProfile } from './types'
+import type { DepartmentProfile, StatItem } from './types'
 
 /* T3, rich layout: used when a profile exists for the department's slug (see profiles/index.ts). */
 export default function RichDepartmentPage({
@@ -89,15 +89,8 @@ export default function RichDepartmentPage({
   const contact = contactOf(doc, ref)
   const hasContact = Boolean(contact.phones.length || contact.emails.length)
 
-  const stats = [
-    { value: programmes.length, label: 'degree programmes' },
-    {
-      value: profile.durationText ?? '4 years',
-      label: profile.durationNote ?? 'eight semesters each',
-    },
-    { value: profile.labs.length, label: 'laboratories' },
-    { value: profile.research.length, label: 'research areas' },
-  ]
+  // The head's own figures (CMS) when there are any; otherwise the page counts its own (slice 3br).
+  const stats: StatItem[] = profile.stats ?? defaultDepartmentStats(profile, programmes.length)
   const newsBand = (
     <Band
       id="news"
@@ -127,10 +120,7 @@ export default function RichDepartmentPage({
           { label: 'Explore programmes', href: '#programmes' },
           { label: 'News and notices', href: '#news', ghost: true },
         ]}
-        stats={stats.map((st, i) => ({
-          ...st,
-          icon: (['cap', 'book', 'flask', 'search'] as const)[i % 4],
-        }))}
+        stats={stats}
         campus={profile.campusPhoto ?? DEFAULT_STRIP_PHOTO}
       />
       <SectionNav items={nav} />
