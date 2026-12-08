@@ -7,6 +7,7 @@
 import type {
   ArrayField,
   Field,
+  GroupField,
   TextareaFieldValidation,
   TextFieldManyValidation,
   TextFieldSingleValidation,
@@ -244,3 +245,80 @@ export const paragraphsField = (name: string, label: string, max: number): Array
   admin: { description: `Plain paragraphs, up to ${max}.`, initCollapsed: true },
   fields: [paragraph('text', { label: 'Paragraph', maxLength: 900 })],
 })
+
+/**
+ * The statistics bar under the hero of a department or programme page (slice 3br): a figure and a label beside an icon.
+ * Left empty, the page shows its automatic figures (the number of programmes, the duration, laboratories and research
+ * areas on a department page; years, semesters, courses and tracks on a programme page).
+ */
+export const statsField: ArrayField = {
+  name: 'stats',
+  label: 'Statistics bar',
+  type: 'array',
+  maxRows: 5,
+  labels: { singular: 'Statistic', plural: 'Statistics' },
+  admin: {
+    description:
+      'The figures in the bar under the top picture, up to 5. Each has an icon, a figure and a label, for example "5" and "degree programmes". Leave empty to show the automatic figures.',
+    initCollapsed: true,
+  },
+  fields: [
+    iconField,
+    line('value', {
+      label: 'Figure',
+      maxLength: 16,
+      description: 'The big text, for example 5, 4 years or 80+.',
+    }),
+    line('label', {
+      label: 'Label',
+      maxLength: 40,
+      description: 'The words under the figure, for example "degree programmes".',
+    }),
+  ],
+}
+
+/**
+ * The head of department as the department page shows them (slice 3br): the card beside "About" and the
+ * "Head of Department (HoD)" card in the Faculty section both read this one group. A part left empty keeps
+ * the standard text or portrait.
+ */
+export const headCardField: GroupField = {
+  name: 'headCard',
+  label: 'Head of department card',
+  type: 'group',
+  admin: {
+    description:
+      'The head’s portrait and details, shown in the card beside About and in the Faculty section. Leave a part empty to keep the standard one.',
+  },
+  fields: [
+    line('name', { label: 'Name', maxLength: 80 }),
+    line('roleLabel', {
+      label: 'Role tag',
+      maxLength: 60,
+      description: 'The small tag over the name. Standard: "Head of Department (HoD)".',
+    }),
+    line('title', {
+      label: 'Title',
+      maxLength: 100,
+      description: 'For example "Professor and Chairman".',
+    }),
+    pictureField(
+      'photo',
+      'Portrait',
+      'A portrait, about 4:5. Use the head’s own photograph, with their consent. It needs alt text in the media library.',
+    ),
+    {
+      name: 'qualifications',
+      label: 'Qualifications and experience',
+      type: 'array',
+      dbName: 'department_head_quals',
+      maxRows: 8,
+      labels: { singular: 'Line', plural: 'Lines' },
+      admin: {
+        description: 'One line each, shown as bullets, for example a degree and where it was earned. Up to 8.',
+        initCollapsed: true,
+      },
+      fields: [line('text', { label: 'Line', maxLength: 160 })],
+    },
+  ],
+}
