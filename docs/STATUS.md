@@ -1885,3 +1885,12 @@ Method: every admin field of every collection and global dumped from the Payload
 ## Launch video of the portal (2026-12-06, FP agent, not part of Phase 6)
 - On the owner's request I made a 2:40, 1080p announcement video of the faculty portal: HTML scenes filmed in Chromium from Sample-data screenshots of a production build on a scratch database, music and sound effects synthesised in Python (numpy). No outside tools, stock media or real data. The file is not in the repo (about 20 MB); the scripts are in the session scratch folder only. Not checked: the sound by ear (I cannot listen; I checked loudness, peak and the spectrogram), playback on other players.
 - FP-37 resumed after the video: slice 3 is done (see above); slice 4 is done, slice 5 is next.
+
+## FP session 2026-12-08: Sample accounts on the live portal for the owner's friend (owner: "for all accounts", "Sample account I create")
+- Made on the live portal database (Neon `uswat-portal`, Sample data only) the five judge accounts and four Sample articles of `portal-judge-seed.ts`: Registrar, head and faculty of Physics, head and faculty of Botany, all `@example.invalid` (list in `docs/demo/judge-script.md`). Prediction `FP38-a` (filled in).
+- How: the sandbox cannot reach the Neon host, so the seed ran on a scratch database and its rows were copied to live in one transaction (40 inserts); sessions and the publish-queue row were left out so nothing is pushed to the public site; checksums match.
+- The password is not in the repository. The owner chose "Sample account I create", so I generated one and gave it to the owner once in the chat; it can be changed by running the reset for these accounts or by the owner's say-so.
+- To sign in: email and password, then "Add a passkey" on his own device (a passkey belongs to the device that made it). Heads and the Registrar need "Confirm it is you" before decisions and invitations.
+- Warning for the owner: the Sample Registrar can see and end the owner's three real-address accounts (`medical2320`, `webdevswat2320`, `webdevswat2320+head`). Reinstating one is an operator command. Remove the Registrar role from the Sample Registrar or end that account if that is not wanted.
+- Not run: the pre-demo check and a sign-in against the live address (sandbox cannot reach `vercel.app`); "Update my public page" as the friend.
+
