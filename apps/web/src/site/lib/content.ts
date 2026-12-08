@@ -13,6 +13,7 @@ import { toSpecialDays } from '../home/specialDaysMap'
 import { readHomeContent } from '../home/homeContent'
 import { toAdmissions, toApply, toFooter, toNav, navStyle, toHeroContent, toTopBar, toAlumni, toHeroSlides, toLeadership, toPortals, toStats, toFacultyWording } from '../home/homeMap'
 import { DEFAULT_WORDING } from '../facultyArticles/wording'
+import { toHomeLayout } from '../home/homeLayout'
 import { admissions } from '../content/admissions'
 import { alumniWorks } from '../content/alumni'
 import { events } from '../content/events'
@@ -82,6 +83,8 @@ export async function getLeadership() { return toLeadership(await readHomeConten
 export async function getAdmissions() { return toAdmissions(await readHomeContent(), admissions) }
 /** The home band heading and the Articles page heading and sentence: the editor's words, or the standard ones. */
 export async function getFacultyWording() { return toFacultyWording(await readHomeContent(), DEFAULT_WORDING) }
+/** The home page bands in the order the website team chose, or null for the standard order. */
+export async function getHomeLayout() { return toHomeLayout(await readHomeContent()) }
 export async function getPortals() { return toPortals(await readHomeContent(), portals) }
 export async function getFeeds() { return homeFeeds(feeds) }
 export async function getNews() { return homeNews(news) }

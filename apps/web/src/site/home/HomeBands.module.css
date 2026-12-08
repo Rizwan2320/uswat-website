@@ -1,0 +1,7 @@
+/* Used only when the website team has changed the order or added a band. In the standard order the page is drawn exactly as it
+   always was, because each band's own spacing is tuned for the band above it (Alumni pulls up under the one before, Portals and
+   Announcements sit tight together). Once bands move, those tuned gaps would overlap or leave holes, so each band goes in a slot
+   that sets its own spacing and the band's own top and bottom spacing is switched off. */
+.slot { padding-block: calc(var(--section-y) * 0.5); }
+.slot > * { margin-block: 0 !important; padding-block: 0 !important; }
+.slot > section[class*='CustomBands'] { padding-block: calc(var(--section-y) * 0.5) !important; }

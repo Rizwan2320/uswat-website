@@ -167,6 +167,7 @@ export const ur: Record<string, string> = {
   Skip: 'چھوڑیں',
   Announcements: 'اعلانات',
   'Faculty Articles': 'فیکلٹی مضامین',
+  'Learn more': 'مزید جانیں',
   'Read the complete message on the university website': 'مکمل پیغام جامعہ کی ویب سائٹ پر پڑھیں',
   /* Department pages, menus and footer (docs/briefs/urdu-department-labels.md). DRAFT: a native reader must review these, and the official Urdu names of offices and boards must be supplied by the university. */
   'Vision': 'وژن',

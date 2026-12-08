@@ -1,0 +1,9 @@
+# Brief: home page layout in the CMS (reorder, hide, add bands)
+
+Date: 2026-12-08. Lead. Owner approved ("Yeah go ahead") the home page only; department and programme pages are a separate step.
+
+- Objective: staff can drag the seven built-in home bands into any order, hide one by removing it from the list, and add bands of their own (text, picture, cards) anywhere among them. An empty list keeps today's page.
+- Paths touched: `src/globals/HomeContent/layout.ts` (new) and `index.ts`; `src/site/home/homeLayout.ts` (rules), `HomeBands.tsx`, `CustomBands.tsx` and their CSS (new); `src/site/components/Bilingual.tsx` (new); `src/app/(site)/page.tsx`; `src/site/lib/content.ts`; `homeMap.ts`; `site/content/i18n.ts` ("Learn more"); `i18n/urWords.ts` (admin labels); one migration; tests; docs.
+- Risks: (1) the default page changing visually: the default order renders the old markup with no wrappers; (2) spacing of re-ordered bands: `.slot` normalises it; looked at on desktop, mobile and Urdu on a scratch site; (3) a bad link or picture reaching the page: dropped by the mapper; (4) draft saves skip validation in Payload, so the duplicate rule is also enforced in the mapper; (5) the live site has a saved menu that overrides code, and likewise a saved layout will override the standard order.
+- Tests: unit (mapper rules, default detection, `bandsValidate`, rendering order and hiding, custom band output), integration (order read-back, role access, rights-blocked picture, empty list), the Urdu coverage test for admin labels. Full suite on a fresh migrated database. Not run: Admin screens in a browser; e2e and axe (CI).
+- Gate: typecheck, lint, fresh `db:migrate`, unit and integration suites, CI green, then the owner says "merge". After merge: check the Vercel production deployment and the Neon migration batch; optionally seed the live list with the seven built-ins in today's order (guarded SQL, as for the menu row) so the owner sees every band to drag.

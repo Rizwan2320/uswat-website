@@ -30,6 +30,7 @@ import {
 import { STANDARD } from '../../governance/homePalette'
 import { actorFromRequest } from '../../governance/roles'
 import { homeAfterChange, homeBeforeChange, homeBeforeOperation } from './hooks'
+import { layoutField } from './layout'
 
 /**
  * Staff (and auditors) may read drafts. Everyone else, signed in or not, gets the published version
@@ -738,6 +739,7 @@ export const HomeContent: GlobalConfig = {
         },
       ],
     },
+    layoutField,
     {
       name: 'facultyArticles',
       label: 'Faculty articles wording',

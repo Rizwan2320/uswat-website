@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-02 (Wed) PKT
+Updated: 2026-12-08 (Tue) PKT
 
 | Phase | State | Gate |
 | --- | --- | --- |
@@ -2029,3 +2029,10 @@ Method: every admin field of every collection and global dumped from the Payload
 - Checked: tsc clean, eslint no errors, full unit and integration suite on a fresh migrated database passed (226 files, 2,850 tests), looked at the band, list and article page on a scratch site. Not run: Admin screens in a browser, a picture upload through the real Admin form, e2e and axe (CI).
 - Waiting for the owner's "merge". After the merge: verify Vercel production and Neon batch 42; the band shows the three Sample articles unchanged until something is pinned or given a picture.
 - Correction (2026-12-07, after #292 merged as `d719872`): the notes above and the ADR said production has no saved Admin menu. That was wrong: production has a saved menu (8 items, `home_content_navigation_items`), so the code change to `nav.ts` alone did not show "Faculty Articles". I checked for a table named "menu" instead of "navigation". Fixed by adding one row to the live menu: News and Events > "Faculty Articles" (`/articles`, icon document) at position 3, after Announcements, with the later items moved down one, in one guarded transaction (it cannot add the row twice). The saved menu now has 7 sub-links under News and Events. Vercel production READY, Neon batch 42 `20261207_122726_articles_pin_picture` applied; 3 articles, none pinned, hidden or with a picture. Lesson: a change to `nav.ts` never reaches production while the saved menu exists; menu changes go to the saved menu (Admin or a guarded SQL row) as well. The menu shows on the site within the 5-minute home-content cache.
+
+## Home page layout in the CMS (2026-12-08, branch `feat/home-layout`, owner: "Yeah go ahead", home page only)
+- Built: Admin > Home page > Page layout (`layout.bands`). The list is the whole page below the hero and stats card: drag the seven built-in bands (Vice Chancellor message, Admissions banner, Portals, Announcements, News and Events, From our Faculty, Our Alumni) into any order, hide one by removing its row, and add text, picture or cards bands of your own anywhere among them (each with Urdu fields). An empty list keeps today's page exactly (default order renders the old markup with no wrappers). Rules, limits and the three-in-two-out are in `docs/adr/0040-home-page-layout.md`; brief `docs/briefs/home-layout.md`.
+- Migration `20261208_021225_home_layout`: new tables only (10 tables, 4 enums), no change to existing tables. Prediction HOME-LAYOUT-a filled in (one miss: table names).
+- Checked: tsc and eslint clean; full unit and integration suite on a fresh migrated database: 229 files passed, 1 skipped; 2,874 tests passed, 313 skipped. On a scratch site the reordered page (with a green text band and a cards band, faculty hidden) rendered in the saved order at 1280, 390 and in Urdu. Not run: Admin screens in a browser; e2e and axe (CI); a picture band with a real upload.
+- Not in this step: department, programme and office pages; Urdu for built-in bands beyond what already exists; moving the hero or stats card. Draft Urdu admin labels need a native reader.
+- Next: owner says "merge"; then verify production and Neon batch 43, and optionally seed the live list with the seven built-ins in today's order (guarded SQL) so every band is there to drag.

@@ -930,6 +930,76 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
     'مضمون کی تصویر',
   'Optional. Shown on the home band, the Articles list and the article page. Without one the band shows the author\'s public photo, then their initials. The picture needs its rights status and a description (alt text) in Media; one with blocked rights is not shown.':
     'اختیاری۔ ہوم پیج کی پٹی، مضامین کی فہرست اور مضمون کے صفحے پر دکھائی جاتی ہے۔ نہ ہو تو پٹی میں مصنف کی عوامی تصویر، پھر ان کے ابتدائی حروف دکھائے جاتے ہیں۔ تصویر کے لیے میڈیا میں حقوق کی حیثیت اور وضاحت (alt متن) ضروری ہے؛ جس کے حقوق بند ہوں وہ نہیں دکھائی جاتی۔',
+  'Page layout':
+    'صفحے کی ترتیب',
+  'The bands on the home page, below the photographs and statistics bar. Drag the rows to put the bands in the order you want, remove a built-in band to hide it, or add a band of your own. Leave the list empty to keep the standard page; once you add rows, this list is the whole page below the statistics bar.':
+    'ہوم پیج کی پٹیاں، تصاویر اور اعداد و شمار کی پٹی کے نیچے۔ قطاروں کو گھسیٹ کر پٹیوں کو اپنی پسند کی ترتیب میں رکھیں، کسی بلٹ اِن پٹی کو ہٹا کر چھپائیں، یا اپنی پٹی شامل کریں۔ معیاری صفحہ رکھنے کے لیے فہرست خالی چھوڑیں؛ قطاریں شامل کرتے ہی یہ فہرست اعداد و شمار کی پٹی کے نیچے پورا صفحہ بن جاتی ہے۔',
+  'Bands':
+    'پٹیاں',
+  'Band':
+    'پٹی',
+  'Built-in band':
+    'بلٹ اِن پٹی',
+  'Built-in bands':
+    'بلٹ اِن پٹیاں',
+  'Which band':
+    'کون سی پٹی',
+  'A band the website already has. Its words and pictures are edited where they always were.':
+    'ویب سائٹ کی موجودہ پٹی۔ اس کے الفاظ اور تصاویر وہیں بدلی جاتی ہیں جہاں پہلے بدلی جاتی تھیں۔',
+  'Message from the Vice Chancellor':
+    'وائس چانسلر کا پیغام',
+  'Portals':
+    'پورٹلز',
+  'News and Events':
+    'خبریں اور تقریبات',
+  'From our Faculty (articles)':
+    'ہماری فیکلٹی سے (مضامین)',
+  'Text band':
+    'متن کی پٹی',
+  'Text bands':
+    'متن کی پٹیاں',
+  'Heading (Urdu)':
+    'عنوان (اردو)',
+  'Shown when a visitor switches the site to Urdu. Empty: the English words are shown.':
+    'جب زائر سائٹ کو اردو پر کرے تو دکھایا جاتا ہے۔ خالی ہو تو انگریزی الفاظ دکھائے جاتے ہیں۔',
+  'Plain text. A blank line starts a new paragraph.':
+    'سادہ متن۔ خالی سطر سے نیا پیراگراف شروع ہوتا ہے۔',
+  'Text (Urdu)':
+    'متن (اردو)',
+  'Button text (optional)':
+    'بٹن کا متن (اختیاری)',
+  'Button text (Urdu)':
+    'بٹن کا متن (اردو)',
+  'Button goes to':
+    'بٹن کہاں لے جائے',
+  'Colour of the band':
+    'پٹی کا رنگ',
+  'Light (the page colour)':
+    'ہلکا (صفحے کا رنگ)',
+  'Deep green with light text':
+    'گہرا سبز، ہلکے متن کے ساتھ',
+  'Picture band':
+    'تصویر کی پٹی',
+  'Picture bands':
+    'تصویر کی پٹیاں',
+  'Heading (optional)':
+    'عنوان (اختیاری)',
+  'From Media. It needs its rights status and a description (alt text) there; a picture with blocked rights is not shown.':
+    'میڈیا سے۔ وہاں اس کی حقوق کی حیثیت اور وضاحت (alt متن) ضروری ہے؛ جس تصویر کے حقوق بند ہوں وہ نہیں دکھائی جاتی۔',
+  'Caption (optional)':
+    'کیپشن (اختیاری)',
+  'Caption (Urdu)':
+    'کیپشن (اردو)',
+  'Cards band':
+    'کارڈز کی پٹی',
+  'Cards bands':
+    'کارڈز کی پٹیاں',
+  'One to 4 cards, side by side. Drag to reorder.':
+    'ایک سے 4 کارڈ، پہلو بہ پہلو۔ ترتیب بدلنے کے لیے گھسیٹیں۔',
+  'Title (Urdu)':
+    'ٹائٹل (اردو)',
+  'Card goes to (optional)':
+    'کارڈ کہاں لے جائے (اختیاری)',
   'Portal article number': 'پورٹل میں مضمون کا نمبر',
   'The article number in the faculty portal. A message with the same number replaces this row.':
     'فیکلٹی پورٹل میں مضمون کا نمبر۔ اسی نمبر کا پیغام اس قطار کو بدل دیتا ہے۔',

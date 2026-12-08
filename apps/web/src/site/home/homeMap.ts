@@ -115,6 +115,7 @@ export type HomeDoc = {
       }[]
     | null
   colours?: HomeColours | null
+  layout?: { bands?: Record<string, unknown>[] | null } | null
   facultyArticles?: {
     bandTitle?: string | null
     bandTitleUr?: string | null
