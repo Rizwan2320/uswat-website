@@ -20,8 +20,15 @@ import { OFFICE_PROFILES, PAGE_PROFILES } from '../src/site/offices/profiles'
 type Row = Record<string, unknown>
 const CONTEXT = { disableRevalidate: true }
 
+/** A group (the head card) always reads back as an object, so it counts as filled only when one of its parts is. */
 const filled = (v: unknown): boolean =>
-  Array.isArray(v) ? v.length > 0 : typeof v === 'string' ? v.trim().length > 0 : v != null
+  Array.isArray(v)
+    ? v.length > 0
+    : typeof v === 'string'
+      ? v.trim().length > 0
+      : v !== null && typeof v === 'object'
+        ? Object.values(v as Row).some(filled)
+        : v != null
 
 /** Only the sections the record has not got yet. */
 export function missingSections(current: Row | null | undefined, wanted: Row): Row {
