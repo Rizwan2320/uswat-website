@@ -24,7 +24,7 @@ Not added: a menu item (the owner adds "Faculty Articles" under News and Events 
 - New and changed files: `portalArticles` (receiver, 19), `facultyArticles` unit (17) and integration (8), `facultyArticlesSearch` unit (4) and integration (4), `sitemap` integration (one test added), `sitemapEntries` unit, `access.matrix`, `revalidateOnChange`.
 - A mutation check on the search delete hook failed the right test.
 - Typecheck clean; lint 0 errors (222 old warnings).
-- Axe: 0 violations on 65 public pages at 1366 and 390 px on a production build, including `/articles`, a filtered list, two article pages (English and Urdu), a person page and a department page that carry articles. Screenshots looked at.
+- Axe: 0 violations on 32 public pages at 1366 and 390 px (64 checks, plus one self-test that proves the check can fail: 65 tests) on a production build, including `/articles`, a filtered list, two article pages (English and Urdu), a person page and a department page that carry articles. Screenshots looked at.
 - CI: #282 green (check, browser, axe); #287 started when opened (see the PR for the result).
 
 ## Live check (after the lead merges and deploys): NOT RUN
