@@ -1,0 +1,244 @@
+{
+  "pages": [
+    {
+      "name": "sign-in page",
+      "path": "/portal/sign-in",
+      "status": 200,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "bodyLength": 32490
+    },
+    {
+      "name": "home (signed in)",
+      "path": "/portal",
+      "status": 200,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "bodyLength": 36257
+    },
+    {
+      "name": "publications",
+      "path": "/portal/publications",
+      "status": 200,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "bodyLength": 17936
+    },
+    {
+      "name": "security",
+      "path": "/portal/security",
+      "status": 200,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "bodyLength": 16437
+    },
+    {
+      "name": "article editor",
+      "path": "/portal/articles/c1cc98c5-40e4-4b61-a065-661ef6402d0c",
+      "status": 200,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "bodyLength": 21941
+    },
+    {
+      "name": "home (visitor, redirect)",
+      "path": "/portal",
+      "status": 307,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "bodyLength": 7570
+    }
+  ],
+  "errors": [
+    {
+      "name": "get-session (signed in)",
+      "path": "/portal-api/auth/get-session",
+      "status": 200,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "no-store",
+        "vary": "Sec-CH-Prefers-Color-Scheme, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-type": "application/json"
+      },
+      "body": "{\"session\":{\"expiresAt\":\"2026-12-08T23:40:13.173Z\",\"token\":\"svoHRoohdAVOgEZO3XTYfjk9WQCGYauW\",\"createdAt\":\"2026-12-08T11:40:13.174Z\",\"updatedAt\":\"2026-12-08T11:40:13.174Z\",\"ipAddress\":\"203.0.113.242\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"userId\":\"MSkQbjghc3iXMxZpkoL1wXBnemydpcUV\",\"id\":\"YXYHbPcHvtMsU0Wfbr8YMk",
+      "bodyLength": 687
+    },
+    {
+      "name": "get-session (visitor)",
+      "path": "/portal-api/auth/get-session",
+      "status": 401,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "no-store",
+        "vary": "Sec-CH-Prefers-Color-Scheme, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-type": "application/json"
+      },
+      "body": "{\"error\":\"no session\",\"redirectTo\":\"/portal/sign-in\"}",
+      "bodyLength": 53
+    },
+    {
+      "name": "unknown auth endpoint",
+      "path": "/portal-api/auth/does-not-exist",
+      "status": 401,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "no-store",
+        "vary": "Sec-CH-Prefers-Color-Scheme, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-type": "application/json"
+      },
+      "body": "{\"error\":\"no session\",\"redirectTo\":\"/portal/sign-in\"}",
+      "bodyLength": 53
+    },
+    {
+      "name": "bad JSON to sign-in",
+      "path": "/portal-api/auth/sign-in/email",
+      "status": 400,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "vary": "Sec-CH-Prefers-Color-Scheme, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "content-type": "application/json"
+      },
+      "body": "{\"message\":\"Invalid JSON in request body\",\"code\":\"BAD_REQUEST\"}",
+      "bodyLength": 63
+    },
+    {
+      "name": "missing article id (signed in)",
+      "path": "/portal/articles/00000000-0000-0000-0000-000000000000",
+      "status": 404,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "body": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/1b00egbfzprbk.js\"/><script src=\"/_next/static/chunks/1pewid18sm45z.js\" async=\"\"></script><script src=\"/_next/static/chunks/24dqq4qc2eupe.js\" async=\"\"></script><script src=\"/_next/sta",
+      "bodyLength": 8784
+    },
+    {
+      "name": "non-uuid article id (signed in)",
+      "path": "/portal/articles/not-a-uuid",
+      "status": 404,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "body": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/1b00egbfzprbk.js\"/><script src=\"/_next/static/chunks/1pewid18sm45z.js\" async=\"\"></script><script src=\"/_next/static/chunks/24dqq4qc2eupe.js\" async=\"\"></script><script src=\"/_next/sta",
+      "bodyLength": 8732
+    },
+    {
+      "name": "unknown portal page",
+      "path": "/portal/no-such-page",
+      "status": 404,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "body": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/1b00egbfzprbk.js\"/><script src=\"/_next/static/chunks/1pewid18sm45z.js\" async=\"\"></script><script src=\"/_next/static/chunks/24dqq4qc2eupe.js\" async=\"\"></script><script src=\"/_next/sta",
+      "bodyLength": 35057
+    },
+    {
+      "name": "bad server-action id",
+      "path": "/portal/publications",
+      "status": 404,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "content-type": "text/plain"
+      },
+      "body": "Server action not found.",
+      "bodyLength": 24
+    },
+    {
+      "name": "NUL in query",
+      "path": "/portal/sign-in?x=%00",
+      "status": 400,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "cache-control": "no-store",
+        "vary": "Sec-CH-Prefers-Color-Scheme, Accept-Encoding",
+        "content-type": "text/plain; charset=utf-8"
+      },
+      "body": "Bad request.\n",
+      "bodyLength": 13
+    }
+  ],
+  "notRun": [
+    "HSTS and TLS settings: the build runs on http://localhost, so they belong to the real host",
+    "response headers of the live site (the sandbox cannot reach it)"
+  ],
+  "leaks": []
+}

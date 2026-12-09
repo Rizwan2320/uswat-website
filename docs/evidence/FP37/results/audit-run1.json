@@ -1,0 +1,418 @@
+[
+ {
+  "id": "GHSA-ghv9-86vm-4v8m",
+  "module": "cross-spawn",
+  "severity": "critical",
+  "title": "cross-spawn: Command injection on Windows when spawning batch files",
+  "vulnerable": ">=7.0.0 <7.1.0",
+  "patched": ">=7.1.0",
+  "versions": [
+   "7.0.6"
+  ],
+  "example_path": "apps__web>cross-env>cross-spawn",
+  "pathCount": 1
+ },
+ {
+  "id": "GHSA-vcvr-r3jv-pc5j",
+  "module": "next",
+  "severity": "critical",
+  "title": "Next.js: Remote Code Execution in next/og ImageResponse",
+  "vulnerable": ">=16.2.0 <16.3.6",
+  "patched": ">=16.3.6",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-2464-fhr4-w9xw",
+  "module": "next",
+  "severity": "critical",
+  "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+  "vulnerable": ">=16.0.0 <=16.4.0",
+  "patched": ">=16.4.1",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-673q-mjm6-r5xr",
+  "module": "next",
+  "severity": "critical",
+  "title": "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays",
+  "vulnerable": ">=16.0.0 <=16.4.0",
+  "patched": ">=16.4.1",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-m6qr-m48x-3xhh",
+  "module": "cross-spawn",
+  "severity": "high",
+  "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+  "vulnerable": ">=7.0.4 <7.1.0",
+  "patched": ">=7.1.0",
+  "versions": [
+   "7.0.6"
+  ],
+  "example_path": "apps__web>cross-env>cross-spawn",
+  "pathCount": 1
+ },
+ {
+  "id": "GHSA-w3gc-668g-rf8f",
+  "module": "cross-spawn",
+  "severity": "high",
+  "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+  "vulnerable": ">=7.0.0 <7.1.1",
+  "patched": ">=7.1.1",
+  "versions": [
+   "7.0.6"
+  ],
+  "example_path": "apps__web>cross-env>cross-spawn",
+  "pathCount": 1
+ },
+ {
+  "id": "GHSA-hrxw-jjj6-2g2j",
+  "module": "dompurify",
+  "severity": "high",
+  "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized outpu",
+  "vulnerable": "<3.5.0",
+  "patched": ">=3.5.0",
+  "versions": [
+   "3.4.15"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>@monaco-editor/react>monaco-editor>dompurify",
+  "pathCount": 9
+ },
+ {
+  "id": "GHSA-834v-8h66-3h79",
+  "module": "happy-dom",
+  "severity": "high",
+  "title": "Happy DOM: Incomplete fix for CVE-2026-33943: unsanitized import alias leads to host code execution",
+  "vulnerable": ">=17.0.0 <=21.0.3",
+  "patched": ">=21.0.4",
+  "versions": [
+   "20.14.6"
+  ],
+  "example_path": "apps__web>@payloadcms/richtext-lexical>@lexical/headless>happy-dom",
+  "pathCount": 1
+ },
+ {
+  "id": "GHSA-c8p4-j97h-3vg8",
+  "module": "happy-dom",
+  "severity": "high",
+  "title": "Happy DOM: SSRF via iframe and link stylesheet when parsing untrusted HTML",
+  "vulnerable": "<=20.14.6",
+  "patched": ">=21.0.0",
+  "versions": [
+   "20.14.6"
+  ],
+  "example_path": "apps__web>@payloadcms/richtext-lexical>@lexical/headless>happy-dom",
+  "pathCount": 1
+ },
+ {
+  "id": "GHSA-cjq9-62q9-8jv4",
+  "module": "next",
+  "severity": "high",
+  "title": "Next.js has Server-Side Request Forgery in Image Optimization",
+  "vulnerable": ">=16.0.0 <16.3.8",
+  "patched": ">=16.3.8",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-p3m5-59mp-jv5r",
+  "module": "next",
+  "severity": "high",
+  "title": "Next.js: Denial of Service in App Router using Server Actions",
+  "vulnerable": ">=16.0.0 <=16.4.0",
+  "patched": ">=16.4.1",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-wq5f-xc86-pv6w",
+  "module": "sharp",
+  "severity": "high",
+  "title": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+  "vulnerable": "<0.35.5",
+  "patched": ">=0.35.5",
+  "versions": [
+   "0.35.4"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next>sharp",
+  "pathCount": 15
+ },
+ {
+  "id": "GHSA-37g9-w4hg-h9qr",
+  "module": "ws",
+  "severity": "high",
+  "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+  "vulnerable": ">=8.0.0 <8.23.0",
+  "patched": ">=8.23.0",
+  "versions": [
+   "8.22.1"
+  ],
+  "example_path": "apps__web>@payloadcms/db-postgres>@payloadcms/drizzle>payload>ws",
+  "pathCount": 27
+ },
+ {
+  "id": "GHSA-qm7q-q8h9-jg8q",
+  "module": "dompurify",
+  "severity": "moderate",
+  "title": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (neste",
+  "vulnerable": "<3.4.18",
+  "patched": ">=3.4.18",
+  "versions": [
+   "3.4.15"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>@monaco-editor/react>monaco-editor>dompurify",
+  "pathCount": 9
+ },
+ {
+  "id": "GHSA-67mh-4wv8-2f99",
+  "module": "esbuild",
+  "severity": "moderate",
+  "title": "esbuild enables any website to send any requests to the development server and read the response",
+  "vulnerable": "<=0.24.2",
+  "patched": ">=0.25.0",
+  "versions": [
+   "0.18.20"
+  ],
+  "example_path": "apps__web>@better-auth/passkey>better-auth>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild",
+  "pathCount": 3
+ },
+ {
+  "id": "GHSA-3w37-wq28-93x7",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js: Pending `use cache` fill can leak Draft Mode content into regular responses and persisted pages",
+  "vulnerable": ">=16.3.0 <16.3.8",
+  "patched": ">=16.3.8",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-4jqv-mc3x-m676",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications",
+  "vulnerable": ">=16.0.0 <16.3.8",
+  "patched": ">=16.3.8",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-f87g-xv8r-7p7x",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js has information disclosure in App Router metadata image routes via dynamicParams bypass",
+  "vulnerable": ">=16.0.0 <16.3.8",
+  "patched": ">=16.3.8",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-mcj8-r9mp-w47p",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent ",
+  "vulnerable": ">=16.0.0 <16.3.8",
+  "patched": ">=16.3.8",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-h694-7cp9-m8p3",
+  "module": "next",
+  "severity": "moderate",
+  "title": "next.js cache leak across root param values in nested 'use cache' functions",
+  "vulnerable": ">=16.3.0 <16.3.8",
+  "patched": ">=16.3.8",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-mfr8-8qww-v76h",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cach",
+  "vulnerable": ">=16.3.0 <=16.4.4",
+  "patched": ">=16.4.5",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-vc7v-qv4w-wrv8",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js: Cache leak across root param values in nested 'use cache' functions via delayed inner stream metadata",
+  "vulnerable": ">=16.2.0 <=16.4.4",
+  "patched": ">=16.4.5",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-7qx7-33qx-rqx2",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js: SVG rejection bypass in the image optimization",
+  "vulnerable": ">=16.0.0 <=16.4.4",
+  "patched": ">=16.4.5",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-f3mh-rxg3-f5g2",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+  "vulnerable": ">=16.0.0 <=16.4.4",
+  "patched": ">=16.4.5",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-pc58-hwjq-p385",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched",
+  "vulnerable": ">=16.0.0 <=16.4.4",
+  "patched": ">=16.4.5",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-rhh4-g77r-r9qj",
+  "module": "next",
+  "severity": "moderate",
+  "title": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
+  "vulnerable": ">=16.0.0 <=16.4.4",
+  "patched": ">=16.4.5",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ },
+ {
+  "id": "GHSA-p98j-92pf-mc4p",
+  "module": "dompurify",
+  "severity": "low",
+  "title": "DOMPurify: IN_PLACE: node-removing afterSanitize hook leaves detached subtree event handlers armed, causing DO",
+  "vulnerable": ">=3.4.13 <=3.4.15",
+  "patched": ">=3.4.16",
+  "versions": [
+   "3.4.15"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>@monaco-editor/react>monaco-editor>dompurify",
+  "pathCount": 9
+ },
+ {
+  "id": "GHSA-6688-9rhm-gjv2",
+  "module": "dompurify",
+  "severity": "low",
+  "title": "DOMPurify: IN_PLACE returns a force-removed rawtext root whose text carries attacker markup \u2014 pure HTML repars",
+  "vulnerable": "<=3.4.15",
+  "patched": ">=3.4.16",
+  "versions": [
+   "3.4.15"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>@monaco-editor/react>monaco-editor>dompurify",
+  "pathCount": 9
+ },
+ {
+  "id": "GHSA-c6gr-qvv4-5v3f",
+  "module": "dompurify",
+  "severity": "low",
+  "title": "DOMPurify: SMIL attributeName=href guard is skipped when PARSER_MEDIA_TYPE is application/xhtml+xml",
+  "vulnerable": "<=3.4.16",
+  "patched": ">=3.4.17",
+  "versions": [
+   "3.4.15"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>@monaco-editor/react>monaco-editor>dompurify",
+  "pathCount": 9
+ },
+ {
+  "id": "GHSA-cg2g-xh64-v4q7",
+  "module": "dompurify",
+  "severity": "low",
+  "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: split template expressions survive in attached shadow root content on DOM",
+  "vulnerable": ">=3.4.4 <=3.4.16",
+  "patched": ">=3.4.17",
+  "versions": [
+   "3.4.15"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>@monaco-editor/react>monaco-editor>dompurify",
+  "pathCount": 9
+ },
+ {
+  "id": "GHSA-mrv2-3pqr-j5jr",
+  "module": "dompurify",
+  "severity": "low",
+  "title": "DOMPurify IN_PLACE: hook that removes a parent or sibling leaves the detached subtree's event handlers armed (",
+  "vulnerable": "<=3.4.16",
+  "patched": ">=3.4.17",
+  "versions": [
+   "3.4.15"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>@monaco-editor/react>monaco-editor>dompurify",
+  "pathCount": 9
+ },
+ {
+  "id": "GHSA-39w2-rjm5-chcv",
+  "module": "next",
+  "severity": "low",
+  "title": "Next.js has information disclosure in development server's Model Context Protocol endpoint",
+  "vulnerable": ">=16.0.0 <16.3.8",
+  "patched": ">=16.3.8",
+  "versions": [
+   "16.3.3"
+  ],
+  "example_path": "apps__web>@payloadcms/next>@payloadcms/ui>next",
+  "pathCount": 14
+ }
+]
