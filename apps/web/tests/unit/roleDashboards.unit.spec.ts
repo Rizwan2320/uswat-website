@@ -212,7 +212,7 @@ describe('the parts of a page, on the head and coordinator desks (slice 3ar)', (
     expect(html).toContain('href="/academics/departments/dcst"')
     expect(html).toContain('View the live page')
     expect(html).toContain('(opens in a new tab)')
-    expect(html).toContain('4 of 14 parts filled')
+    expect(html).toContain('4 of 15 parts filled')
     expect(html).toContain('2 rows')
     expect(html).toContain('Empty: the template shows its standard text')
     expect(html).toContain('set by the university template')
