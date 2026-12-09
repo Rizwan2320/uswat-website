@@ -52,15 +52,18 @@ export const programmesListMetadata: Metadata = { title: 'Programmes', alternate
    holds no content yet), it is drawn from the profile alone, and a record, once added, still overrides the fields it fills. */
 const stub = (slug: string): Doc => ({ id: slug })
 
+/** Record id to slug of a department's stored programmes, so the programmes a coordinator leads (chosen in the CMS) become page links. */
+const slugsOf = (cards: ProgrammeCard[]) => new Map(cards.map((p) => [String(p.id), p.slug]))
+
 export async function DepartmentRoute({ params }: { params: SlugParams }) {
   const slug = decode((await params).slug ?? '')
   const doc = await getDepartment(slug, await preview())
   const base = profileForDepartment(doc ? (str(doc.slug) ?? '') : slug)
-  // Sections the head has filled in the CMS replace the code profile's (slice 3ar).
-  const profile = base && doc ? applyDepartmentContent(base, doc) : base
-  if (!doc && !profile) notFound()
-  if (profile) {
-    const [stored, feed] = await Promise.all([doc ? programmesOfDepartment(doc.id) : Promise.resolve([] as ProgrammeCard[]), departmentFeed(profile.slug, { departmentId: doc?.id })])
+  if (!doc && !base) notFound()
+  if (base) {
+    const [stored, feed] = await Promise.all([doc ? programmesOfDepartment(doc.id) : Promise.resolve([] as ProgrammeCard[]), departmentFeed(base.slug, { departmentId: doc?.id })])
+    // Sections the head has filled in the CMS replace the code profile's (slices 3ar, 3br, 3bs).
+    const profile = doc ? applyDepartmentContent(base, doc, slugsOf(stored)) : base
     const have = new Set(stored.map((p) => p.slug))
     const fromProfile: ProgrammeCard[] = disciplinesOf(profile.slug)
       .filter((d) => !have.has(d.slug))
@@ -88,6 +91,15 @@ export async function departmentMetadata({ params }: { params: SlugParams }): Pr
     : { title: 'Department' }
 }
 
+/** The coordinator of a programme: the department's CMS team when its record has one, else the code profile's (slice 3bs). */
+async function coordinatorFor(departmentSlug: string, programmeSlug: string, opts: Awaited<ReturnType<typeof preview>>) {
+  const base = profileForDepartment(departmentSlug)
+  if (!base) return null
+  const doc = await getDepartment(departmentSlug, opts)
+  const team = doc ? applyDepartmentContent(base, doc, slugsOf(await programmesOfDepartment(doc.id))).team : base.team
+  return team.find((m) => m.coordinates?.includes(programmeSlug)) ?? null
+}
+
 export async function ProgrammeRoute({ params }: { params: SlugParams }) {
   const slug = decode((await params).slug ?? '')
   const doc = await getProgramme(slug, await preview())
@@ -96,10 +108,13 @@ export async function ProgrammeRoute({ params }: { params: SlugParams }) {
   const profile = base && doc ? applyProgrammeContent(base, doc) : base
   if (!doc && !profile) notFound()
   if (profile) {
-    const feed = await departmentFeed(profile.department, { departmentId: rel(doc?.department)?.id ?? (typeof doc?.department === 'number' ? doc.department : null), programmeId: doc?.id })
+    const [feed, coordinator] = await Promise.all([
+      departmentFeed(profile.department, { departmentId: rel(doc?.department)?.id ?? (typeof doc?.department === 'number' ? doc.department : null), programmeId: doc?.id }),
+      coordinatorFor(profile.department, profile.slug, await preview()),
+    ])
     return (
       <PageColours doc={doc}>
-        <RichDisciplinePage doc={doc ?? stub(profile.slug)} profile={profile} feed={feed} />
+        <RichDisciplinePage doc={doc ?? stub(profile.slug)} profile={profile} feed={feed} coordinator={coordinator} />
       </PageColours>
     )
   }
