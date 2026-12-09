@@ -15,6 +15,7 @@ import {
   headOf,
   pictureOf,
   statsOf,
+  teamOf,
 } from '../../src/site/academics/cmsContent'
 import { departmentProfiles, disciplineProfiles, disciplinesOf } from '../../src/site/academics/profiles'
 
@@ -29,8 +30,10 @@ describe('the CMS drives the rich pages (slice 3ar)', () => {
   it.each(departmentProfiles.map((p) => [p.slug, p] as const))(
     'department %s: the profile seeded into the CMS and merged back is the same page',
     (_slug, profile) => {
-      const doc = { id: 1, pageContent: departmentPageContent(profile) }
-      const merged = applyDepartmentContent(profile, doc)
+      // a coordinator's programmes are record ids in the CMS: here the id of a programme is its slug
+      const ids = new Map(disciplinesOf(profile.slug).map((d) => [d.slug, d.slug] as const))
+      const doc = { id: 1, pageContent: departmentPageContent(profile, ids) }
+      const merged = applyDepartmentContent(profile, doc, ids)
       // the statistics bar is the one addition: the seed writes the figures the page counted, so they must read the same
       expect(merged.stats).toEqual(defaultDepartmentStats(profile, disciplinesOf(profile.slug).length))
       expect({ ...merged, stats: undefined }).toEqual(profile)
@@ -54,14 +57,15 @@ describe('the CMS drives the rich pages (slice 3ar)', () => {
   })
 
   it('a filled section replaces the profile section and nothing else', () => {
+    const ids = new Map(disciplinesOf(dcst.slug).map((d) => [d.slug, d.slug] as const))
     const doc = {
       id: 1,
       pageContent: {
-        ...departmentPageContent(dcst),
+        ...departmentPageContent(dcst, ids),
         labs: [{ title: 'New lab', text: 'A lab the head added.', tools: ['Linux'] }],
       },
     }
-    const out = applyDepartmentContent(dcst, doc)
+    const out = applyDepartmentContent(dcst, doc, ids)
     expect(out.labs.map((l) => l.title)).toEqual(['New lab'])
     expect(out.labs[0]!.art).toEqual(dcst.labs[0]!.art)
     expect(out.labs[0]!.tools).toEqual(['Linux'])
@@ -328,5 +332,74 @@ describe('the statistics bar and the head card are editable (slice 3br)', () => 
     const empty = { headCard: { name: null, roleLabel: null, title: null, photo: null, qualifications: [] } }
     expect(missingSections(empty, wanted)).toEqual(wanted)
     expect(missingSections({ headCard: { name: 'Mine' } }, wanted)).toEqual({})
+  })
+})
+
+describe('the coordinator and faculty cards are editable (slice 3bs)', () => {
+  const head = dcst.team.find((m) => m.role === 'head')!
+  const people = dcst.team.filter((m) => m.role !== 'head')
+  const slugs = new Map([['11', 'bs-computer-science'], ['12', 'bs-software-engineering']])
+
+  it('an empty or missing list keeps the standard team', () => {
+    expect(teamOf(dcst.team, undefined)).toBe(dcst.team)
+    expect(teamOf(dcst.team, [])).toBe(dcst.team)
+    expect(teamOf(dcst.team, [{ role: 'member', name: '  ', title: 'x' }])).toBe(dcst.team)
+  })
+
+  it('rows replace the coordinators and members, the head stays first, and the CMS order is kept', () => {
+    const out = teamOf(
+      dcst.team,
+      [
+        { role: 'member', name: 'Dr Second', title: 'Lecturer' },
+        { role: 'coordinator', name: 'Dr First', title: 'Assistant Professor', roleLabel: 'Coordinator, BS CS', coordinates: [11, '12'] },
+      ],
+      slugs,
+    )
+    expect(out[0]).toBe(head)
+    expect(out.slice(1).map((m) => m.name)).toEqual(['Dr Second', 'Dr First'])
+    expect(out.slice(1).map((m) => m.role)).toEqual(['member', 'coordinator'])
+    expect(out[2]).toMatchObject({ roleLabel: 'Coordinator, BS CS', coordinates: ['bs-computer-science', 'bs-software-engineering'] })
+    expect(out.some((m) => people.includes(m))).toBe(false)
+  })
+
+  it('a person who is already in the profile keeps their id and photograph until the row has its own portrait', () => {
+    const known = people.find((m) => m.photo)
+    expect(known, 'the DCST profile has a member with a photograph').toBeTruthy()
+    const kept = teamOf(dcst.team, [{ role: known!.role, name: ` ${known!.name.toUpperCase()} `, title: 'New title' }])
+    expect(kept.find((x) => x.role !== 'head')).toMatchObject({ id: known!.id, photo: known!.photo, title: 'New title' })
+    const own = teamOf(dcst.team, [{ role: known!.role, name: known!.name, photo: { url: '/m/own.webp', alt: 'Portrait', width: 800, height: 1000 } }])
+    expect(own.find((x) => x.role !== 'head')!.photo).toBe('/m/own.webp')
+  })
+
+  it('a member has no programmes; an unknown role becomes a member; a programme that cannot be resolved is dropped', () => {
+    const out = teamOf(
+      dcst.team,
+      [
+        { role: 'member', name: 'A', title: 't', coordinates: [11] },
+        { role: 'dean', name: 'B', title: 't' },
+        { role: 'coordinator', name: 'C', title: 't', coordinates: [99, { id: 12, slug: 'bs-data-science' }] },
+      ],
+      slugs,
+    )
+    const [, a, b, c] = out
+    expect(a!.coordinates).toBeUndefined()
+    expect(b!.role).toBe('member')
+    expect(c!.coordinates).toEqual(['bs-data-science'])
+  })
+
+  it('reads qualifications as a list and leaves out empty ones', () => {
+    const out = teamOf(dcst.team, [{ role: 'member', name: 'A', title: 't', qualifications: ['PhD', ' ', 'MSc'] }])
+    expect(out[1]!.qualifications).toEqual(['PhD', 'MSc'])
+    expect(teamOf(dcst.team, [{ role: 'member', name: 'A', title: 't', qualifications: [] }])[1]!.qualifications).toBeUndefined()
+  })
+
+  it('reaches the page through the department record', () => {
+    const merged = applyDepartmentContent(
+      dcst,
+      { id: 1, pageContent: { team: [{ role: 'coordinator', name: 'Dr New', title: 'AP', coordinates: [11] }] } },
+      slugs,
+    )
+    expect(merged.team.filter((m) => m.role === 'coordinator').map((m) => m.name)).toEqual(['Dr New'])
+    expect(merged.team.filter((m) => m.role === 'member')).toEqual([])
   })
 })

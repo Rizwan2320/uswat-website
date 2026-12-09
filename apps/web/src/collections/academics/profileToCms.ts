@@ -29,8 +29,30 @@ function headCardContent(p: DepartmentProfile) {
   }
 }
 
-export function departmentPageContent(p: DepartmentProfile) {
+/** The coordinators and faculty members as CMS rows. `programmeIds` turns a programme slug into the record id the field stores. */
+function teamContent(p: DepartmentProfile, programmeIds: ReadonlyMap<string, string | number>) {
+  return p.team
+    .filter((m) => m.role !== 'head')
+    .map((m) => ({
+      role: m.role,
+      name: m.name,
+      roleLabel: m.roleLabel ?? '',
+      title: m.title,
+      qualifications: m.qualifications ?? [],
+      coordinates: (m.coordinates ?? []).flatMap((slug) => {
+        const id = programmeIds.get(slug)
+        return id === undefined ? [] : [id]
+      }),
+    }))
+}
+
+export function departmentPageContent(
+  p: DepartmentProfile,
+  /** Record ids of the department's programmes by slug, so a coordinator's programmes can be written; without it they are left out. */
+  programmeIds: ReadonlyMap<string, string | number> = new Map(),
+) {
   return {
+    team: teamContent(p, programmeIds),
     stats: statRows(defaultDepartmentStats(p, disciplinesOf(p.slug).length)),
     headCard: headCardContent(p),
     shortName: p.shortName,

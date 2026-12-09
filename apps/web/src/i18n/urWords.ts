@@ -609,6 +609,23 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
     'ہر ایک ایک سطر میں، نکات کی صورت میں، مثلاً ڈگری اور اس کا ادارہ۔ زیادہ سے زیادہ 8۔',
   Line: 'سطر',
   Lines: 'سطریں',
+  // --- Coordinators and faculty cards (slice 3bs). Draft, like every line in this file.
+  'Coordinators and faculty': 'کوآرڈینیٹرز اور اساتذہ',
+  'The programme coordinators and faculty members shown under Faculty, up to 24. The head of department is edited in the Head of department card. Leave empty to keep the standard list.':
+    'اساتذہ کے حصے میں دکھائے جانے والے پروگرام کوآرڈینیٹرز اور اساتذہ، زیادہ سے زیادہ 24۔ شعبے کے سربراہ کو "شعبے کے سربراہ کا کارڈ" میں ایڈٹ کریں۔ خالی چھوڑیں تو معیاری فہرست برقرار رہے گی۔',
+  'Coordinators are shown first, with the programmes they coordinate.':
+    'کوآرڈینیٹرز پہلے دکھائے جاتے ہیں، ان پروگراموں کے ساتھ جن کے وہ کوآرڈینیٹر ہیں۔',
+  'Faculty member': 'استاد',
+  'The small tag over the name. Standard: "Coordinator" or "Faculty".':
+    'نام کے اوپر چھوٹا ٹیگ۔ معیاری: "Coordinator" یا "Faculty"۔',
+  'For example "Assistant Professor".': 'مثلاً "اسسٹنٹ پروفیسر"۔',
+  'A portrait, about 4:5, with the person’s consent. It needs alt text in the media library.':
+    'تقریباً 4:5 کی تصویر، اس شخص کی رضامندی سے۔ میڈیا لائبریری میں اس کا متبادل متن ضروری ہے۔',
+  Qualifications: 'تعلیمی قابلیت',
+  'One line each, up to 6.': 'ہر ایک ایک سطر میں، زیادہ سے زیادہ 6۔',
+  'Programmes coordinated': 'زیرِ نگرانی پروگرام',
+  'For a coordinator: the programmes of this department they coordinate.':
+    'کوآرڈینیٹر کے لیے: اس شعبے کے وہ پروگرام جن کے وہ کوآرڈینیٹر ہیں۔',
   // --- Alumni on department and programme pages (slice 3at). Draft, like every line in this file.
   Alumni: 'سابق طلبہ',
   Alumnus: 'سابق طالب علم',

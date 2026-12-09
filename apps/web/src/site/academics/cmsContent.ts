@@ -199,6 +199,54 @@ export function headOf(team: TeamMember[], v: unknown): TeamMember[] {
   return at >= 0 ? team.map((m, i) => (i === at ? merged : m)) : [merged, ...team]
 }
 
+const idOf = (v: unknown): string | null =>
+  typeof v === 'number' || typeof v === 'string' ? String(v) : isRow(v) ? idOf(v.id) : null
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
+
+/**
+ * The coordinators and faculty members a head wrote (slice 3bs). When there are rows they replace the profile's coordinators and
+ * members; the head stays. A row needs a name. A person already in the profile (same name) keeps the profile's id and portrait
+ * until the row has a portrait of its own, so seeding the list into the CMS does not lose the photographs that are files in
+ * `public/`. A programme a coordinator leads is a record id, turned into the programme's slug with `slugs` (id to slug).
+ */
+export function teamOf(
+  team: TeamMember[],
+  v: unknown,
+  slugs: ReadonlyMap<string, string> = new Map(),
+): TeamMember[] {
+  const people = rows(v).flatMap((r, i): TeamMember[] => {
+    const name = str(r.name)
+    if (!name) return []
+    const role: TeamMember['role'] = r.role === 'coordinator' ? 'coordinator' : 'member'
+    const known = team.find((m) => m.role !== 'head' && sameName(m.name, name))
+    const roleLabel = str(r.roleLabel)
+    const quals = words(r.qualifications)
+    const photo = pictureOf(r.photo)?.src ?? known?.photo
+    const coordinates =
+      role === 'coordinator'
+        ? (Array.isArray(r.coordinates) ? r.coordinates : []).flatMap((c) => {
+            const id = idOf(c)
+            const slug = (isRow(c) ? str(c.slug) : null) ?? (id ? slugs.get(id) : undefined)
+            return slug ? [slug] : []
+          })
+        : []
+    return [
+      {
+        id: known?.id ?? `cms-${str(r.id) ?? i}`,
+        name,
+        title: str(r.title) ?? '',
+        role,
+        ...(roleLabel ? { roleLabel } : {}),
+        ...(coordinates.length ? { coordinates } : {}),
+        ...(quals.length ? { qualifications: quals } : {}),
+        ...(photo ? { photo } : {}),
+      },
+    ]
+  })
+  if (people.length === 0) return team
+  return [...team.filter((m) => m.role === 'head'), ...people]
+}
+
 /** The CMS list when it has rows, else the profile's. */
 const pick = <T>(fromCms: T[], fromProfile: T[]): T[] =>
   fromCms.length > 0 ? fromCms : fromProfile
@@ -209,7 +257,12 @@ const cmsHeroOf = (pc: Row) => {
   return art ? { cmsHero: art } : {}
 }
 
-export function applyDepartmentContent(profile: DepartmentProfile, doc: Doc): DepartmentProfile {
+export function applyDepartmentContent(
+  profile: DepartmentProfile,
+  doc: Doc,
+  /** Record id to slug of the department's programmes, to read the programmes a coordinator leads. */
+  programmeSlugs?: ReadonlyMap<string, string>,
+): DepartmentProfile {
   const pc = group(doc)
   const labs: Lab[] = rows(pc.labs).flatMap((r, i) => {
     const title = str(r.title)
@@ -240,7 +293,7 @@ export function applyDepartmentContent(profile: DepartmentProfile, doc: Doc): De
     studentLife: pick(iconTitled(pc.studentLife), profile.studentLife),
     ...alumniOf(pc, profile),
     faq: pick(faqOf(pc.faq), profile.faq),
-    team: headOf(profile.team, pc.headCard),
+    team: teamOf(headOf(profile.team, pc.headCard), pc.team, programmeSlugs),
     ...statsPart(pc),
   }
 }

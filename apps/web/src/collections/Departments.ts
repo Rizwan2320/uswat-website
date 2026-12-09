@@ -12,6 +12,7 @@ import {
   pictureField,
   shortListField,
   statsField,
+  teamField,
 } from './academics/pageFields'
 import { pageColoursField } from './academics/pageColours'
 
@@ -89,6 +90,7 @@ export const Departments = governedCollection({
         statsField,
         paragraphsField('about', 'About the department', 4),
         headCardField,
+        teamField,
         iconTitledList('highlights', {
           label: 'Highlights',
           singular: 'Highlight',

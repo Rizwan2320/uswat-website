@@ -322,3 +322,77 @@ export const headCardField: GroupField = {
     },
   ],
 }
+
+/**
+ * The programme coordinators and faculty members of a department page (slice 3bs). When the list has rows it replaces the
+ * coordinators and members written in code; the head stays in the head card. A coordinator's programmes are chosen from the
+ * programmes of this department, and the check is made on the server (overrideAccess) so a head can save without being able to
+ * read every draft record.
+ */
+export const teamField: ArrayField = {
+  name: 'team',
+  label: 'Coordinators and faculty',
+  type: 'array',
+  dbName: 'department_team',
+  maxRows: 24,
+  labels: { singular: 'Person', plural: 'People' },
+  admin: {
+    description:
+      'The programme coordinators and faculty members shown under Faculty, up to 24. The head of department is edited in the Head of department card. Leave empty to keep the standard list.',
+    initCollapsed: true,
+  },
+  fields: [
+    {
+      name: 'role',
+      label: 'Role',
+      type: 'select',
+      required: true,
+      defaultValue: 'member',
+      options: [
+        { label: 'Programme coordinator', value: 'coordinator' },
+        { label: 'Faculty member', value: 'member' },
+      ],
+      admin: { description: 'Coordinators are shown first, with the programmes they coordinate.' },
+    },
+    line('name', { label: 'Name', maxLength: 80 }),
+    line('roleLabel', {
+      label: 'Role tag',
+      maxLength: 60,
+      description: 'The small tag over the name. Standard: "Coordinator" or "Faculty".',
+    }),
+    line('title', { label: 'Title', maxLength: 100, description: 'For example "Assistant Professor".' }),
+    pictureField(
+      'photo',
+      'Portrait',
+      'A portrait, about 4:5, with the person’s consent. It needs alt text in the media library.',
+    ),
+    shortListField('qualifications', 'Qualifications', 'One line each, up to 6.', { max: 6, maxLength: 160 }),
+    {
+      name: 'coordinates',
+      label: 'Programmes coordinated',
+      type: 'relationship',
+      relationTo: 'programmes',
+      hasMany: true,
+      maxRows: 6,
+      admin: {
+        description: 'For a coordinator: the programmes of this department they coordinate.',
+        condition: (_data, siblingData) => siblingData?.role === 'coordinator',
+      },
+      validate: async (value, { req, id }) => {
+        const ids = (Array.isArray(value) ? (value as unknown[]) : value == null ? [] : [value as unknown])
+          .map((v) => (v && typeof v === 'object' ? (v as { id?: unknown }).id : v))
+          .filter((v): v is number | string => typeof v === 'number' || typeof v === 'string')
+        if (ids.length === 0 || id == null) return true
+        const found = await req.payload.find({
+          collection: 'programmes',
+          where: { and: [{ id: { in: ids } }, { department: { equals: id } }] },
+          limit: 0,
+          depth: 0,
+          overrideAccess: true,
+          pagination: false,
+        })
+        return found.totalDocs === ids.length || 'Choose programmes of this department only.'
+      },
+    },
+  ],
+}

@@ -10,8 +10,8 @@ import { departmentPageContent, programmePageContent } from '../../src/collectio
 import { departmentProfiles, disciplineProfiles } from '../../src/site/academics/profiles'
 
 describe('the parts of a department or programme page (slice 3ar)', () => {
-  it('lists 14 parts for a department and 12 for a programme, all empty on a new record', () => {
-    expect(describeParts('departments', {})).toHaveLength(14)
+  it('lists 15 parts for a department and 12 for a programme, all empty on a new record', () => {
+    expect(describeParts('departments', {})).toHaveLength(15)
     expect(describeParts('programmes', {})).toHaveLength(12)
     expect(describeParts('departments', null).every((p) => !p.filled)).toBe(true)
     expect(partsSummary(describeParts('programmes', {}))).toBe('0 of 12 parts filled')

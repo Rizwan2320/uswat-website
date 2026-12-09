@@ -336,18 +336,26 @@ describe('the statistics bar and the head of department card (slice 3br)', () =>
 
   it('the figure and label are translated per language, the icon is shared', async () => {
     const d = await make(pageContent({ stats, headCard }))
-    const rowId = (await read(d.id)).pageContent!.stats[0].id
+    const [first, second] = (await read(d.id)).pageContent!.stats
     await payload.update({
       collection: 'departments',
       id: d.id,
       draft: true,
       locale: 'ur',
-      data: { pageContent: { stats: [{ id: rowId, icon: 'cap', value: '7', label: 'ڈگری پروگرام' }] } } as never,
+      data: {
+        pageContent: {
+          stats: [
+            { id: first.id, icon: 'cap', value: '7', label: 'ڈگری پروگرام' },
+            { id: second.id, icon: 'trophy', value: '120+' },
+          ],
+        },
+      } as never,
       ...as(admin),
     })
     const ur = (await read(d.id, 'ur')).pageContent!
     expect(ur.stats[0]).toMatchObject({ icon: 'cap', label: 'ڈگری پروگرام' })
-    expect((await read(d.id, 'en')).pageContent!.stats[0].label).toBe('degree programmes')
+    const en = (await read(d.id, 'en')).pageContent!
+    expect(en.stats.map((r: { label: string }) => r.label)).toEqual(['degree programmes', 'graduates a year'])
   })
 
   it('refuses more than five figures or eight qualification lines when publishing, and accepts the maximum', async () => {
@@ -384,6 +392,116 @@ describe('the statistics bar and the head of department card (slice 3br)', () =>
     expect(await publishError(b.id), 'alt').toMatch(/alt/i)
     const good = await picture({ alt: 'Dr A at a desk', rightsStatus: 'licensed' }, approver)
     const ok = await make(pageContent({ headCard: { name: 'Dr A', photo: good.id } }))
+    await approve(ok.id)
+    expect(await publishError(ok.id)).toBeNull()
+  })
+})
+
+describe('the coordinators and faculty cards (slice 3bs)', () => {
+  const people = [
+    { role: 'coordinator', name: 'Dr Example One', roleLabel: 'Coordinator, BS Example', title: 'Assistant Professor', qualifications: ['PhD, an example university', 'Ten years of teaching'] },
+    { role: 'member', name: 'Ms Example Two', title: 'Lecturer', qualifications: [] },
+  ]
+  const programme = (departmentId: number) =>
+    payload.create({
+      collection: 'programmes',
+      draft: true,
+      data: { name: uniq('prog'), governance: gov, department: departmentId } as never,
+      ...as(admin),
+    }) as Promise<{ id: number }>
+
+  it('stores the list as written, in order, and keeps it in saved versions', async () => {
+    const d = await make(pageContent({ team: people }))
+    const c = (await read(d.id)).pageContent!
+    expect(c.team).toHaveLength(2)
+    expect(c.team[0]).toMatchObject({ role: 'coordinator', name: 'Dr Example One', roleLabel: 'Coordinator, BS Example', title: 'Assistant Professor' })
+    expect(c.team[0].qualifications).toEqual(['PhD, an example university', 'Ten years of teaching'])
+    expect(c.team[1]).toMatchObject({ role: 'member', name: 'Ms Example Two' })
+    const v = (await payload.findVersions({
+      collection: 'departments',
+      where: { parent: { equals: d.id } },
+      depth: 0,
+      overrideAccess: true,
+    })) as unknown as { docs: { version: { pageContent?: { team?: { name?: string }[] } } }[] }
+    expect(v.docs[0].version.pageContent?.team?.map((r) => r.name)).toEqual(['Dr Example One', 'Ms Example Two'])
+  })
+
+  it('the name, role tag and title are translated per language; the role is shared', async () => {
+    const d = await make(pageContent({ team: people }))
+    const [one, two] = (await read(d.id)).pageContent!.team
+    await payload.update({
+      collection: 'departments',
+      id: d.id,
+      draft: true,
+      locale: 'ur',
+      // the list is shared by all languages, so a save sends every row (the admin does too)
+      data: {
+        pageContent: {
+          team: [
+            { id: one.id, role: 'coordinator' },
+            { id: two.id, role: 'member', name: 'محترمہ مثال دو', title: 'لیکچرر' },
+          ],
+        },
+      } as never,
+      ...as(admin),
+    })
+    const ur = (await read(d.id, 'ur')).pageContent!
+    expect(ur.team[1]).toMatchObject({ role: 'member', name: 'محترمہ مثال دو', title: 'لیکچرر' })
+    const en = (await read(d.id, 'en')).pageContent!
+    expect(en.team.map((r: { name: string }) => r.name)).toEqual(['Dr Example One', 'Ms Example Two'])
+  })
+
+  it('accepts a programme of this department and, when publishing, refuses one of another department', async () => {
+    const d = await make(pageContent())
+    const other = await make(pageContent())
+    const mine = await programme(d.id)
+    const theirs = await programme(other.id)
+    const write = (ids: number[]) =>
+      payload.update({
+        collection: 'departments',
+        id: d.id,
+        draft: true,
+        data: { pageContent: { team: [{ role: 'coordinator', name: 'Dr A', coordinates: ids }] } } as never,
+        ...as(admin),
+      })
+    // a draft save does not run the field checks (Payload's draft rule), so the check is made when the page is published
+    await write([mine.id])
+    expect((await read(d.id)).pageContent!.team[0].coordinates).toEqual([mine.id])
+    await approve(d.id)
+    expect(await publishError(d.id)).toBeNull()
+    await write([mine.id, theirs.id])
+    await approve(d.id)
+    expect(await publishError(d.id)).toMatch(/this department only/i)
+  })
+
+  it('refuses a 25th person, a 7th qualification line and markup when publishing, and accepts the maximum', async () => {
+    const person = (i: number) => ({ role: 'member', name: `Person ${i}`, title: 't' })
+    const over = await make(pageContent({ team: Array.from({ length: 25 }, (_, i) => person(i)) }))
+    await approve(over.id)
+    expect(await publishError(over.id)).not.toBeNull()
+    const lines = await make(pageContent({ team: [{ ...person(1), qualifications: Array.from({ length: 7 }, (_, i) => `Line ${i}`) }] }))
+    await approve(lines.id)
+    expect(await publishError(lines.id)).not.toBeNull()
+    const markup = await make(pageContent({ team: [{ ...person(1), name: '<b>Bold</b>' }] }))
+    await approve(markup.id)
+    expect(await publishError(markup.id)).not.toBeNull()
+    const ok = await make(pageContent({ team: Array.from({ length: 24 }, (_, i) => ({ ...person(i), qualifications: ['One', 'Two', 'Three', 'Four', 'Five', 'Six'] })) }))
+    await approve(ok.id)
+    expect(await publishError(ok.id)).toBeNull()
+  })
+
+  it('a portrait on a person is checked by the publish guard like every other picture', async () => {
+    const noRights = await picture({ alt: 'A portrait' })
+    const noAlt = await picture({ rightsStatus: 'licensed' })
+    const person = (photo: number) => ({ role: 'member', name: 'Dr A', title: 't', photo })
+    const a = await make(pageContent({ team: [person(noRights.id)] }))
+    await approve(a.id)
+    expect(await publishError(a.id), 'rights').toMatch(/rights/i)
+    const b = await make(pageContent({ team: [person(noAlt.id)] }))
+    await approve(b.id)
+    expect(await publishError(b.id), 'alt').toMatch(/alt/i)
+    const good = await picture({ alt: 'Dr A at a desk', rightsStatus: 'licensed' }, approver)
+    const ok = await make(pageContent({ team: [person(good.id)] }))
     await approve(ok.id)
     expect(await publishError(ok.id)).toBeNull()
   })

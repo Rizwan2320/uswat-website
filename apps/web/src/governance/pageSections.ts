@@ -27,6 +27,7 @@ const DEPARTMENT_PARTS: Def[] = [
   { key: 'mission', label: 'Mission', kind: 'text', from: 'doc' },
   { key: 'about', label: 'About the department', kind: 'list' },
   { key: 'headCard', label: 'Head of department card', kind: 'card' },
+  { key: 'team', label: 'Coordinators and faculty', kind: 'list' },
   { key: 'highlights', label: 'Highlights', kind: 'list' },
   { key: 'labs', label: 'Labs', kind: 'list' },
   { key: 'researchAreas', label: 'Research areas', kind: 'list' },
@@ -100,6 +101,7 @@ export function partCountText(p: PartStatus): string {
   if (!p.filled) {
     if (p.key === 'alumni') return 'Empty: the page shows example entries'
     if (p.key === 'stats') return 'Empty: the page counts its own figures'
+    if (p.key === 'team') return 'Empty: the page shows the standard list'
     return p.kind === 'pictures'
       ? "Empty: the template's artwork shows"
       : 'Empty: the template shows its standard text'

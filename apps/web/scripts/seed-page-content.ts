@@ -108,8 +108,12 @@ export async function applyPageContent(
     report[`${collection}/${slug}`] = `${publishAs ? 'published' : 'draft'}: filled ${keys.join(', ')}`
   }
 
-  for (const p of departmentProfiles.filter((d) => !only || d.slug === only))
-    await apply('departments', p.slug, departmentPageContent(p))
+  for (const p of departmentProfiles.filter((d) => !only || d.slug === only)) {
+    // A coordinator's programmes are stored as record ids, so read the ids of this department's programmes first.
+    const progs = await payload.find({ collection: 'programmes', where: { 'department.slug': { equals: p.slug } }, limit: 200, depth: 0, pagination: false, overrideAccess: true })
+    const ids = new Map((progs.docs as unknown as { id: number | string; slug?: string }[]).flatMap((d) => (d.slug ? [[d.slug, d.id] as const] : [])))
+    await apply('departments', p.slug, departmentPageContent(p, ids))
+  }
   for (const p of disciplineProfiles.filter((d) => !only || d.department === only))
     await apply('programmes', p.slug, programmePageContent(p))
   return report

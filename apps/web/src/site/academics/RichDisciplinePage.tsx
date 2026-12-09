@@ -37,7 +37,7 @@ import { programmeDisplayName } from './programmeName'
 import { PROGRAMME_SECTIONS } from './sectionSet'
 import { coordinatorOf, departmentPath, profileForDepartment } from './profiles'
 import type { DepartmentFeed } from './feed'
-import type { DisciplineProfile } from './types'
+import type { DisciplineProfile, TeamMember } from './types'
 
 const STEPS = [
   {
@@ -60,10 +60,13 @@ export default function RichDisciplinePage({
   doc,
   profile,
   feed,
+  coordinator: coordinatorProp,
 }: {
   doc: Doc
   profile: DisciplineProfile
   feed: DepartmentFeed
+  /** The coordinator from the department's CMS team; without it the code profile's. */
+  coordinator?: TeamMember | null
 }) {
   // the full name ("BS Computer Science"), never the abbreviation alone, even when the stored record only has "BS CS"
   const name = programmeDisplayName(str(doc.name), profile)
@@ -74,7 +77,7 @@ export default function RichDisciplinePage({
   const applyHref = safeHref(str(doc.applyUrl)) ?? admissions.applyUrl
   const curriculumHref = safeHref(str(doc.curriculumUrl))
   const feeHref = safeHref(str(doc.feeLink))
-  const coordinator = coordinatorOf(profile.department, profile.slug)
+  const coordinator = coordinatorProp !== undefined ? coordinatorProp : coordinatorOf(profile.department, profile.slug)
   const department = profileForDepartment(profile.department)
   const deptHref = department ? departmentPath(department) : null
 
