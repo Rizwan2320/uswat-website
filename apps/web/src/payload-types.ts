@@ -669,6 +669,46 @@ export interface Department {
      */
     campusPhoto?: (number | null) | Media;
     /**
+     * The figures in the bar under the top picture, up to 5. Each has an icon, a figure and a label, for example "5" and "degree programmes". Leave empty to show the automatic figures.
+     */
+    stats?:
+      | {
+          /**
+           * The small picture drawn beside the title.
+           */
+          icon:
+            | 'code'
+            | 'layers'
+            | 'network'
+            | 'chart'
+            | 'brain'
+            | 'flask'
+            | 'book'
+            | 'briefcase'
+            | 'users'
+            | 'trophy'
+            | 'spark'
+            | 'shield'
+            | 'cloud'
+            | 'phone'
+            | 'search'
+            | 'rocket'
+            | 'globe'
+            | 'cap'
+            | 'gear'
+            | 'database';
+          /**
+           * The big text, for example 5, 4 years or 80+.
+           */
+          value?: string | null;
+          /**
+           * The words under the figure, for example "degree programmes".
+           */
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
      * Plain paragraphs, up to 4.
      */
     about?:
@@ -677,6 +717,33 @@ export interface Department {
           id?: string | null;
         }[]
       | null;
+    /**
+     * The head’s portrait and details, shown in the card beside About and in the Faculty section. Leave a part empty to keep the standard one.
+     */
+    headCard?: {
+      name?: string | null;
+      /**
+       * The small tag over the name. Standard: "Head of Department (HoD)".
+       */
+      roleLabel?: string | null;
+      /**
+       * For example "Professor and Chairman".
+       */
+      title?: string | null;
+      /**
+       * A portrait, about 4:5. Use the head’s own photograph, with their consent. It needs alt text in the media library.
+       */
+      photo?: (number | null) | Media;
+      /**
+       * One line each, shown as bullets, for example a degree and where it was earned. Up to 8.
+       */
+      qualifications?:
+        | {
+            text?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
     /**
      * Short reasons to choose the department. Up to 6.
      */
@@ -1175,6 +1242,46 @@ export interface Programme {
      * The light picture beside the overview. It needs alt text.
      */
     figureImage?: (number | null) | Media;
+    /**
+     * The figures in the bar under the top picture, up to 5. Each has an icon, a figure and a label, for example "5" and "degree programmes". Leave empty to show the automatic figures.
+     */
+    stats?:
+      | {
+          /**
+           * The small picture drawn beside the title.
+           */
+          icon:
+            | 'code'
+            | 'layers'
+            | 'network'
+            | 'chart'
+            | 'brain'
+            | 'flask'
+            | 'book'
+            | 'briefcase'
+            | 'users'
+            | 'trophy'
+            | 'spark'
+            | 'shield'
+            | 'cloud'
+            | 'phone'
+            | 'search'
+            | 'rocket'
+            | 'globe'
+            | 'cap'
+            | 'gear'
+            | 'database';
+          /**
+           * The big text, for example 5, 4 years or 80+.
+           */
+          value?: string | null;
+          /**
+           * The words under the figure, for example "degree programmes".
+           */
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
     /**
      * Plain paragraphs, up to 4.
      */
@@ -4467,11 +4574,33 @@ export interface DepartmentsSelect<T extends boolean = true> {
         intro?: T;
         heroImage?: T;
         campusPhoto?: T;
+        stats?:
+          | T
+          | {
+              icon?: T;
+              value?: T;
+              label?: T;
+              id?: T;
+            };
         about?:
           | T
           | {
               text?: T;
               id?: T;
+            };
+        headCard?:
+          | T
+          | {
+              name?: T;
+              roleLabel?: T;
+              title?: T;
+              photo?: T;
+              qualifications?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
             };
         highlights?:
           | T
@@ -4598,6 +4727,14 @@ export interface ProgrammesSelect<T extends boolean = true> {
         heroImage?: T;
         tileImage?: T;
         figureImage?: T;
+        stats?:
+          | T
+          | {
+              icon?: T;
+              value?: T;
+              label?: T;
+              id?: T;
+            };
         about?:
           | T
           | {

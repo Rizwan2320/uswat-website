@@ -32,6 +32,8 @@ export type Art = { src: string; alt: string; width: number; height: number }
 export type Titled = { title: string; text: string }
 export type IconTitled = Titled & { icon: IconName }
 export type Faq = { q: string; a: string }
+/** One cell of the statistics bar under the hero (slice 3br). */
+export type StatItem = { icon: IconName; value: string; label: string }
 
 /** `draft` shows one quiet line at the foot of the page; set `reviewed` once the department has approved the text. */
 export type ProfileStatus = 'draft' | 'reviewed'
@@ -116,6 +118,8 @@ export type DepartmentProfile = {
   faq: Faq[]
   /** The head of department first, then the programme coordinators. */
   team: TeamMember[]
+  /** The statistics bar, written in the CMS (slice 3br). Set only by the CMS merge; without it the page counts its own figures. */
+  stats?: StatItem[]
 }
 
 export type Course = string
@@ -161,4 +165,6 @@ export type DisciplineProfile = {
   /** Alumni cards written in the CMS (slice 3at). When there are any they replace the sample entries. */
   alumniCards?: AlumniCard[]
   faq: Faq[]
+  /** The statistics bar, written in the CMS (slice 3br). Set only by the CMS merge; without it the page counts its own figures. */
+  stats?: StatItem[]
 }

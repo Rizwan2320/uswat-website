@@ -297,3 +297,94 @@ describe('limits and the icon list', () => {
     expect(await publishError(d.id)).toBeNull()
   })
 })
+
+describe('the statistics bar and the head of department card (slice 3br)', () => {
+  const stats = [
+    { icon: 'cap', value: '7', label: 'degree programmes' },
+    { icon: 'trophy', value: '120+', label: 'graduates a year' },
+  ]
+  const headCard = {
+    name: 'Dr Example Head',
+    roleLabel: 'Chairperson',
+    title: 'Professor and Chairman',
+    qualifications: [{ text: 'PhD, an example university' }, { text: 'Twelve years of teaching' }],
+  }
+
+  it('stores the bar and the card as written, and keeps them in saved versions', async () => {
+    const d = await make(pageContent({ stats, headCard }))
+    const c = (await read(d.id)).pageContent!
+    expect(c.stats).toHaveLength(2)
+    expect(c.stats[0]).toMatchObject({ icon: 'cap', value: '7', label: 'degree programmes' })
+    expect(c.headCard).toMatchObject({
+      name: 'Dr Example Head',
+      roleLabel: 'Chairperson',
+      title: 'Professor and Chairman',
+    })
+    expect(c.headCard.qualifications.map((r: { text: string }) => r.text)).toEqual([
+      'PhD, an example university',
+      'Twelve years of teaching',
+    ])
+    const v = (await payload.findVersions({
+      collection: 'departments',
+      where: { parent: { equals: d.id } },
+      depth: 0,
+      overrideAccess: true,
+    })) as unknown as { docs: { version: { pageContent?: { stats?: unknown[]; headCard?: { name?: string } } } }[] }
+    expect(v.docs[0].version.pageContent?.stats).toHaveLength(2)
+    expect(v.docs[0].version.pageContent?.headCard?.name).toBe('Dr Example Head')
+  })
+
+  it('the figure and label are translated per language, the icon is shared', async () => {
+    const d = await make(pageContent({ stats, headCard }))
+    const rowId = (await read(d.id)).pageContent!.stats[0].id
+    await payload.update({
+      collection: 'departments',
+      id: d.id,
+      draft: true,
+      locale: 'ur',
+      data: { pageContent: { stats: [{ id: rowId, icon: 'cap', value: '7', label: 'ڈگری پروگرام' }] } } as never,
+      ...as(admin),
+    })
+    const ur = (await read(d.id, 'ur')).pageContent!
+    expect(ur.stats[0]).toMatchObject({ icon: 'cap', label: 'ڈگری پروگرام' })
+    expect((await read(d.id, 'en')).pageContent!.stats[0].label).toBe('degree programmes')
+  })
+
+  it('refuses more than five figures or eight qualification lines when publishing, and accepts the maximum', async () => {
+    const row = { icon: 'cap', value: '1', label: 'x' }
+    const over = await make(pageContent({ stats: Array.from({ length: 6 }, () => row) }))
+    await approve(over.id)
+    expect(await publishError(over.id)).not.toBeNull()
+    const quals = (n: number) => Array.from({ length: n }, (_, i) => ({ text: `Line ${i}` }))
+    const tooMany = await make(pageContent({ headCard: { name: 'Dr A', qualifications: quals(9) } }))
+    await approve(tooMany.id)
+    expect(await publishError(tooMany.id)).not.toBeNull()
+    const atMax = await make(pageContent({ stats: Array.from({ length: 5 }, () => row), headCard: { name: 'Dr A', qualifications: quals(8) } }))
+    await approve(atMax.id)
+    expect(await publishError(atMax.id)).toBeNull()
+  })
+
+  it('refuses markup in a figure, a label or a qualification (plain text only)', async () => {
+    const bad = await make(pageContent({ stats: [{ icon: 'cap', value: '1', label: '<b>bold</b>' }] }))
+    await approve(bad.id)
+    expect(await publishError(bad.id)).not.toBeNull()
+    const bad2 = await make(pageContent({ headCard: { name: 'Dr A', qualifications: [{ text: '<script>x</script>' }] } }))
+    await approve(bad2.id)
+    expect(await publishError(bad2.id)).not.toBeNull()
+  })
+
+  it('the portrait is checked by the publish guard like every other picture', async () => {
+    const noRights = await picture({ alt: 'A portrait' })
+    const noAlt = await picture({ rightsStatus: 'licensed' })
+    const a = await make(pageContent({ headCard: { name: 'Dr A', photo: noRights.id } }))
+    await approve(a.id)
+    expect(await publishError(a.id), 'rights').toMatch(/rights/i)
+    const b = await make(pageContent({ headCard: { name: 'Dr A', photo: noAlt.id } }))
+    await approve(b.id)
+    expect(await publishError(b.id), 'alt').toMatch(/alt/i)
+    const good = await picture({ alt: 'Dr A at a desk', rightsStatus: 'licensed' }, approver)
+    const ok = await make(pageContent({ headCard: { name: 'Dr A', photo: good.id } }))
+    await approve(ok.id)
+    expect(await publishError(ok.id)).toBeNull()
+  })
+})

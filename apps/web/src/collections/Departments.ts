@@ -4,12 +4,14 @@ import { departmentOwnsItself } from './academics/departmentOwner'
 import {
   alumniField,
   faqField,
+  headCardField,
   iconTitledList,
   line,
   paragraph,
   paragraphsField,
   pictureField,
   shortListField,
+  statsField,
 } from './academics/pageFields'
 import { pageColoursField } from './academics/pageColours'
 
@@ -84,7 +86,9 @@ export const Departments = governedCollection({
           'Campus photo',
           'A photograph of the department building. It needs alt text.',
         ),
+        statsField,
         paragraphsField('about', 'About the department', 4),
+        headCardField,
         iconTitledList('highlights', {
           label: 'Highlights',
           singular: 'Highlight',

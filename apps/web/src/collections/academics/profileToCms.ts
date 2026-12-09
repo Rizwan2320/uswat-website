@@ -4,6 +4,8 @@
  * start a head or coordinator from what is live instead of from an empty form. Text only: pictures in
  * a profile are files in `public/`, not Media uploads, so they are left out and the profile's stay.
  */
+import { defaultDepartmentStats, defaultProgrammeStats } from '../../site/academics/cmsContent'
+import { disciplinesOf } from '../../site/academics/profiles'
 import type {
   DepartmentProfile,
   DisciplineProfile,
@@ -13,8 +15,24 @@ import type {
 const iconRows = (list: IconTitled[]) =>
   list.map(({ icon, title, text }) => ({ icon, title, text }))
 
+const statRows = (list: { icon: string; value: string; label: string }[]) =>
+  list.map(({ icon, value, label }) => ({ icon, value, label }))
+
+/** The head's card as the profile holds it. The portrait is a file in `public/`, not a Media upload, so it is left out and the profile's stays. */
+function headCardContent(p: DepartmentProfile) {
+  const head = p.team.find((m) => m.role === 'head')
+  return {
+    name: head?.name ?? '',
+    roleLabel: head?.roleLabel ?? '',
+    title: head?.title ?? '',
+    qualifications: (head?.qualifications ?? []).map((text) => ({ text })),
+  }
+}
+
 export function departmentPageContent(p: DepartmentProfile) {
   return {
+    stats: statRows(defaultDepartmentStats(p, disciplinesOf(p.slug).length)),
+    headCard: headCardContent(p),
     shortName: p.shortName,
     tagline: p.tagline,
     intro: p.intro,
@@ -30,6 +48,7 @@ export function departmentPageContent(p: DepartmentProfile) {
 
 export function programmePageContent(p: DisciplineProfile) {
   return {
+    stats: statRows(defaultProgrammeStats(p)),
     shortName: p.shortName,
     tagline: p.tagline,
     summary: p.summary,

@@ -587,6 +587,28 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
   Question: 'سوال',
   Questions: 'سوالات',
   'Questions and answers': 'سوالات اور جوابات',
+  // --- Statistics bar and head-of-department card (slice 3br). Draft, like every line in this file.
+  'Statistics bar': 'اعداد و شمار کی پٹی',
+  'The figures in the bar under the top picture, up to 5. Each has an icon, a figure and a label, for example "5" and "degree programmes". Leave empty to show the automatic figures.':
+    'اوپر کی تصویر کے نیچے پٹی میں اعداد، زیادہ سے زیادہ 5۔ ہر ایک میں آئیکن، عدد اور لیبل ہے، مثلاً "5" اور "ڈگری پروگرام"۔ خالی چھوڑیں تو خودکار اعداد دکھائے جائیں گے۔',
+  'The big text, for example 5, 4 years or 80+.': 'بڑا متن، مثلاً 5، 4 سال یا 80+۔',
+  'The words under the figure, for example "degree programmes".':
+    'عدد کے نیچے الفاظ، مثلاً "ڈگری پروگرام"۔',
+  'Head of department card': 'شعبے کے سربراہ کا کارڈ',
+  'The head’s portrait and details, shown in the card beside About and in the Faculty section. Leave a part empty to keep the standard one.':
+    'سربراہ کی تصویر اور تفصیل، جو "تعارف" کے ساتھ والے کارڈ اور اساتذہ کے حصے میں دکھائی جاتی ہے۔ کسی حصے کو خالی چھوڑیں تو معیاری حصہ برقرار رہے گا۔',
+  'Role tag': 'عہدے کا ٹیگ',
+  'The small tag over the name. Standard: "Head of Department (HoD)".':
+    'نام کے اوپر چھوٹا ٹیگ۔ معیاری: "Head of Department (HoD)"۔',
+  'For example "Professor and Chairman".': 'مثلاً "پروفیسر اور چیئرمین"۔',
+  Portrait: 'تصویر',
+  'A portrait, about 4:5. Use the head’s own photograph, with their consent. It needs alt text in the media library.':
+    'تقریباً 4:5 کی تصویر۔ سربراہ کی اپنی تصویر ان کی رضامندی سے استعمال کریں۔ میڈیا لائبریری میں اس کا متبادل متن ضروری ہے۔',
+  'Qualifications and experience': 'تعلیمی قابلیت اور تجربہ',
+  'One line each, shown as bullets, for example a degree and where it was earned. Up to 8.':
+    'ہر ایک ایک سطر میں، نکات کی صورت میں، مثلاً ڈگری اور اس کا ادارہ۔ زیادہ سے زیادہ 8۔',
+  Line: 'سطر',
+  Lines: 'سطریں',
   // --- Alumni on department and programme pages (slice 3at). Draft, like every line in this file.
   Alumni: 'سابق طلبہ',
   Alumnus: 'سابق طالب علم',

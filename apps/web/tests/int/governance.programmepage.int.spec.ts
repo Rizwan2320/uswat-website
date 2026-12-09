@@ -344,3 +344,46 @@ describe('limits', () => {
     expect(await publishError(p.id)).toBeNull()
   })
 })
+
+describe('the statistics bar (slice 3br)', () => {
+  const stats = [
+    { icon: 'cap', value: '4', label: 'years' },
+    { icon: 'layers', value: '48', label: 'courses in the plan' },
+  ]
+
+  it('stores the bar as written, in order, and keeps it in saved versions', async () => {
+    const p = await make(content({ stats }))
+    const c = (await read(p.id)).pageContent!
+    expect(c.stats.map((r: { value: string; label: string }) => `${r.value} ${r.label}`)).toEqual(['4 years', '48 courses in the plan'])
+    expect(c.stats[1].icon).toBe('layers')
+    const v = (await payload.findVersions({
+      collection: 'programmes',
+      where: { parent: { equals: p.id } },
+      depth: 0,
+      overrideAccess: true,
+    })) as unknown as { docs: { version: { pageContent?: { stats?: unknown[] } } }[] }
+    expect(v.docs[0].version.pageContent?.stats).toHaveLength(2)
+  })
+
+  it('refuses a sixth figure when publishing and accepts five', async () => {
+    const row = { icon: 'cap', value: '1', label: 'x' }
+    const over = await make(content({ stats: Array.from({ length: 6 }, () => row) }))
+    await approve(over.id)
+    expect(await publishError(over.id)).not.toBeNull()
+    const ok = await make(content({ stats: Array.from({ length: 5 }, () => row) }))
+    await approve(ok.id)
+    expect(await publishError(ok.id)).toBeNull()
+  })
+
+  it('an editor can change the bar of a programme an admin created', async () => {
+    const p = await make(content({ stats }))
+    await payload.update({
+      collection: 'programmes',
+      id: p.id,
+      draft: true,
+      data: { pageContent: { stats: [{ icon: 'spark', value: '9', label: 'tracks' }] } } as never,
+      ...as(editor),
+    })
+    expect((await read(p.id)).pageContent!.stats).toHaveLength(1)
+  })
+})

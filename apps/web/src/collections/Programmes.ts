@@ -12,6 +12,7 @@ import {
   paragraphsField,
   pictureField,
   shortListField,
+  statsField,
 } from './academics/pageFields'
 import { pageColoursField } from './academics/pageColours'
 import { governedCollection, legacyUrlField } from './governedCollection'
@@ -187,6 +188,7 @@ export const Programmes = governedCollection({
           'Overview picture',
           'The light picture beside the overview. It needs alt text.',
         ),
+        statsField,
         paragraphsField('about', 'About the programme', 4),
         outcomesField,
         iconTitledList('whyStudy', {

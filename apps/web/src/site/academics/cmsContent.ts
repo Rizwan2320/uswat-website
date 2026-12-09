@@ -21,6 +21,8 @@ import type {
   Lab,
   ResearchArea,
   Semester,
+  StatItem,
+  TeamMember,
   Year,
 } from './types'
 
@@ -129,6 +131,74 @@ const alumniOf = (pc: Row, profile: { alumniCards?: AlumniCard[] }) => {
       : {}
 }
 
+/** The statistics bar rows the head wrote (slice 3br). A cell needs a figure and a label; at most five are used. */
+export function statsOf(v: unknown): StatItem[] {
+  return rows(v)
+    .flatMap((r) => {
+      const value = str(r.value)
+      const label = str(r.label)
+      return value && label ? [{ icon: icon(r.icon, 'spark'), value, label }] : []
+    })
+    .slice(0, 5)
+}
+
+/**
+ * The figures a department page counts for itself when its head has not written any: programmes, the duration, laboratories and
+ * research areas. The page and the seed both use this, so what the head starts from is what was on screen.
+ */
+export const defaultDepartmentStats = (profile: DepartmentProfile, programmeCount: number): StatItem[] => [
+  { icon: 'cap', value: String(programmeCount), label: 'degree programmes' },
+  { icon: 'book', value: profile.durationText ?? '4 years', label: profile.durationNote ?? 'eight semesters each' },
+  { icon: 'flask', value: String(profile.labs.length), label: 'laboratories' },
+  { icon: 'search', value: String(profile.research.length), label: 'research areas' },
+]
+
+/** The same for a programme page: years, semesters, courses in the plan and tracks. */
+export const defaultProgrammeStats = (profile: DisciplineProfile): StatItem[] => {
+  const courses = profile.years.reduce((n, y) => n + y.semesters.reduce((m, s) => m + s.courses.length, 0), 0)
+  return [
+    { icon: 'cap', value: String(profile.years.length), label: 'years' },
+    { icon: 'book', value: String(profile.years.length * 2), label: 'semesters' },
+    { icon: 'layers', value: String(courses), label: 'courses in the plan' },
+    { icon: 'spark', value: String(profile.tracks.length), label: 'elective tracks' },
+  ]
+}
+
+/** `{ stats }` when the CMS has rows, else nothing, so a page nobody edited keeps its own figures. */
+const statsPart = (pc: Row) => {
+  const stats = statsOf(pc.stats)
+  return stats.length > 0 ? { stats } : {}
+}
+
+/**
+ * The head of department's card (slice 3br). Each part the CMS holds replaces the same part of the head in the profile's team;
+ * a part left empty keeps the profile's. With no head in the profile, the CMS card makes one when it has at least a name.
+ * The About card and the Faculty "Head of Department" card both read this one team entry.
+ */
+export function headOf(team: TeamMember[], v: unknown): TeamMember[] {
+  const hc = isRow(v) ? v : {}
+  const name = str(hc.name)
+  const roleLabel = str(hc.roleLabel)
+  const title = str(hc.title)
+  const photo = pictureOf(hc.photo)?.src ?? null
+  const quals = rows(hc.qualifications).flatMap((r) => str(r.text) ?? [])
+  if (!name && !roleLabel && !title && !photo && quals.length === 0) return team
+  const at = team.findIndex((m) => m.role === 'head')
+  const current = at >= 0 ? team[at] : undefined
+  if (!current && !name) return team
+  const merged: TeamMember = {
+    id: current?.id ?? 'head',
+    role: 'head',
+    name: name ?? current!.name,
+    title: title ?? current?.title ?? '',
+    ...(roleLabel ?? current?.roleLabel ? { roleLabel: (roleLabel ?? current?.roleLabel)! } : {}),
+    ...(current?.coordinates ? { coordinates: current.coordinates } : {}),
+    ...(quals.length > 0 ? { qualifications: quals } : current?.qualifications ? { qualifications: current.qualifications } : {}),
+    ...(photo ? { photo } : current?.photo ? { photo: current.photo } : {}),
+  }
+  return at >= 0 ? team.map((m, i) => (i === at ? merged : m)) : [merged, ...team]
+}
+
 /** The CMS list when it has rows, else the profile's. */
 const pick = <T>(fromCms: T[], fromProfile: T[]): T[] =>
   fromCms.length > 0 ? fromCms : fromProfile
@@ -170,6 +240,8 @@ export function applyDepartmentContent(profile: DepartmentProfile, doc: Doc): De
     studentLife: pick(iconTitled(pc.studentLife), profile.studentLife),
     ...alumniOf(pc, profile),
     faq: pick(faqOf(pc.faq), profile.faq),
+    team: headOf(profile.team, pc.headCard),
+    ...statsPart(pc),
   }
 }
 
@@ -223,6 +295,7 @@ export function applyProgrammeContent(profile: DisciplineProfile, doc: Doc): Dis
     careers: pick(iconTitled(pc.careers), profile.careers),
     ...alumniOf(pc, profile),
     faq: pick(faqOf(pc.faq), profile.faq),
+    ...statsPart(pc),
   }
 }
 
