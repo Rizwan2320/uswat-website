@@ -10,10 +10,10 @@ Evidence keys: S1 to S4 = `results-fp37-s1.md` to `results-fp37-s4.md`; H = `res
 
 | Mark | Rows |
 | --- | --- |
-| PASS | 78 |
+| PASS | 80 |
 | CODE READ | 35 |
-| PARTIAL | 35 |
-| FAIL | 13 |
+| PARTIAL | 34 |
+| FAIL | 12 |
 | NOT RUN | 17 |
 | N/A | 75 |
 | Total | 253 |
@@ -26,7 +26,7 @@ Evidence keys: S1 to S4 = `results-fp37-s1.md` to `results-fp37-s4.md`; H = `res
 | No change-password page | 6.2.2, 6.2.3 | Mine, but a feature: needs owner decision (three-in two-out) | Ask owner; see slice 5 results |
 | No common or breached password check | 6.2.4, 6.2.12 | Mine, a feature (list or service) | Ask owner |
 | No context-word list | 6.1.2, 6.2.11 | Mine, a feature | Ask owner |
-| Recovery codes stored as salted SHA-256 (50 bits) | 6.5.2 | Mine, small | Scrypt with old hash still accepted; offered to owner |
+| ~~Recovery codes stored as salted SHA-256 (50 bits)~~ fixed | 6.5.2 | Mine, small | Done 2026-12-09: scrypt for new codes, old hash still accepted (FP37-6a) |
 | No dependency remediation policy or audit step in CI | 15.1.1 | Lead (CI, governance) | Add `pnpm audit` to CI; written time frames |
 | Next.js 16.3.3 behind critical and high fixes | 15.2.1 | Lead (`package.json`) | Move to 16.4.1 or later and run the suites |
 | Refused requests are not logged | 16.3.2 | Mine, small | Log a refusal count by kind (no victim data) |
@@ -162,7 +162,7 @@ Evidence keys: S1 to S4 = `results-fp37-s1.md` to `results-fp37-s4.md`; H = `res
 | 6.4.3 | 2 | Verify that a secure process for resetting a forgotten password is implemented, that does not bypass any enabl… | PARTIAL | S3 group 3a6 | There is no forgotten-password reset at all. The recovery-code path does not skip the second factor's rules (lock, one use, ends old sessions). |
 | 6.4.4 | 2 | Verify that if a multi-factor authentication factor is lost, evidence of identity proofing is performed at the… | PARTIAL | S3 group 3a6, docs | Lost authenticator: recovery codes. Lost codes as well: the Registrar re-invites the person; that identity check is a human step and is not written down as a procedure. |
 | 6.5.1 | 2 | Verify that lookup secrets, out-of-band authentication requests or codes, and time-based one-time passwords (T… | PASS | S3 group 3a6, unit: totpReplay | A recovery code works once; a used authenticator code is refused. |
-| 6.5.2 | 2 | Verify that, when being stored in the application's backend, lookup secrets with less than 112 bits of entropy… | FAIL | code read | Recovery codes have 50 bits (10 characters from 32), below 112, and are stored as salted SHA-256, which is not a password hash with a work factor. Planned fix in my lane: scrypt with the old hash still accepted. |
+| 6.5.2 | 2 | Verify that, when being stored in the application's backend, lookup secrets with less than 112 bits of entropy… | PASS | unit test, integration test (FP37-6a) | New recovery codes are stored as scrypt (N 16384, r 8, p 1) with a per-code salt (`scrypt1:` form). Codes issued earlier (salted SHA-256) are still accepted until the person regenerates; their hashes stay the old form until then, so live accounts keep the old form until they regenerate. |
 | 6.5.3 | 2 | Verify that lookup secrets, out-of-band authentication code, and time-based one-time password seeds, are gener… | CODE READ | code read | Recovery codes use `randomBytes`. |
 | 6.5.4 | 2 | Verify that lookup secrets and out-of-band authentication codes have a minimum of 20 bits of entropy (typicall… | PASS | unit: recoveryCodes | 50 bits is above 20. |
 | 6.5.5 | 2 | Verify that out-of-band authentication requests, codes, or tokens, as well as time-based one-time passwords (T… | PARTIAL | code read | Recovery codes have no expiry (they are lookup secrets). The authenticator code accepts the library's window of neighbouring periods, so a code may be valid longer than 30 seconds; not measured. |
@@ -262,7 +262,7 @@ Evidence keys: S1 to S4 = `results-fp37-s1.md` to `results-fp37-s4.md`; H = `res
 | 11.1.1 | 2 | Verify that there is a documented policy for management of cryptographic keys and a cryptographic key lifecycl… | PARTIAL | docs | Two secrets (auth secret, bridge signing key) are held by the lead as Vercel variables; rotation is in the go-live checklist but there is no key policy. |
 | 11.1.2 | 2 | Verify that a cryptographic inventory is performed, maintained, regularly updated, and includes all cryptograp… | PARTIAL | this slice | Inventory in the results file; not maintained after this slice. |
 | 11.2.1 | 2 | Verify that industry-validated implementations (including libraries and hardware-accelerated implementations) … | CODE READ | code read | `node:crypto`, Better Auth, SimpleWebAuthn; nothing hand-made. |
-| 11.2.2 | 2 | Verify that the application is designed with crypto agility such that random number, authenticated encryption,… | PARTIAL | code read | Recovery hashes carry no scheme tag, so changing the hash needs a migration (the 6.5.2 fix adds a tag). |
+| 11.2.2 | 2 | Verify that the application is designed with crypto agility such that random number, authenticated encryption,… | PASS | unit test | Hash form is now tagged (`scrypt1:`), so a later change needs no guess; the check reads the tag. |
 | 11.2.3 | 2 | Verify that all cryptographic primitives utilize a minimum of 128-bits of security based on the algorithm, key… | CODE READ | code read | SHA-256, HMAC-SHA256, scrypt, WebAuthn; the authenticator code uses HMAC-SHA1 as the standard defines. |
 | 11.3.1 | 1 | Verify that insecure block modes (e.g., ECB) and weak padding schemes (e.g., PKCS#1 v1.5) are not used.… | N/A | code search | No application-level encryption of stored data in the portal. |
 | 11.3.2 | 1 | Verify that only approved ciphers and modes such as AES with GCM are used.… | N/A | code search | No application-level encryption of stored data in the portal. |

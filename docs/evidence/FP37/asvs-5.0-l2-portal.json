@@ -4,11 +4,11 @@
  "date": "2026-12-09",
  "counts": {
   "CODE READ": 35,
-  "PASS": 78,
+  "PASS": 80,
   "N/A": 75,
-  "PARTIAL": 35,
+  "PARTIAL": 34,
   "NOT RUN": 17,
-  "FAIL": 13
+  "FAIL": 12
  },
  "rows": {
   "1.1.1": {
@@ -512,9 +512,9 @@
    "note": "A recovery code works once; a used authenticator code is refused."
   },
   "6.5.2": {
-   "status": "FAIL",
-   "how": "code read",
-   "note": "Recovery codes have 50 bits (10 characters from 32), below 112, and are stored as salted SHA-256, which is not a password hash with a work factor. Planned fix in my lane: scrypt with the old hash still accepted."
+   "status": "PASS",
+   "how": "unit test, integration test (FP37-6a)",
+   "note": "New recovery codes are stored as scrypt (N 16384, r 8, p 1) with a per-code salt (`scrypt1:` form). Codes issued earlier (salted SHA-256) are still accepted until the person regenerates; their hashes stay the old form until then, so live accounts keep the old form until they regenerate."
   },
   "6.5.3": {
    "status": "CODE READ",
@@ -887,9 +887,9 @@
    "note": "`node:crypto`, Better Auth, SimpleWebAuthn; nothing hand-made."
   },
   "11.2.2": {
-   "status": "PARTIAL",
-   "how": "code read",
-   "note": "Recovery hashes carry no scheme tag, so changing the hash needs a migration (the 6.5.2 fix adds a tag)."
+   "status": "PASS",
+   "how": "unit test",
+   "note": "Hash form is now tagged (`scrypt1:`), so a later change needs no guess; the check reads the tag."
   },
   "11.2.3": {
    "status": "CODE READ",

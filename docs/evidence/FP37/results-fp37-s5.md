@@ -72,6 +72,9 @@ What I checked: source search finds no `use cache`, `cacheComponents`, `next/og`
 ## Crypto inventory (11.1.2, one time)
 Password hashing: scrypt `salt:hash` (Better Auth). Recovery codes: salted SHA-256, constant-time compare. Invitation tokens: 32 random bytes, SHA-256 stored. Session token: opaque, library generated, cookie signed (HMAC). Bridge: HMAC-SHA256 over timestamp and body, shared key. Passkeys: WebAuthn (SimpleWebAuthn), user verification required. Authenticator codes: TOTP, 6 digits, 30 s, HMAC-SHA1 per the standard; replay refused. Transport: TLS by the host (not measured). Randomness: `randomBytes`, `randomUUID`; no `Math.random` in identity or portal code.
 
+## Follow-up (2026-12-09): ASVS 6.5.2 fixed
+Owner said "go ahead" and I took the small credential fix first. New recovery codes are stored with scrypt (N 16384, r 8, p 1, per-code salt, written `scrypt1:<hex>`); codes issued before are still accepted until the person regenerates. The check is async. Measured: one check 33 ms, ten together 161 ms, wrong and right code within 1 ms (`docs/predictions.md` FP37-6a). 696 unit and 313 identity integration tests pass. Rows 6.5.2 and 11.2.2 are now PASS: totals PASS 80, CODE READ 35, PARTIAL 34, FAIL 12, NOT RUN 17, N/A 75. Eight gaps remain, in the table above. Live accounts keep old-form codes until they regenerate; nothing was changed on live.
+
 ## What this does not show (not run)
 - The live site's headers, TLS settings, HSTS, `.git` and TRACE answers, address headers behind the real proxy (the sandbox cannot reach the host).
 - Whether the Next.js advisories are reachable in this deployment.
