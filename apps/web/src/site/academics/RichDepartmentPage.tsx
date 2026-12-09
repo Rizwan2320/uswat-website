@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 
 import ArticlesStrip from '../facultyArticles/ArticlesStrip'
 
@@ -42,6 +43,18 @@ import { alumniBySlugs, cardOfWork } from './alumni'
 import { art } from './profiles/art'
 import { disciplinesOf } from './profiles'
 import { PG_STATUS_LABEL, POSTGRADUATE, postgraduateOf } from './profiles/postgraduate'
+import OrderedBands from './OrderedBands'
+import {
+  DEPARTMENT_BAND_IDS,
+  DEPARTMENT_BAND_LABELS,
+  DEPARTMENT_DEFAULT_TINT,
+  customId,
+  customLabel,
+  isStandard,
+  shownIds,
+  toDepartmentLayout,
+  type DepartmentBandId,
+} from './pageLayout'
 import { departmentNav } from './sectionSet'
 import type { DepartmentFeed } from './feed'
 import type { DepartmentProfile } from './types'
@@ -98,10 +111,15 @@ export default function RichDepartmentPage({
     { value: profile.labs.length, label: 'laboratories' },
     { value: profile.research.length, label: 'research areas' },
   ]
-  const newsBand = (
+  // the same sections on every department page (sectionSet.ts); Sources only where the profile has a source reference
+  const layout = toDepartmentLayout(doc)
+  const standard = !layout || isStandard(layout, DEPARTMENT_BAND_IDS)
+  const shown = shownIds(layout, DEPARTMENT_BAND_IDS)
+  const sections: Record<DepartmentBandId, (tint: boolean) => ReactNode> = {
+    news: (tint) => (
     <Band
       id="news"
-      tint
+      tint={tint}
       kicker="Latest"
       title="News, events and notices"
       lede={'Announcements from {name}. Items tagged "{name}" in the CMS appear here.'}
@@ -109,35 +127,10 @@ export default function RichDepartmentPage({
     >
       <DeptFeed feed={feed} />
     </Band>
-  )
-  // the same sections on every department page (sectionSet.ts); Sources only where the profile has a source reference
-  const nav = departmentNav(Boolean(ref))
-  return (
-    <div className={styles.root}>
-      <HeroBanner
-        hero={departmentHero(profile)}
-        crumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Academics', href: '/academics' },
-          { label: 'Departments', href: DEPARTMENTS_PATH },
-          { label: profile.shortName },
-        ]}
-        lead={profile.intro}
-        actions={[
-          { label: 'Explore programmes', href: '#programmes' },
-          { label: 'News and notices', href: '#news', ghost: true },
-        ]}
-        stats={stats.map((st, i) => ({
-          ...st,
-          icon: (['cap', 'book', 'flask', 'search'] as const)[i % 4],
-        }))}
-        campus={profile.campusPhoto ?? DEFAULT_STRIP_PHOTO}
-      />
-      <SectionNav items={nav} />
-
-      {newsBand}
-
-      <Band id="overview" kicker="About" title="About {name}" vars={{ name: profile.shortName }}>
+    ),
+    'overview': (tint) => (
+      <>
+      <Band id="overview" tint={tint} kicker="About" title="About {name}" vars={{ name: profile.shortName }}>
         <div className={styles.split}>
           <Prose paragraphs={profile.about} />
           {head?.photo ? (
@@ -175,13 +168,20 @@ export default function RichDepartmentPage({
           </div>
         </div>
       </Band>
-
-      <Band id="why" tint kicker="Why study here" title="Why {name}" vars={{ name: profile.shortName }}>
+      </>
+    ),
+    'why': (tint) => (
+      <>
+      <Band id="why" tint={tint} kicker="Why study here" title="Why {name}" vars={{ name: profile.shortName }}>
         <IconCards items={profile.highlights} />
       </Band>
-
+      </>
+    ),
+    'programmes': (tint) => (
+      <>
       <Band
         id="programmes"
+        tint={tint}
         kicker="Degrees"
         title="Programmes"
         lede={
@@ -217,10 +217,13 @@ export default function RichDepartmentPage({
           </p>
         )}
       </Band>
-
+      </>
+    ),
+    'postgraduate': (tint) => (
+      <>
       <Band
         id="postgraduate"
-        tint
+        tint={tint}
         kicker="Beyond the BS"
         title="Postgraduate study"
         lede={
@@ -246,10 +249,13 @@ export default function RichDepartmentPage({
           <Empty>The department has not added postgraduate degrees to this page yet.</Empty>
         )}
       </Band>
-
+      </>
+    ),
+    'labs': (tint) => (
+      <>
       <Band
         id="labs"
-        tint
+        tint={tint}
         kicker="Facilities"
         title="Laboratories and studios"
         lede="Every programme includes regular laboratory work."
@@ -270,18 +276,24 @@ export default function RichDepartmentPage({
           <Empty>The department has not listed its laboratories yet.</Empty>
         )}
       </Band>
-
-      <Band id="research" kicker="Research" title="Research areas">
+      </>
+    ),
+    'research': (tint) => (
+      <>
+      <Band id="research" tint={tint} kicker="Research" title="Research areas">
         {profile.research.length ? (
           <TitledCards items={profile.research} />
         ) : (
           <Empty>The department has not listed its research areas yet.</Empty>
         )}
       </Band>
-
+      </>
+    ),
+    'careers': (tint) => (
+      <>
       <Band
         id="careers"
-        tint
+        tint={tint}
         kicker="After graduation"
         title="Careers"
         lede="Where graduates of the department go to work."
@@ -292,18 +304,24 @@ export default function RichDepartmentPage({
           <Empty>The department has not listed careers for its graduates yet.</Empty>
         )}
       </Band>
-
-      <Band id="student-life" kicker="Beyond the classroom" title="Student life">
+      </>
+    ),
+    'student-life': (tint) => (
+      <>
+      <Band id="student-life" tint={tint} kicker="Beyond the classroom" title="Student life">
         {profile.studentLife.length ? (
           <IconCards items={profile.studentLife} />
         ) : (
           <Empty>The department has not added student life activities yet.</Empty>
         )}
       </Band>
-
+      </>
+    ),
+    'people': (tint) => (
+      <>
       <Band
         id="people"
-        tint
+        tint={tint}
         kicker="Faculty"
         title={profile.peopleTitle ?? 'Leadership and coordinators'}
         lede={
@@ -344,22 +362,32 @@ export default function RichDepartmentPage({
           </Empty>
         ) : null}
       </Band>
-
+      </>
+    ),
+    'alumni': (tint) => (
+      <>
       <AlumniShowcase
+        tint={tint}
         items={alumni}
         lede={`Theses, projects and papers by graduates of the department's programmes.${alumni.some((a) => a.href) ? ' Select a card to read about the work.' : ''}`}
         emptyText="The department has not added alumni work yet."
       />
-
-      <Band id="faq" kicker="Good to know" title="Questions">
+      </>
+    ),
+    'faq': (tint) => (
+      <>
+      <Band id="faq" tint={tint} kicker="Good to know" title="Questions">
         {profile.faq.length ? (
           <FaqList items={profile.faq} />
         ) : (
           <Empty>The department has not added answers to common questions yet.</Empty>
         )}
       </Band>
-
-      <Band id="contact" tint kicker="Contact" title="Contact {name}" vars={{ name: profile.shortName }}>
+      </>
+    ),
+    'contact': (tint) => (
+      <>
+      <Band id="contact" tint={tint} kicker="Contact" title="Contact {name}" vars={{ name: profile.shortName }}>
         {hasContact ? (
           <ContactList phones={contact.phones} emails={contact.emails} />
         ) : (
@@ -370,9 +398,12 @@ export default function RichDepartmentPage({
           </Empty>
         )}
       </Band>
-
+      </>
+    ),
+    'sources': (tint) => (
+      <>
       {ref ? (
-        <Band id="sources" kicker="Where this comes from" title="Sources">
+        <Band id="sources" tint={tint} kicker="Where this comes from" title="Sources">
           {profile.status === 'draft' ? (
             <p className={styles.note}>
               <T k="Only the facts listed below come from the university’s own pages. The rest of this page, including the laboratories, research areas, careers and study plans, is illustrative text that the faculty has not yet reviewed." />
@@ -381,6 +412,43 @@ export default function RichDepartmentPage({
           <Sources sources={ref.sources} verifiedAt={ref.verifiedAt} openPoints={ref.openPoints} />
         </Band>
       ) : null}
+      </>
+    ),
+  }
+  // the in-page menu follows the order the head chose; a section left out of the list is not in it
+  const navItems = standard
+    ? departmentNav(Boolean(ref))
+    : (layout ?? []).flatMap((b) =>
+        b.kind === 'builtIn'
+          ? b.band === 'sources' && !ref
+            ? []
+            : [{ id: b.band, label: DEPARTMENT_BAND_LABELS[b.band] }]
+          : [{ id: customId(b), label: customLabel(b) }],
+      )
+  return (
+    <div className={styles.root}>
+      <HeroBanner
+        hero={departmentHero(profile)}
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Academics', href: '/academics' },
+          { label: 'Departments', href: DEPARTMENTS_PATH },
+          { label: profile.shortName },
+        ]}
+        lead={profile.intro}
+        actions={[
+          ...(shown.has('programmes') ? [{ label: 'Explore programmes', href: '#programmes' }] : []),
+          ...(shown.has('news') ? [{ label: 'News and notices', href: '#news', ghost: true }] : []),
+        ]}
+        stats={stats.map((st, i) => ({
+          ...st,
+          icon: (['cap', 'book', 'flask', 'search'] as const)[i % 4],
+        }))}
+        campus={profile.campusPhoto ?? DEFAULT_STRIP_PHOTO}
+      />
+      <SectionNav items={navItems} />
+
+      <OrderedBands layout={layout} ids={DEPARTMENT_BAND_IDS} defaultTint={DEPARTMENT_DEFAULT_TINT} sections={sections} />
 
       <div className="container">
         <ArticlesStrip kind="department" slug={profile.slug} />
@@ -392,7 +460,7 @@ export default function RichDepartmentPage({
           text="Applications open through the university admissions portal. Merit lists and announcements are posted on the notices page."
           actions={[
             { label: 'Apply online', href: admissions.applyUrl },
-            { label: 'Explore programmes', href: '#programmes', ghost: true },
+            ...(shown.has('programmes') ? [{ label: 'Explore programmes', href: '#programmes', ghost: true }] : []),
           ]}
         />
       </div>

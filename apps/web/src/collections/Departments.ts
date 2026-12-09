@@ -12,6 +12,7 @@ import {
   shortListField,
 } from './academics/pageFields'
 import { pageColoursField } from './academics/pageColours'
+import { pageLayoutField } from './academics/pageLayoutField'
 
 import {
   documentsField,
@@ -136,6 +137,7 @@ export const Departments = governedCollection({
         pageColoursField,
       ],
     },
+    pageLayoutField('department'),
   ],
   contentFields: [
     'name',
@@ -150,5 +152,6 @@ export const Departments = governedCollection({
     'emails',
     'order',
     'pageContent',
+    'layout',
   ],
 })

@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-08 (Tue) PKT
+Updated: 2026-12-09 (Wed) PKT
 
 | Phase | State | Gate |
 | --- | --- | --- |
@@ -2038,3 +2038,10 @@ Method: every admin field of every collection and global dumped from the Payload
 - Next: owner says "merge"; then verify production and Neon batch 43, and optionally seed the live list with the seven built-ins in today's order (guarded SQL) so every band is there to drag.
 - Merged 2026-12-08 as #294 (fast-forward, `e48d732`, owner: "gom ahead" after asking about the effect on the live page). Vercel production READY; Neon batch 43 `20261208_021225_home_layout` applied.
 - Live data change by SQL (owner agreed, so the seven bands are there to drag): the live layout list was pre-filled with the seven built-in bands in today's order (leadership, admissions, portals, announcements, news, faculty, alumni), once in the published tables (`home_content_blocks_built_in`, parent 1) and once in the latest version (`_home_content_v_blocks_built_in`, parent 44), in one guarded transaction (inserts only when no rows existed). The live page is unchanged (default order renders the old markup); a page fetch after the insert showed the same eight headings in the same order. Not run: Admin screens in a browser on the live site; the 5-minute cache means a change saved in Admin shows within about five minutes.
+
+## Department and programme page layout (2026-12-09, branch `feat/page-layout`, owner: "yeah for them also", from the head's and coordinator's CMS dashboard)
+- Built: `layout.bands` on departments and programmes (same blocks as the home page; department and programme section lists differ), a content field so it follows draft, review and publish. A **Page layout** link and a "Standard order / Your own order: N sections" line on the head's and the coordinator's dashboard cards. Hidden sections drop out of the in-page menu and the banner and call-to-apply buttons. ADR-0041 (changes the old "nobody edits the order" rule for the order only), brief `docs/briefs/page-layout.md`, editor guide updated, prediction PAGE-LAYOUT-a filled in.
+- Also fixed (home page): the Home page content screen now shows Page layout first, and list rows are named by section instead of "Untitled" (owner could not find the layout and could not tell the rows apart).
+- Migration `20261208_124907_page_layout`: new tables only (20 tables, 8 enums). Checked: tsc and eslint clean; full unit and integration suite on a fresh migrated database: 231 files passed, 1 skipped; 2,891 tests passed, 313 skipped. Screenshots of a department, a programme and the head's dashboard on a scratch site looked right. Not run: e2e and axe (CI); picture sections with a real upload; Urdu views; the edit screen as a coordinator.
+- Not in this step: offices (`RichOfficePage`); pages drawn by the fallback without a code profile. Draft Urdu admin labels need a native reader.
+- Next: owner looks at the screenshots and says "merge"; then verify Vercel production and Neon batch 44; no live data change is needed (empty list is the standard page).

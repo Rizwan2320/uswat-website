@@ -90,11 +90,13 @@ export const HomeContent: GlobalConfig = {
     // menu (slice 3as); admin, site manager and auditor do. Access rules are unchanged.
     hidden: hiddenFromEditors,
     description:
-      'The home page: photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text, the navigation menu, the top bar and footer (shown on every page) and colours.',
+      'The home page: the order of its bands (Page layout, at the top), photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text, the navigation menu, the top bar and footer (shown on every page) and colours.',
   },
   access: { read: readHome },
   versions: { max: 25, drafts: true },
   fields: [
+    // first on the screen, so the order of the home page bands is the first thing a site manager sees (ADR-0040)
+    layoutField,
     {
       name: 'slides',
       label: 'Slides',
@@ -739,7 +741,6 @@ export const HomeContent: GlobalConfig = {
         },
       ],
     },
-    layoutField,
     {
       name: 'facultyArticles',
       label: 'Faculty articles wording',

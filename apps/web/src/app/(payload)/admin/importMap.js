@@ -35,6 +35,7 @@ import { SuperscriptFeatureClient as SuperscriptFeatureClient_e70f5e05f09f93e00b
 import { SubscriptFeatureClient as SubscriptFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { default as default_51cf3d439d0369f4cb0521b99f973237 } from '@/admin/ColourPicker'
+import { BandRowLabel as BandRowLabel_31d3595af0f3f008ca8b6d141c190433 } from '@/admin/BandRowLabel'
 import { default as default_cdf4f91719cd2476a0def2d765521116 } from '@/admin/AccountFor'
 import { default as default_46bf13c63fa405478e119500dd62d9b5 } from '@/admin/RoleField'
 import { default as default_3a7689a765a9ad94afe1017dcb5756e1 } from '@/admin/PagePicker'
@@ -99,6 +100,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#SubscriptFeatureClient": SubscriptFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#StrikethroughFeatureClient": StrikethroughFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/admin/ColourPicker#default": default_51cf3d439d0369f4cb0521b99f973237,
+  "@/admin/BandRowLabel#BandRowLabel": BandRowLabel_31d3595af0f3f008ca8b6d141c190433,
   "@/admin/AccountFor#default": default_cdf4f91719cd2476a0def2d765521116,
   "@/admin/RoleField#default": default_46bf13c63fa405478e119500dd62d9b5,
   "@/admin/PagePicker#default": default_3a7689a765a9ad94afe1017dcb5756e1,

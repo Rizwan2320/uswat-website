@@ -14,6 +14,7 @@ import {
   shortListField,
 } from './academics/pageFields'
 import { pageColoursField } from './academics/pageColours'
+import { pageLayoutField } from './academics/pageLayoutField'
 import { governedCollection, legacyUrlField } from './governedCollection'
 import { inheritDepartmentOffice } from './academics/programmeOwner'
 
@@ -214,6 +215,7 @@ export const Programmes = governedCollection({
         pageColoursField,
       ],
     },
+    pageLayoutField('programme'),
   ],
   contentFields: [
     'name',
@@ -229,5 +231,6 @@ export const Programmes = governedCollection({
     'applyUrl',
     'order',
     'pageContent',
+    'layout',
   ],
 })

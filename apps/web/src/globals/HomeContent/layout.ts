@@ -1,7 +1,7 @@
 import type { Block, Field } from 'payload'
 
 import { safeHrefValidate } from '../../governance/fields'
-import { BUILT_IN_BANDS, BUILT_IN_LABELS, MAX_BANDS, MAX_CARDS } from '../../site/home/homeLayout'
+import { BUILT_IN_LABELS, MAX_BANDS, MAX_CARDS } from '../../site/home/homeLayout'
 
 /* The home page layout: drag the bands into any order, take one out to hide it, add a band of your own.
    Empty list = the standard page. See site/home/homeLayout.ts for the rules the site applies and ADR-0040. */
@@ -30,8 +30,10 @@ const link = (name: string, label: string): Field => ({
   admin: { description: 'A page on this site starting with /, or a full address starting with https://' },
 })
 
-const builtIn: Block = {
+/** The block for a band the page already has, chosen by name. */
+export const builtInBlock = (labels: Record<string, string>): Block => ({
   slug: 'builtIn',
+  admin: { components: { Label: '@/admin/BandRowLabel#BandRowLabel' } },
   labels: { singular: 'Built-in band', plural: 'Built-in bands' },
   fields: [
     {
@@ -39,14 +41,16 @@ const builtIn: Block = {
       label: 'Which band',
       type: 'select',
       required: true,
-      options: BUILT_IN_BANDS.map((value) => ({ value, label: BUILT_IN_LABELS[value] })),
+      options: Object.entries(labels).map(([value, label]) => ({ value, label })),
       admin: { description: 'A band the website already has. Its words and pictures are edited where they always were.' },
     },
   ],
-}
+})
+const builtIn = builtInBlock(BUILT_IN_LABELS)
 
-const textBand: Block = {
+export const textBand: Block = {
   slug: 'textBand',
+  admin: { components: { Label: '@/admin/BandRowLabel#BandRowLabel' } },
   labels: { singular: 'Text band', plural: 'Text bands' },
   fields: [
     text('heading', 'Heading', 80, undefined, true),
@@ -69,8 +73,9 @@ const textBand: Block = {
   ],
 }
 
-const pictureBand: Block = {
+export const pictureBand: Block = {
   slug: 'pictureBand',
+  admin: { components: { Label: '@/admin/BandRowLabel#BandRowLabel' } },
   labels: { singular: 'Picture band', plural: 'Picture bands' },
   fields: [
     text('heading', 'Heading (optional)', 80),
@@ -88,8 +93,9 @@ const pictureBand: Block = {
   ],
 }
 
-const cardsBand: Block = {
+export const cardsBand: Block = {
   slug: 'cardsBand',
+  admin: { components: { Label: '@/admin/BandRowLabel#BandRowLabel' } },
   labels: { singular: 'Cards band', plural: 'Cards bands' },
   fields: [
     text('heading', 'Heading (optional)', 80),
@@ -115,16 +121,19 @@ const cardsBand: Block = {
 }
 
 /** A built-in band may be listed once. (Draft saves skip validation; the site also drops a repeat, so a draft can never double a band.) */
-export const bandsValidate = (value: unknown): true | string => {
-  const rows = Array.isArray(value) ? (value as { blockType?: string; band?: string }[]) : []
-  const seen = new Set<string>()
-  for (const r of rows) {
-    if (r.blockType !== 'builtIn' || !r.band) continue
-    if (seen.has(r.band)) return `The band "${BUILT_IN_LABELS[r.band as keyof typeof BUILT_IN_LABELS] ?? r.band}" is in the list twice. Keep one.`
-    seen.add(r.band)
+export const bandsValidateFor =
+  (labels: Record<string, string>) =>
+  (value: unknown): true | string => {
+    const rows = Array.isArray(value) ? (value as { blockType?: string; band?: string }[]) : []
+    const seen = new Set<string>()
+    for (const r of rows) {
+      if (r.blockType !== 'builtIn' || !r.band) continue
+      if (seen.has(r.band)) return `The band "${labels[r.band] ?? r.band}" is in the list twice. Keep one.`
+      seen.add(r.band)
+    }
+    return true
   }
-  return true
-}
+export const bandsValidate = bandsValidateFor(BUILT_IN_LABELS)
 
 export const layoutField: Field = {
   name: 'layout',

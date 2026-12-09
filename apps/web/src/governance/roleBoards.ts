@@ -10,7 +10,7 @@ import type { Payload, Where } from 'payload'
 import { departmentHref, programmeHref } from '../site/organisation/shape'
 
 import { pageKeysOf } from './assignedPages'
-import { describeParts, type PartStatus } from './pageSections'
+import { describeLayout, describeParts, type PartStatus } from './pageSections'
 import { actorFromUser } from './roles'
 
 export type BoardStage = 'draft' | 'in_review' | 'approved' | 'published' | 'archived'
@@ -31,6 +31,9 @@ export interface BoardItem {
   liveHref: string | null
   /** The parts of the page this person controls, and which are filled. */
   parts: PartStatus[]
+  /** The order of the sections (ADR-0041): where to change it, and how it reads now. */
+  layoutHref: string
+  layoutNote: string
 }
 
 type UserLike = { id: string | number; role?: unknown; collection?: string }
@@ -138,6 +141,8 @@ export async function loadBoard(payload: Payload, user: UserLike): Promise<Board
               : programmeHref(text(doc.slug)!)
             : null,
         parts: describeParts(collection, doc),
+        layoutHref: `${adminRoute}/collections/${collection}/${doc.id}#field-layout`,
+        layoutNote: describeLayout(doc).text,
       }
     })
   } catch (e) {

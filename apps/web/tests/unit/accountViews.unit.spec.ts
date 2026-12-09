@@ -19,6 +19,8 @@ const item = (over: Partial<BoardItem> = {}): BoardItem => ({
   departmentName: 'Department of Physics',
   liveHref: null,
   parts: describeParts('programmes', {}),
+  layoutHref: '/admin/collections/programmes/5#field-layout',
+  layoutNote: 'Standard order',
   ...over,
 })
 const render = (props: Parameters<typeof DashboardView>[0]) =>

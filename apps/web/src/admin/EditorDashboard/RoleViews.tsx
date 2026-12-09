@@ -129,6 +129,18 @@ function Parts({ b, open }: { b: BoardItem; open?: boolean }): React.ReactElemen
   )
 }
 
+/** The way to the order of the sections (ADR-0041), and how it reads now. */
+function LayoutLink({ b }: { b: BoardItem }): React.ReactElement {
+  return (
+    <p className="rd__layout">
+      <a className="rd__action" href={b.layoutHref}>
+        Page layout
+      </a>{' '}
+      <span className="rd__meta">{b.layoutNote}. Reorder, hide or add sections.</span>
+    </p>
+  )
+}
+
 /* ------------------------------------------------------------------------------------- head */
 
 const HEAD_STAGE: Record<BoardStage, string> = {
@@ -189,6 +201,7 @@ export function HeadDesk({
               <a className="rd__action" href={b.href}>
                 Edit the whole page
               </a>
+              <LayoutLink b={b} />
               <LiveLink b={b} />
               <Parts b={b} open />
             </article>
@@ -316,6 +329,7 @@ export function CoordinatorDesk({ board }: { board: BoardItem[] }): React.ReactE
                 {next.action}
               </a>
             ) : null}
+            <LayoutLink b={b} />
             <LiveLink b={b} />
             <Parts b={b} open />
           </section>

@@ -37,6 +37,8 @@ const dept: BoardItem = {
   departmentName: '',
   liveHref: null,
   parts: [] as never,
+  layoutHref: '/admin/collections/departments/4#field-layout',
+  layoutNote: 'Standard order',
 }
 
 describe('the welcome band and the count tiles (slice 3aw)', () => {

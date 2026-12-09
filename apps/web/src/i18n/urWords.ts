@@ -1000,6 +1000,22 @@ export const URDU_WORDS: Readonly<Record<string, string>> = {
     'ٹائٹل (اردو)',
   'Card goes to (optional)':
     'کارڈ کہاں لے جائے (اختیاری)',
+  'Careers and further study': 'کیریئر اور مزید تعلیم',
+  Contact: 'رابطہ',
+  Curriculum: 'نصاب',
+  'Elective tracks': 'اختیاری ٹریکس',
+  'Eligibility and how to apply': 'اہلیت اور درخواست کا طریقہ',
+  Faculty: 'اساتذہ',
+  'Laboratories and studios': 'لیبارٹریز اور اسٹوڈیوز',
+  'News, events and notices': 'خبریں، تقریبات اور اعلانات',
+  'Postgraduate study': 'پوسٹ گریجویٹ تعلیم',
+  Sections: 'سیکشنز',
+  Sources: 'ماخذ',
+  'The sections of this page, below the banner. Leave the list empty for the standard page. To change it, add every section you want, in the order you want. A section you leave out is hidden. You can also add a text, picture or cards section of your own.':
+    'اس صفحے کے سیکشنز، بینر کے نیچے۔ معیاری صفحے کے لیے فہرست خالی چھوڑیں۔ تبدیلی کے لیے وہ تمام سیکشنز جو آپ چاہتے ہیں، مطلوبہ ترتیب سے شامل کریں۔ جو سیکشن آپ فہرست میں نہ رکھیں وہ چھپ جاتا ہے۔ آپ اپنا متن، تصویر یا کارڈز کا سیکشن بھی شامل کر سکتے ہیں۔',
+  'What you will learn': 'آپ کیا سیکھیں گے',
+  'Why study here': 'یہاں کیوں پڑھیں',
+  'Why study it': 'اسے کیوں پڑھیں',
   'Portal article number': 'پورٹل میں مضمون کا نمبر',
   'The article number in the faculty portal. A message with the same number replaces this row.':
     'فیکلٹی پورٹل میں مضمون کا نمبر۔ اسی نمبر کا پیغام اس قطار کو بدل دیتا ہے۔',

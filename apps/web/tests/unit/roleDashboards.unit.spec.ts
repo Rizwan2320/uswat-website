@@ -40,6 +40,8 @@ const prog = (over: Partial<BoardItem> = {}): BoardItem => ({
   departmentName: 'Department of Computer and Software Technologies',
   liveHref: null,
   parts: describeParts('programmes', {}),
+  layoutHref: '/admin/collections/programmes/5#field-layout',
+  layoutNote: 'Standard order',
   ...over,
 })
 
@@ -100,6 +102,7 @@ describe('head of department: a tray and the department page only (slice 3as)', 
       name: 'Computer Science',
       stage: 'published',
       href: '/d/4',
+      layoutHref: '/d/4#field-layout',
     }),
     prog({ id: 5, name: 'Software Engineering', stage: 'in_review' }),
     prog({ id: 6, name: 'Artificial Intelligence', stage: 'approved', verified: false }),
@@ -218,6 +221,20 @@ describe('the parts of a page, on the head and coordinator desks (slice 3ar)', (
     expect(html).toContain('set by the university template')
   })
 
+  it('a head and a coordinator get a Page layout link to the field, with how the order reads now', () => {
+    const head = render({
+      queues: [],
+      desk: 'head',
+      board: [dept({ layoutHref: '/admin/collections/departments/4#field-layout', layoutNote: 'Your own order: 9 sections' })],
+    })
+    expect(head).toContain('href="/admin/collections/departments/4#field-layout"')
+    expect(head).toContain('Page layout')
+    expect(head).toContain('Your own order: 9 sections')
+    const coordinator = render({ queues: [], desk: 'coordinator', board: [prog()] })
+    expect(coordinator).toContain('href="/admin/collections/programmes/5#field-layout"')
+    expect(coordinator).toContain('Standard order')
+  })
+
   it('a page that is not live has no link to the public page', () => {
     const html = render({
       queues: [],
@@ -256,6 +273,7 @@ describe('no other desk shows the parts of a page or the live link (slice 3ar)',
       expect(html).not.toContain('parts filled')
       expect(html).not.toContain('View the live page')
       expect(html).not.toContain('set by the university template')
+      expect(html).not.toContain('field-layout')
     },
   )
 })

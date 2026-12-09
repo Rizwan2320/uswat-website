@@ -906,6 +906,115 @@ export interface Department {
       card?: string | null;
     };
   };
+  /**
+   * The sections of this page, below the banner. Leave the list empty for the standard page. To change it, add every section you want, in the order you want. A section you leave out is hidden. You can also add a text, picture or cards section of your own.
+   */
+  layout?: {
+    bands?:
+      | (
+          | {
+              /**
+               * A band the website already has. Its words and pictures are edited where they always were.
+               */
+              band:
+                | 'news'
+                | 'overview'
+                | 'why'
+                | 'programmes'
+                | 'postgraduate'
+                | 'labs'
+                | 'research'
+                | 'careers'
+                | 'student-life'
+                | 'people'
+                | 'alumni'
+                | 'faq'
+                | 'contact'
+                | 'sources';
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'builtIn';
+            }
+          | {
+              heading: string;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * Plain text. A blank line starts a new paragraph.
+               */
+              body: string;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              bodyUr?: string | null;
+              buttonLabel?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              buttonLabelUr?: string | null;
+              /**
+               * A page on this site starting with /, or a full address starting with https://
+               */
+              buttonHref?: string | null;
+              tone?: ('light' | 'green') | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'textBand';
+            }
+          | {
+              heading?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * From Media. It needs its rights status and a description (alt text) there; a picture with blocked rights is not shown.
+               */
+              picture: number | Media;
+              caption?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              captionUr?: string | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'pictureBand';
+            }
+          | {
+              heading?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * One to 4 cards, side by side. Drag to reorder.
+               */
+              cards: {
+                title: string;
+                /**
+                 * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+                 */
+                titleUr?: string | null;
+                text: string;
+                /**
+                 * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+                 */
+                textUr?: string | null;
+                /**
+                 * A page on this site starting with /, or a full address starting with https://
+                 */
+                href?: string | null;
+                id?: string | null;
+              }[];
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'cardsBand';
+            }
+        )[]
+      | null;
+  };
   governance?: {
     /**
      * Draft, In review, Approved, Published or Archived. What you can move it to depends on your role.
@@ -1387,6 +1496,111 @@ export interface Programme {
        */
       card?: string | null;
     };
+  };
+  /**
+   * The sections of this page, below the banner. Leave the list empty for the standard page. To change it, add every section you want, in the order you want. A section you leave out is hidden. You can also add a text, picture or cards section of your own.
+   */
+  layout?: {
+    bands?:
+      | (
+          | {
+              /**
+               * A band the website already has. Its words and pictures are edited where they always were.
+               */
+              band:
+                | 'news'
+                | 'overview'
+                | 'why'
+                | 'outcomes'
+                | 'curriculum'
+                | 'tracks'
+                | 'careers'
+                | 'alumni'
+                | 'admission'
+                | 'faq';
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'builtIn';
+            }
+          | {
+              heading: string;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * Plain text. A blank line starts a new paragraph.
+               */
+              body: string;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              bodyUr?: string | null;
+              buttonLabel?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              buttonLabelUr?: string | null;
+              /**
+               * A page on this site starting with /, or a full address starting with https://
+               */
+              buttonHref?: string | null;
+              tone?: ('light' | 'green') | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'textBand';
+            }
+          | {
+              heading?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * From Media. It needs its rights status and a description (alt text) there; a picture with blocked rights is not shown.
+               */
+              picture: number | Media;
+              caption?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              captionUr?: string | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'pictureBand';
+            }
+          | {
+              heading?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * One to 4 cards, side by side. Drag to reorder.
+               */
+              cards: {
+                title: string;
+                /**
+                 * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+                 */
+                titleUr?: string | null;
+                text: string;
+                /**
+                 * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+                 */
+                textUr?: string | null;
+                /**
+                 * A page on this site starting with /, or a full address starting with https://
+                 */
+                href?: string | null;
+                id?: string | null;
+              }[];
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'cardsBand';
+            }
+        )[]
+      | null;
   };
   governance?: {
     /**
@@ -4546,6 +4760,64 @@ export interface DepartmentsSelect<T extends boolean = true> {
               card?: T;
             };
       };
+  layout?:
+    | T
+    | {
+        bands?:
+          | T
+          | {
+              builtIn?:
+                | T
+                | {
+                    band?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              textBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    body?: T;
+                    bodyUr?: T;
+                    buttonLabel?: T;
+                    buttonLabelUr?: T;
+                    buttonHref?: T;
+                    tone?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              pictureBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    picture?: T;
+                    caption?: T;
+                    captionUr?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              cardsBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    cards?:
+                      | T
+                      | {
+                          title?: T;
+                          titleUr?: T;
+                          text?: T;
+                          textUr?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                    blockName?: T;
+                  };
+            };
+      };
   governance?:
     | T
     | {
@@ -4676,6 +4948,64 @@ export interface ProgrammesSelect<T extends boolean = true> {
               maroon?: T;
               background?: T;
               card?: T;
+            };
+      };
+  layout?:
+    | T
+    | {
+        bands?:
+          | T
+          | {
+              builtIn?:
+                | T
+                | {
+                    band?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              textBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    body?: T;
+                    bodyUr?: T;
+                    buttonLabel?: T;
+                    buttonLabelUr?: T;
+                    buttonHref?: T;
+                    tone?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              pictureBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    picture?: T;
+                    caption?: T;
+                    captionUr?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              cardsBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    cards?:
+                      | T
+                      | {
+                          title?: T;
+                          titleUr?: T;
+                          text?: T;
+                          textUr?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                    blockName?: T;
+                  };
             };
       };
   governance?:
@@ -5458,13 +5788,108 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * The home page: photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text, the navigation menu, the top bar and footer (shown on every page) and colours.
+ * The home page: the order of its bands (Page layout, at the top), photographs, statistics, admissions bar, portal cards, the Vice Chancellor’s message, the headline text, the navigation menu, the top bar and footer (shown on every page) and colours.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-content".
  */
 export interface HomeContent {
   id: number;
+  /**
+   * The bands on the home page, below the photographs and statistics bar. Drag the rows to put the bands in the order you want, remove a built-in band to hide it, or add a band of your own. Leave the list empty to keep the standard page; once you add rows, this list is the whole page below the statistics bar.
+   */
+  layout?: {
+    bands?:
+      | (
+          | {
+              /**
+               * A band the website already has. Its words and pictures are edited where they always were.
+               */
+              band: 'leadership' | 'admissions' | 'portals' | 'announcements' | 'news' | 'faculty' | 'alumni';
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'builtIn';
+            }
+          | {
+              heading: string;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * Plain text. A blank line starts a new paragraph.
+               */
+              body: string;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              bodyUr?: string | null;
+              buttonLabel?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              buttonLabelUr?: string | null;
+              /**
+               * A page on this site starting with /, or a full address starting with https://
+               */
+              buttonHref?: string | null;
+              tone?: ('light' | 'green') | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'textBand';
+            }
+          | {
+              heading?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * From Media. It needs its rights status and a description (alt text) there; a picture with blocked rights is not shown.
+               */
+              picture: number | Media;
+              caption?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              captionUr?: string | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'pictureBand';
+            }
+          | {
+              heading?: string | null;
+              /**
+               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+               */
+              headingUr?: string | null;
+              /**
+               * One to 4 cards, side by side. Drag to reorder.
+               */
+              cards: {
+                title: string;
+                /**
+                 * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+                 */
+                titleUr?: string | null;
+                text: string;
+                /**
+                 * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
+                 */
+                textUr?: string | null;
+                /**
+                 * A page on this site starting with /, or a full address starting with https://
+                 */
+                href?: string | null;
+                id?: string | null;
+              }[];
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'cardsBand';
+            }
+        )[]
+      | null;
+  };
   /**
    * The photographs at the top of the home page, in this order. Each photograph shows with its two buttons. 3 to 8 slides, or none to keep the standard photographs.
    */
@@ -5843,101 +6268,6 @@ export interface HomeContent {
       | null;
   };
   /**
-   * The bands on the home page, below the photographs and statistics bar. Drag the rows to put the bands in the order you want, remove a built-in band to hide it, or add a band of your own. Leave the list empty to keep the standard page; once you add rows, this list is the whole page below the statistics bar.
-   */
-  layout?: {
-    bands?:
-      | (
-          | {
-              /**
-               * A band the website already has. Its words and pictures are edited where they always were.
-               */
-              band: 'leadership' | 'admissions' | 'portals' | 'announcements' | 'news' | 'faculty' | 'alumni';
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'builtIn';
-            }
-          | {
-              heading: string;
-              /**
-               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
-               */
-              headingUr?: string | null;
-              /**
-               * Plain text. A blank line starts a new paragraph.
-               */
-              body: string;
-              /**
-               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
-               */
-              bodyUr?: string | null;
-              buttonLabel?: string | null;
-              /**
-               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
-               */
-              buttonLabelUr?: string | null;
-              /**
-               * A page on this site starting with /, or a full address starting with https://
-               */
-              buttonHref?: string | null;
-              tone?: ('light' | 'green') | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'textBand';
-            }
-          | {
-              heading?: string | null;
-              /**
-               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
-               */
-              headingUr?: string | null;
-              /**
-               * From Media. It needs its rights status and a description (alt text) there; a picture with blocked rights is not shown.
-               */
-              picture: number | Media;
-              caption?: string | null;
-              /**
-               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
-               */
-              captionUr?: string | null;
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'pictureBand';
-            }
-          | {
-              heading?: string | null;
-              /**
-               * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
-               */
-              headingUr?: string | null;
-              /**
-               * One to 4 cards, side by side. Drag to reorder.
-               */
-              cards: {
-                title: string;
-                /**
-                 * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
-                 */
-                titleUr?: string | null;
-                text: string;
-                /**
-                 * Shown when a visitor switches the site to Urdu. Empty: the English words are shown.
-                 */
-                textUr?: string | null;
-                /**
-                 * A page on this site starting with /, or a full address starting with https://
-                 */
-                href?: string | null;
-                id?: string | null;
-              }[];
-              id?: string | null;
-              blockName?: string | null;
-              blockType: 'cardsBand';
-            }
-        )[]
-      | null;
-  };
-  /**
    * The words around faculty articles: the heading of the band on the home page and the heading and sentence at the top of the Articles page. Leave a box empty to keep the standard words. The articles themselves are written and approved in the faculty portal.
    */
   facultyArticles?: {
@@ -6250,6 +6580,64 @@ export interface PayloadJobsStat {
  * via the `definition` "home-content_select".
  */
 export interface HomeContentSelect<T extends boolean = true> {
+  layout?:
+    | T
+    | {
+        bands?:
+          | T
+          | {
+              builtIn?:
+                | T
+                | {
+                    band?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              textBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    body?: T;
+                    bodyUr?: T;
+                    buttonLabel?: T;
+                    buttonLabelUr?: T;
+                    buttonHref?: T;
+                    tone?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              pictureBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    picture?: T;
+                    caption?: T;
+                    captionUr?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              cardsBand?:
+                | T
+                | {
+                    heading?: T;
+                    headingUr?: T;
+                    cards?:
+                      | T
+                      | {
+                          title?: T;
+                          titleUr?: T;
+                          text?: T;
+                          textUr?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                    blockName?: T;
+                  };
+            };
+      };
   slides?:
     | T
     | {
@@ -6417,64 +6805,6 @@ export interface HomeContentSelect<T extends boolean = true> {
                   };
               slug?: T;
               id?: T;
-            };
-      };
-  layout?:
-    | T
-    | {
-        bands?:
-          | T
-          | {
-              builtIn?:
-                | T
-                | {
-                    band?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              textBand?:
-                | T
-                | {
-                    heading?: T;
-                    headingUr?: T;
-                    body?: T;
-                    bodyUr?: T;
-                    buttonLabel?: T;
-                    buttonLabelUr?: T;
-                    buttonHref?: T;
-                    tone?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              pictureBand?:
-                | T
-                | {
-                    heading?: T;
-                    headingUr?: T;
-                    picture?: T;
-                    caption?: T;
-                    captionUr?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
-              cardsBand?:
-                | T
-                | {
-                    heading?: T;
-                    headingUr?: T;
-                    cards?:
-                      | T
-                      | {
-                          title?: T;
-                          titleUr?: T;
-                          text?: T;
-                          textUr?: T;
-                          href?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                    blockName?: T;
-                  };
             };
       };
   facultyArticles?:

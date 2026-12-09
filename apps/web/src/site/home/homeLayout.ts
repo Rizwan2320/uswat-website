@@ -27,8 +27,7 @@ export const MAX_BANDS = 20
 export const MAX_CARDS = 4
 export type Tone = 'light' | 'green'
 
-export type HomeBand =
-  | { kind: 'builtIn'; band: BuiltInBand }
+export type CustomBand =
   | {
       kind: 'text'
       id: string
@@ -48,6 +47,10 @@ export type HomeBand =
       cards: { title: string; titleUr: string | null; text: string; textUr: string | null; href: string | null }[]
     }
 
+/** A band list for any page: the page's own built-in bands (by name) and bands of the editor's own. */
+export type PageBand<B extends string> = { kind: 'builtIn'; band: B } | CustomBand
+export type HomeBand = PageBand<BuiltInBand>
+
 type Row = Record<string, unknown> & { blockType?: string }
 export type LayoutDoc = { layout?: { bands?: Row[] | null } | null } | null | undefined
 
@@ -56,16 +59,16 @@ const paragraphs = (v: unknown): string[] =>
   typeof v === 'string' ? v.split(/\n\s*\n|\r?\n/).map((p) => p.trim()).filter(Boolean) : []
 const idOf = (r: Row, i: number) => str(r.id) ?? `band-${i}`
 
-/** The bands to draw, in order, or null for "no list saved: keep today's order". Rows that cannot be drawn (no text, an unsafe link, a picture whose rights are blocking) are dropped. */
-export function toHomeLayout(doc: LayoutDoc): HomeBand[] | null {
+/** The bands to draw, in order, or null for "no list saved: keep the standard order". `allowed` is the page's own built-in band names; a name not in it, or listed twice, is dropped. Rows that cannot be drawn (no text, an unsafe link, a picture whose rights are blocking) are dropped. */
+export function toBands<B extends string>(doc: LayoutDoc, allowed: readonly B[]): PageBand<B>[] | null {
   const rows = doc?.layout?.bands
   if (!Array.isArray(rows) || rows.length === 0) return null
-  const out: HomeBand[] = []
+  const out: PageBand<B>[] = []
   const seen = new Set<string>()
   rows.slice(0, MAX_BANDS).forEach((r, i) => {
     if (r.blockType === 'builtIn') {
-      const band = r.band as BuiltInBand
-      if ((BUILT_IN_BANDS as readonly string[]).includes(band) && !seen.has(band)) {
+      const band = r.band as B
+      if ((allowed as readonly string[]).includes(band) && !seen.has(band)) {
         seen.add(band)
         out.push({ kind: 'builtIn', band })
       }
@@ -103,6 +106,9 @@ export function toHomeLayout(doc: LayoutDoc): HomeBand[] | null {
   })
   return out.length ? out : null
 }
+
+/** The bands to draw on the home page, or null for today's order. */
+export const toHomeLayout = (doc: LayoutDoc): HomeBand[] | null => toBands(doc, BUILT_IN_BANDS)
 
 /** True when the list is exactly today's page: every built-in band, in today's order, nothing else. That page is drawn as it always was. */
 export function isDefaultLayout(bands: readonly HomeBand[]): boolean {

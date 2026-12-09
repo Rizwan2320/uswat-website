@@ -91,6 +91,15 @@ export function partCountText(p: PartStatus): string {
   return p.count === 1 ? '1 row' : `${p.count} rows`
 }
 
-/** The one sentence about what nobody edits here. */
+/** The one sentence about what nobody edits here. The order of the sections is not in it: it is in Page layout (ADR-0041). */
 export const TEMPLATE_FIXED =
-  'The layout, the order and headings of the sections, the colours and the banner artwork are set by the university template and are the same on every page.'
+  'The headings of the standard sections, the colours and the banner artwork are set by the university template and are the same on every page. The order of the sections is yours to change under Page layout.'
+
+/** How the page's section list reads on the dashboard: empty is the standard page. */
+export function describeLayout(doc: Row | null | undefined): { custom: boolean; text: string } {
+  const g = isRow(doc?.layout) ? doc.layout : {}
+  const rows = Array.isArray(g.bands) ? g.bands.length : 0
+  return rows === 0
+    ? { custom: false, text: 'Standard order' }
+    : { custom: true, text: rows === 1 ? 'Your own order: 1 section' : `Your own order: ${rows} sections` }
+}

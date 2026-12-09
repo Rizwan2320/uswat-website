@@ -1528,3 +1528,35 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---- a section the head or coordinator added in the CMS (ADR-0041) ---- */
+.toneGreen {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.toneGreen .h2 {
+  color: var(--gold);
+}
+.toneGreen .prose p {
+  color: var(--ivory);
+}
+.ownFigure {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.ownFigure img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.ownFigure figcaption {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.ownLink {
+  display: inline-block;
+  margin-top: 16px;
+}
