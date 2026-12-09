@@ -745,6 +745,39 @@ export interface Department {
         | null;
     };
     /**
+     * The programme coordinators and faculty members shown under Faculty, up to 24. The head of department is edited in the Head of department card. Leave empty to keep the standard list.
+     */
+    team?:
+      | {
+          /**
+           * Coordinators are shown first, with the programmes they coordinate.
+           */
+          role: 'coordinator' | 'member';
+          name?: string | null;
+          /**
+           * The small tag over the name. Standard: "Coordinator" or "Faculty".
+           */
+          roleLabel?: string | null;
+          /**
+           * For example "Assistant Professor".
+           */
+          title?: string | null;
+          /**
+           * A portrait, about 4:5, with the person’s consent. It needs alt text in the media library.
+           */
+          photo?: (number | null) | Media;
+          /**
+           * One line each, up to 6.
+           */
+          qualifications?: string[] | null;
+          /**
+           * For a coordinator: the programmes of this department they coordinate.
+           */
+          coordinates?: (number | Programme)[] | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
      * Short reasons to choose the department. Up to 6.
      */
     highlights?:
@@ -4601,6 +4634,18 @@ export interface DepartmentsSelect<T extends boolean = true> {
                     text?: T;
                     id?: T;
                   };
+            };
+        team?:
+          | T
+          | {
+              role?: T;
+              name?: T;
+              roleLabel?: T;
+              title?: T;
+              photo?: T;
+              qualifications?: T;
+              coordinates?: T;
+              id?: T;
             };
         highlights?:
           | T
