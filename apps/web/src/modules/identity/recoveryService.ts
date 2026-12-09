@@ -35,7 +35,7 @@ export function createRecoveryService(deps: { recovery: RecoveryStore; attempts:
   return {
     /** Replaces the account's set with ten new codes and returns them. The only time the plain codes exist. */
     async issue(userId: string): Promise<string[]> {
-      const { codes, records } = generateRecoveryCodes()
+      const { codes, records } = await generateRecoveryCodes()
       await deps.recovery.replaceAll(userId, records)
       return codes
     },
@@ -43,7 +43,7 @@ export function createRecoveryService(deps: { recovery: RecoveryStore; attempts:
     async redeem(userId: string, code: string, now: number): Promise<RedeemResult> {
       if (await deps.attempts.isLocked(userId, now)) return { status: 'locked' }
       const rows = await deps.recovery.list(userId)
-      const i = typeof code === 'string' ? matchRecoveryCode(rows, code) : -1
+      const i = typeof code === 'string' ? await matchRecoveryCode(rows, code) : -1
       if (i !== -1 && (await deps.recovery.consume(rows[i]!.id, now))) {
         await deps.attempts.reset(userId)
         return { status: 'ok', remaining: rows.filter((r, j) => r.usedAt === null && j !== i).length }

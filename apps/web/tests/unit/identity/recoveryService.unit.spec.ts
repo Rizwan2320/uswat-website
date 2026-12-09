@@ -18,14 +18,14 @@ function setup() {
 }
 
 describe('matchRecoveryCode', () => {
-  it('finds the matching unused record, ignores case, dashes and spaces, and skips used ones', () => {
-    const { codes, records } = generateRecoveryCodes()
-    expect(matchRecoveryCode(records, codes[3]!)).toBe(3)
-    expect(matchRecoveryCode(records, codes[3]!.toLowerCase().replace('-', ' '))).toBe(3)
+  it('finds the matching unused record, ignores case, dashes and spaces, and skips used ones', async () => {
+    const { codes, records } = await generateRecoveryCodes()
+    expect(await matchRecoveryCode(records, codes[3]!)).toBe(3)
+    expect(await matchRecoveryCode(records, codes[3]!.toLowerCase().replace('-', ' '))).toBe(3)
     const used = records.map((r, i) => (i === 3 ? { ...r, usedAt: 1 } : r))
-    expect(matchRecoveryCode(used, codes[3]!)).toBe(-1)
-    expect(matchRecoveryCode(records, 'AAAAA-AAAAA')).toBe(-1)
-    expect(matchRecoveryCode(records, '')).toBe(-1)
+    expect(await matchRecoveryCode(used, codes[3]!)).toBe(-1)
+    expect(await matchRecoveryCode(records, 'AAAAA-AAAAA')).toBe(-1)
+    expect(await matchRecoveryCode(records, '')).toBe(-1)
   })
 })
 

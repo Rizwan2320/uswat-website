@@ -354,7 +354,7 @@ describe.skipIf(!DB)('portal auth API with the real library (FPR-01, PJ2, SES-05
     expect(rows).toHaveLength(10)
     const dump = JSON.stringify(rows)
     for (const c of codes) expect(dump).not.toContain(c.replace('-', ''))
-    for (const r of rows) expect(r.hash).toMatch(/^[0-9a-f]{64}$/)
+    for (const r of rows) expect(r.hash).toMatch(/^scrypt1:[0-9a-f]{64}$/)
   })
 
   it('PJ3: lost device, recovery code, new session; every old session is dead; the code works once; regenerating invalidates the rest', async () => {
